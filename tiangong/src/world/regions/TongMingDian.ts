@@ -6,6 +6,7 @@
  * 「递本子」流程完成 → 天师引奏 → 获得灵霄殿准入（文档 01 §1.3）。
  */
 import * as THREE from 'three/webgpu';
+import { placeModel } from '../Court';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
 import { buildPlaque } from '../../gen/arch/Column';
@@ -38,26 +39,28 @@ export function buildTongMingDian(ctx: GameCtx): RegionBuildResult {
   hall.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(cx, 0, cz))));
 
   // 长案 + 堆满的表章（可读的彩蛋文本载体）
-  const desk = new THREE.Mesh(
-    new THREE.BoxGeometry(10, 1, 2.2),
-    new THREE.MeshStandardNodeMaterial({ color: 0x5a3a2a, roughness: 0.6 }),
-  );
-  desk.position.set(cx, 3.4 + 0.5, cz + 2);
-  group.add(desk);
+  const desk = placeModel(group, 'WritingDesk', cx, hall.floorY, cz + 2);
+  desk.scale.set(10 / 3, 1, 2.2 / 1.2);
+  const desktop = hall.floorY + .937;
+  ctx.collision.addBox(new THREE.Box3(
+    new THREE.Vector3(cx - 5, hall.floorY, cz + .9),
+    new THREE.Vector3(cx + 5, desktop, cz + 3.1),
+  ));
   const paperGeo = new THREE.BoxGeometry(0.5, 0.04, 0.8);
   const paperMat = new THREE.MeshStandardNodeMaterial({ color: 0xf0e8d0, roughness: 0.9 });
   const papers = new THREE.InstancedMesh(paperGeo, paperMat, 24);
   const m4 = new THREE.Matrix4();
   for (let i = 0; i < 24; i++) {
     m4.makeRotationY(Math.sin(i * 3.3) * 0.6);
-    m4.setPosition(cx - 4.5 + (i % 8) * 1.25, 3.4 + 1.05 + Math.floor(i / 8) * 0.05, cz + 1.4 + Math.sin(i * 7) * 0.4);
+    m4.setPosition(cx - 4.27 + (i % 8) * 1.22, desktop + .02 + Math.floor(i / 8) * .04,
+      cz + 1.86 + Math.sin((i % 8) * 7) * .22);
     papers.setMatrixAt(i, m4);
   }
   group.add(papers);
 
   // 「递状子」案前交互 → 完成引奏流程（简化：与任一天师对话中通过 topic 触发；此处放提示牌）
   const plaque = buildPlaque('通政司', 2.4);
-  plaque.position.set(cx, 3.4 + 2.2, cz + 4);
+  plaque.position.set(cx, desktop + .45, cz + 2.85);
   group.add(plaque);
 
   const npcs: NpcDef[] = TIANSHI.map((t) => ({

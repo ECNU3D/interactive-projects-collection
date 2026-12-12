@@ -1,36 +1,28 @@
-// 紅樓夢 · 入府遊 —— 主入口（分階段興造 + 院落裁剪）
+// 紅樓夢 · 入府遊 —— 分區載入 Blender 場景。
 import * as THREE from 'three';
 import { P } from './palette.js';
-import { uniforms, makeSky } from './materials.js';
-import { cullables } from './geo.js';
-import { buildGround, buildWater, buildBridges, buildStreet, buildAlleys, buildLights } from './world.js';
-import { buildAllAsync } from './compound.js';
-import { RONG_DEFS } from './data/rong.js';
-import { NING_DEFS } from './data/ning.js';
-import { YUAN_DEFS } from './data/yuan.js';
+import { Garden, castModels, daylight, gardenTime } from './garden.js';
+import { GardenClock, GardenLight } from './daylight.js';
+import { timePanel } from './time-panel.js';
+import { GardenCamera } from './optics.js';
 import { Crowd, Figures } from './people.js';
-import { buildNav } from './nav.js';
-import { Interiors } from './interior.js';
 import { WalkControls } from './controls.js';
-import { walkHeight, regionAt, SPAWN } from './layout.js';
+import { regionAt, SPAWN } from './layout.js';
 import { AudioSys } from './audio.js';
-import { drawMiniMap, drawBigMap, hitBigMap } from './map.js';
+import { drawMiniMap, drawBigMap, hitBigMap, SPOT_NAME } from './map.js';
+import { MAP_SPOTS } from './pois.js';
 
 const qp = new URLSearchParams(location.search);
 const still = qp.has('still');
+const requestedHour=parseFloat(qp.get('hour'));
+const time=new GardenClock(Number.isFinite(requestedHour)?requestedHour:16.3,!still && !Number.isFinite(requestedHour));
 // 截圖／自檢用：只興造鏡頭附近的院落（軟件光柵化跑不動全園）
 const NEAR = qp.has('near') ? parseFloat(qp.get('near')) : 0;
 const shotX = parseFloat(qp.get('x') ?? '0');
 const shotZ = parseFloat(qp.get('z') ?? '0');
-const localDefs = (defs) => (NEAR
-  ? defs.filter((d) => d.x0 === undefined
-    || Math.hypot((d.x0 + d.x1) / 2 - shotX, (d.z0 + d.z1) / 2 - shotZ) < NEAR + (d.x1 - d.x0 + d.z1 - d.z0) / 4)
-  : defs);
-
 const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: still });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.setSize(window.innerWidth, window.innerHeight);
+const coarse = window.matchMedia('(pointer: coarse)').matches || qp.has('touch');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !coarse, preserveDrawingBuffer: still });
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.02;
@@ -41,10 +33,13 @@ scene.fog = new THREE.Fog(P.fogColor, 90, 420);
 
 const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 2400);
 const controls = new WalkControls(camera, canvas);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, controls.isTouch ? 1.15 : 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+const optics=new GardenCamera(renderer,controls.isTouch);
 
 if (controls.isTouch) {
   const hint = document.querySelector('.hint-line');
-  if (hint) hint.textContent = '左下摇杆行走 · 滑动画面环顾 · 右上「图」展开全图 · 行至妙处自有讲解';
+  if (hint) hint.textContent = '左手推摇杆行走，右手滑动环顾。点「图」可直达景点，走近人物可听讲解。';
 }
 
 // ---------- UI ----------
@@ -73,25 +68,36 @@ let ready = false;
 const nextFrame = () => (still ? Promise.resolve() : new Promise((r) => setTimeout(r, 12)));
 
 let stageLabel = '';
-const sub = (i, n, id) => setStatus(`${stageLabel}　${i}/${n} ${id ?? ''}⋯⋯`);
-
+const garden = new Garden(scene, controls.isTouch, err => {
+  console.error('[Garden]', err);
+  setStatus('园景读取失败，请刷新重试');
+});
+const initial = { x: qp.has('x') ? shotX : SPAWN.x, z: qp.has('z') ? shotZ : SPAWN.z };
+let lighting;
+let mapOpen = false;
+const clockPanel=timePanel(time,visible=>{
+  controls.frozen=visible || mapOpen;
+  if(visible && document.pointerLockElement) document.exitPointerLock();
+});
 const STAGES = [
-  ['平地 · 大地水木', () => { scene.add(makeSky()); buildLights(scene); buildGround(scene); }],
-  ['引水 · 沁芳一脉', () => { buildWater(scene); buildBridges(scene); }],
-  ['开街 · 宁荣夹道', () => { buildStreet(scene); buildAlleys(scene); }],
-  ['兴造 · 荣国府', () => buildAllAsync(scene, localDefs(RONG_DEFS), sub, still)],
-  ['兴造 · 宁国府', () => buildAllAsync(scene, localDefs(NING_DEFS), sub, still)],
-  ['兴造 · 大观园', () => buildAllAsync(scene, localDefs(YUAN_DEFS), sub, still)],
-  ['传神 · 府中人物', () => {
-    if (!NEAR || qp.has('npc')) world.crowd = new Crowd(scene);
-    world.figures = new Figures(scene);
-    // 走近主要人物即講其故事
-    world.figures.onNear = (f) => {
+  ['展开园图', () => garden.open()],
+  ['天光与园景', async () => {
+    const [sun] = await Promise.all([daylight(scene, renderer, controls.isTouch),
+      garden.view(initial, qp.has('fly'), NEAR)]);
+    lighting=new GardenLight(scene,renderer,sun,garden.lamps,controls.isTouch);
+    lighting.update(time.hour,controls.pos,camera,garden.water,0);
+    garden.last = { ...initial, fly: qp.has('fly') };
+  }],
+  ['府中人物', async () => {
+    const models = await castModels();
+    if (!NEAR || qp.has('npc')) world.crowd = new Crowd(scene, models);
+    world.figures = new Figures(scene, models);
+    world.figures.onNear = f => {
       if (f && !audio.played.has(f.narr) && audio.playNarration(f.narr)) visited.add(f.narr);
     };
   }],
-  ['陈设 · 堂奥器用', () => { world.interiors = new Interiors(scene); }],
 ];
+world.garden = garden;
 
 enterBtn.disabled = true;
 const loading = (async () => {
@@ -106,7 +112,9 @@ const loading = (async () => {
       await fn();
       console.log(`[BUILD] ${label} ${(performance.now() - ts).toFixed(0)}ms`);
     } catch (err) {
-      setStatus(`ERR@${label}: ${err.message}`);
+      setStatus(`${label}未能载入，请重试`);
+      enterBtn.disabled=false;enterBtn.textContent='重新载入';
+      enterBtn.addEventListener('click',()=>location.reload(),{once:true});
       console.error(`[STAGE-ERR] ${label}`, err);
       throw err;
     }
@@ -138,9 +146,9 @@ viewBtn.addEventListener('click', () => {
   viewBtn.textContent = controls.flyMode ? '风' : '游';
 });
 
-let mapOpen = false;
 let mapDrawn = -1;
 function toggleMap() {
+  clockPanel.open(false);
   mapOpen = !mapOpen;
   bigmap.classList.toggle('hidden', !mapOpen);
   mapBtn.classList.toggle('off', !mapOpen);
@@ -151,19 +159,44 @@ function toggleMap() {
   }
 }
 mapBtn.addEventListener('click', toggleMap);
+document.getElementById('map-close').addEventListener('click',toggleMap);
+const destinations=document.getElementById('map-destination');
+for(const spot of MAP_SPOTS) destinations.add(new Option(SPOT_NAME[spot.id],spot.id));
+destinations.addEventListener('change',()=>{
+  const spot=MAP_SPOTS.find(p=>p.id===destinations.value);
+  destinations.value='';
+  if(spot) travelTo({...spot,name:SPOT_NAME[spot.id]});
+});
 controls.onKey = (code) => {
   if (code === 'KeyM') toggleMap();
+  if (code === 'KeyT' && !mapOpen) clockPanel.open(!clockPanel.visible);
   if (code === 'KeyF') viewBtn.textContent = controls.flyMode ? '风' : '游';
   if (code === 'Escape' && mapOpen) toggleMap();
+  else if (code === 'Escape' && clockPanel.visible) clockPanel.open(false);
 };
 
-bigCv.addEventListener('click', (e) => {
-  const hit = hitBigMap(bigCv, e.clientX, e.clientY);
-  if (!hit) return;
-  controls.teleport(hit.x, hit.z + 16, 0);
-  toggleMap();
-  audio.showPlaque(`神游 · ${hit.name}`, 3.5);
-});
+let traveling=false;
+bigCv.addEventListener('click', e => travelTo(hitBigMap(bigCv,e.clientX,e.clientY)));
+async function travelTo(hit) {
+  if (!hit || traveling) return;
+  traveling=true;
+  const tip=document.getElementById('bigmap-tip'), previous=tip.textContent;
+  tip.textContent=`正在前往 · ${hit.name}`;
+  const destination={x:hit.x,z:hit.z+16};
+  try {
+    await garden.view(destination,controls.flyMode);
+    if(!mapOpen) { garden.last=null; return; }
+    controls.teleport(destination.x,destination.z,0);
+    garden.last={...destination,fly:controls.flyMode};
+    toggleMap();
+    audio.showPlaque(`神游 · ${hit.name}`,3.5);
+  } catch (e) {
+    console.error(e); audio.showPlaque('园景载入失败，请再点一次',4);
+    garden.last=null;
+  } finally {
+    tip.textContent=previous;traveling=false;
+  }
+}
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -173,28 +206,24 @@ window.addEventListener('resize', () => {
 
 // ---------- 主循環 ----------
 const clock = new THREE.Clock();
+document.addEventListener('visibilitychange',()=>clock.getDelta());
 let elapsed = 0;
-const CULL = 190;
 let miniTick = 0;
 
 function step(dt) {
   elapsed += dt;
-  uniforms.uTime.value = elapsed;
+  gardenTime(elapsed);
   controls.update(dt);
   const p = controls.pos;
-
-  // 院落裁剪
-  const far = controls.flyMode ? 1100 : CULL;
-  for (let i = 0; i < cullables.length; i++) {
-    const g = cullables[i];
-    const u = g.userData;
-    g.visible = (p.x - u.cx) ** 2 + (p.z - u.cz) ** 2 < (u.r + far) ** 2;
-  }
+  if (ready && !still && !traveling) garden.update(p, controls.flyMode);
+  time.advance(dt);
+  lighting?.update(time.hour,p,camera,garden.water,elapsed,controls.flyMode);
+  clockPanel.sync();
 
   world.crowd?.update(dt, elapsed, p);
   world.figures?.update(dt, elapsed, p);
-  world.interiors?.update(p);
-  audio.update(p, dt);
+
+  audio.update(p, dt, lighting?.night ?? 0);
 
   // 小地圖（每 3 幀）
   if (++miniTick % 3 === 0 && !mapOpen) {
@@ -207,13 +236,14 @@ function step(dt) {
 function tick() {
   requestAnimationFrame(tick);
   const dt = clock.getDelta();
+  if (!controls.enabled || document.hidden) return;
   step(dt);
-  renderer.render(scene, camera);
+  optics.render(scene, camera);
 }
 
 if (!still) tick();
 
-window.APP = { scene, camera, controls, renderer, world, audio, visited };
+window.APP = { scene, camera, controls, renderer, world, audio, visited, loading, time, optics, get lighting(){return lighting;} };
 
 // ---------- 調試機位 ----------
 // ?shot=1&x=..&z=..&yaw=..&pitch=..&fly=1&still=1
@@ -234,10 +264,10 @@ if (qp.has('shot') || still) {
       for (let n = 0; n < 3; n++) {
         step(0.016);
         if (qp.get('fly')) { controls.flyT = 1; controls.pos.y = parseFloat(qp.get('h') ?? '90'); controls.update(0.016); }
-        renderer.render(scene, camera);
+        optics.render(scene, camera);
       }
       const r = renderer.info.render;
-      console.log(`[PERF] calls=${r.calls} tris=${r.triangles} size=${renderer.domElement.width}x${renderer.domElement.height} aspect=${camera.aspect.toFixed(3)} pos=${controls.pos.x.toFixed(1)},${controls.pos.y.toFixed(2)},${controls.pos.z.toFixed(1)} yaw=${controls.yaw.toFixed(2)} vis=${cullables.filter((g) => g.visible).length}/${cullables.length} region=${regionAt(controls.pos.x, controls.pos.z)}`);
+      console.log(`[PERF] calls=${r.calls} tris=${r.triangles} size=${renderer.domElement.width}x${renderer.domElement.height} aspect=${camera.aspect.toFixed(3)} pos=${controls.pos.x.toFixed(1)},${controls.pos.y.toFixed(2)},${controls.pos.z.toFixed(1)} yaw=${controls.yaw.toFixed(2)} 分区=${garden.blocks.filter(b=>b.group?.visible).length} region=${regionAt(controls.pos.x, controls.pos.z)}`);
       // 把畫面直接讀回 DOM，繞開無頭合成時序（tools/grab.sh 取用）
       try {
         const el = document.createElement('div');

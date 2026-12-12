@@ -4,6 +4,8 @@ import * as THREE from 'three';
 import { P } from './palette.js';
 import { plaqueUV, coupletUV } from './plaques.js';
 import { PRIM } from './geo.js';
+import { mulberry } from './random.js';
+export { mulberry };
 import { addCollider, addWallWithGap, addPlatform, addRamp, groundHeight } from './layout.js';
 
 const TAU = Math.PI * 2;
@@ -49,6 +51,10 @@ export function roof(gb, o) {
   } = o;
 
   const A = w / 2 + eave, B = d / 2 + eave;
+  if (gb.recordRoof) {
+    gb.recordRoof({ ...o, x, z, y, rot, w, d, h, type, ch, color, eave, rank, gable, gableColor, gableCh, zanSides });
+    return { eaveY: y, ridgeY: y + h, A, B };
+  }
   const F = frame(x, z, rot);
   const hipTypes = type === 'wudian' || type === 'xieshan' || type === 'zanjian';
   const LIFT = lift ?? (hipTypes ? 1.05 : type === 'juanpeng' ? 0.35 : 0.2);
@@ -347,6 +353,7 @@ export function coupletBoard(gb, F, text, lx, ly, lz, w = 0.5, h = 3.2) {
 // ---------------------------------------------------------------- 斗栱
 export function dougong(gb, F, lx, ly, lz, rot, tiers = 2) {
   const w = xy(F, lx, lz);
+  if (gb.detail) return gb.detail('bracket', { ...w, y: ly, rot, tiers });
   gb.box(0.44, 0.26, 0.44, P.shiqing, { ch: 'flat', ...w, y: ly, ry: rot });
   for (let t = 1; t <= tiers; t++) {
     const s = 0.5 + t * 0.34;
@@ -418,6 +425,10 @@ function bayInfill(gb, F, cx, lz, bw, y0, y1, kind, o = {}) {
   const inset = 0.02 * facing;
   const faceRot = F.rot + (facing < 0 ? Math.PI : 0);
   if (kind === 'open') return;
+  if (kind === 'wall' && o.sideDoor && gb.detail) {
+    gb.detail('doors', { ...xy(F, cx, lz), y: y0, rot: faceRot, w: bw, h: y1-y0 });
+    return;
+  }
   if (kind === 'wall') {
     gb.box(bw, y1 - y0, 0.34, wallC, { ch: wallCH, ...xy(F, cx, lz), y: (y0 + y1) / 2, ry: F.rot });
     return;
@@ -537,7 +548,7 @@ export function hall(gb, o) {
   }
   // 踏跺：內側（台基邊）高、外側（院子）低。方向必須隨朝向計算——
   // 若把高低端寫反，檐前就變成一道 bH 高的坎，玩家永遠上不了台基。
-  {
+  for (const side of (back === 'gate' || back === 'open' ? [1, -1] : [1])) {
     const nS = Math.max(2, Math.round(bH / 0.24));
     const sw = Math.min(W * 0.62, Math.max(5.4, bayW * 1.7));
     // 踏跺總長取「每級 0.42m」與「高差 ×2.6」的較大者：後者保證坡度夠緩，
@@ -546,17 +557,17 @@ export function hall(gb, o) {
     const sd = rampLen / nS;
     for (let i = 0; i < nS; i++) {
       const hh = (bH + gz) * (nS - i) / nS;
-      gb.box(sw, hh, sd, P.hanbaiyu, { ch: 'stone', ...xy(F, 0, podD / 2 + podZ + sd * (i + 0.5)), y: hh / 2, ry: rot });
+      gb.box(sw, hh, sd, P.hanbaiyu, { ch: 'stone', ...xy(F, 0, podZ + side * (podD / 2 + sd * (i + 0.5))), y: hh / 2, ry: rot });
     }
     // 垂帶石：兩側的斜坡邊石，遠看就知道這裡上得去
     for (const sgn of [-1, 1]) {
       gb.box(0.42, 0.34, Math.hypot(rampLen, bH + gz) + 0.3, P.hanbaiyu, {
-        ch: 'stone', ...xy(F, sgn * (sw / 2 + 0.21), podD / 2 + podZ + rampLen / 2),
-        y: (bH + gz) / 2 + 0.17, ry: rot, rx: Math.atan2(bH + gz, rampLen), order: 'YXZ',
+        ch: 'stone', ...xy(F, sgn * (sw / 2 + 0.21), podZ + side * (podD / 2 + rampLen / 2)),
+        y: (bH + gz) / 2 + 0.17, ry: rot, rx: side * Math.atan2(bH + gz, rampLen), order: 'YXZ',
       });
     }
-    const zi = podD / 2 + podZ;              // 內端：緊貼台基
-    const zo = zi + rampLen;                 // 外端：落地
+    const zi = side * podD / 2 + podZ;              // 內端：緊貼台基
+    const zo = zi + side * rampLen;                 // 外端：落地
     const [ix, iz] = F.p(0, zi);
     const [ox, oz] = F.p(0, zo);
     const outH = groundHeight(ox, oz);       // 建在坡上時，外端接的是坡面而不是 0
@@ -608,7 +619,7 @@ export function hall(gb, o) {
     } else if (back !== 'open') {
       for (let i = 0; i < bays; i++) {
         bayInfill(gb, F, -W / 2 + bayW * (i + 0.5), -D / 2 - 0.05, bayW - 0.16,
-          yBase, yBase + hCol - 0.3, bayKind(back, i), { latCh: lat, facing: -1, wallC, wallCH, sillC: wallC });
+          yBase, yBase + hCol - 0.3, bayKind(back, i), { latCh: lat, facing: -1, sideDoor: back === 'gate', wallC, wallCH, sillC: wallC });
       }
     }
     // 山牆
@@ -620,7 +631,7 @@ export function hall(gb, o) {
     // 前檐
     for (let i = 0; i < bays; i++) {
       bayInfill(gb, F, -W / 2 + bayW * (i + 0.5), D / 2 + 0.04, bayW - 0.16,
-        yBase, yBase + hCol - 0.3, bayKind(frontKind, i), { latCh: lat, wallC, wallCH, sillC: wallC });
+        yBase, yBase + hCol - 0.3, bayKind(frontKind, i), { latCh: lat, sideDoor: frontKind === 'gate', wallC, wallCH, sillC: wallC });
     }
   };
 
@@ -930,6 +941,12 @@ export function gateHouse(gb, o) {
     for (const sgn of [-1, 1]) {
       const lx = sgn * (W / 2 + 2.4);
       const lz = D / 2 + 2.6;
+      if (gb.specimen) {
+        const [ax, az] = F.p(lx, lz);
+        gb.specimen('lion', ax, 0, az, 1, sgn, rot);
+        addCollider(ax - 0.9, az - 0.9, ax + 0.9, az + 0.9);
+        continue;
+      }
       gb.box(1.5, 0.7, 1.2, P.hanbaiyu, { ch: 'stone', ...xy(F, lx, lz), y: 0.35, ry: rot });
       gb.box(0.8, 1.15, 0.95, P.hanbaiyu, { ch: 'stone', ...xy(F, lx, lz - 0.05), y: 1.28, ry: rot });
       gb.sphere(0.42, P.hanbaiyu, { ch: 'stone', ...xy(F, lx, lz + 0.32), y: 2.02 });
@@ -1041,7 +1058,11 @@ export function pavilion(gb, o) {
   const F = frame(x, z, rot);
   const gz = groundHeight(x, z);
   const w = r * 2;
-  gb.box(w + 1.0, baseH + gz, w + 1.0, P.taiming, { ch: 'brick', ...xy(F, 0, 0), y: (baseH + gz) / 2, ry: rot });
+  if (gb.detail && (name === '沁芳亭' || name === '滴翠亭')) {
+    gb.detail('pier', { x, z, y: gz + baseH, w: w + 1, rot, bridge: name === '沁芳亭' });
+  } else {
+    gb.box(w + 1.0, baseH + gz, w + 1.0, P.taiming, { ch: 'brick', ...xy(F, 0, 0), y: (baseH + gz) / 2, ry: rot });
+  }
   gb.box(w + 0.9, 0.06, w + 0.9, P.mandi, { ch: 'mandi', ...xy(F, 0, 0), y: gz + baseH + 0.03, ry: rot });
   addPlatform(x - (w + 1) / 2, z - (w + 1) / 2, x + (w + 1) / 2, z + (w + 1) / 2, gz + baseH);
   addRamp(x - 1.4, z + (w + 1) / 2, x + 1.4, z + (w + 1) / 2 + 1.2, gz + baseH, 0, 'z');
@@ -1114,6 +1135,7 @@ export function pailou(gb, o) {
 // ---------------------------------------------------------------- 橋
 export function bridge(gb, B, o = {}) {
   const { stone = true, rail = true, arch = true } = o;
+  if (gb.detail) return gb.detail('bridge', { ...B, stone, arch });
   const [ax, az] = B.a, [bx, bz] = B.b;
   const len = Math.hypot(bx - ax, bz - az);
   const ang = Math.atan2(-(bx - ax), -(bz - az));
@@ -1158,6 +1180,11 @@ export function rockery(gb, x, z, scale = 1, seed = 1) {
   const rnd = mulberry(seed);
   const gz = groundHeight(x, z);
   // 太湖石贵在瘦、皱：用高低参差、各向不等的块面叠，而不是堆一窝圆球
+  if (gb.specimen) {
+    gb.specimen('taihu', x, gz, z, scale, seed);
+    addCollider(x - 2.2 * scale, z - 2.2 * scale, x + 2.2 * scale, z + 2.2 * scale);
+    return;
+  }
   const n = 6 + Math.floor(rnd() * 4);
   for (let i = 0; i < n; i++) {
     const a = rnd() * TAU;
@@ -1181,13 +1208,4 @@ export function rockery(gb, x, z, scale = 1, seed = 1) {
     sx: 1.25 * scale, sy: hPk * 0.46, sz: 1.0 * scale, rz: -0.4, ry: rnd() * TAU,
   });
   addCollider(x - 2.2 * scale, z - 2.2 * scale, x + 2.2 * scale, z + 2.2 * scale);
-}
-
-export function mulberry(a) {
-  return function () {
-    a |= 0; a = (a + 0x6D2B79F5) | 0;
-    let t = Math.imul(a ^ (a >>> 15), 1 | a);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
 }

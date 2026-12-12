@@ -178,21 +178,48 @@ export function doorNailGeometry(): THREE.BufferGeometry {
 /** 匾额（CanvasTexture 金字蓝底） */
 export function buildPlaque(text: string, width = 4): THREE.Mesh {
   const canvas = document.createElement('canvas');
-  canvas.width = 512;
-  canvas.height = 192;
+  const high = width >= 3;
+  canvas.width = high ? 1024 : 512;
+  canvas.height = high ? 384 : 192;
   const ctx = canvas.getContext('2d')!;
-  ctx.fillStyle = '#1d2b4a';
+  if (high) ctx.scale(2, 2);
+  const panel = ctx.createLinearGradient(0, 0, 0, 192);
+  panel.addColorStop(0, '#101929');
+  panel.addColorStop(.42, '#203454');
+  panel.addColorStop(1, '#132239');
+  ctx.fillStyle = panel;
   ctx.fillRect(0, 0, 512, 192);
-  ctx.strokeStyle = '#c9a45c';
-  ctx.lineWidth = 10;
-  ctx.strokeRect(8, 8, 496, 176);
-  ctx.fillStyle = '#e8d9a0';
-  ctx.font = 'bold 108px "Songti SC", "STKaiti", "KaiTi", serif';
+  for (const [inset, line] of [[6, 11], [17, 3], [23, 1.4]]) {
+    ctx.strokeStyle = '#d5aa5d';
+    ctx.lineWidth = line;
+    ctx.strokeRect(inset, inset, 512 - 2 * inset, 192 - 2 * inset);
+  }
+  for (const x of [31, 481]) {
+    for (const y of [31, 161]) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#f5d888';
+      ctx.fillRect(-8, -8, 16, 16);
+      ctx.restore();
+    }
+  }
+  const leaf = ctx.createLinearGradient(0, 40, 0, 147);
+  leaf.addColorStop(0, '#ffe5a1');
+  leaf.addColorStop(.47, '#fff8cb');
+  leaf.addColorStop(.68, '#ecc167');
+  leaf.addColorStop(1, '#f1d496');
+  ctx.fillStyle = leaf;
+  ctx.font = 'bold ' + Math.min(114, 442 / Math.max(1, text.length)) + 'px "KaiTi", "STKaiti", "Songti SC", serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText(text, 256, 100);
+  ctx.shadowColor = '#070c15';
+  ctx.shadowOffsetY = 4;
+  ctx.shadowBlur = 4;
+  ctx.fillText(text, 256, 100, 442);
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
   const mat = new THREE.MeshStandardNodeMaterial({ map: tex, roughness: 0.6, metalness: 0.1 });
   const mesh = new THREE.Mesh(new THREE.BoxGeometry(width, width * 0.375, 0.12), mat);
   return mesh;

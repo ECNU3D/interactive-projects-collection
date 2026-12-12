@@ -3,6 +3,7 @@
  *
  * 首次进入前就可访问（loading 页「入天门」按钮旁），默认值保守。
  */
+import { QualityManager, type Tier } from '../core/Quality';
 import { el } from './Hud';
 import { store, type GameState } from '../core/Store';
 
@@ -13,6 +14,8 @@ export class SettingsPanel {
 
   constructor(root: HTMLElement) {
     this.panel = el('div', 'tg-ui', 'tg-settings');
+    this.panel.setAttribute('role', 'dialog');
+    this.panel.setAttribute('aria-label', '设置');
     root.append(this.panel);
     this.render();
   }
@@ -24,13 +27,17 @@ export class SettingsPanel {
   toggle(force?: boolean): void {
     const open = force ?? !this.isOpen;
     this.panel.classList.toggle('open', open);
-    if (open) this.render();
+    if (open) {
+      this.render();
+      this.panel.scrollTop = 0;
+    }
   }
 
   private set<K extends keyof Settings>(key: K, value: Settings[K]): void {
     store.set('settings', { ...store.get('settings'), [key]: value });
     if (key === 'fixedFrame') {
-      document.getElementById('tg-frame')!.style.display = value ? 'block' : 'none';
+      const frame = document.getElementById('tg-frame');
+      if (frame) frame.style.display = value ? 'block' : 'none';
     }
   }
 
@@ -66,6 +73,10 @@ export class SettingsPanel {
     const bool = (cur: boolean, fn: (v: boolean) => void): HTMLElement =>
       sel([['on', '开'], ['off', '关']], cur ? 'on' : 'off', (v) => fn(v === 'on'));
 
+    rows.push(['画质', sel(
+      [['auto', '自动'], ['high', '精细'], ['mid', '均衡'], ['low', '流畅']], QualityManager.preference,
+      v => QualityManager.choose(v as Tier | 'auto'),
+    )]);
     rows.push(['FOV 拉伸（加速时视野变宽）', bool(s.fovStretch, (v) => this.set('fovStretch', v))]);
     rows.push([
       '速度线',
@@ -102,6 +113,7 @@ export class SettingsPanel {
       const row = el('div', 'tg-set-row');
       const l = el('span');
       l.textContent = label;
+      control.setAttribute('aria-label', label);
       row.append(l, control);
       this.panel.append(row);
     }
@@ -110,7 +122,12 @@ export class SettingsPanel {
     const btn = document.createElement('button');
     btn.textContent = '关 闭';
     btn.addEventListener('click', () => this.toggle(false));
-    closeWrap.append(btn);
+    const credit = document.createElement('a');
+    credit.href = import.meta.env.BASE_URL + 'credits.html';
+    credit.textContent = '模型来源与许可';
+    credit.target = '_blank';
+    credit.rel = 'noopener';
+    closeWrap.append(credit, btn);
     this.panel.append(closeWrap);
   }
 }

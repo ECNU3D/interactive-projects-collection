@@ -30,7 +30,7 @@ export class Npc {
 
   constructor(def: NpcDef) {
     this.def = def;
-    this.figure = buildFigure(def.figure);
+    this.figure = buildFigure(def.figure, def.id);
     this.group = new THREE.Group();
     this.group.add(this.figure.group);
     this.group.position.copy(def.position);
@@ -46,8 +46,8 @@ export class Npc {
     this.group.rotation.y += d * Math.min(1, dt * 3);
   }
 
-  update(dt: number, t: number): void {
+  update(dt: number, t: number, distance: number): void {
     this.figure.talkWeight.value += ((this.talking ? 1 : 0) - this.figure.talkWeight.value) * Math.min(1, dt * 5);
-    this.figure.update(dt, t);
+    this.figure.update(dt, t, distance);
   }
 }

@@ -5,10 +5,11 @@
  * 全新落成，崭新，气派，空的。这是本作最大的冷笑话，且完全出自原著。
  */
 import * as THREE from 'three/webgpu';
+import { buildCourtGarden } from '../../gen/nature/Gardens';
+import { addCourt, placeModel } from '../Court';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
-import { buildPlaque } from '../../gen/arch/Column';
-import { giltBronzeMaterial } from '../../gen/arch/materials';
+import { courtyard } from '../../gen/arch/PalaceKit';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
 const CX = 310;
@@ -44,45 +45,22 @@ export function buildQiTianFu(ctx: GameCtx): RegionBuildResult {
   }
 
   // 院中案几：御酒二瓶、金花十朵（第 4 回五斗星君送任时所赐，没动过）
-  const table = new THREE.Mesh(new THREE.BoxGeometry(3, 0.9, 1.2), new THREE.MeshStandardNodeMaterial({ color: 0x4a3a2a, roughness: 0.5 }));
-  table.position.set(CX, 0.45, CZ - 12);
-  group.add(table);
+  addCourt(group, CX, CZ);
+  placeModel(group, 'TributeTable', CX, 0.05, CZ - 12);
   ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(CX - 1.5, 0, CZ - 12.6), new THREE.Vector3(CX + 1.5, 1, CZ - 11.4)));
-  for (const s of [-0.7, 0.7]) {
-    const bottle = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.2, 0.6, 8), giltBronzeMaterial(0.4));
-    bottle.position.set(CX + s, 1.2, CZ - 12);
-    group.add(bottle);
-  }
-  const flowerGeo = new THREE.IcosahedronGeometry(0.09, 0);
-  const flowerMat = giltBronzeMaterial(0.8);
-  const flowers = new THREE.InstancedMesh(flowerGeo, flowerMat, 10);
-  const m4 = new THREE.Matrix4();
-  for (let i = 0; i < 10; i++) {
-    m4.setPosition(CX - 1.1 + i * 0.24, 0.95, CZ - 11.7 + Math.sin(i * 3) * 0.15);
-    flowers.setMatrixAt(i, m4);
-  }
-  group.add(flowers);
+  group.add(buildCourtGarden(CX, CZ));
 
-  // 院墙（矮墙圈出"家"）
-  const wallMat = new THREE.MeshStandardNodeMaterial({ color: 0xd8c9b0, roughness: 0.85 });
-  const wallN = new THREE.Mesh(new THREE.BoxGeometry(70, 3, 0.8), wallMat);
-  wallN.position.set(CX, 1.5, CZ - 44);
-  const wallS = wallN.clone();
-  wallS.position.z = CZ + 16;
-  const wallW = new THREE.Mesh(new THREE.BoxGeometry(0.8, 3, 60), wallMat);
-  wallW.position.set(CX - 35, 1.5, CZ - 14);
-  const wallE = wallW.clone();
-  wallE.position.x = CX + 35;
-  group.add(wallN, wallS, wallW, wallE);
-  ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(CX - 35.4, 0, CZ - 44.4), new THREE.Vector3(CX + 35, 3, CZ - 43.6)));
-  ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(CX - 35.4, 0, CZ + 15.6), new THREE.Vector3(CX + 35, 3, CZ + 16.4)));
-  ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(CX - 35.4, 0, CZ - 44), new THREE.Vector3(CX - 34.6, 3, CZ + 16)));
-  ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(CX + 34.6, 0, CZ - 44), new THREE.Vector3(CX + 35.4, 3, CZ + 16)));
-
-  // 院门（南向缺口处立一对小匾柱）
-  const gatePlaque = buildPlaque('齐天府', 3);
-  gatePlaque.position.set(CX, 5.5, CZ + 16);
-  group.add(gatePlaque);
+  const walls = courtyard();
+  walls.position.set(CX, 0, CZ + 16);
+  group.add(walls);
+  const barrier = (x0: number, z0: number, x1: number, z1: number) => ctx.collision.addBox(
+    new THREE.Box3(new THREE.Vector3(CX + x0, 0, CZ + z0), new THREE.Vector3(CX + x1, 3.5, CZ + z1)),
+  );
+  barrier(-35.4, -44.4, 35.4, -43.6);
+  barrier(-35.4, 15.6, -3, 16.4);
+  barrier(3, 15.6, 35.4, 16.4);
+  barrier(-35.4, -44, -34.6, 16);
+  barrier(34.6, -44, 35.4, 16);
 
   return {
     group,

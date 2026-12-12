@@ -3,9 +3,10 @@
  * 「寿星台上，有千千年不卸的名花；炼药炉边，有万万载常青的瑞草。」
  */
 import * as THREE from 'three/webgpu';
+import { buildLongevityGarden } from '../../gen/nature/Gardens';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
-import { giltBronzeMaterial } from '../../gen/arch/materials';
+import { placeModel } from '../Court';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
 export function buildShouXingTai(ctx: GameCtx): RegionBuildResult {
@@ -24,32 +25,10 @@ export function buildShouXingTai(ctx: GameCtx): RegionBuildResult {
   tai.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(-40, 0, 300))));
 
   // 名花：台上团团花簇（千千年不卸）
-  const flowerGeo = new THREE.IcosahedronGeometry(0.3, 0);
-  const flowerMat = new THREE.MeshStandardNodeMaterial({ color: 0xe8a0b8, roughness: 0.7, emissive: 0xe8a0b8, emissiveIntensity: 0.25 });
-  const flowers = new THREE.InstancedMesh(flowerGeo, flowerMat, 60);
-  const m4 = new THREE.Matrix4();
-  for (let i = 0; i < 60; i++) {
-    const a = (i / 60) * Math.PI * 2;
-    const r = 3.5 + Math.sin(i * 7) * 1.2;
-    m4.setPosition(-40 + Math.cos(a) * r, 3.2 + Math.sin(i * 3) * 0.5, 300 + Math.sin(a) * r);
-    flowers.setMatrixAt(i, m4);
-  }
-  group.add(flowers);
+  group.add(buildLongevityGarden());
 
   // 炼药炉：青铜大炉 + 瑞草丛
-  const furnace = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.5, 2.4, 8), giltBronzeMaterial(0.6));
-  furnace.position.set(18, 1.2, 288);
-  group.add(furnace);
-  const grassGeo = new THREE.ConeGeometry(0.14, 1.1, 5);
-  const grassMat = new THREE.MeshStandardNodeMaterial({ color: 0x6a9a5a, roughness: 0.8, emissive: 0x3a6a3a, emissiveIntensity: 0.3 });
-  const grass = new THREE.InstancedMesh(grassGeo, grassMat, 80);
-  for (let i = 0; i < 80; i++) {
-    const a = (i / 80) * Math.PI * 2;
-    const r = 3 + Math.abs(Math.sin(i * 11)) * 6;
-    m4.setPosition(18 + Math.cos(a) * r, 0.5, 288 + Math.sin(a) * r);
-    grass.setMatrixAt(i, m4);
-  }
-  group.add(grass);
+  placeModel(group, 'CloudCenser', 18, .05, 288, 1.92);
 
   return {
     group,

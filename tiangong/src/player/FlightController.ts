@@ -93,9 +93,9 @@ export class FlightController {
   /** 脚下是云面（软地板）而非实体建筑 —— 云面可以按 X 沉下去，屋顶不行 */
   groundIsSoft = false;
 
-  update(dt: number): void {
+  /** 穿环起点悬停时也要消费视角输入，避免一出发就突然转向。 */
+  updateLook(): void {
     const s = this.state;
-    const k = this.keys;
 
     // 本步开始前先存档，供渲染层插值
     this.prev.pos.copy(s.pos);
@@ -109,7 +109,12 @@ export class FlightController {
     s.pitch = THREE.MathUtils.clamp(s.pitch, -FLIGHT.pitchLimit, FLIGHT.pitchLimit);
     this.lookDX = 0;
     this.lookDY = 0;
+  }
 
+  update(dt: number): void {
+    this.updateLook();
+    const s = this.state;
+    const k = this.keys;
     // 输入方向（相机系）
     let ix = (k.has('KeyD') ? 1 : 0) - (k.has('KeyA') ? 1 : 0) + this.stick.x;
     let iz = (k.has('KeyS') ? 1 : 0) - (k.has('KeyW') ? 1 : 0) + this.stick.y;

@@ -5,9 +5,10 @@
  * 全场最好的 3D 空间音频演示点。
  */
 import * as THREE from 'three/webgpu';
+import { placeModel } from '../Court';
+import { buildMoonGarden } from '../../gen/nature/Gardens';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
-import { buildOsmanthus } from '../RegionKit';
 import { buildLightShaft } from '../../fx/GodRays';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
@@ -30,17 +31,7 @@ export function buildGuangHanGong(ctx: GameCtx): RegionBuildResult {
   hall.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(CX, 0, CZ))));
 
   // 桂树
-  const tree = buildOsmanthus();
-  tree.position.set(CX - 26, 0, CZ + 18);
-  group.add(tree);
-
-  // 冷色月光盘（天上挂一轮）
-  const moon = new THREE.Mesh(
-    new THREE.SphereGeometry(30, 20, 16),
-    new THREE.MeshBasicNodeMaterial({ color: 0xd6e4f0, fog: false }),
-  );
-  moon.position.set(CX - 300, 260, CZ - 400);
-  group.add(moon);
+  group.add(buildMoonGarden(CX, CZ));
 
   // 冷蓝光柱（稀薄，与其他区域对照）
   const shaft = buildLightShaft({ topR: 4, bottomR: 10, height: 50, intensity: 0.22, color: 0xa8c8f0 });
@@ -48,12 +39,7 @@ export function buildGuangHanGong(ctx: GameCtx): RegionBuildResult {
   group.add(shaft);
 
   // 捣药臼（玉兔的工位 —— 全场最好的空间音频演示点）
-  const mortar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.4, 0.3, 0.5, 8),
-    new THREE.MeshStandardNodeMaterial({ color: 0xb9b4ac, roughness: 0.6 }),
-  );
-  mortar.position.set(CX - 24, 0.25, CZ + 15);
-  group.add(mortar);
+  placeModel(group, 'MoonMortar', CX - 24, .05, CZ + 15);
 
   return {
     group,
@@ -62,7 +48,7 @@ export function buildGuangHanGong(ctx: GameCtx): RegionBuildResult {
         id: 'taiyin-xingjun',
         name: '太阴星君',
         region: 'guanghangong',
-        position: new THREE.Vector3(CX, 2.4, CZ + 12),
+        position: new THREE.Vector3(CX + 5, 0, CZ + 18),
         faceYaw: 0,
         radius: 4,
         figure: { height: 2.3, robe: 0xc8d4e8, hat: 'huantiao', prop: 'none', bulk: 1, ribbon: 1.8, rim: 0xd6e4f0 },
@@ -72,7 +58,7 @@ export function buildGuangHanGong(ctx: GameCtx): RegionBuildResult {
         id: 'change',
         name: '霓裳仙子',
         region: 'guanghangong',
-        position: new THREE.Vector3(CX - 6, 2.4, CZ + 10),
+        position: new THREE.Vector3(CX - 6, 0, CZ + 19),
         faceYaw: 0.3,
         radius: 3.2,
         figure: { height: 1.9, robe: 0xe8ecf4, hat: 'huantiao', prop: 'none', bulk: 0.8, ribbon: 1.6, rim: 0xd6e4f0 },

@@ -4,6 +4,7 @@
  * ⚠️ 西天门有原文依据（第 5 回）；东、北天门属本作自拟（考据栏标注）。
  */
 import * as THREE from 'three/webgpu';
+import { gateColliders } from '../../gen/arch/PalaceKit';
 import { buildGate } from './NanTianMen';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
@@ -15,10 +16,11 @@ function makeGateRegion(
 ) {
   return (ctx: GameCtx): RegionBuildResult => {
     const group = new THREE.Group();
-    const gate = buildGate(0.62, 'lv');
+    const gate = buildGate(0.62, 'lv', gatePos[0] > 0 ? '东天门' : gatePos[0] < 0 ? '西天门' : '北天门');
     gate.position.set(...gatePos);
     gate.rotation.y = faceYaw;
     group.add(gate);
+    ctx.collision.addPlaced(gateColliders(.62), gate);
 
     // 天王驻在门下
     const inward = new THREE.Vector3(0, 0, -14).applyEuler(new THREE.Euler(0, faceYaw, 0));

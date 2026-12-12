@@ -7,7 +7,10 @@
 import * as THREE from 'three/webgpu';
 import { buildHall, LINGXIAO } from '../../gen/arch/Hall';
 import { buildRigui, buildJialiang, buildBronzeCrane, buildBronzeTurtle, buildHuabiao } from '../RegionKit';
-import { giltBronzeMaterial } from '../../gen/arch/materials';
+import { PalaceKit } from '../../gen/arch/PalaceKit';
+import { buildPodium } from '../../gen/arch/Podium';
+import { placeModel, repeatModel } from '../Court';
+import { marbleMaterial } from '../../gen/arch/materials';
 import { buildLightShaft } from '../../fx/GodRays';
 import { store } from '../../core/Store';
 import type { GameCtx, RegionBuildResult } from '../Region';
@@ -21,6 +24,22 @@ export function buildLingXiaoDian(ctx: GameCtx): RegionBuildResult {
   hall.group.position.set(0, 0, CZ);
   group.add(hall.group);
   hall.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(0, 0, CZ))));
+
+  // 丹墀向南承托华表、日晷和守门神将。上层台明在 z=16 左右接入正殿。
+  const terrace = new THREE.Mesh(buildPodium(64, 42, 3, hall.floorY).geometry, marbleMaterial());
+  terrace.position.set(0, -.015, CZ + 36.5);
+  group.add(terrace);
+
+  const rails = new PalaceKit();
+  for (const s of [-1, 1]) {
+    rails.rail(31.3 * s, hall.floorY, CZ + 36.5, 40.7, s * Math.PI / 2);
+    rails.rail(20.65 * s, hall.floorY, CZ + 56.84, 21.3, 0);
+  }
+  ctx.collision.addBox(rails.stairs(18.72, hall.floorY, CZ + 57.2, 17.985));
+  ctx.collision.addBox(new THREE.Box3(
+    new THREE.Vector3(-32, 0, CZ + 15.5), new THREE.Vector3(32, hall.floorY, CZ + 57.2),
+  ));
+  rails.build(group);
 
   // 殿门阻挡（未获准入时可看不可进）：王灵官身前一道隐形槛
   const doorBlock = new THREE.Box3(
@@ -59,26 +78,33 @@ export function buildLingXiaoDian(ctx: GameCtx): RegionBuildResult {
 
   // 殿内：御座珠帘 + 逆光剪影玉帝（永不给正面特写，文档 01 §2.1）
   // 深殿内透出的高窗斜射光柱
-  const shaft = buildLightShaft({ topR: 3, bottomR: 9, height: 30, intensity: 0.5, color: 0xffe0b0 });
+  const shaft = buildLightShaft({ topR: 3, bottomR: 9, height: 30, intensity: 0.21, color: 0xffe0b0 });
   shaft.position.set(-6, 8.13 + 24, CZ);
   shaft.rotation.z = 0.3;
   group.add(shaft);
 
-  // 珠帘（半透明竖条）后的御座轮廓
-  const curtainMat = new THREE.MeshBasicNodeMaterial({ color: 0xe8d9a0, transparent: true, opacity: 0.28, depthWrite: false });
-  const curtain = new THREE.Mesh(new THREE.PlaneGeometry(16, 10), curtainMat);
-  curtain.position.set(0, 8.13 + 6, CZ - 6);
-  group.add(curtain);
-  const throne = new THREE.Mesh(new THREE.BoxGeometry(5, 4.5, 2.4), giltBronzeMaterial(0.6));
-  throne.position.set(0, 8.13 + 2.2, CZ - 12);
-  group.add(throne);
+  // 中间上卷的珠帘保留视线及通道，珠串本身只在殿内近处显示。
+  const curtain = placeModel(group, 'PearlCurtain', 0, hall.floorY, CZ - 7.55);
+  const cords: THREE.Matrix4[] = [];
+  const pendants: THREE.Matrix4[] = [];
+  for (let i = -30; i <= 30; i++) {
+    const x = i * .202, z = .073 * Math.sin(2 * i);
+    const hem = Math.max(.59, 3.47 - (i / 6.6) ** 2) + .127 * Math.cos(i * Math.PI / 3);
+    const count = Math.round((5.93 - hem) / .72);
+    const length = (5.93 - hem) / count;
+    for (let j = 0; j < count; j++) {
+      cords.push(new THREE.Matrix4().makeScale(1, length / .72, 1).setPosition(x, hem + j * length, z));
+    }
+    pendants.push(new THREE.Matrix4().makeTranslation(x, hem, z));
+  }
+  repeatModel(curtain, 'PearlCord', cords);
+  repeatModel(curtain, 'PearlPendant', pendants);
+  curtain.traverse(o => o.userData.noCast = true);
+  placeModel(group, 'PhoenixThrone', 0, hall.floorY, CZ - 11.1);
   // 琉璃盘太乙丹、玛瑙瓶珊瑚树（殿内陈设，第 4 回）
-  const dish = new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.1, 0.4, 10), giltBronzeMaterial(1.2));
-  dish.position.set(-6, 8.13 + 1.2, CZ - 8);
-  group.add(dish);
-  const coral = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.6, 6), new THREE.MeshStandardNodeMaterial({ color: 0xc9433f, roughness: 0.4, emissive: 0xc9433f, emissiveIntensity: 0.5 }));
-  coral.position.set(6, 8.13 + 1.8, CZ - 8);
-  group.add(coral);
+  placeModel(group, 'ElixirPlate', -6, hall.floorY, CZ - 8);
+  placeModel(group, 'CoralVase', 6, hall.floorY, CZ - 8);
+  for (const sign of [-1, 1]) placeModel(group, 'JadeLantern', sign * 3.5, hall.floorY, CZ - 10, 1.5);
 
   return {
     group,
@@ -87,7 +113,7 @@ export function buildLingXiaoDian(ctx: GameCtx): RegionBuildResult {
         id: 'yudi',
         name: '玉皇大帝',
         region: 'lingxiaodian',
-        position: new THREE.Vector3(0, 8.13, CZ - 10.5),
+        position: new THREE.Vector3(0, 8.13, CZ - 9.17),
         faceYaw: 0,
         radius: 6,
         figure: { height: 2.9, robe: 0x2b2a33, hat: 'mian', prop: 'none', bulk: 1.2, rim: 0xffe9a8 },
@@ -131,6 +157,9 @@ export function buildLingXiaoDian(ctx: GameCtx): RegionBuildResult {
         body: '悟空「只打到通明殿里，灵霄殿外」——他从未打进灵霄宝殿。本作纪律：不能打进去，只能被引进去（通明殿递本 → 天师引奏）。',
       },
     ],
+    lodUpdate: player => {
+      curtain.visible = Math.hypot(player.x, player.z - CZ) < 84;
+    },
     update: (dt, t) => {
       // 日晷影子随游戏日转（18 分钟抽象周期；刻意与太阳不一致 —— 仪式性时间）
       const day = store.get('gameDay');

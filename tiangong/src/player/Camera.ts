@@ -12,9 +12,9 @@ import { store } from '../core/Store';
 
 export type CameraMode = 'third' | 'first' | 'dialogue';
 
-const BASE_FOV = 65;
+const BASE_FOV = 57;
 /** 第三人称跟随距离 */
-const FOLLOW_DIST = 7;
+const FOLLOW_DIST = 5.5;
 
 export class CameraRig {
   camera: THREE.PerspectiveCamera;
@@ -37,19 +37,19 @@ export class CameraRig {
   }
 
   /** 对话：过肩镜头，NPC 占画面右 1/3 */
-  enterDialogue(playerPos: THREE.Vector3, npcPos: THREE.Vector3, playerYaw: number): void {
+  enterDialogue(playerPos: THREE.Vector3, npcPos: THREE.Vector3, height: number, audience = false): void {
     this.mode = 'dialogue';
-    const toNpc = npcPos.clone().sub(playerPos).normalize();
-    const side = new THREE.Vector3(-toNpc.z, 0, toNpc.x);
-    // 机位：玩家肩后 1.2m，高 1.7m，看向 NPC 胸口
-    const pos = playerPos
-      .clone()
-      .addScaledVector(toNpc, -1.2)
-      .addScaledVector(side, 0.55)
-      .add(new THREE.Vector3(0, 1.7, 0));
-    const lookAt = npcPos.clone().add(new THREE.Vector3(0, 1.4, 0));
+    const toward = npcPos.clone().sub(playerPos).setY(0);
+    if (toward.lengthSq() < .001) toward.set(0, 0, -1);
+    toward.normalize();
+    const side = new THREE.Vector3(-toward.z, 0, toward.x);
+    const range = audience ? 5.4 : Math.min(3.2, Math.max(1.45, height * 1.08));
+    const lookAt = npcPos.clone().addScaledVector(side, -.17 * range);
+    // 让出下方的对话框，在身高不同的仙官与仙童切换时保持眼睛的位置。
+    lookAt.y += height * (audience ? .57 : .72);
+    const pos = lookAt.clone().addScaledVector(toward, -range).addScaledVector(side, range * .34);
+    pos.y += height * .093;
     this.dialogueTarget = { pos, lookAt };
-    void playerYaw;
   }
 
   exitDialogue(): void {
@@ -75,7 +75,7 @@ export class CameraRig {
       const want = this.tmpB.copy(this.dialogueTarget.lookAt).sub(cam.position).normalize();
       cur.lerp(want, 1 - Math.exp(-3.5 * dt));
       cam.lookAt(this.tmpC.copy(cam.position).add(cur));
-      cam.fov = THREE.MathUtils.lerp(cam.fov, 50, 1 - Math.exp(-3 * dt));
+      cam.fov = THREE.MathUtils.lerp(cam.fov, 41, 1 - Math.exp(-3 * dt));
       cam.updateProjectionMatrix();
       return;
     }
@@ -88,12 +88,12 @@ export class CameraRig {
 
     if (this.mode === 'first') {
       cam.position.copy(playerPos);
-      cam.position.y += 1.6;
+      cam.position.y += 1.02;
       cam.lookAt(this.tmpB.copy(cam.position).add(lookDir));
     } else {
       // 第三人称：临界阻尼跟随（永不过冲，任意 dt 稳定）
       const target = this.tmpB.copy(playerPos).addScaledVector(lookDir, -FOLLOW_DIST);
-      target.y += 2.4;
+      target.y += 1.85;
       // 晃动设置：0 = 更懒更稳，1 = 更贴身
       const smoothTime = 0.55 - shake * 0.27;
       smoothDamp(this.springPos, target, this.springVel, smoothTime, dt);
@@ -113,7 +113,7 @@ export class CameraRig {
   snapBehind(playerPos: THREE.Vector3, yaw: number): void {
     const back = this.tmpA.set(Math.sin(yaw), 0, Math.cos(yaw));
     this.springPos.copy(playerPos).addScaledVector(back, FOLLOW_DIST);
-    this.springPos.y += 2.4;
+    this.springPos.y += 1.85;
     this.springVel.set(0, 0, 0);
   }
 }

@@ -2,6 +2,7 @@
  * NpcManager.ts —— NPC 注册、就近交互检测、更新｜文档 02 §8.2
  */
 import * as THREE from 'three/webgpu';
+import { model } from '../core/Assets';
 import { Npc, type NpcDef } from './Npc';
 
 export class NpcManager {
@@ -37,12 +38,10 @@ export class NpcManager {
 
   update(dt: number, t: number, playerPos: THREE.Vector3): void {
     for (const n of this.npcs) {
-      if (!n.group.parent) continue;
+      if (!n.group.parent || !n.group.visible) continue;
       const d = n.group.position.distanceTo(playerPos);
-      if (d < 120) {
-        n.update(dt, t);
-        if (d < 12 && !n.talking) n.faceToward(playerPos, dt * 0.6);
-      }
+      n.update(dt, t, d);
+      if (d < 12 && !n.talking) n.faceToward(playerPos, dt * 0.6);
     }
   }
 }
@@ -56,7 +55,12 @@ export class Crowd {
   private base: THREE.Matrix4[] = [];
 
   constructor(geometry: THREE.BufferGeometry, material: THREE.Material, transforms: THREE.Matrix4[]) {
+    material.vertexColors = geometry.hasAttribute('color');
+    if (material instanceof THREE.MeshStandardNodeMaterial && geometry.userData.guard) {
+      material.color.lerp(new THREE.Color(0xffffff), .64);
+    }
     this.mesh = new THREE.InstancedMesh(geometry, material, transforms.length);
+    this.mesh.castShadow = this.mesh.receiveShadow = true;
     this.count = transforms.length;
     transforms.forEach((m, i) => {
       this.mesh.setMatrixAt(i, m);
@@ -78,15 +82,12 @@ export class Crowd {
   }
 }
 
-/** 群众人形剪影（≤400 tri，文档 03 §7.1） */
-export function crowdFigureGeometry(h = 2.2): THREE.BufferGeometry {
-  const robe = new THREE.CylinderGeometry(h * 0.1, h * 0.22, h * 0.72, 8);
-  robe.translate(0, h * 0.36, 0);
-  const head = new THREE.SphereGeometry(h * 0.06, 8, 6);
-  head.translate(0, h * 0.87, 0);
-  const hat = new THREE.ConeGeometry(h * 0.045, h * 0.08, 6);
-  hat.translate(0, h * 0.95, 0);
-  return mergeGeometries([robe, head, hat])!;
+/** 庭臣与守将使用 Blender 库中的单材质网格，每支队列一次提交。 */
+export function crowdFigureGeometry(h = 2.2, guard = false): THREE.BufferGeometry {
+  const source = model(guard ? 'CourtGuard' : 'CourtRetainer')?.getObjectByProperty('isMesh', true);
+  if (!(source instanceof THREE.Mesh)) throw new Error('缺少天庭队列模型');
+  const geometry = source.geometry.clone();
+  const scale = h / (guard ? 1.76 : 1.7);
+  geometry.userData.guard = guard;
+  return geometry.scale(scale, scale, scale);
 }
-
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';

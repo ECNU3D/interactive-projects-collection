@@ -1,15 +1,22 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8">
-<title>構件試裝</title>
-<style>html,body{margin:0;height:100%;overflow:hidden;background:#c6cec9}canvas{display:block;width:100%;height:100%}
-#log{position:fixed;left:8px;top:8px;font:12px monospace;color:#222;background:rgba(255,255,255,.7);padding:6px 10px;white-space:pre}</style>
-<script type="importmap">{ "imports": { "three": "./lib/three.module.js" } }</script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>大观园 · 模型查看器</title>
+  <style>
+    html,body {margin:0;height:100%;background:#d7d5c9;color:#232a24;font-family:system-ui,sans-serif}
+    canvas {display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+    canvas:active {cursor:grabbing}
+    header {position:fixed;left:12px;top:12px;right:12px;width:fit-content;background:#faf7eefa;padding:10px 14px;border-radius:3px}
+    select {font:inherit} output {display:block;margin-top:5px;font-size:12px}
+  </style>
+  <script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
-<canvas id="scene"></canvas>
-<div id="log">building…</div>
-<script type="module" src="js/test.js"></script>
+  <canvas id="scene" aria-label="可旋转的三维模型"></canvas>
+  <header><label>园中模型 <select id="models"></select></label><output id="log" role="status">正在读取模型…</output></header>
+  <script type="module" src="js/test.js"></script>
 </body>
 </html>

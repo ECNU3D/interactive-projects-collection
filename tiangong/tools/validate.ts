@@ -9,11 +9,12 @@
  * - 所有 goto 目标存在（或为 __end）？
  * - speed ∈ [0.5,2]、pitch ∈ [-12,12]、vol ∈ (0,10]？
  */
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIALOGUE_DIR = path.join(ROOT, 'content/dialogue');
 
 // MiniMax 系统音色列表（2026-08，文档 04 §3；开工前应按官方文档复核）

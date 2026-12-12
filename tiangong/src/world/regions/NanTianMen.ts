@@ -5,58 +5,15 @@
  * 两边镇天元帅、金甲神人（群众剪影）；门楼上千里眼顺风耳；门外巨灵神。
  */
 import * as THREE from 'three/webgpu';
-import { buildRoof, buildRidges, makeRoofHeightField } from '../../gen/arch/Roof';
-import { glazedTileMaterial, vermilionMaterial, marbleMaterial, giltBronzeMaterial } from '../../gen/arch/materials';
-import { PALETTE } from '../../gen/arch/params';
+import { buildSkyGate, gateColliders } from '../../gen/arch/PalaceKit';
 import { buildHuabiao } from '../RegionKit';
 import { buildLightShaft } from '../../fx/GodRays';
 import { Crowd, crowdFigureGeometry } from '../../npc/NpcManager';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
 /** 天门门楼：四柱三间 + 重檐庑殿顶（碧色琉璃），东西北天门缩 1/3、瓦色降级 */
-export function buildGate(scale = 1, tile: 'lan' | 'lv' = 'lan'): THREE.Group {
-  const g = new THREE.Group();
-  const W = 46 * scale; // 总宽
-  const H = 26 * scale; // 柱高
-  const D = 16 * scale;
-  const tileCol = tile === 'lan' ? PALETTE.liuliLan : PALETTE.liuliLv;
-
-  // 台基
-  const base = new THREE.Mesh(new THREE.BoxGeometry(W + 10, 3 * scale, D + 8), marbleMaterial());
-  base.position.y = 1.5 * scale;
-  g.add(base);
-  // 四柱（中柱间即门洞）
-  for (const x of [-W / 2, -W / 6, W / 6, W / 2]) {
-    const col = new THREE.Mesh(new THREE.CylinderGeometry(1.1 * scale, 1.3 * scale, H, 12), vermilionMaterial());
-    col.position.set(x, 3 * scale + H / 2, 0);
-    g.add(col);
-  }
-  // 门楣（大额枋，金字）
-  const beam = new THREE.Mesh(new THREE.BoxGeometry(W + 4, 2.2 * scale, 2.4 * scale), giltBronzeMaterial(0.5));
-  beam.position.y = 3 * scale + H + 1 * scale;
-  g.add(beam);
-
-  // 屋顶（重檐：下檐环 + 主顶）
-  const roofOpts = {
-    width: W + 14 * scale,
-    depth: D + 10 * scale,
-    type: 'wudian' as const,
-    purlins: 9 as const,
-    tileColor: tileCol,
-    segX: 36,
-    segZ: 16,
-  };
-  const roof = buildRoof(roofOpts);
-  const roofMesh = new THREE.Mesh(roof.geometry, glazedTileMaterial(tileCol));
-  roofMesh.position.y = 3 * scale + H + 2 * scale;
-  g.add(roofMesh);
-  const field = makeRoofHeightField(roofOpts);
-  for (const rg of buildRidges(roofOpts, field, 0.5 * scale)) {
-    const rm = new THREE.Mesh(rg, glazedTileMaterial(tileCol, false));
-    rm.position.y = 3 * scale + H + 2 * scale;
-    g.add(rm);
-  }
-  return g;
+export function buildGate(scale = 1, tile: 'lan' | 'lv' = 'lan', label = '南天门'): THREE.Group {
+  return buildSkyGate(scale, tile === 'lan', label);
 }
 
 export function buildNanTianMen(ctx: GameCtx): RegionBuildResult {
@@ -70,6 +27,9 @@ export function buildNanTianMen(ctx: GameCtx): RegionBuildResult {
     ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(x - 1.5, 0, 618.5), new THREE.Vector3(x + 1.5, 30, 621.5)));
   }
 
+  ctx.collision.addPlaced(gateColliders(1), gate);
+  ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(-24.5, 29, 615.5), new THREE.Vector3(24.5, 31, 624.5)));
+
   // 华表一对（皇家圆柱云龙式）
   for (const s of [-1, 1]) {
     const h = buildHuabiao(false);
@@ -78,7 +38,7 @@ export function buildNanTianMen(ctx: GameCtx): RegionBuildResult {
   }
 
   // 镇天元帅 / 金甲神人：两列巨型剪影（顶梁靠柱，持铣拥旄）
-  const soldierGeo = crowdFigureGeometry(8.5);
+  const soldierGeo = crowdFigureGeometry(8.5, true);
   const soldierMat = new THREE.MeshStandardNodeMaterial({ color: 0x9a7a4a, metalness: 0.4, roughness: 0.5, emissive: 0x5a4a2a, emissiveIntensity: 0.35 });
   const transforms: THREE.Matrix4[] = [];
   const m4 = new THREE.Matrix4();
@@ -86,14 +46,14 @@ export function buildNanTianMen(ctx: GameCtx): RegionBuildResult {
     const s = i % 2 === 0 ? -1 : 1;
     const row = Math.floor(i / 2);
     m4.makeRotationY(s > 0 ? -Math.PI / 2 : Math.PI / 2);
-    m4.setPosition(s * 40, 3, 620 - 16 - row * 18);
+    m4.setPosition(s * 37, .05, 602 - row * 14);
     transforms.push(m4.clone());
   }
   for (let i = 0; i < 12; i++) {
     const s = i % 2 === 0 ? -1 : 1;
     const row = Math.floor(i / 2);
     m4.makeRotationY(0);
-    m4.setPosition(s * (30 + (row % 3) * 8), 0, 648 + row * 14);
+    m4.setPosition(s * (29 + (row % 3) * 6), .05, 644 + row * 7);
     transforms.push(m4.clone());
   }
   const crowd = new Crowd(soldierGeo, soldierMat, transforms);

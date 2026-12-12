@@ -1,0 +1,635 @@
+/* 星图界面沿用场景中的青玉、朱漆和金线。原生 dialog 负责焦点和触摸隔离。 */
+#astrolabe,
+#az-tab,
+#az-marker {
+  --gold: #f6d59a;
+  --paper: #fff3d6;
+  --tint: #ffcc78;
+  --line: #d4bb8461;
+  font-family: STSong, 'Songti SC', SimSun, serif;
+  color: var(--paper);
+  font-weight: 500;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+#az-tab,
+#az-marker {
+  position: fixed;
+  z-index: 21;
+}
+#az-tab {
+  cursor: pointer;
+  top: max(20px, env(safe-area-inset-top));
+  left: max(20px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 16px;
+  padding: 10px 18px 11px 11px;
+  text-align: left;
+  background: linear-gradient(101deg, #101b22f0, #101924c7 80%, #1019247a);
+  border: 0;
+  border-left: 2px solid #f4c272;
+  box-shadow: 0 3px 19px #11182125;
+}
+#az-tab::before,
+#az-tab::after {
+  content: '';
+  position: absolute;
+  height: 1px;
+  inset: 0 0 auto;
+  background: linear-gradient(90deg, #c39156, transparent);
+}
+#az-tab::after {
+  inset: auto 0 0;
+}
+#az-tab .az-badge {
+  width: 36px;
+  height: 36px;
+  color: var(--gold);
+}
+#az-tab b {
+  display: block;
+  font: inherit;
+  letter-spacing: 0.1em;
+}
+#az-tab em {
+  font:
+    13px/1.3 Georgia,
+    serif;
+  letter-spacing: 0.05em;
+  margin-left: 0.4em;
+  color: var(--gold);
+}
+#az-tab small {
+  display: block;
+  font-size: 13px;
+  color: #dfddc9;
+  margin-top: 5px;
+}
+#az-tab kbd {
+  margin-left: 8px;
+  padding: 2px 6px;
+  font: 13px Georgia;
+  border: 1px solid var(--line);
+  color: var(--gold);
+}
+#az-marker {
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+  filter: drop-shadow(0 1px 3px #130c04);
+  font:
+    14px Georgia,
+    serif;
+  white-space: nowrap;
+  color: #fff0b7;
+}
+#az-marker svg {
+  width: 22px;
+  display: block;
+  margin: 2px auto;
+  transform: rotate(var(--az-dir));
+  stroke: #a66922;
+}
+#az-marker span {
+  padding: 2px 6px;
+  background: #171b27bf;
+  border-radius: 3px;
+  color: #fff4d6;
+}
+body.adventure-open .tg-ui,
+body.adventure-open .hero-action,
+body.adventure-open #tg-frame,
+body:has(#tg-annotation.open, #tg-dialogue.open, #tg-settings.open, #tg-fullmap.open) :is(#az-tab, #az-marker) {
+  display: none !important;
+}
+#astrolabe {
+  --padding: clamp(17px, 3vw, 34px);
+  padding: 0;
+  box-sizing: border-box;
+  width: min(520px, 92vw);
+  max-height: calc(94dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+  max-width: calc(96vw - env(safe-area-inset-left) - env(safe-area-inset-right));
+  margin: auto;
+  border: 1px solid #d9b273a6;
+  outline: 1px solid #f6cd8266;
+  outline-offset: 4px;
+  background:
+    radial-gradient(ellipse at 23% 16%, #1f4549ad, transparent 64%),
+    radial-gradient(ellipse at 90% 100%, #2b2b38, transparent 77%), #0c1923f7;
+  box-shadow:
+    0 30px 100px #04070d9e,
+    inset 0 0 55px #0d111d88;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+#astrolabe.wide {
+  width: min(812px, 92vw);
+}
+#astrolabe::backdrop {
+  background: #030c16a6;
+  backdrop-filter: blur(6px);
+}
+#astrolabe[open] {
+  animation: az-in 0.28s ease-out;
+}
+@keyframes az-in {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+#astrolabe header {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px 8px var(--padding);
+  gap: 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--gold);
+}
+#astrolabe header > svg {
+  width: 27px;
+}
+#astrolabe h2,
+#astrolabe h3,
+#astrolabe p {
+  margin: 0;
+  font-weight: 500;
+}
+#astrolabe h2 {
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  flex: 1;
+}
+.az-counter {
+  font-size: 13px;
+  letter-spacing: 0.07em;
+  color: #e5d4ab;
+}
+#astrolabe button {
+  background: none;
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition:
+    background-color 0.22s,
+    box-shadow 0.22s,
+    color 0.22s;
+}
+#astrolabe button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+#astrolabe button:focus-visible,
+#az-tab:focus-visible {
+  outline: 2px solid #fff4be;
+  outline-offset: 3px;
+}
+#astrolabe .az-close {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  color: var(--gold);
+}
+.az-close svg {
+  width: 30px;
+}
+#astrolabe section {
+  padding: var(--padding);
+  text-align: center;
+}
+#astrolabe h3 {
+  font:
+    normal clamp(24px, 3vw, 34px)/1.45 KaiTi,
+    STKaiti,
+    SimSun,
+    serif;
+  color: var(--gold);
+  letter-spacing: 0.14em;
+  margin: 8px 0 14px;
+}
+#astrolabe p {
+  color: #e8e6dc;
+  font-size: 16px;
+  line-height: 1.9;
+  letter-spacing: 0.045em;
+  margin: 8px 0;
+}
+#astrolabe .az-feedback {
+  min-height: 1.9em;
+  font-size: 14px;
+  color: var(--gold);
+  margin: 14px 0;
+}
+.az-row {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+#astrolabe .az-btn {
+  font-size: 15px;
+  padding: 9px 18px;
+  min-height: 44px;
+  color: #f5e4c1;
+  border: 1px solid #d7b27188;
+  background: #ffffff04;
+  letter-spacing: 0.055em;
+}
+#astrolabe .az-btn.primary {
+  border-color: #ecbe74b3;
+  background: linear-gradient(105deg, #812b1a, #ae4326, #862819);
+  color: var(--paper);
+}
+@media (hover: hover) {
+  #astrolabe .az-btn:not(:disabled):hover,
+  #astrolabe .az-orb:hover,
+  #astrolabe .az-close:hover,
+  #astrolabe .az-keys button:not(:disabled):hover,
+  #az-tab:hover {
+    background-color: #875a32;
+    filter: brightness(1.2);
+  }
+}
+#astrolabe .az-detail > .az-btn {
+  margin-top: 12px;
+}
+#astrolabe footer {
+  margin-top: var(--padding);
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: #c1c6c0;
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  gap: 8px;
+}
+#astrolabe footer span:first-child {
+  margin-right: auto;
+  text-align: left;
+}
+#astrolabe footer .az-btn {
+  border: none;
+  background: none;
+  padding: 0 5px;
+  font-size: 13px;
+  min-height: 38px;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.az-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: center;
+}
+.az-detail {
+  text-align: left;
+}
+.az-detail .az-row {
+  justify-content: flex-start;
+}
+.az-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+}
+.az-tag svg {
+  width: 29px;
+}
+.az-chart {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  color: #d4ad6999;
+  margin: 0 auto 12px;
+}
+.az-lines {
+  width: 100%;
+  position: absolute;
+  inset: 0;
+}
+.az-center {
+  position: absolute;
+  inset: 36%;
+  color: #ffda92;
+  filter: drop-shadow(0 0 15px #ffb537c4);
+}
+#astrolabe .az-orb {
+  width: 17.5%;
+  min-width: 43px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  color: #adbfbd;
+  border: 1px solid #8c9e98;
+  background: #152933;
+  box-shadow: inset 0 0 17px #a3e0e518;
+}
+#astrolabe .az-orb.lit {
+  color: var(--tint);
+  border-color: var(--tint);
+  background: #304342;
+  box-shadow:
+    0 0 20px color-mix(in srgb, var(--tint) 30%, transparent),
+    inset 0 0 13px color-mix(in srgb, var(--tint) 26%, transparent);
+}
+#astrolabe .az-orb.current {
+  outline: 1px solid var(--tint);
+  outline-offset: 4px;
+  color: var(--tint);
+}
+.az-orb svg {
+  width: 61%;
+}
+.az-orb small {
+  position: absolute;
+  font-size: 13px;
+  white-space: nowrap;
+  top: 101%;
+  background: #12232a;
+  padding: 2px 4px;
+}
+#astrolabe .az-prize,
+.az-arrival svg {
+  margin: 8px auto 24px;
+  width: 88px;
+  color: var(--tint);
+}
+.az-prize {
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  padding: 18px;
+  outline: 1px dotted currentColor;
+  outline-offset: 6px;
+  box-shadow:
+    0 0 38px #ffcc5c2b,
+    inset 0 0 24px #e9ac511c;
+}
+.az-prize svg {
+  display: block;
+}
+#astrolabe.flying {
+  border: none;
+  background: none;
+  box-shadow: none;
+  outline: none;
+}
+#astrolabe.flying header {
+  display: none;
+}
+#astrolabe.flying::backdrop {
+  background: #17222def;
+  backdrop-filter: blur(18px);
+}
+.az-arrival svg {
+  animation: az-in 0.35s ease-out;
+}
+#astrolabe blockquote {
+  font-size: 22px;
+  line-height: 1.85;
+  color: var(--gold);
+  letter-spacing: 0.13em;
+  margin: 12px auto;
+}
+.az-beats,
+.az-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1vw, 12px);
+  margin: 20px auto;
+}
+.az-beats i {
+  width: 36px;
+  height: 33px;
+  font:
+    normal 19px/33px KaiTi,
+    serif;
+  border-bottom: 1px solid var(--line);
+  color: #ced0ce;
+}
+.az-beats i.lit {
+  border-color: var(--gold);
+  color: var(--gold);
+  text-shadow: 0 0 12px #ffca74;
+}
+#astrolabe .az-keys button {
+  width: 22%;
+  max-width: 92px;
+  min-height: 62px;
+  padding: 10px 2px;
+  background: #ffffff07;
+  border: 1px solid var(--line);
+}
+.az-keys svg {
+  display: block;
+  width: 60%;
+  margin: 2px auto 8px;
+  color: var(--gold);
+}
+#astrolabe .az-keys .struck {
+  opacity: 1;
+  background: #ad562e;
+  box-shadow: 0 0 20px #ffb83b65;
+}
+.az-mirror {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  max-width: 267px;
+  margin: 20px auto;
+  width: 82%;
+}
+#astrolabe .az-mirror button {
+  border: 1px solid #917e6080;
+  color: #c3b28e;
+  background: #ffffff06;
+  aspect-ratio: 1;
+}
+.az-mirror svg {
+  display: block;
+  width: 100%;
+}
+#astrolabe .az-mirror button.lit {
+  color: #a4fff7;
+  box-shadow: inset 0 0 20px #57ebef24;
+}
+#astrolabe .az-mirror .focus {
+  outline: 2px solid #ffd98b;
+}
+.az-mirror::before,
+.az-mirror::after {
+  position: absolute;
+  content: '月';
+  left: -28px;
+  top: 11%;
+  color: #b1fff1;
+  font-size: 18px;
+}
+.az-mirror::after {
+  content: '盏';
+  left: auto;
+  right: -28px;
+  top: auto;
+  bottom: 11%;
+  color: var(--gold);
+}
+@media (pointer: coarse), (max-width: 680px) {
+  #az-tab {
+    top: max(12px, env(safe-area-inset-top));
+    left: max(12px, env(safe-area-inset-left));
+    max-width: 50vw;
+    min-height: 52px;
+    gap: 6px;
+    font-size: 13px;
+    padding: 8px 9px 9px 6px;
+  }
+  #az-tab .az-badge {
+    flex: none;
+    width: 24px;
+    height: 24px;
+  }
+  #az-tab em {
+    font-size: 11px;
+    margin-left: 0.14em;
+  }
+  #az-tab kbd {
+    display: none;
+  }
+  #az-tab small {
+    font-size: 11px;
+  }
+  #az-marker {
+    font-size: 12px;
+  }
+  #astrolabe .az-btn {
+    padding: 8px 12px;
+    font-size: 14px;
+  }
+  #astrolabe header {
+    gap: 7px;
+    padding: 3px 6px 3px 16px;
+  }
+  #astrolabe h2 {
+    font-size: 16px;
+    letter-spacing: 0.04em;
+  }
+  #astrolabe p {
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  #astrolabe h3 {
+    font-size: 23px;
+    margin: 4px auto 6px;
+  }
+  .az-tag {
+    font-size: 14px;
+  }
+  .az-row {
+    margin-top: 12px;
+    gap: 8px;
+  }
+  .az-orb small {
+    font-size: 11px;
+  }
+  .az-counter {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) and (orientation: portrait), (max-width: 500px) {
+  #astrolabe .az-split {
+    display: block;
+  }
+  .az-chart {
+    width: min(79vw, 34dvh);
+    min-width: 225px;
+    margin: 0 auto 18px;
+  }
+  .az-detail {
+    text-align: center;
+  }
+  .az-detail .az-row,
+  .az-tag {
+    justify-content: center;
+  }
+  #astrolabe footer {
+    margin-top: 12px;
+    padding-top: 8px;
+    font-size: 11px;
+  }
+  #astrolabe .az-counter {
+    letter-spacing: 0;
+  }
+}
+@media (max-height: 500px) {
+  #astrolabe {
+    --padding: 14px;
+  }
+  .az-chart {
+    max-width: 53dvh;
+    min-width: 202px;
+  }
+  #astrolabe .az-orb {
+    min-width: 39px;
+  }
+  #astrolabe header {
+    padding-block: 1px;
+  }
+  #astrolabe section:has(.az-mirror) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 6px;
+  }
+  .az-mirror {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    margin: auto;
+    width: min(70%, 54dvh);
+  }
+  #astrolabe section:has(.az-mirror) p {
+    grid-column: 2;
+    margin: 0;
+  }
+  #astrolabe .az-feedback {
+    margin: 6px 0;
+  }
+  .az-keys,
+  .az-beats {
+    margin-block: 6px;
+  }
+  #astrolabe blockquote {
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 2px;
+  }
+  #astrolabe .az-prize {
+    width: 46px;
+    margin: 0 auto 12px;
+    padding: 12px;
+  }
+  #astrolabe footer {
+    margin-top: 8px;
+    padding-top: 4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #astrolabe[open],
+  .az-arrival svg {
+    animation: none;
+  }
+}

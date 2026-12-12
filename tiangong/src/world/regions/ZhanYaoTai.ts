@@ -6,7 +6,7 @@
  * 无音乐，只有风声（文档 04 §4.5：刻意的安静）。
  */
 import * as THREE from 'three/webgpu';
-import { buildDemonPillar } from '../RegionKit';
+import { placeModel } from '../Court';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
 export function buildZhanYaoTai(ctx: GameCtx): RegionBuildResult {
@@ -15,26 +15,15 @@ export function buildZhanYaoTai(ctx: GameCtx): RegionBuildResult {
   const cz = -270;
 
   // 石台（残破，无栏杆）
-  const platform = new THREE.Mesh(
-    new THREE.CylinderGeometry(16, 18, 3, 8),
-    new THREE.MeshStandardNodeMaterial({ color: 0x4a4550, roughness: 0.95 }),
-  );
-  platform.position.set(cx, 1.5, cz);
-  group.add(platform);
+  placeModel(group, 'DuskDais', cx, 0, cz);
   ctx.collision.addBox(new THREE.Box3(new THREE.Vector3(cx - 14, -1, cz - 14), new THREE.Vector3(cx + 14, 3, cz + 14)));
 
   // 降妖柱
-  const pillar = buildDemonPillar();
-  pillar.position.set(cx, 3, cz);
-  group.add(pillar);
+  placeModel(group, 'DuskPillar', cx, 3, cz);
 
   // 两根断柱
   for (const [dx, dz, tilt] of [[-7, 4, 0.2], [6, -6, -0.15]] as const) {
-    const broken = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.6, 0.7, 3, 7),
-      new THREE.MeshStandardNodeMaterial({ color: 0x555060, roughness: 0.95 }),
-    );
-    broken.position.set(cx + dx, 4.2, cz + dz);
+    const broken = placeModel(group, 'BrokenPillar', cx + dx, 2.7, cz + dz);
     broken.rotation.z = tilt;
     group.add(broken);
   }

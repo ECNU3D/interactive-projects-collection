@@ -91,6 +91,10 @@ export class AudioSys {
 
   toggleMute() {
     this.muted = !this.muted;
+    if(this.muted) {
+      if(this.waterGain) this.waterGain.gain.value=0;
+      if(this.windGain) this.windGain.gain.value=0;
+    }
     this.bgmFu.muted = this.muted;
     this.bgmYuan.muted = this.muted;
     this.bgmYe.muted = this.muted;
@@ -175,19 +179,20 @@ export class AudioSys {
     }
   }
 
-  update(p, dt) {
+  update(p, dt, night=0) {
     if (!this.started) return;
 
     // 過園牆換樂
     const nowYuan = p.z < YUAN.z1;
     if (nowYuan !== this.inYuan) this.inYuan = nowYuan;
     // 凸碧山莊·凹晶溪館一帶換夜色一軌（第七十五、七十六回中秋賞月處）
-    const dMoon = Math.hypot(p.x - 138, p.z - 782);
+    const dMoon = Math.hypot(p.x - 138, p.z + 782);
     const inMoon = this.inYuan && dMoon < 95;
     const duck = this.current ? 0.10 : this.bgmTarget;
-    const tFu = this.inYuan ? 0 : duck;
-    const tYuan = this.inYuan && !inMoon ? duck : 0;
-    const tYe = inMoon ? duck : 0;
+    const nocturne = inMoon ? 1 : night;
+    const tFu = this.inYuan ? 0 : duck*(1-nocturne);
+    const tYuan = this.inYuan ? duck*(1-nocturne) : 0;
+    const tYe = duck*nocturne;
     const k = Math.min(1, dt * 1.2);
     this.bgmFu.volume += (tFu - this.bgmFu.volume) * k;
     this.bgmYuan.volume += (tYuan - this.bgmYuan.volume) * k;

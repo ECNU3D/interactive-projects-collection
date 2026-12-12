@@ -41,7 +41,7 @@ export function buildDouShuaiGong(ctx: GameCtx): RegionBuildResult {
   fang.group.position.set(CX + 18, 0, CZ + 8);
   fang.group.rotation.y = -Math.PI / 5;
   group.add(fang.group);
-  fang.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(CX + 18, 0, CZ + 8))));
+  ctx.collision.addPlaced(fang.colliders, fang.group);
 
   // 八卦炉（八面，巽位东南可辨识）+ 向上暖光柱（与冷空气对比）
   const furnace = buildBaguaFurnace();

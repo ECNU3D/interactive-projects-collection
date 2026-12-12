@@ -26,23 +26,35 @@ export class Annotation {
 
   constructor(root: HTMLElement) {
     this.panel = el('div', 'tg-ui', 'tg-annotation');
+    const shade = el('div', 'tg-ui tg-anno-shade');
+    shade.addEventListener('click', () => this.toggleOpen());
     const h = el('h3');
     h.textContent = '考 据';
-    this.body = el('div');
+    const close = el('button', 'tg-panel-close');
+    close.textContent = '收起';
+    close.addEventListener('click', () => this.toggleOpen());
+    h.append(close);
+    this.body = el('div', 'tg-anno-body');
     this.panel.append(h, this.body);
-    this.toggle = el('div', 'tg-ui', 'tg-anno-toggle');
+    this.toggle = el('button', 'tg-ui', 'tg-anno-toggle');
+    this.toggle.setAttribute('aria-controls', 'tg-annotation');
+    this.toggle.setAttribute('aria-expanded', 'false');
+    this.panel.inert = true;
     this.toggle.textContent = '考据';
     this.toggle.addEventListener('click', () => this.toggleOpen());
-    root.append(this.panel, this.toggle);
+    root.append(this.panel, shade, this.toggle);
   }
 
   toggleOpen(): void {
     this.openState = !this.openState;
     this.panel.classList.toggle('open', this.openState);
+    this.panel.inert = !this.openState;
+    this.toggle.setAttribute('aria-expanded', String(this.openState));
   }
 
   show(entries: AnnotationEntry[]): void {
     this.body.innerHTML = '';
+    this.panel.scrollTop = 0;
     for (const e of entries) {
       if (e.source) {
         const s = el('div', 'anno-src');

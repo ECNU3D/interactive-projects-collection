@@ -31,7 +31,7 @@ export const NING_DEFS = [
       rank: 2, name: '敕造寧國府', lions: true }],
     pave: [[GX, -21, 34, 22, 'mandi', P.mandi]],
     yingbi: [[GX, -24, Math.PI, 9, 4.6]],
-    vats: [[GX - 9.5, 3.5], [GX + 9.5, 3.5]],
+    vats: [[GX - 12.4, 0.8], [GX + 12.4, 0.8]],
     flags: [[GX - 17, 7, 10], [GX + 17, 7, 10]],
     trees: [['song', GX - 21, -27, 1.1], ['song', GX + 21, -27, 1.1]],
   },

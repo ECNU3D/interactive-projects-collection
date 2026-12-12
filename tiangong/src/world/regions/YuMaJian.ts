@@ -5,33 +5,12 @@
  * 与监丞重演品级问答是全作的情绪支点。
  */
 import * as THREE from 'three/webgpu';
+import { model } from '../../core/Assets';
+import { BuildingLOD } from '../../gen/arch/PalaceKit';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
 import { Crowd, crowdFigureGeometry } from '../../npc/NpcManager';
 import type { GameCtx, RegionBuildResult } from '../Region';
-
-/** 天马剪影（低头贴耳 = 泯耳攒蹄） */
-function horseGeometry(): THREE.BufferGeometry {
-  const body = new THREE.CapsuleGeometry(0.5, 1.4, 4, 8);
-  body.rotateZ(Math.PI / 2);
-  body.translate(0, 1.15, 0);
-  const neck = new THREE.CylinderGeometry(0.16, 0.22, 0.9, 6);
-  neck.rotateX(0.9); // 低头
-  neck.translate(0.95, 1.45, 0);
-  const head = new THREE.CapsuleGeometry(0.14, 0.5, 3, 6);
-  head.rotateX(1.2);
-  head.translate(1.1, 1.15, 0);
-  const legG: THREE.BufferGeometry[] = [];
-  for (const [x, z] of [[0.55, 0.22], [0.55, -0.22], [-0.55, 0.22], [-0.55, -0.22]] as const) {
-    const leg = new THREE.CylinderGeometry(0.07, 0.06, 1.0, 5);
-    leg.translate(x, 0.5, z);
-    legG.push(leg);
-  }
-  const geos = [body, neck, head, ...legG];
-  return mergeGeometries(geos)!;
-}
-
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 export function buildYuMaJian(ctx: GameCtx): RegionBuildResult {
   const group = new THREE.Group();
@@ -53,19 +32,28 @@ export function buildYuMaJian(ctx: GameCtx): RegionBuildResult {
   }
 
   // 天马群（泯耳攒蹄 = 低头姿势已建模）
-  const horseGeo = horseGeometry();
-  const horseMat = new THREE.MeshStandardNodeMaterial({ color: 0xd8d0c0, roughness: 0.7 });
-  const horses = new THREE.InstancedMesh(horseGeo, horseMat, 48);
+  const herd = new BuildingLOD();
+  herd.position.set(cx, .05, cz);
   const m4 = new THREE.Matrix4();
-  const q = new THREE.Quaternion();
-  for (let i = 0; i < 48; i++) {
-    const x = cx - 30 + (i % 8) * 8 + Math.sin(i * 7) * 2;
-    const z = cz - 10 + Math.floor(i / 8) * 4.5;
-    q.setFromEuler(new THREE.Euler(0, Math.sin(i * 13) * Math.PI, 0));
-    m4.compose(new THREE.Vector3(x, 0, z), q, new THREE.Vector3(1, 1, 1));
-    horses.setMatrixAt(i, m4);
+  const coats = [0xfffef1, 0xd6c9b2, 0xc2987e, 0xcdd4d9, 0x614840].map(c => new THREE.Color(c));
+  for (const [name, distance] of [['HeavenlyHorse', 0], ['HorseDistant', 96]] as const) {
+    const template = model(name)?.getObjectByProperty('isMesh', true);
+    if (!(template instanceof THREE.Mesh)) throw new Error(`缺少天马模型 ${name}`);
+    const horses = new THREE.InstancedMesh(template.geometry, template.material, 48);
+    for (let i = 0; i < horses.count; i++) {
+      const x = -30 + (i % 8) * 8 + Math.sin(i * 7) * 2;
+      const z = -10 + Math.floor(i / 8) * 4.5;
+      m4.makeRotationY(Math.sin(i * 13) * Math.PI);
+      m4.setPosition(x, 0, z);
+      horses.setMatrixAt(i, m4);
+      horses.setColorAt(i, coats[(i * 17 + Math.floor(i / 7)) % coats.length]);
+    }
+    horses.castShadow = horses.receiveShadow = !distance;
+    horses.userData.noCast = distance !== 0;
+    herd.addLevel(horses, distance, .08);
   }
-  group.add(horses);
+  herd.addLevel(new THREE.Group(), 390, .08);
+  group.add(herd);
 
   // 力士群众
   const crowdGeo = crowdFigureGeometry(1.9);

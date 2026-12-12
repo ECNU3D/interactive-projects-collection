@@ -54,6 +54,7 @@ const BLOSSOM_TINT = {
 export function tree(gb, kind, x, z, s = 1, seed = 1) {
   const rnd = mulberry(seed * 977 + 13);
   const gy = groundHeight(x, z);
+  if (gb.specimen) return gb.specimen(kind, x, gy, z, s, seed);
   const lean = (rnd() - 0.5) * 0.10;
   const dir = rnd() * TAU;
 
@@ -196,6 +197,7 @@ export function bambooGrove(gb, x, z, r, n, seed = 3) {
 export function bush(gb, x, z, r = 1.1, color = 0xd8e4c8, seed = 5) {
   const rnd = mulberry(seed * 313 + 11);
   const gy = groundHeight(x, z);
+  if (gb.specimen) return gb.specimen(((color >> 16) & 255) > 150 ? 'peony' : 'shrub', x, gy, z, r, seed);
   const flowering = ((color >> 16) & 255) > 150;
   cross(gb, flowering ? 'blossom' : 'leaf', x, gy + r * 0.95, z,
     r * 2.6, r * 1.9, 2, color, 0.3, rnd() * 3);
@@ -210,6 +212,10 @@ export function tufts(gb, x, z, r, n = 14, seed = 7) {
     const a = rnd() * TAU, rr = Math.sqrt(rnd()) * r;
     const px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr;
     const w = 1.0 + rnd() * 0.9, h = 0.55 + rnd() * 0.45;
+    if (gb.specimen) {
+      gb.specimen('meadow', px, groundHeight(px, pz), pz, h, seed + i);
+      continue;
+    }
     gb.bake(PLANE, 0xdfe8c8, {
       ch: 'tuft', uvMode: 'geo', x: px, y: groundHeight(px, pz) + h / 2, z: pz,
       sx: w, sy: h, ry: rnd() * TAU, wind: 0.4,
@@ -225,6 +231,10 @@ export function vines(gb, x, z, r, n = 14, seed = 9) {
     const a = rnd() * TAU, rr = rnd() * r;
     const px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr;
     const h = 1.6 + rnd() * 3.4;
+    if (gb.specimen) {
+      gb.specimen('vine', px, gy, pz, h / 3, seed + i);
+      continue;
+    }
     gb.cyl(0.05, 0.06, h, 0x6f8a4a, { ch: 'wood', x: px, y: gy + 1.0 + h / 2, z: pz, seg: 5, wind: 0.4 });
     cross(gb, 'leaf', px, gy + 1.0 + h, pz, 1.5 + rnd() * 0.8, 1.2 + rnd() * 0.6,
       2, i % 4 === 0 ? 0xd0bcdc : 0xd6e4c4, 0.46, rnd() * 3);
@@ -237,6 +247,10 @@ export function lotus(gb, x, z, r, n = 26, seed = 11) {
   for (let i = 0; i < n; i++) {
     const a = rnd() * TAU, rr = Math.sqrt(rnd()) * r;
     const px = x + Math.cos(a) * rr, pz = z + Math.sin(a) * rr;
+    if (gb.specimen) {
+      gb.specimen('lotus', px, -0.57, pz, 0.7 + rnd() * 0.5, seed + i);
+      continue;
+    }
     gb.sphere(0.78 + rnd() * 0.5, 0x4e7b46, { ch: 'flat', x: px, y: -0.42, z: pz, sy: 0.055 });
     if (rnd() < 0.30) {                               // 立叶
       const hh = 0.7 + rnd() * 0.6;
@@ -263,6 +277,10 @@ export function paddy(gb, x0, z0, x1, z1, seed = 13) {
     for (let i = 0; i < n; i++) {
       const px = x0 + (x1 - x0) * (i + 0.5) / n;
       const pz = zz + (rnd() - 0.5) * 0.7;
+      if (gb.specimen) {
+        gb.specimen('rice', px, groundHeight(px, pz) + 0.12, pz, .92 + rnd() * .2, seed + i + r);
+        continue;
+      }
       gb.bake(PLANE, 0xdde2b0, {
         ch: 'tuft', uvMode: 'geo', x: px, y: groundHeight(px, pz) + 0.42, z: pz,
         sx: 1.1, sy: 0.85, ry: rnd() * TAU, wind: 0.3,

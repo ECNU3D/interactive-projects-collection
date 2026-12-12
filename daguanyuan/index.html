@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>红楼梦 · 入府游</title>
+<title>走进大观园 · 红楼梦入府游</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="css/style.css">
 <script type="importmap">
 { "imports": { "three": "./lib/three.module.js" } }
@@ -20,19 +21,19 @@
 <div id="title-screen">
   <div class="title-frame">
     <div class="title-col">
-      <h1 class="title-vertical">红楼梦</h1>
+      <h1 class="title-vertical">大观园</h1>
       <div class="seal">入府</div>
     </div>
     <div class="title-side">
-      <p class="title-sub-vertical">清 · 曹雪芹 撰</p>
-      <p class="title-sub-vertical dim">宁荣二府 · 大观园</p>
+      <p class="title-sub-vertical">红楼梦 · 曹雪芹</p>
+      <p class="title-sub-vertical dim">宁荣二府 · 入府游</p>
     </div>
   </div>
   <div class="title-bottom">
     <p class="title-note">元春省亲已毕，会芳园墙垣既拆，二府连属；姊妹俱已入园</p>
     <button id="enter-btn" disabled>入 府 一 游</button>
     <p class="hint-line">鼠标环顾 · W A S D 行走 · Shift 疾行 · M 展图 · F 凭虚御风 · 行至妙处自有讲解</p>
-    <p id="load-status" class="hint-line dim">正在兴造⋯⋯</p>
+    <p role="status" id="load-status" class="hint-line dim">正在兴造⋯⋯</p>
   </div>
 </div>
 
@@ -64,14 +65,28 @@
   <div id="bigmap-inner">
     <canvas id="bigmap-canvas" width="2320" height="1960"></canvas>
   </div>
-  <div id="bigmap-tip">点景点可神游直达 · 沿朱线走不会迷路 · 再按 M 收图</div>
+  <div id="map-actions">
+    <select id="map-destination" aria-label="选择直达景点"><option value="">选景点直达</option></select>
+    <button id="map-close" type="button">收起地图</button>
+  </div>
+  <div id="bigmap-tip">点景点可神游直达 · 沿朱线游览</div>
 </div>
 
 <div id="hud-corner">
+  <button id="time-btn" aria-label="调整园中时辰" aria-controls="time-panel" aria-expanded="false" title="园中时辰（T）"><span id="time-period">申时</span> <span id="time-display">16:18</span></button>
   <button id="mute-btn" title="静音">乐</button>
   <button id="map-btn" title="地图">图</button>
   <button id="view-btn" title="视角">游</button>
 </div>
+<section id="time-panel" aria-label="园中时辰" hidden>
+  <header><h2>园中时辰</h2><button id="time-close" aria-label="关闭时辰面板">×</button></header>
+  <div class="time-presets" aria-label="选择时段">
+    <button data-hour="6.4">清晨</button><button data-hour="12">正午</button>
+    <button data-hour="18.2">黄昏</button><button data-hour="21.5">月夜</button>
+  </div>
+  <label class="time-slider"><span>调时</span><input id="hour-control" type="range" min="0" max="1439" step="1" value="978"><output for="hour-control" id="hour-output">16:18</output></label>
+  <footer><span>园中一日约 12 分钟</span><button id="clock-play" aria-pressed="true">暂停流转</button></footer>
+</section>
 
 <script type="module" src="js/main.js"></script>
 </body>

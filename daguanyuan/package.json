@@ -1,1 +1,15 @@
-{ "name": "honglou-3d", "private": true, "type": "module" }
+{
+  "name": "honglou-3d",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "gltfpack": "1.3.0",
+    "meshoptimizer": "1.3.0",
+    "three": "0.160.0"
+  },
+  "scripts": {
+    "test": "node tools/selfcheck.mjs && node tools/check-blender.mjs",
+    "start": "python -m http.server 8430 --bind 127.0.0.1"
+  }
+}

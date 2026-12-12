@@ -5,10 +5,12 @@
  * 一场即将开始、而你没被邀请的宴会。全场最强的情绪场。
  */
 import * as THREE from 'three/webgpu';
+import { buildFigure } from '../../npc/Figure';
+import { buildLotusGarden } from '../../gen/nature/Gardens';
+import { addPonds, placeModel, repeatModel } from '../Court';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
-import { buildWineJar, buildSeatCard } from '../RegionKit';
-import { giltBronzeMaterial, vermilionMaterial } from '../../gen/arch/materials';
+import { buildSeatCard } from '../RegionKit';
 import type { GameCtx, RegionBuildResult } from '../Region';
 
 const CX = -290;
@@ -19,6 +21,8 @@ const GUESTS = ['三清', '四帝', '五方五老', '五斗星君', '上八洞�
 
 export function buildYaoChi(ctx: GameCtx): RegionBuildResult {
   const group = new THREE.Group();
+
+  addPonds(group, CX, CZ);
 
   // 宝阁（瑶台铺彩结，宝阁散氤氲）
   const spec: HallSpec = {
@@ -33,47 +37,54 @@ export function buildYaoChi(ctx: GameCtx): RegionBuildResult {
   hall.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(CX, 0, CZ - 20))));
 
   // 九凤丹霞扆（御座屏风）+ 八宝紫霓墩 + 五彩描金桌 + 千花碧玉盆（第 5 回陈设）
-  const screen = new THREE.Mesh(new THREE.BoxGeometry(6, 4.5, 0.3), vermilionMaterial());
-  screen.position.set(CX, 2.8 + 2.5, CZ - 26);
-  group.add(screen);
-  for (let i = 0; i < 4; i++) {
-    const stool = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.6, 0.7, 8), giltBronzeMaterial(0.3));
-    stool.position.set(CX - 4 + i * 2.7, 2.8 + 0.35, CZ - 22);
-    group.add(stool);
-  }
+  placeModel(group, 'PhoenixThrone', CX, hall.floorY, CZ - 24.1, .77);
+  const stools = Array.from({ length: 4 }, (_, i) =>
+    new THREE.Matrix4().makeTranslation(CX - 4.05 + i * 2.7, hall.floorY, CZ - 21.4));
+  repeatModel(group, 'SilkStool', stools);
+  const desktop = .937;
+  const tables: THREE.Matrix4[] = [];
+  const basins: THREE.Matrix4[] = [];
   for (let i = 0; i < 3; i++) {
-    const table = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.8, 0.9), giltBronzeMaterial(0.2));
-    table.position.set(CX - 3 + i * 3, 2.8 + 0.4, CZ - 19);
-    group.add(table);
-    const basin = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.35, 0.4, 8), new THREE.MeshStandardNodeMaterial({ color: 0x3a7a5c, roughness: 0.3 }));
-    basin.position.set(CX - 3 + i * 3, 2.8 + 1.0, CZ - 19);
-    group.add(basin);
+    const x = CX + (i - 1) * 3.5;
+    tables.push(new THREE.Matrix4().makeTranslation(x, hall.floorY, CZ - 19));
+    basins.push(new THREE.Matrix4().makeTranslation(x, hall.floorY + desktop, CZ - 19));
+    ctx.collision.addBox(new THREE.Box3(
+      new THREE.Vector3(x - 1.5, hall.floorY, CZ - 19.6),
+      new THREE.Vector3(x + 1.5, hall.floorY + desktop, CZ - 18.4),
+    ));
   }
+  repeatModel(group, 'JadeBasin', basins);
+  group.add(buildLotusGarden(CX, CZ));
 
-  // 席位牌（可读：五方五老、三清四帝的名字，没有你的）
-  GUESTS.forEach((name, i) => {
+  // 七案在两边列席，留空正中丹陛。每张名牌单独取最近点，与桌案同向。
+  const guests = GUESTS.map((name, i) => {
+    const side = i % 2 === 0 ? -1 : 1;
+    const yaw = -side * Math.PI * .32;
+    const x = CX + side * 11.6, z = CZ + 1.5 + Math.floor(i / 2) * 4.5;
+    const placement = new THREE.Object3D();
+    placement.position.set(x, .05, z);
+    placement.rotation.y = yaw;
+    placement.updateMatrix();
+    tables.push(placement.matrix);
+    ctx.collision.addPlaced([
+      new THREE.Box3(new THREE.Vector3(-1.5, 0, -.6), new THREE.Vector3(1.5, desktop, .6)),
+    ], placement);
     const card = buildSeatCard(name);
-    card.position.set(CX - 12 + i * 4, 1.2, CZ - 6);
+    card.position.set(x, .05 + desktop + .3, z);
+    card.rotation.y = yaw;
     group.add(card);
+    return card;
   });
+  repeatModel(group, 'WritingDesk', tables);
 
-  // 长廊：酒缸一列（可看不可喝——喝了就进入第 5 回，超出本作范围）
-  for (let i = 0; i < 8; i++) {
-    const jar = buildWineJar();
-    jar.position.set(CX + 22, 0, CZ - 10 + i * 4.2);
-    group.add(jar);
-  }
+  // 避开台基最外一层与池畔石沿，酿酒官身后留出通道。
+  const jars = Array.from({ length: 8 }, (_, i) =>
+    new THREE.Matrix4().makeTranslation(CX + 22.6, .05, CZ - 4 + i * 3.5));
+  repeatModel(group, 'WineJar', jars);
 
   // 王母远景：最深处，远远的一个轮廓，不可接近不可对话（文档 01 §2.1）
-  const wangmuMat = new THREE.MeshStandardNodeMaterial({ color: 0xe8d8f0, roughness: 0.6, emissive: 0xc9b8e0, emissiveIntensity: 0.4, transparent: true, opacity: 0.75 });
-  const wangmuRobe = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.55, 1.6, 10), wangmuMat);
-  const wangmu = new THREE.Group();
-  wangmu.add(wangmuRobe);
-  const wangmuHead = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 8), wangmuMat);
-  wangmuHead.position.y = 1.95;
-  wangmu.add(wangmuHead);
-  wangmuRobe.position.y = 0.8;
-  wangmu.position.set(CX, 2.8, CZ - 30);
+  const wangmu = buildFigure({ height: 2.25, robe: 0xe8d8f0, hat: 'huantiao', ribbon: 1.8 }, 'wangmu').group;
+  wangmu.position.set(CX, hall.floorY, CZ - 23);
   group.add(wangmu);
 
   return {
@@ -82,17 +93,15 @@ export function buildYaoChi(ctx: GameCtx): RegionBuildResult {
       { id: 'zaojiu-xianguan', name: '造酒仙官', region: 'yaochi', position: new THREE.Vector3(CX + 20, 0, CZ - 4), faceYaw: -Math.PI / 2, radius: 3.2, figure: { height: 2.0, robe: 0x8a6a4a, hat: 'furong', prop: 'none', bulk: 1.05, rim: 0xe8d0a8 }, title: '瑶池酿酒' },
       { id: 'panzao-lishi', name: '盘糟力士', region: 'yaochi', position: new THREE.Vector3(CX + 20, 0, CZ + 6), faceYaw: -Math.PI / 2, radius: 3, figure: { height: 2.2, robe: 0x7a6a5a, hat: 'none', prop: 'none', bulk: 1.35, rim: 0xc8b898 }, title: '瑶池杂役' },
       { id: 'yunshui-daoren', name: '运水道人', region: 'yaochi', position: new THREE.Vector3(CX + 16, 0, CZ + 12), faceYaw: -Math.PI / 2, radius: 3, figure: { height: 2.0, robe: 0x6a7a8a, hat: 'none', prop: 'none', bulk: 1, rim: 0xb8c8d8 }, title: '瑶池杂役' },
-      { id: 'shaohuo-tongzi', name: '烧火童子', region: 'yaochi', position: new THREE.Vector3(CX + 16, 0, CZ - 8), faceYaw: -Math.PI / 2, radius: 3, figure: { height: 1.4, robe: 0xa88a6a, hat: 'bun', prop: 'none', bulk: 0.85, rim: 0xe8c8a0 }, title: '瑶池杂役' },
+      { id: 'shaohuo-tongzi', name: '烧火童子', region: 'yaochi', position: new THREE.Vector3(CX + 16, 0, CZ - 3), faceYaw: -Math.PI / 2, radius: 3, figure: { height: 1.4, robe: 0xa88a6a, hat: 'bun', prop: 'none', bulk: 0.85, rim: 0xe8c8a0 }, title: '瑶池杂役' },
     ],
-    interactables: [
-      {
-        id: 'read-seats',
-        position: new THREE.Vector3(CX, 0, CZ - 6),
-        radius: 10,
-        prompt: '看席位牌',
-        action: (c) => c.events.emit('pick-peach', '五方五老、三清四帝、五斗星君……一排排看下去，没有「齐天大圣」。'),
-      },
-    ],
+    interactables: guests.map((card, i) => ({
+      id: i === 0 ? 'read-seats' : 'read-seats-' + i,
+      position: card.position.clone(),
+      radius: 4.6,
+      prompt: '看席位牌 · ' + GUESTS[i],
+      action: (c) => c.events.emit('pick-peach', '五方五老、三清四帝、五斗星君……一排排看下去，没有「齐天大圣」。'),
+    })),
     annotations: [
       {
         title: '瑶池宝阁',

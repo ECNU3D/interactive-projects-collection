@@ -15,11 +15,12 @@
  * 注：当前没有语音文件，走 VoiceBank 的字幕降级路径（按字数估算播放时长）——
  * 实测单处播放（7 句 + 一次性引子）约 45 秒，故只完整播 1 处，其余用直接断言状态验证。
  */
+import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { testBrowser } from './browser';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 interface PlaceInfo {
   id: string;
@@ -32,10 +33,7 @@ const places = (
 const placesById = new Map(places.map((p) => [p.id, p]));
 
 const url = process.argv[2] ?? 'http://127.0.0.1:5173/?autoenter=1';
-const browser = await chromium.launch({
-  headless: true,
-  args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan,SkiaGraphite', '--use-angle=metal', '--ignore-gpu-blocklist'],
-});
+const browser = await testBrowser();
 const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
 // 播放走字幕降级路径，单处可达 45s；不设默认超时的话 Playwright 30s 默认值会
 // 盖过下面单个调用里传的 timeout（对 waitForFunction 等有独立超时参数的调用也一样）。
@@ -59,7 +57,8 @@ const check = (name: string, ok: boolean, detail = ''): void => {
 try {
   await page.goto(url, { waitUntil: 'load', timeout: 60000 });
   await page.waitForFunction(() => (window as never as { __ready: boolean }).__ready === true, { timeout: 60000 });
-  await page.waitForTimeout(9000);
+  // 新区域的建模与着色器编译耗时随 GPU 变化，按实际就绪状态检查。
+  await page.waitForFunction(`window.__game.streaming.built.size === ${places.length}`, undefined, { timeout: 60000 });
 
   // ── 1. 站点完整性：数量不写死，从 sites.length 派生一致性 ──
   const sites = (await page.evaluate(`(() => {

@@ -130,8 +130,12 @@ export function buildStreet(scene) {
   for (const [sx, bays] of shops) {
     const w = bays * 3.2;
     gb.box(w, 4.2, 7, P.fenqiang, { ch: 'plaster', x: sx, y: 2.1, z: 24 });
-    gb.box(w + 1.2, 0.3, 8.6, P.tongwa, { ch: 'tile', x: sx, y: 4.35, z: 24 });
-    gb.box(w + 0.6, 0.36, 0.5, P.ji, { ch: 'ridge', x: sx, y: 4.6, z: 24 });
+    if (gb.recordRoof) {
+      gb.recordRoof({ x: sx, y: 4.22, z: 24, w, d: 7, h: 2, type: 'xuanshan', ch: 'tile', color: P.tongwa, eave: 0.9, rank: 4 });
+    } else {
+      gb.box(w + 1.2, 0.3, 8.6, P.tongwa, { ch: 'tile', x: sx, y: 4.35, z: 24 });
+      gb.box(w + 0.6, 0.36, 0.5, P.ji, { ch: 'ridge', x: sx, y: 4.6, z: 24 });
+    }
     // 檐廊
     for (let i = 0; i <= bays; i++) {
       gb.cyl(0.15, 0.16, 3.4, P.woodDark, { ch: 'wood', x: sx - w / 2 + w * i / bays, y: 1.7, z: 20.4, seg: 6 });

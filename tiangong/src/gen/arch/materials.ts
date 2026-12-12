@@ -7,6 +7,7 @@
  */
 import * as THREE from 'three/webgpu';
 import { color, float, sin, uv, positionLocal, mx_fractal_noise_vec3, mul, add, mix } from 'three/tsl';
+import { surface } from '../../core/Surfaces';
 import { PALETTE } from './params';
 
 const cache = new Map<string, THREE.Material>();
@@ -46,7 +47,7 @@ export function giltBronzeMaterial(emissiveBoost = 0): THREE.Material {
   });
   // 基础微光：鎏金铜在逆光/阴影里也保一点暖金（文档 03 §5.2 没有真正的暗部）
   m.emissive = new THREE.Color(PALETTE.jinqueJin);
-  m.emissiveIntensity = 0.3 + emissiveBoost;
+  m.emissiveIntensity = 0.045 + emissiveBoost;
   cache.set(key, m);
   return m;
 }
@@ -57,9 +58,8 @@ export function marbleMaterial(): THREE.Material {
   const m = new THREE.MeshPhysicalNodeMaterial({
     color: PALETTE.hanBaiYu,
     metalness: 0,
-    roughness: 0.6,
-    transmission: 0.05,
-    thickness: 0.5,
+    roughness: 0.46,
+    map: surface('jade'),
   });
   cache.set('marble', m);
   return m;
@@ -70,6 +70,7 @@ export function vermilionMaterial(): THREE.Material {
   if (cache.has('vermilion')) return cache.get('vermilion')!;
   const m = new THREE.MeshStandardNodeMaterial({
     color: PALETTE.zhuMenHong,
+    map: surface('timber'),
     metalness: 0.05,
     roughness: 0.55,
   });
@@ -81,7 +82,7 @@ export function vermilionMaterial(): THREE.Material {
 export function plasterMaterial(tint = 0xd8c9b0): THREE.Material {
   const key = `plaster-${tint}`;
   if (cache.has(key)) return cache.get(key)!;
-  const m = new THREE.MeshStandardNodeMaterial({ color: tint, metalness: 0, roughness: 0.85 });
+  const m = new THREE.MeshStandardNodeMaterial({ color: tint, map: surface('jade'), metalness: 0, roughness: 0.85 });
   cache.set(key, m);
   return m;
 }

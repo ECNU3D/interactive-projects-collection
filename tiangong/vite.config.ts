@@ -23,6 +23,8 @@ function yamlContentPlugin(): Plugin {
 export default defineConfig({
   base: './',
   plugins: [yamlContentPlugin()],
+  // three/tsl、three/webgpu 与 addons 必须共用同一个 TSL 节点栈。
+  optimizeDeps: { exclude: ['three'] },
   resolve: {
     alias: {
       '@': path.resolve(__dirname, 'src'),

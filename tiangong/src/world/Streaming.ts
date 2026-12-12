@@ -7,6 +7,9 @@
  */
 import * as THREE from 'three/webgpu';
 import type { GameCtx, RegionBuildResult } from './Region';
+import { QualityManager } from '../core/Quality';
+import { enableShadows } from '../core/Assets';
+import { buildTerrace } from './Court';
 import { REGION_BUILDERS } from './regions';
 import { PLACES, LAYERS, type PlaceInfo } from './Layers';
 import type { Npc } from '../npc/Npc';
@@ -26,8 +29,7 @@ export interface BuiltRegion {
 /** 出生即建的区域（玩家在这里睁开眼） */
 export const INITIAL_REGIONS = ['qitian-fu', 'pantaoyuan'];
 const BUILD_DIST = 700; // 接近则生成
-const SHOW_DIST = 850; // 显示阈值（边到边）
-const HIDE_DIST = 1000; // 隐藏阈值（滞回，防抖动）
+const SHOW_DIST = { high: 790, mid: 550, low: 315 };
 
 export class Streaming {
   built = new Map<string, BuiltRegion>();
@@ -55,7 +57,10 @@ export class Streaming {
       if (!region) {
         if (edgeDist < BUILD_DIST) this.enqueue(place);
       } else {
-        const want = edgeDist < (region.visible ? HIDE_DIST : SHOW_DIST);
+        const show = SHOW_DIST[QualityManager.current.tier];
+        // 从下一重天仰看时，云海遮住整座岛。过渡留在云层最厚的高度段。
+        const want = playerPos.y > LAYERS[place.layer].cloudY - 48 &&
+          edgeDist < show + (region.visible ? 80 : 0);
         if (want !== region.visible) {
           region.visible = want;
           region.group.visible = want;
@@ -94,6 +99,13 @@ export class Streaming {
     console.info('[tiangong] 全图生成完毕');
   }
 
+  /** 跨层驾云时等目标地点的台面和碰撞体就绪，再将玩家落地。 */
+  async visit(id: string): Promise<void> {
+    const place = PLACES.find(p => p.id === id);
+    if (!place) throw new Error('未知地点 ' + id);
+    await this.buildOne(place);
+  }
+
   private async buildOne(place: PlaceInfo, onProgress?: (msg: string) => void): Promise<void> {
     if (this.built.has(place.id)) return;
     const builder = REGION_BUILDERS[place.id];
@@ -111,8 +123,9 @@ export class Streaming {
 
     const npcs: Npc[] = [];
     for (const npc of result.npcs ?? []) {
-      npc.position.y += baseY;
+      npc.position.y += baseY + (npc.position.y === 0 ? (place.id === 'pantaoyuan' ? .25 : .05) : 0);
       const inst = this.ctx.npcs.add({ ...npc, region: npc.region || place.id });
+      enableShadows(inst.group);
       inst.group.visible = false;
       this.ctx.scene.add(inst.group);
       npcs.push(inst);
@@ -123,6 +136,7 @@ export class Streaming {
     }
     // 区域地板（实心岛，可站立）+ 云岛底盘 + 玉台面
     this.addIsland(place, baseY, result);
+    enableShadows(result.group);
 
     this.built.set(place.id, {
       id: place.id,
@@ -140,33 +154,19 @@ export class Streaming {
     await new Promise((r) => setTimeout(r, 16));
   }
 
-  /**
-   * 云岛底盘 + 玉台面地面（从下方/远处看区域浮在云海上）。
-   *
-   * ⚠️ 这块玉台面的**顶面固定在区域局部 y = 0.05**（中心 -0.55 + 高 1.2 的一半），
-   * 半径 = place.radius × 0.9 × 0.62。区域模块若自带地面，务必抬到 0.05 以上，
-   * 否则同心共面会 z-fighting、整块地面持续闪烁（蟠桃园踩过一次）。
-   */
   private addIsland(place: PlaceInfo, baseY: number, result: RegionBuildResult): void {
-    const r = place.radius * 0.9;
-    this.ctx.collision.addBox(
-      new THREE.Box3(
-        new THREE.Vector3(place.center.x - r, baseY - 1.4, place.center.z - r),
-        new THREE.Vector3(place.center.x + r, baseY, place.center.z + r),
-      ),
-    );
-    const plinthGeo = new THREE.SphereGeometry(r * 0.72, 24, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2);
-    plinthGeo.scale(1, 0.4, 1);
-    const plinth = new THREE.Mesh(plinthGeo, new THREE.MeshBasicNodeMaterial({ color: 0xf2eee6, fog: true }));
-    plinth.position.set(place.center.x, 0.4, place.center.z);
-    result.group.add(plinth);
-    const floorGeo = new THREE.CylinderGeometry(r * 0.62, r * 0.68, 1.2, 32);
-    const floor = new THREE.Mesh(
-      floorGeo,
-      new THREE.MeshStandardNodeMaterial({ color: 0xe6dfd2, roughness: 0.85, metalness: 0.02 }),
-    );
-    floor.position.set(place.center.x, -0.55, place.center.z);
-    result.group.add(floor);
+    const radius = buildTerrace(result.group, place);
+    const top = baseY + (place.id === 'pantaoyuan' ? .25 : place.id === 'gongdianhai' ? .005 : .05);
+    // 多段内接矩形近似圆台，避免走出平台后仍踩在旧方形碰撞盒上。
+    const { x, z } = place.center;
+    for (let i = 1; i <= 12; i++) {
+      const dx = radius * Math.sin(i * Math.PI / 26);
+      const dz = radius * Math.cos(i * Math.PI / 26);
+      this.ctx.collision.addBox(new THREE.Box3(
+        new THREE.Vector3(x - dx, baseY - 1.4, z - dz),
+        new THREE.Vector3(x + dx, top, z + dz),
+      ));
+    }
   }
 
   updateRegion(id: string, dt: number, t: number): void {

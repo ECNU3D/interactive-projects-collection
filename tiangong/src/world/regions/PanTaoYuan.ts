@@ -29,6 +29,12 @@ export function buildPanTaoYuan(ctx: GameCtx): RegionBuildResult {
   const orchard = buildPeachOrchard();
   orchard.group.position.set(CX, 0, CZ);
   group.add(orchard.group);
+  for (const pavilion of orchard.pavilions) {
+    const placement = new THREE.Object3D();
+    placement.position.copy(pavilion.group.position).add(orchard.group.position);
+    placement.rotation.copy(pavilion.group.rotation);
+    ctx.collision.addPlaced(pavilion.colliders, placement);
+  }
 
   // 花瓣飘落
   group.add(buildPetals(new THREE.Vector3(CX, 0, CZ), 200, 700));

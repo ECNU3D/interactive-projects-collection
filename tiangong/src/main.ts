@@ -6,18 +6,22 @@
  * 阶段 2–3：后台生成主轴与其余区域
  */
 import * as THREE from 'three/webgpu';
+import { Adventure } from './adventure/Adventure';
 import { Renderer } from './core/Renderer';
 import { Loop } from './core/Loop';
-import { QualityManager, detectTier } from './core/Quality';
+import { QualityManager, PRESETS, usesTouch } from './core/Quality';
 import { store, isLoreVisited } from './core/Store';
-import { createAtmosphere, applyHeightFog } from './fx/Sky';
+import { daylight } from './fx/Lighting';
+import { loadAssets } from './core/Assets';
+import { loadSurfaces } from './core/Surfaces';
 import { buildCloudSea } from './gen/nature/CloudSea';
 import { buildMotes } from './fx/Motes';
 import { buildRibbon } from './fx/Ribbon';
 import { FlightController } from './player/FlightController';
+import { Portrait } from './player/Portrait';
 import { CameraRig } from './player/Camera';
 import { Collision } from './player/Collision';
-import { buildWukong } from './player/Avatar';
+import { buildWukong, updateWukong } from './player/Avatar';
 import { NpcManager } from './npc/NpcManager';
 import { DialogueEngine, type DialogueEvents } from './dialogue/DialogueEngine';
 import type { DialogueFile } from './dialogue/types';
@@ -25,6 +29,7 @@ import { VoiceBank } from './dialogue/VoiceBank';
 import { AudioCore } from './audio/AudioCore';
 import { SpatialAudio, bellSource, pestleSource, furnaceSource, strikeBell } from './audio/Spatial';
 import { Music } from './audio/Music';
+import { setupTouchSticks } from './ui/Touch';
 import { Hud } from './ui/Hud';
 import { MapUI } from './ui/Map';
 import { DialogueBox } from './ui/DialogueBox';
@@ -62,8 +67,9 @@ async function boot(): Promise<void> {
   // ── 渲染器 ──
   const app = document.getElementById('app')!;
   const r = new Renderer();
-  const renderer = await r.init(app);
-  QualityManager.applyPreset(detectTier(r.backend));
+  const [renderer] = await Promise.all([r.init(app), loadAssets(say), loadSurfaces()]);
+  QualityManager.configure(r.backend);
+  r.setSize();
   console.info(`[tiangong] backend=${r.backend} tier=${QualityManager.current.tier}`);
 
   const scene = new THREE.Scene();
@@ -71,34 +77,7 @@ async function boot(): Promise<void> {
   const camera = cameraRig.camera;
 
   // ── 大气 ──
-  const atm = createAtmosphere(store.get('settings').sunPreset);
-  scene.add(atm.sky);
-  applyHeightFog(scene, atm, { density: 0.0009, baseY: 30, falloff: 0.006, inscatter: 0.32 });
-
-  const sun = new THREE.DirectionalLight(0xffd9a0, 3.6);
-  scene.add(sun);
-  const hemi = new THREE.HemisphereLight(0xd8c8e8, 0xf5f2ea, 1.1);
-  scene.add(hemi);
-  function syncSun(): void {
-    const d = atm.sunDirection.value as THREE.Vector3;
-    sun.position.copy(d).multiplyScalar(1000);
-    sun.color.copy(atm.sunColor.value as THREE.Color);
-  }
-  syncSun();
-  try {
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envScene = new THREE.Scene();
-    envScene.add(new THREE.Mesh(atm.sky.geometry, atm.sky.material));
-    scene.environment = pmrem.fromScene(envScene, 0.04).texture;
-    scene.environmentIntensity = 0.85;
-    pmrem.dispose();
-  } catch {
-    console.warn('[env] PMREM 不可用');
-  }
-  store.on('settings', (s) => {
-    atm.applyPreset(s.sunPreset);
-    syncSun();
-  });
+  const lighting = daylight(renderer, scene);
 
   // ── 云海：每层一片 + 最深处的下界云海 ──
   // 文档 03 §3.3：灵霄金顶露出、蟠桃园开洞、斩妖台压厚云
@@ -106,34 +85,38 @@ async function boot(): Promise<void> {
   const cloudSeas: { mesh: THREE.Mesh; y: number; always?: boolean }[] = [];
   const addCloud = (mesh: THREE.Mesh, y: number, always = false): void => {
     cloudSeas.push({ mesh, y, always });
+    mesh.visible = Math.abs(y - LAYERS[3].baseY) < 100;
     scene.add(mesh);
   };
-  addCloud(buildCloudSea({ baseY: -60, size: 9000, layers: 10, density: 1 }), -60, true); // 下界
-  addCloud(buildCloudSea({ baseY: LAYERS[2].cloudY, size: 4200, layers: 8, holes: [
+  addCloud(buildCloudSea(lighting.sky, { baseY: -60, size: 9000, layers: 10, density: 1 }), -60, true); // 下界
+  addCloud(buildCloudSea(lighting.sky, { baseY: LAYERS[2].cloudY, size: 4200, layers: 8, holes: [
     { x: 0, z: -230, radius: 260, amount: -0.42 }, // 灵霄宝殿金顶露出（导航地标）
     { x: 390, z: -270, radius: 150, amount: 0.4 }, // 斩妖台压厚云
   ] }), LAYERS[2].cloudY);
-  addCloud(buildCloudSea({ baseY: LAYERS[3].cloudY, size: 2600, layers: 7, holes: [
+  addCloud(buildCloudSea(lighting.sky, { baseY: LAYERS[3].cloudY, size: 2600, layers: 7, holes: [
     { x: 0, z: 90, radius: 300, amount: -0.48 }, // 蟠桃园上空开洞，阳光直射
     { x: 310, z: 90, radius: 130, amount: -0.4 }, // 齐天府
     { x: -290, z: -60, radius: 150, amount: -0.38 }, // 瑶池
   ] }), LAYERS[3].cloudY);
-  addCloud(buildCloudSea({ baseY: LAYERS[4].cloudY, size: 2000, layers: 6, tint: 'cold', centerX: -750, centerZ: -350, holes: [{ x: -750, z: -350, radius: 190, amount: -0.45 }] }), LAYERS[4].cloudY);
-  addCloud(buildCloudSea({ baseY: LAYERS[5].cloudY, size: 1800, layers: 6, centerX: 460, centerZ: 260, density: 0.8, holes: [{ x: 460, z: 260, radius: 170, amount: -0.45 }] }), LAYERS[5].cloudY);
+  addCloud(buildCloudSea(lighting.sky, { baseY: LAYERS[4].cloudY, size: 2000, layers: 6, tint: 'cold', centerX: -750, centerZ: -350, holes: [{ x: -750, z: -350, radius: 190, amount: -0.45 }] }), LAYERS[4].cloudY);
+  addCloud(buildCloudSea(lighting.sky, { baseY: LAYERS[5].cloudY, size: 1800, layers: 6, centerX: 460, centerZ: 260, density: 0.8, holes: [{ x: 460, z: 260, radius: 170, amount: -0.45 }] }), LAYERS[5].cloudY);
 
   // ── 流光（把空旷填满） ──
   scene.add(buildRibbon({ points: [new THREE.Vector3(-200, 180, 300), new THREE.Vector3(0, 200, 100), new THREE.Vector3(200, 170, -100), new THREE.Vector3(100, 190, -350)], width: 3, color: 0xffe0a0, color2: 0xc9b8e0 }));
   scene.add(buildRibbon({ points: [new THREE.Vector3(300, 320, 300), new THREE.Vector3(100, 330, 100), new THREE.Vector3(-200, 310, 0), new THREE.Vector3(-350, 325, -150)], width: 2.4, color: 0xe8a0a8, color2: 0xa9cbd6, speed: 0.015 }));
 
   // ── 灵光浮尘（跟随玩家） ──
-  const motes = buildMotes({ count: QualityManager.current.particles });
+  const motes = buildMotes({ count: PRESETS.high.particles });
+  motes.geometry.setDrawRange(0, QualityManager.current.particles);
   scene.add(motes);
 
   // ── 玩家 ──
   const flight = new FlightController();
-  const SPAWN = new THREE.Vector3(310, 280.05, 78); // 齐天府院子（蟠桃园右首），出生即落地
+  const SPAWN = new THREE.Vector3(310, 280.65, 95); // 齐天府院子（蟠桃园右首），出生即落地
   flight.state.pos.copy(SPAWN);
-  flight.state.yaw = Math.PI * 0.75;
+  flight.state.yaw = 0;
+  flight.state.pitch = .093;
+  flight.groundY = SPAWN.y;
   flight.state.grounded = true;
   const avatar = buildWukong();
   scene.add(avatar);
@@ -162,6 +145,7 @@ async function boot(): Promise<void> {
 
   // ── UI ──
   const hud = new Hud(uiRoot);
+  hud.setFixedFrame(store.get('settings').fixedFrame);
   const minimap = new MapUI(uiRoot);
   const dialogueBox = new DialogueBox(uiRoot);
   const annotation = new Annotation(uiRoot);
@@ -169,7 +153,10 @@ async function boot(): Promise<void> {
   // 画质自动降档要真的生效：至少把渲染分辨率与粒子跟着降下来
   QualityManager.onChange = (q) => {
     r.setSize();
-    motes.visible = q.particles > 0;
+    motes.geometry.setDrawRange(0, q.particles);
+    lighting.quality();
+    for (const { mesh } of cloudSeas) mesh.geometry.setDrawRange(0, q.cloudLayers * 6);
+    r.buildPost(camera);
   };
 
   // ── 事件与上下文 ──
@@ -240,7 +227,9 @@ async function boot(): Promise<void> {
   // ── 世界生成（初始只建出生区域，其余按距离懒加载，文档 02 §6.2） ──
   const streaming = new Streaming(ctx);
   say('正在起齐天府……');
-  await streaming.buildInitial(say);
+  await streaming.buildInitial();
+  streaming.update(SPAWN);
+  streaming.updateLod(SPAWN);
   say('云海已铺就。');
 
   //  positional loops（解锁后挂载）
@@ -285,34 +274,77 @@ async function boot(): Promise<void> {
 
   // ── 输入 ──
   const canvas = renderer.domElement;
+  const portrait = new Portrait(canvas);
+  const adventure = new Adventure(scene, avatar, flight, cameraRig, streaming, audio,
+    () => entered && !portrait.active && !minimap.open && !settingsPanel.isOpen && !store.get('inDialogue'),
+    progress => minimap.setStars(progress));
+  function togglePortrait(): void {
+    if (adventure.opened) return;
+    if (!entered || store.get('inDialogue') || minimap.open || settingsPanel.isOpen) return;
+    flight.keys.clear();
+    flight.lookDX = flight.lookDY = 0;
+    portrait.toggle();
+    if (!portrait.active) cameraRig.snapBehind(flight.state.pos, flight.state.yaw);
+  }
+  document.getElementById('inspect')!.onclick = togglePortrait;
+  document.getElementById('return')!.onclick = togglePortrait;
   let pointerLocked = false;
   canvas.addEventListener('click', () => {
-    if (!pointerLocked && entered) canvas.requestPointerLock();
+    if (usesTouch() || adventure.opened) return;
+    if (!pointerLocked && entered && !portrait.active && !settingsPanel.isOpen && !minimap.open && !store.get('inDialogue')) {
+      void canvas.requestPointerLock?.()?.catch(() => {});
+    }
   });
   document.addEventListener('pointerlockchange', () => {
     pointerLocked = document.pointerLockElement === canvas;
   });
   document.addEventListener('mousemove', (e) => {
-    if (pointerLocked && !store.get('inDialogue')) {
+    if (pointerLocked && !adventure.opened && !minimap.open && !portrait.active && !settingsPanel.isOpen && !store.get('inDialogue')) {
       flight.lookDX += e.movementX;
       flight.lookDY += e.movementY;
     }
   });
   addEventListener('keydown', (e) => {
+    if (adventure.opened) {
+      if (e.code === 'Escape' || e.code === 'KeyJ') {
+        e.preventDefault();
+        if (!e.repeat) adventure.close();
+      }
+      return;
+    }
+    if (e.code === 'KeyJ') {
+      if (!e.repeat) adventure.open();
+      return;
+    }
+    if (e.repeat && ['KeyV', 'KeyM', 'KeyC', 'Escape'].includes(e.code)) return;
+    if (e.code === 'KeyV' || (portrait.active && e.code === 'Escape')) {
+      togglePortrait();
+      return;
+    }
+    if (portrait.active) return;
     if (e.code === 'Escape') {
       if (loreEngine.active) loreEngine.abort();
       else if (minimap.open) minimap.close();
-      else settingsPanel.toggle();
+      else {
+        document.exitPointerLock?.();
+        flight.keys.clear();
+        settingsPanel.toggle();
+      }
       return;
     }
+    if (!entered || settingsPanel.isOpen) return;
     if (e.code === 'KeyM' && !store.get('inDialogue')) {
       minimap.toggle();
+      flight.keys.clear();
+      if (minimap.open) document.exitPointerLock?.();
       return;
     }
-    if (e.code === 'KeyC' && !store.get('inDialogue')) cameraRig.toggleFirstPerson();
+    if (minimap.open || store.get('inDialogue')) return;
+    if (e.code === 'KeyC') cameraRig.toggleFirstPerson();
     flight.keys.add(e.code);
   });
   addEventListener('keyup', (e) => flight.keys.delete(e.code));
+  addEventListener('blur', () => flight.keys.clear());
 
   // 移动端虚拟摇杆
   setupTouchSticks(flight);
@@ -371,7 +403,7 @@ async function boot(): Promise<void> {
       guanghangong: 'wukong-shangceng', doushuaigong: 'wukong-shangceng',
     };
     engine.wukongPack = SHARD[npc.def.region] ?? 'wukong-gongcheng';
-    cameraRig.enterDialogue(flight.state.pos, npc.group.position, flight.state.yaw);
+    cameraRig.enterDialogue(flight.state.pos, npc.group.position, npc.def.figure.height ?? 2.1, npc.def.id === 'yudi');
     audio.duckForDialogue();
     dialogueBox.open();
     void voice.prefetch([npcId, engine.wukongPack, 'wukong-common', 'narrator']);
@@ -392,12 +424,13 @@ async function boot(): Promise<void> {
   const PLAYER_RADIUS = 0.6;
 
   loop.onUpdate((dt) => {
-    if (!entered) return;
+    if (!entered || portrait.active || adventure.opened || settingsPanel.isOpen || minimap.open) return;
 
     // 游戏日（18 分钟抽象周期，文档 01 §4）
     store.set('gameDay', (store.get('gameDay') + dt / 1080) % 1);
 
-    if (!store.get('inDialogue')) {
+    if (adventure.awaitingStart) flight.updateLook();
+    else if (!store.get('inDialogue')) {
       flight.update(dt);
       // 前瞻减速 + 地面探测（降落用）
       fwdDir.copy(flight.state.vel).normalize();
@@ -415,14 +448,15 @@ async function boot(): Promise<void> {
       const resolved = collision.resolve(flight.state.pos, PLAYER_RADIUS, flight.state.vel);
       flight.state.pos.copy(resolved);
       if (flight.state.grounded) flight.state.pos.y = Math.max(flight.state.pos.y, flight.groundY);
+      adventure.step(dt);
     }
 
     // LOD 分桶（蟠桃园三千六百株等；各自内部节流）
     streaming.updateLod(flight.state.pos);
 
-    // 区域流式加载（每 0.5s）
+    // 飞越云海时提高显隐检查频率
     streamTimer += dt;
-    if (streamTimer > 0.5) {
+    if (streamTimer > (flight.state.grounded ? 0.5 : 0.125)) {
       streamTimer = 0;
       streaming.update(flight.state.pos);
       // 云海显隐：只显示相邻层
@@ -431,8 +465,8 @@ async function boot(): Promise<void> {
         // 云海是透明大平面、全屏 overdraw：实测高空同时可见 5 片时占掉 55ms/帧（77%）。
         // 下界云海（size 9000、层数最多）原本 always 常驻，但玩家在内苑以上时
         // 它早被上面几层云挡住，纯属白烧填充率 —— 改为只在下两层可见。
-        const dy = Math.abs(c.y - flight.state.pos.y);
-        c.mesh.visible = c.always ? flight.state.pos.y < 200 : dy < 170;
+        const dy = flight.state.pos.y - c.y;
+        c.mesh.visible = dy > -80 && dy < 170;
       }
     }
 
@@ -469,7 +503,9 @@ async function boot(): Promise<void> {
     if (currentRegion) streaming.updateRegion(currentRegion, dt, performance.now() / 1000);
 
     // 交互提示
-    if (!store.get('inDialogue')) {
+    if (adventure.racing) {
+      hud.setPrompt(null);
+    } else if (!store.get('inDialogue')) {
       const near = npcs.nearest(flight.state.pos);
       const nearIt = nearestInteractable(flight.state.pos);
       if (near && (!nearIt || nearIt.dist > near.dist)) {
@@ -496,29 +532,48 @@ async function boot(): Promise<void> {
     }
   });
 
+  let lastBackdrop = -Infinity;
   loop.onRender((dt, alpha) => {
+    // 星图和地图由 DOM 独立绘制，限制模糊背景的刷新率，给手机留出功耗余量。
+    const paused = adventure.opened || minimap.open;
+    const now = performance.now();
+    if (paused && now - lastBackdrop < 100) return;
+    lastBackdrop = now;
     // 逻辑是 60Hz 定步长、渲染是可变帧率 —— 渲染层必须在 prev→state 之间插值，
     // 否则总有帧「不动」或「走两格」（60Hz 屏 13.7% 的帧，120Hz 屏近半）。
-    const view = flight.sample(entered ? alpha : 1);
+    const framing = !entered || portrait.active;
+    const view = flight.sample(framing ? 1 : alpha);
+    const time = now * .001;
 
     // 化身跟随（插值位姿）
     avatar.position.copy(view.pos);
+    // 物理坐标是碰撞球心，角色原点是足底。
+    avatar.position.y -= PLAYER_RADIUS;
     avatar.rotation.y = view.yaw + Math.PI;
-    avatar.visible = cameraRig.mode === 'third';
+    avatar.visible = framing || cameraRig.mode === 'third';
     avatar.rotation.x = Math.min(0.6, flight.state.vel.length() / 180) * 0.5; // 飞行姿态：前倾
+
+    updateWukong(avatar, dt, time, framing ? 0 : flight.state.vel.length(), framing || flight.state.grounded, framing);
 
     // 灵光跟随
     (motes as never as { setFollow: (v: THREE.Vector3) => void }).setFollow(view.pos);
 
-    cameraRig.update(dt, view.pos, view.yaw, view.pitch, flight.fovOffset(), view.bank);
+    const focus = framing ? portrait.frame(camera, avatar, view.yaw, time) : 0;
+    if (!framing) cameraRig.update(dt, view.pos, view.yaw, view.pitch, flight.fovOffset(), view.bank);
     hud.setYaw(view.yaw);
     hud.setSpeedLines(flight.state.boostK, store.get('settings').speedLines);
     minimap.update(view.pos, view.yaw);
     spatial.updateListener();
-    r.render(true, scene, cameraRig.camera);
+    for (const m of loreMarkers.values()) {
+      m.visible = !adventure.racing && m.position.y < view.pos.y + 85;
+    }
+    adventure.render(time, framing);
+    lighting.track(camera, avatar, focus, flight.state.grounded);
+    r.render(scene, camera, focus);
+    if (!framing) r.prepareAhead(scene, camera);
     // 自适应降档：必须用真实渲染帧时间（此前误传固定步长 16.67ms，判据永不成立）。
     // 区域后台生成期间不采样 —— 那是加载开销，不是稳态性能，不该换来永久降档。
-    if (entered && !streaming.isBuilding) QualityManager.sampleFrame(dt * 1000);
+    if (!framing && !paused && !streaming.isBuilding) QualityManager.sampleFrame(dt * 1000);
     if (showFps) {
       fpsFrames++;
       fpsAccum += dt;
@@ -536,7 +591,7 @@ async function boot(): Promise<void> {
     r.setSize();
   });
 
-  r.buildPost(scene, cameraRig.camera, sun);
+  r.buildPost(cameraRig.camera);
   renderer.setAnimationLoop((t) => loop.tick(t));
   cameraRig.snapBehind(SPAWN, flight.state.yaw);
   flight.resetInterpolation();
@@ -547,6 +602,8 @@ async function boot(): Promise<void> {
   // ── 交互键 ──
   const cooldowns = new Map<string, number>();
   function nearestInteractable(pos: THREE.Vector3): { it: Interactable; dist: number } | null {
+    const star = adventure.nearby(pos);
+    if (star) return star;
     let best: Interactable | null = null;
     let bd = Infinity;
     for (const it of interactables) {
@@ -558,8 +615,17 @@ async function boot(): Promise<void> {
     }
     return best ? { it: best, dist: bd } : null;
   }
-  addEventListener('keydown', (e) => {
-    if (e.code !== 'KeyE' || !entered) return;
+  addEventListener('keydown', e => {
+    if (e.code === 'KeyE' && !e.repeat) interact();
+  });
+  if (usesTouch()) {
+    document.getElementById('tg-prompt')!.addEventListener('click', interact);
+    document.getElementById('tg-minimap')!.addEventListener('click', () => minimap.toggle());
+    document.getElementById('tg-fullmap')!.addEventListener('click', () => minimap.close());
+    document.getElementById('touch-settings')!.onclick = () => settingsPanel.toggle();
+  }
+  function interact(): void {
+    if (!entered || portrait.active || settingsPanel.isOpen || adventure.opened || adventure.racing) return;
     if (store.get('inDialogue')) return;
     // 全图是 z-index 55 的近乎不透明遮罩，对话框才 30：开着图触发交互，
     // 字幕会被整个盖住，而 M 键此时又被 inDialogue 挡住，只能连按两次 Esc 才出得来
@@ -575,9 +641,12 @@ async function boot(): Promise<void> {
         nearIt.it.action(ctx);
       }
     }
-  });
+  }
 
   // ── 入天门 ──
+  const bootEl = document.getElementById('boot')!;
+  bootEl.classList.add('ready');
+  say('');
   enterBtn.disabled = false;
   enterBtn.addEventListener('click', async () => {
     say('');
@@ -587,12 +656,17 @@ async function boot(): Promise<void> {
       /* 无手势环境下跳过解锁 */
     }
     mountAudioHooks();
-    document.getElementById('boot')!.classList.add('hidden');
+    bootEl.classList.add('hidden');
+    bootEl.inert = true;
+    document.body.classList.remove('loading');
+    settingsPanel.toggle(false);
     entered = true;
+    if (qp.has('portrait')) togglePortrait();
+    else if (qp.has('stars')) adventure.open();
     store.set('region', 'qitian-fu');
     hud.showRegion('齐天大圣府');
     annotation.show(streaming.annotationsOf('qitian-fu'));
-    canvas.requestPointerLock();
+    // 首次入场保留指针，便于先点开星图。点击场景时再锁定视角。
     console.info('[tiangong] 出生区域就绪，其余区域后台预热 + 按距离显隐');
     // 后台低速预热：玩家在附近活动时逐步生成全图（帧间让出，不阻塞操作）
     setTimeout(() => void streaming.warmUp(flight.state.pos), 2500);
@@ -608,6 +682,7 @@ async function boot(): Promise<void> {
         if (pos) {
           const [x, y, z] = pos.split(',').map(Number);
           flight.state.pos.set(x, y, z);
+          flight.groundY = -Infinity;
         }
         if (qp.has('yaw')) flight.state.yaw = Number(qp.get('yaw'));
         if (qp.has('pitch')) flight.state.pitch = Number(qp.get('pitch'));
@@ -623,7 +698,7 @@ async function boot(): Promise<void> {
     setTimeout(tryEnter, 400);
   }
 
-  (window as never as { __game: unknown }).__game = { flight, cameraRig, store, npcs, streaming, engine, renderer, scene, loop, avatar, minimap, lore: { sites: loreSites, engine: loreEngine, markers: loreMarkers } };
+  (window as never as { __game: unknown }).__game = { flight, cameraRig, store, npcs, streaming, engine, renderer, scene, loop, avatar, portrait, minimap, adventure, lore: { sites: loreSites, engine: loreEngine, markers: loreMarkers } };
   (window as never as { __ready: boolean }).__ready = true;
 }
 
@@ -651,70 +726,6 @@ function loreAnnotations(site: LoreSite): AnnotationEntry[] {
     });
   }
   return out;
-}
-
-function setupTouchSticks(flight: FlightController): void {
-  if (!(navigator.maxTouchPoints > 1 && !matchMedia('(pointer: fine)').matches)) return;
-  for (const side of ['l', 'r'] as const) {
-    const stick = document.createElement('div');
-    stick.className = 'tg-stick tg-ui';
-    stick.id = `tg-stick-${side}`;
-    const nub = document.createElement('div');
-    nub.className = 'nub';
-    stick.append(nub);
-    document.body.append(stick);
-    let active = -1;
-    const center = { x: 0, y: 0 };
-    stick.addEventListener('touchstart', (e) => {
-      const t = e.changedTouches[0];
-      active = t.identifier;
-      const rect = stick.getBoundingClientRect();
-      center.x = rect.left + rect.width / 2;
-      center.y = rect.top + rect.height / 2;
-      e.preventDefault();
-    });
-    stick.addEventListener('touchmove', (e) => {
-      for (const t of Array.from(e.changedTouches)) {
-        if (t.identifier !== active) continue;
-        const dx = (t.clientX - center.x) / 45;
-        const dy = (t.clientY - center.y) / 45;
-        const c = Math.min(1, Math.hypot(dx, dy));
-        const a = Math.atan2(dy, dx);
-        const cx = Math.cos(a) * c;
-        const cy = Math.sin(a) * c;
-        nub.style.transform = `translate(calc(-50% + ${cx * 32}px), calc(-50% + ${cy * 32}px))`;
-        if (side === 'l') {
-          flight.stick.x = cx;
-          flight.stick.y = cy;
-        } else {
-          flight.stickLook.x = cx;
-          flight.stickLook.y = cy;
-        }
-      }
-      e.preventDefault();
-    });
-    stick.addEventListener('touchend', () => {
-      active = -1;
-      nub.style.transform = 'translate(-50%,-50%)';
-      if (side === 'l') {
-        flight.stick.x = 0;
-        flight.stick.y = 0;
-      } else {
-        flight.stickLook.x = 0;
-        flight.stickLook.y = 0;
-      }
-    });
-  }
-  // 双击右摇杆区 = 加速
-  let lastTap = 0;
-  document.getElementById('tg-stick-r')!.addEventListener('touchstart', () => {
-    const now = performance.now();
-    if (now - lastTap < 350) {
-      flight.keys.add('ShiftLeft');
-      setTimeout(() => flight.keys.delete('ShiftLeft'), 1600);
-    }
-    lastTap = now;
-  });
 }
 
 boot().catch((e) => {

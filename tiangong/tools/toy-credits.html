@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>天宫 · 模型来源与许可</title>
+<style>
+  #toy-credits {
+    box-sizing:border-box; padding:0; width:min(650px,94vw);
+    inset:var(--hud-t,12px) var(--hud-r,12px) var(--hud-b,12px) var(--hud-l,12px);
+    max-width:calc(100vw - var(--hud-r,12px) - var(--hud-l,12px));
+    max-height:calc(100dvh - var(--hud-t,12px) - var(--hud-b,12px));
+    background:#141c24; color:#ede4cf; border:1px solid #d5ab6c88;
+    overflow:auto; overscroll-behavior:contain; border-radius:10px;
+  }
+  #toy-credits::backdrop { background:#080d15ba; }
+  #toy-credits header { position:sticky; top:0; padding:4px 16px; background:#19202a;
+    display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid #d5ab6c55; }
+  #toy-credits button { min-height:44px; padding:0 12px; color:#ffe3a2;
+    background:none; border:none; font:16px system-ui; cursor:pointer; }
+  #toy-credits, #toy-attribution { font:14px/1.8 "Songti SC",STSong,serif; }
+  #toy-credits h1, #toy-attribution h2 { color:#ead6a2; font-weight:normal; font-size:17px; margin:0; }
+  #toy-attribution { max-width:42rem; padding:16px; margin:auto; background:#141c24; color:#ede4cf; }
+  #toy-attribution p { margin:6px 0 12px; }
+  #toy-attribution small { font:12px/1.55 system-ui; color:#c7c8c4; overflow-wrap:anywhere;
+    display:block; padding-bottom:16px; user-select:text; -webkit-user-select:text; }
+</style>
+<main id="toy-attribution">
+  <h2>齐天大圣</h2>
+  <p>大圣的耳廓、鼻梁与颧部局部参考 zhaofengalagong 的《悟空高模》，原作采用知识共享署名 4.0 国际许可协议（CC BY 4.0）。本作截取头部、减面并重塑脸型，另制眼球、眼睑、毛发和表情。面部底色贴图由 OpenAI 图像生成工具制作。原作者未参与本作，署名不代表作者认可本改编。</p>
+  <small>原作　https://sketchfab.com/3d-models/ab626adf1af342f5a32eab4ed9b86ac9<br>
+    许可　https://creativecommons.org/licenses/by/4.0/</small>
+  <p>原模型由 Matt Deitke 等人与 Allen Institute for AI 的 Objaverse 1.0 收录。存档沿用原模型许可，数据库采用 ODC-By 1.0。</p>
+  <small>数据库　https://huggingface.co/datasets/allenai/objaverse<br>
+    许可　https://opendatacommons.org/licenses/by/1-0/</small>
+  <h2>玉皇大帝与霓裳仙子</h2>
+  <p>基础模型分别来自 Mint 的 Chinese Emperor 和 Chinese Woman in Hanfu，均以 CC0 1.0 提供。本作在 Blender 中保留原贴图，重塑衣袖与姿态，并增制冠冕、珠玉、披帛和衣饰。</p>
+  <small>玉帝原作　https://mint.gg/free-3d-models/chinese-emperor<br>
+    仙子原作　https://mint.gg/free-3d-models/chinese-woman-in-hanfu<br>
+    许可　https://creativecommons.org/publicdomain/zero/1.0/</small>
+  <h2>场景与其他人物</h2>
+  <p>殿宇构件、装饰陈设、林木花草和其余人物组件在 Blender 中生成和装配，网页使用 Three.js 实时绘制。以上许可仅适用于各自对应的外部素材。</p>
+</main>
+</html>

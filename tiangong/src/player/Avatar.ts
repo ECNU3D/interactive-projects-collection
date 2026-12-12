@@ -1,87 +1,139 @@
-/**
- * Avatar.ts —— 玩家化身：齐天大圣｜文档 01 §2.5
- * 「戴上紫金冠，贯上黄金甲，登上步云鞋」（第 4 回）。
- * 第三人称能看见自己的紫金冠黄金甲——这是扮演感的来源。
- */
+/** Blender 齐天大圣。各部件共用顶点缓冲，在肩、髋、翎根和围巾结处独立转动。 */
 import * as THREE from 'three/webgpu';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { giltBronzeMaterial } from '../gen/arch/materials';
-import { Fn, color, normalView, saturate, pow } from 'three/tsl';
+import { model, enableShadows } from '../core/Assets';
+import { QualityManager } from '../core/Quality';
+
+function joint(parent: THREE.Group, name: string, x: number, y: number, z: number): THREE.Group {
+  const part = model(name);
+  if (!part) throw new Error(`缺少人物部件 ${name}`);
+  const pivot = new THREE.Group();
+  pivot.name = name + 'Pivot';
+  pivot.position.set(x, y, z);
+  part.position.set(-x, -y, -z);
+  pivot.add(part);
+  parent.add(pivot);
+  return pivot;
+}
+
+function rig() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  const head = new THREE.Group();
+  head.name = 'WukongHead';
+  const face = model('FaceSimian');
+  const fur = model('SimianFur');
+  const lids = model('HeroLids');
+  const eyelids = lids?.getObjectByProperty('isMesh', true) as THREE.Mesh | undefined;
+  const blink = eyelids?.morphTargetInfluences;
+  const detail = model('HeroCuirass');
+  const reducedFace = model('FaceSimianLOD');
+  const light = model('HeroCuirassLOD');
+  if (!face || !fur || !lids || !blink || !detail || !reducedFace || !light) throw new Error('缺少齐天大圣模型');
+  blink[0] = 0;
+  // 只驱动面部贴图所在的网格，金冠及耳朵留在原位。
+  let smile: number[] | undefined;
+  face.traverse(node => {
+    if (node instanceof THREE.Mesh && node.material.name === 'WukongSkin') smile = node.morphTargetInfluences;
+  });
+  // 内层发束写入景深，外层保留亮梢的渐变透明度。
+  fur.traverse(node => {
+    if (node instanceof THREE.Mesh) {
+      node.userData.noCast = true;
+      node.material.forceSinglePass = true;
+      if (node.material.transparent) {
+        node.material.depthWrite = false;
+        node.material.alphaTest = .025;
+      }
+    }
+  });
+  root.name = 'Wukong';
+  root.add(body);
+  body.scale.set(.915, 1.025, 1);
+  body.add(detail, light, head);
+  head.add(face, reducedFace, fur, lids);
+  reducedFace.visible = light.visible = false;
+  head.position.set(0, 1.574, .023);
+  head.scale.x = 1.09;
+  const limbs = ([-1, 1] as const).map(sign => {
+    const side = sign < 0 ? 'L' : 'R';
+    const scarf = joint(body, 'HeroScarf' + side, .077 * sign, 1.41, -.104);
+    const waves: number[][] = [];
+    scarf.traverse(node => {
+      if (node instanceof THREE.Mesh && node.morphTargetInfluences) waves.push(node.morphTargetInfluences);
+    });
+    return {
+      sign, scarf, waves,
+      eye: joint(head, 'HeroEye' + side, .0384 * sign, .0069, .0735),
+      arm: joint(body, 'HeroArm' + side, .19 * sign, 1.294, 0),
+      leg: joint(body, 'HeroLeg' + side, .104 * sign, .744, 0),
+      plume: joint(head, 'HeroPlume' + side, .081 * sign, .101, -.022),
+    };
+  });
+  enableShadows(root);
+  return {
+    root, body, head, limbs, face, reducedFace, detail, light, blink, smile,
+    phase: 0, flight: 0, stride: 0, glance: 0, nextBlink: 0,
+  };
+}
+
+const rigs = new WeakMap<THREE.Group, ReturnType<typeof rig>>();
 
 export function buildWukong(): THREE.Group {
-  const g = new THREE.Group();
-  const H = 1.7;
+  const actor = rig();
+  rigs.set(actor.root, actor);
+  return actor.root;
+}
 
-  // 锁子黄金甲（西海敖闰所赠）
-  const armorMat = new THREE.MeshPhysicalNodeMaterial({ color: 0xd9a43a, metalness: 0.9, roughness: 0.35 });
-  armorMat.emissiveNode = Fn(() => {
-    const f = pow(saturate(normalView.z).oneMinus(), 2.4);
-    return color(0xffd9a0).mul(f.mul(0.5));
-  })();
-  const body = new THREE.Mesh(new THREE.CylinderGeometry(H * 0.13, H * 0.2, H * 0.5, 10), armorMat);
-  body.position.y = H * 0.45;
-  g.add(body);
-
-  // 猿面（金棕色，眼位亮）
-  const headMat = new THREE.MeshStandardNodeMaterial({ color: 0xb08050, roughness: 0.7 });
-  const head = new THREE.Mesh(new THREE.SphereGeometry(H * 0.07, 12, 10), headMat);
-  head.position.y = H * 0.82;
-  g.add(head);
-  const face = new THREE.Mesh(new THREE.SphereGeometry(H * 0.055, 10, 8, -Math.PI / 3, (Math.PI * 2) / 3, Math.PI * 0.3, Math.PI * 0.4), new THREE.MeshStandardNodeMaterial({ color: 0xe8c8a0, roughness: 0.65 }));
-  face.position.copy(head.position);
-  g.add(face);
-
-  // 凤翅紫金冠（南海敖钦所赠）：冠 + 两根长翎
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(H * 0.05, H * 0.06, H * 0.06, 8), giltBronzeMaterial(0.5));
-  crown.position.y = H * 0.9;
-  g.add(crown);
-  const featherGeo = new THREE.CylinderGeometry(0.008, 0.002, H * 0.34, 4);
-  for (const s of [-1, 1]) {
-    const f = new THREE.Mesh(featherGeo, giltBronzeMaterial(0.8));
-    f.position.set(s * H * 0.05, H * 1.04, -H * 0.02);
-    f.rotation.z = s * 0.28;
-    g.add(f);
+export function updateWukong(root: THREE.Group, dt: number, t: number, speed: number, grounded = false, portrait = false): void {
+  const actor = rigs.get(root);
+  if (!actor || !root.visible) return;
+  const full = portrait || QualityManager.current.tier !== 'low';
+  actor.detail.visible = actor.face.visible = full;
+  actor.light.visible = actor.reducedFace.visible = !full;
+  const damp = 1 - Math.exp(-12 * dt);
+  actor.flight += ((grounded ? 0 : Math.min(1, .23 + speed / 60)) - actor.flight) * damp;
+  actor.stride += ((grounded ? Math.min(1, speed / 5) : 0) - actor.stride) * damp;
+  actor.phase += dt * Math.min(14, speed * 3.5);
+  const { body, head, limbs, phase, stride, flight } = actor;
+  const step = Math.sin(phase) * stride;
+  const breath = Math.sin(t * 2.48);
+  // 上睑先落，略作停顿后缓缓睁开。间隔错开吐纳节奏。
+  if (!actor.nextBlink || t > actor.nextBlink + .236) actor.nextBlink = t + 3.67 + 1.14 * Math.sin(t * 2.93);
+  const elapsed = t - actor.nextBlink;
+  actor.blink[0] = THREE.MathUtils.smoothstep(elapsed, 0, .079) - THREE.MathUtils.smoothstep(elapsed, .105, .236);
+  // 眼睛先于头部短暂扫视，停顿时注视前方。双眼略向鼻侧会聚。
+  const idle = (1 - stride) * (1 - flight);
+  if (actor.smile && full) {
+    const smile = Math.sin(.82 * t + .47 * Math.sin(1.39 * t));
+    actor.smile[0] = idle * THREE.MathUtils.smoothstep(smile, .25, 1);
   }
-
-  // 四肢（简化：甲袖 + 甲裤）
-  for (const s of [-1, 1]) {
-    const arm = new THREE.Mesh(new THREE.CylinderGeometry(H * 0.035, H * 0.045, H * 0.3, 6), armorMat);
-    arm.position.set(s * H * 0.17, H * 0.52, 0);
-    arm.rotation.z = s * 0.2;
-    g.add(arm);
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(H * 0.045, H * 0.05, H * 0.22, 6), armorMat);
-    leg.position.set(s * H * 0.07, H * 0.12, 0);
-    g.add(leg);
-    // 藕丝步云履（北海敖顺所赠）
-    const shoe = new THREE.Mesh(new THREE.BoxGeometry(H * 0.06, H * 0.035, H * 0.1), new THREE.MeshStandardNodeMaterial({ color: 0xf0e8d8, roughness: 0.5 }));
-    shoe.position.set(s * H * 0.07, H * 0.015, H * 0.02);
-    g.add(shoe);
+  const focus = Math.sin(t * 1.66 + .92 * Math.sin(.69 * t));
+  const target = idle * (focus > .79 ? .114 : focus < -.85 ? -.088 : 0);
+  actor.glance += (target - actor.glance) * (1 - Math.exp(-35 * dt));
+  body.scale.y = 1.025 + .0022 * breath * idle;
+  body.position.y = .042 * step * step + flight * (.066 + .035 * breath);
+  body.rotation.z = .038 * step;
+  body.rotation.y = .087 * step;
+  head.rotation.y = .052 * Math.sin(t * 1.25) - .08 * step + idle * .037 * Math.sin(.7 * t);
+  head.rotation.z = .018 * Math.cos(t * 1.53) * idle - .024 * step;
+  head.rotation.x = .021 * breath - .085 * flight + .016 * idle * Math.sin(.91 * t);
+  for (const { sign, eye, arm, leg, scarf, plume, waves } of limbs) {
+    eye.rotation.y = -.037 * sign + actor.glance - head.rotation.y * .6;
+    eye.rotation.x = .007 - head.rotation.x * .8 + .021 * Math.sin(t * 2.17);
+    // 速度只影响累计相位，避免起落时翎毛与飘带突然抖动。
+    const gust = Math.sin(t * 3.2 + phase * .09 + sign * .77);
+    leg.rotation.x = .46 * sign * step + (.37 + sign * .16) * flight;
+    arm.rotation.x = -.36 * sign * step + (.32 - sign * .08) * flight;
+    arm.rotation.z = sign * (.041 + flight * .37 + .022 * breath);
+    scarf.rotation.x = .094 * gust + .62 * flight;
+    scarf.rotation.y = .102 * Math.sin(t * 2.56 + sign) - step * .076;
+    const wave = t * 3.54 + sign * 1.22 + phase * .29;
+    const amplitude = .46 + flight * .53 + .12 * stride;
+    for (const weights of waves) {
+      weights[0] = amplitude * Math.cos(wave);
+      weights[1] = amplitude * Math.sin(wave);
+    }
+    plume.rotation.x = .035 * gust - flight * .18;
+    plume.rotation.z = .04 * Math.sin(t * 2.8 + sign) - step * .05;
   }
-
-  // 如意金箍棒（斜背）：两头金箍，中间乌铁
-  const shaft = new THREE.CylinderGeometry(0.025, 0.025, 1.5, 6);
-  const iron = new THREE.MeshStandardNodeMaterial({ color: 0x2a2a30, metalness: 0.8, roughness: 0.4 });
-  const staffParts: THREE.BufferGeometry[] = [shaft];
-  for (const e of [-0.68, 0.68]) {
-    const hoop = new THREE.CylinderGeometry(0.035, 0.035, 0.14, 6);
-    hoop.translate(0, e, 0);
-    staffParts.push(hoop);
-  }
-  const staff = new THREE.Mesh(mergeGeometries(staffParts)!, iron);
-  const hoopL = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.14, 6), giltBronzeMaterial(0.6));
-  hoopL.position.y = -0.68;
-  const hoopR = hoopL.clone();
-  hoopR.position.y = 0.68;
-  const staffGroup = new THREE.Group();
-  staffGroup.add(staff, hoopL, hoopR);
-  staffGroup.position.set(-0.1, H * 0.55, -0.16);
-  staffGroup.rotation.z = 0.5;
-  g.add(staffGroup);
-
-  // 虎皮裙一缕（腰下短摆）
-  const skirt = new THREE.Mesh(new THREE.CylinderGeometry(H * 0.2, H * 0.26, H * 0.14, 10, 1, true), new THREE.MeshStandardNodeMaterial({ color: 0xc98a3a, roughness: 0.8, side: THREE.DoubleSide }));
-  skirt.position.y = H * 0.22;
-  g.add(skirt);
-
-  return g;
 }

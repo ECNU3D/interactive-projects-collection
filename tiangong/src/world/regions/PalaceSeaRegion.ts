@@ -5,7 +5,9 @@
  * 这是程序化生成的合法授权。空旷本身是内容。
  */
 import * as THREE from 'three/webgpu';
-import { palaceSeaLayout, buildPalaceSea } from '../../gen/layout/PalaceSea';
+import { addOuterPeaks } from '../Court';
+import { buildImperialWay } from '../../gen/layout/ImperialWay';
+import { palaceSeaLayout, buildPalaceSea, type SeaPlacement } from '../../gen/layout/PalaceSea';
 import { buildHall } from '../../gen/arch/Hall';
 import type { HallSpec } from '../../gen/arch/params';
 import type { GameCtx, RegionBuildResult } from '../Region';
@@ -19,7 +21,9 @@ export function buildGongDianHai(ctx: GameCtx): RegionBuildResult {
 
   // 宫殿海：程序化布局 + 剪影 InstancedMesh
   const placements = palaceSeaLayout(105);
-  group.add(buildPalaceSea(placements));
+  const peaks: SeaPlacement[] = [...placements];
+  const sea = buildPalaceSea(placements, ctx.collision);
+  group.add(sea.group, buildImperialWay(ctx.collision));
 
   // 近主轴的十座命名宫殿（低细节实体）
   const named = [...NAMED_GONG, ...NAMED_DIAN];
@@ -41,7 +45,8 @@ export function buildGongDianHai(ctx: GameCtx): RegionBuildResult {
     hall.group.position.set(x, 0, z);
     hall.group.rotation.y = Math.atan2(-x, -z);
     group.add(hall.group);
-    hall.colliders.forEach((b) => ctx.collision.addBox(b.translate(new THREE.Vector3(x, 0, z))));
+    ctx.collision.addPlaced(hall.colliders, hall.group);
+    peaks.push({ x, z, rotY: hall.group.rotation.y, rank: 1, spec });
   });
 
   // 天王殿（李靖 + 哪吒）——主轴东侧近处，单独高细节
@@ -55,10 +60,14 @@ export function buildGongDianHai(ctx: GameCtx): RegionBuildResult {
   tianwang.group.position.set(150, 0, 210);
   tianwang.group.rotation.y = -Math.PI / 3;
   group.add(tianwang.group);
-  tianwang.colliders.forEach((b) => ctx.collision.addBox(b.clone().translate(new THREE.Vector3(150, 0, 210))));
+  ctx.collision.addPlaced(tianwang.colliders, tianwang.group);
+  peaks.push({ x: 150, z: 210, rotY: tianwang.group.rotation.y, rank: 1, spec: tianwangSpec });
+  // 命名殿宇与无名殿宇共用一批岩座，中心玉台内的地点由 addOuterPeaks 过滤。
+  addOuterPeaks(group, peaks);
 
   return {
     group,
+    lodUpdate: sea.lodUpdate,
     npcs: [
       {
         id: 'li-jing',

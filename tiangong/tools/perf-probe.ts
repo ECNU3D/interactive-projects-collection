@@ -7,15 +7,12 @@
  * 输出：场景规模（可见三角/draw call/碰撞盒）、帧时间分位数、
  *      固定步长 vs 渲染帧的步进分布（判断 judder）、区域生成卡顿。
  */
-import { chromium } from 'playwright';
+import { testBrowser } from './browser';
 
 const url = process.argv[2] ?? 'http://127.0.0.1:5173/?autoenter=1';
 const warmMs = Number(process.argv[3] ?? 32000);
 
-const browser = await chromium.launch({
-  headless: true,
-  args: ['--enable-unsafe-webgpu', '--enable-features=Vulkan,SkiaGraphite', '--use-angle=metal', '--ignore-gpu-blocklist'],
-});
+const browser = await testBrowser();
 const page = await browser.newPage({ viewport: { width: 1440, height: 810 } });
 page.on('console', (m) => {
   const t = m.text();

@@ -1,337 +1,169 @@
 /**
- * Hall.ts —— 组装：由参数生成一整座殿｜文档 02 §3.1
- *
- * 一行代码生成一座殿：
- *   const hall = buildHall(LINGXIAO, { name: '灵霄宝殿' });
- * 输出：THREE.Group（已含全部 instancing）+ 简化碰撞体 + 门洞。
+ * 在原柱网和台明上装配 Blender 资产。屋顶、檐下彩画、镂窗与门扇
+ * 每一类均共用 GLB 网格。台基和碰撞尺寸仍与各地的 HallSpec 一致。
  */
 import * as THREE from 'three/webgpu';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { PALETTE, tileColorOf, type HallSpec } from './params';
-import { buildRoof, buildRidges, buildFinial, makeRoofHeightField, type RoofOptions } from './Roof';
-import { buildDougong, dougongPlacements, DOUGONG_D, type DougongSteps } from './Dougong';
+import { buildPlaque, columnGrid, type DoorHole } from './Column';
 import { buildPodium } from './Podium';
-import { balusterPostGeometry, balustradePanelGeometry, chishouGeometry, balustradePlacements } from './Balustrade';
-import { columnGrid, buildColumnsAndBeams, buildWalls, doorNailGeometry, buildPlaque, type DoorHole } from './Column';
-import { chiwenGeometry, ridgeBeastGeometry, immortalGeometry } from './Ridge';
-import {
-  glazedTileMaterial,
-  giltBronzeMaterial,
-  marbleMaterial,
-  vermilionMaterial,
-  plasterMaterial,
-  interiorMaterial,
-  dougongMaterial,
-} from './materials';
+import { marbleMaterial, dougongMaterial } from './materials';
+import { tileColorOf, type HallSpec } from './params';
+import { BuildingLOD, palacePart, PalaceKit } from './PalaceKit';
 
 export interface HallOptions {
-  /** 匾额文字；空则不挂 */
   name?: string;
-  /** 网格密度（LOD）：high=标准，low=宫殿海用 */
   detail?: 'high' | 'low';
-  /** 鎏金铜殿身（灵霄宝殿照武当金殿） */
   gilt?: boolean;
 }
 
 export interface HallResult {
   group: THREE.Group;
-  /** 简化碰撞体（局部 AABB） */
   colliders: THREE.Box3[];
-  /** 门洞（局部坐标，碰撞时挖开） */
   doorHoles: DoorHole[];
-  /** 总尺寸 */
   size: { width: number; depth: number; height: number };
-  /** 台基顶面高度（玩家站立面） */
   floorY: number;
 }
 
+const forms = { wudian: 'Hip', xieshan: 'Gable', zanjian: 'Pyramid', yingshan: 'Open', xuanshan: 'Open' } as const;
+
+export function farPartName(spec: HallSpec) {
+  if (spec.roof === 'zanjian') return ['FarTower', 'FarPavilion', 'FarAlchemy'][spec.eaves - 1];
+  if (spec.eaves === 3) return 'FarImperial';
+  if (spec.tileColor === 'hei') return 'FarSlate';
+  if (spec.tileColor === 'lan') return 'FarMoon';
+  if (spec.tileColor === 'lv') return 'FarJade';
+  return spec.eaves > 1 ? 'FarDouble' : 'FarGold';
+}
+
 export function buildHall(spec: HallSpec, opts: HallOptions = {}): HallResult {
-  const detail = opts.detail ?? 'high';
   const group = new THREE.Group();
-  const colliders: THREE.Box3[] = [];
-
+  const near = new THREE.Group();
+  const kit = new PalaceKit();
   const grid = columnGrid(spec);
-  const overhang = spec.columnHeight * 0.32;
-  const roofW = grid.width + overhang * 2;
-  const roofD = grid.depth + overhang * 2;
+  const { width: w, depth: d } = grid;
+  const { columnHeight: h, podiumHeight: floorY, podiumTiers: tiers } = spec;
+  const halfW = w / 2, halfD = d / 2;
+  const roofW = w + h * .64, roofD = d + h * .64;
+  const topW = w + 6, topD = d + 6;
+  const colliders: THREE.Box3[] = [];
+  const holes: DoorHole[] = [];
+  const openPavilion = spec.roof === 'zanjian' && spec.bayWidth <= 4;
+  const solid = (x0: number, z0: number, x1: number, z1: number, bottom = floorY, top = floorY + h) => {
+    colliders.push(new THREE.Box3(new THREE.Vector3(x0, bottom, z0), new THREE.Vector3(x1, top, z1)));
+  };
 
-  // ── 台基 ──────────────────────────────────────────────
-  const podiumW = grid.width + 6;
-  const podiumD = grid.depth + 6;
-  const podium = buildPodium(podiumW, podiumD, spec.podiumTiers, spec.podiumHeight);
-  const podiumMesh = new THREE.Mesh(podium.geometry, marbleMaterial());
-  podiumMesh.castShadow = podiumMesh.receiveShadow = true;
-  group.add(podiumMesh);
-  const floorY = podium.topY;
-
-  colliders.push(
-    new THREE.Box3(
-      new THREE.Vector3(-podiumW / 2 - (spec.podiumTiers - 1) * 4, 0, -podiumD / 2 - (spec.podiumTiers - 1) * 4),
-      new THREE.Vector3(podiumW / 2 + (spec.podiumTiers - 1) * 4, floorY, podiumD / 2 + (spec.podiumTiers - 1) * 4),
-    ),
-  );
-
-  if (detail === 'high' && spec.podiumTiers > 0) {
-    // 栏杆 + 螭首（顶层台基边缘）
-    const topGrow = 0; // 顶层最窄
-    const { posts, panels, dragons } = balustradePlacements(
-      podiumW / 2 - 0.6 + topGrow,
-      podiumD / 2 - 0.6 + topGrow,
-      floorY,
-    );
-    const postMesh = new THREE.InstancedMesh(balusterPostGeometry(), marbleMaterial(), posts.length);
-    posts.forEach((m, i) => postMesh.setMatrixAt(i, m));
-    const panelMesh = new THREE.InstancedMesh(balustradePanelGeometry(), marbleMaterial(), panels.length);
-    panels.forEach((m, i) => panelMesh.setMatrixAt(i, m));
-    const dragonMesh = new THREE.InstancedMesh(chishouGeometry(), marbleMaterial(), dragons.length);
-    dragons.forEach((m, i) => dragonMesh.setMatrixAt(i, m));
-    group.add(postMesh, panelMesh, dragonMesh);
-  }
-
-  // ── 柱网 + 额枋 + 墙 + 门 ──────────────────────────────
-  const columnR = Math.min(0.55, spec.bayWidth * 0.08);
-  const { columns, beams, beamTopY } = buildColumnsAndBeams(grid, spec.columnHeight, columnR);
-  const columnMat = opts.gilt ? giltBronzeMaterial() : vermilionMaterial();
-  const colMesh = new THREE.Mesh(columns, columnMat);
-  colMesh.position.y = floorY;
-  const beamMesh = new THREE.Mesh(beams, opts.gilt ? giltBronzeMaterial() : dougongMaterial());
-  beamMesh.position.y = floorY;
-  group.add(colMesh, beamMesh);
-
-  const { walls, doors, holes, nailMatrices } = buildWalls(grid, spec.columnHeight, spec);
-  const wallMesh = new THREE.Mesh(walls, opts.gilt ? giltBronzeMaterial() : plasterMaterial());
-  wallMesh.position.y = floorY;
-  const doorMesh = new THREE.Mesh(doors, vermilionMaterial());
-  doorMesh.position.y = floorY;
-  group.add(wallMesh, doorMesh);
-  if (nailMatrices.length) {
-    const nailMesh = new THREE.InstancedMesh(doorNailGeometry(), giltBronzeMaterial(), nailMatrices.length);
-    nailMatrices.forEach((m, i) => {
-      const mm = m.clone();
-      mm.elements[13] += floorY;
-      nailMesh.setMatrixAt(i, mm);
-    });
-    group.add(nailMesh);
-  }
-
-  // 殿内深色内衬（开门可见的"深不见底"）
-  const innerBox = new THREE.Mesh(
-    new THREE.BoxGeometry(grid.width - 1, spec.columnHeight, grid.depth - 1),
-    interiorMaterial(),
-  );
-  innerBox.position.y = floorY + spec.columnHeight / 2;
-  group.add(innerBox);
-
-  // 墙体碰撞（门洞挖开：用左右两段近似）
-  for (const hole of holes) {
-    colliders.push(
-      new THREE.Box3(
-        new THREE.Vector3(-grid.width / 2, floorY, grid.depth / 2 - 0.6),
-        new THREE.Vector3(hole.x - hole.width / 2, floorY + spec.columnHeight, grid.depth / 2 + 0.6),
-      ),
-      new THREE.Box3(
-        new THREE.Vector3(hole.x + hole.width / 2, floorY, grid.depth / 2 - 0.6),
-        new THREE.Vector3(grid.width / 2, floorY + spec.columnHeight, grid.depth / 2 + 0.6),
-      ),
-    );
-  }
-  colliders.push(
-    new THREE.Box3(
-      new THREE.Vector3(-grid.width / 2, floorY, -grid.depth / 2 - 0.6),
-      new THREE.Vector3(grid.width / 2, floorY + spec.columnHeight, -grid.depth / 2 + 0.6),
-    ),
-    new THREE.Box3(
-      new THREE.Vector3(-grid.width / 2 - 0.6, floorY, -grid.depth / 2),
-      new THREE.Vector3(-grid.width / 2 + 0.6, floorY + spec.columnHeight, grid.depth / 2),
-    ),
-    new THREE.Box3(
-      new THREE.Vector3(grid.width / 2 - 0.6, floorY, -grid.depth / 2),
-      new THREE.Vector3(grid.width / 2 + 0.6, floorY + spec.columnHeight, grid.depth / 2),
-    ),
-  );
-
-  // ── 斗拱 ──────────────────────────────────────────────
-  const steps = Math.min(spec.dougongSteps, 9) as DougongSteps;
-  const eaveY = floorY + beamTopY + ((steps + 1) / 2) * 3.2 * DOUGONG_D + 4 * DOUGONG_D;
-  if (detail === 'high') {
-    const placements = dougongPlacements(
-      grid.width / 2,
-      grid.depth / 2,
-      eaveY,
-      Math.round(6 + steps / 2), // 明代：密而小，每间 6–8 攒
-      DOUGONG_D,
-      steps,
-    );
-    const byType = new Map<string, THREE.Matrix4[]>();
-    for (const p of placements) {
-      const arr = byType.get(p.type) ?? [];
-      arr.push(p.m);
-      byType.set(p.type, arr);
+  const podium = buildPodium(topW, topD, tiers, floorY);
+  near.add(new THREE.Mesh(podium.geometry, marbleMaterial()));
+  const grow = Math.max(0, tiers - 1) * 4;
+  solid(-topW / 2 - grow, -topD / 2 - grow, topW / 2 + grow, topD / 2 - .29, 0, floorY);
+  if (tiers) {
+    const rw = topW / 2 - .59, rd = topD / 2 - .59;
+    const frontGap = Math.min(spec.bayWidth * (spec.bays >= 7 ? 2.7 : 1.18), rw * 1.5);
+    for (const s of [-1, 1]) {
+      kit.rail(s * rw, floorY, 0, rd * 2, s * Math.PI / 2);
+      kit.rail(s * (rw + frontGap / 2) / 2, floorY, rd, rw - frontGap / 2, 0);
     }
-    for (const [type, mats] of byType) {
-      const geo = buildDougong(steps, type as DougongSteps extends never ? never : 'pingshen' | 'zhutou' | 'jiao', DOUGONG_D);
-      const im = new THREE.InstancedMesh(geo, dougongMaterial(), mats.length);
-      mats.forEach((m, i) => im.setMatrixAt(i, m));
-      group.add(im);
+    kit.rail(0, floorY, -rd, rw * 2, Math.PI);
+    if (!opts.gilt) {
+      colliders.unshift(kit.stairs(frontGap, floorY, topD / 2 - .29, grow + 1.8 * floorY));
     }
   }
 
-  // ── 屋顶（含重檐） ────────────────────────────────────
-  const tileColor = tileColorOf(spec);
-  const jianbian = spec.tileColor === 'huang-lv-jianbian';
-  const seg = detail === 'high' ? { segX: 40, segZ: 24 } : { segX: 14, segZ: 8 };
-  let curY = eaveY;
-  let curW = roofW;
-  let curD = roofD;
-  const roofGeos: {
-    geo: THREE.BufferGeometry;
-    y: number;
-    ridgeY: number;
-    ridgeHeight: number;
-    ridgeHalfLen: number;
-    spanHalf: number;
-    opts: RoofOptions;
-  }[] = [];
+  for (const p of grid.positions) {
+    const r = Math.min(h / 7, spec.bayWidth / 5);
+    kit.add('Column', p.x, floorY, p.z, r, h / 7, r);
+    if (opts.gilt) kit.add('Coil', p.x, floorY, p.z, r * .32, h / 26, r * .32);
+    if (openPavilion) solid(p.x - .24, p.z - .24, p.x + .24, p.z + .24);
+  }
 
-  for (let e = 0; e < spec.eaves; e++) {
-    const isTop = e === spec.eaves - 1;
-    const roofOpts: RoofOptions = {
-      width: curW,
-      depth: curD,
-      type: isTop ? spec.roof : 'wudian',
-      purlins: spec.purlins ?? 9,
-      jianbian,
-      tileColor,
-      ...seg,
-      ...(isTop ? {} : { ringInner: { width: grid.width * 0.96, depth: grid.depth * 0.96 } }),
-    };
-    const roof = buildRoof(roofOpts);
-    roofGeos.push({
-      geo: roof.geometry,
-      y: curY,
-      ridgeY: curY + roof.ridgeHeight,
-      ridgeHeight: roof.ridgeHeight,
-      ridgeHalfLen: roof.ridgeHalfLen,
-      spanHalf: roof.spanHalf,
-      opts: roofOpts,
-    });
-
-    // 屋脊
-    if (detail === 'high' || isTop) {
-      const field = makeRoofHeightField(roofOpts);
-      const ridgeGeos = buildRidges(roofOpts, field, detail === 'high' ? 0.32 : 0.5);
-      for (const rg of ridgeGeos) {
-        const rm = new THREE.Mesh(rg, glazedTileMaterial(jianbian ? PALETTE.liuliLv : tileColor, false));
-        rm.position.y = curY;
-        group.add(rm);
+  for (const s of [-1, 1]) {
+    let z = -halfD;
+    for (const width of grid.depthBays) {
+      for (const part of openPavilion ? ['Lintel'] : ['Lintel','Inside']) {
+        kit.add(part, halfW * s, floorY, z + width / 2, width / 5, h / 7, h / 7, s * Math.PI / 2);
       }
+      z += width;
     }
+    if (!openPavilion) solid(halfW * s - .54, -halfD, halfW * s + .54, halfD);
 
-    // 下一层檐：墙体收进、标高抬升
-    if (!isTop) {
-      curY += roof.ridgeHeight * 0.72;
-      curW = Math.max(curW - overhang * 0.9, grid.width * 1.02);
-      curD = Math.max(curD - overhang * 0.9, grid.depth * 1.02);
-      // 上层墙身收进
-      const insetWall = new THREE.Mesh(
-        new THREE.BoxGeometry(curW - overhang * 0.9, roof.ridgeHeight * 0.72, curD - overhang * 0.9),
-        opts.gilt ? giltBronzeMaterial() : plasterMaterial(),
-      );
-      insetWall.position.y = eaveY + (roof.ridgeHeight * 0.72) / 2 - 0.2;
-      group.add(insetWall);
+    let x = -halfW;
+    for (let i = 0; i < spec.bays; i++) {
+      const width = grid.bayWidths[i];
+      const portal = s > 0 && Math.abs(i - (spec.bays - 1) / 2) <= (spec.bays >= 7 ? 1 : 0);
+      const yaw = s > 0 ? 0 : Math.PI;
+      const mid = x + width / 2;
+      kit.add('Lintel', mid, floorY, halfD * s, width / 5, h / 7, h / 7, yaw);
+      if (!openPavilion) {
+        kit.add(portal ? 'Portal' : s > 0 ? 'Screen' : 'Inside', mid, floorY, halfD * s, width / 5, h / 7, h / 7, yaw);
+        if (portal) {
+          const radius = width * .302;
+          holes.push({ x: mid, z: halfD, width: radius * 2, face: 'front' });
+          solid(x, halfD - .55, mid - radius, halfD + .45);
+          solid(mid + radius, halfD - .55, x + width, halfD + .45);
+        } else solid(x, halfD * s - .55, x + width, halfD * s + .55);
+      }
+      if (s > 0 && (i === 0 || i === spec.bays - 1 || (spec.bays > 5 && i % 2 === 1 && !portal))) {
+        kit.lamp(mid, floorY + h * 1.174, halfD + h * .18, h / 6.8);
+      }
+      x += width;
     }
   }
 
-  const topRoof = roofGeos[roofGeos.length - 1];
-  const roofMesh = new THREE.Mesh(topRoof.geo, glazedTileMaterial(tileColor));
-  roofMesh.position.y = topRoof.y;
-  roofMesh.castShadow = true;
-  group.add(roofMesh);
-  for (let i = 0; i < roofGeos.length - 1; i++) {
-    const r = roofGeos[i];
-    const m = new THREE.Mesh(r.geo, glazedTileMaterial(tileColor));
-    m.position.y = r.y;
-    group.add(m);
-  }
-
-  // ── 正吻 + 脊兽 ───────────────────────────────────────
-  if (detail === 'high') {
-    const ridgeMat = glazedTileMaterial(jianbian ? PALETTE.liuliLv : tileColor, false);
-    if (topRoof.ridgeHalfLen > 0.05) {
-      const cw = chiwenGeometry(topRoof.ridgeHeight * 0.16 + 1.2);
+  let y = floorY + h * 1.2;
+  const ceiling = new THREE.Mesh(new THREE.BoxGeometry(w + .5, .34, d + .5), dougongMaterial());
+  ceiling.position.y = y - .28;
+  near.add(ceiling);
+  let width = roofW, depth = roofD;
+  const tint = tileColorOf(spec);
+  for (let i = 0; i < spec.eaves; i++) {
+    const last = i + 1 === spec.eaves;
+    const rise = kit.roof(last ? forms[spec.roof] : 'Apron', y, width, depth, tint, spec.ridgeBeasts);
+    if (last) {
+      y += rise;
+    } else {
+      const delta = rise * .636;
+      // 下檐开口处宽 87.5%，深 50%。内圈墙应接到檐下，不越过外圈翼角。
+      const gw = width * .814, gd = depth * .565;
       for (const s of [-1, 1]) {
-        const m = new THREE.Mesh(cw, ridgeMat);
-        m.position.set(s * topRoof.ridgeHalfLen, topRoof.ridgeY - 0.4, 0);
-        m.rotation.y = s > 0 ? Math.PI : 0;
-        group.add(m);
-      }
-    }
-    // 脊兽：四条垂脊近檐角处一列
-    const nBeasts = spec.ridgeBeasts;
-    if (nBeasts > 0) {
-      const field = makeRoofHeightField(topRoof.opts);
-      const beastGeo = ridgeBeastGeometry(1);
-      const total = nBeasts * 4 + 4;
-      const im = new THREE.InstancedMesh(beastGeo, ridgeMat, total);
-      const imm = immortalGeometry(1);
-      const imXian = new THREE.InstancedMesh(imm, ridgeMat, 4);
-      let idx = 0;
-      let xIdx = 0;
-      const m4 = new THREE.Matrix4();
-      const q = new THREE.Quaternion();
-      for (const sx of [-1, 1]) {
-        for (const sz of [-1, 1]) {
-          q.setFromEuler(new THREE.Euler(0, Math.atan2(sx, sz), 0));
-          for (let b = 0; b < nBeasts; b++) {
-            const t = 0.82 + (b / Math.max(nBeasts - 1, 1)) * 0.1;
-            const x = sx * topRoof.opts.width * 0.5 * t;
-            const z = sz * topRoof.opts.depth * 0.5 * t;
-            const y = topRoof.y + field.heightAt(x, z) + 0.3;
-            m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, 1, 1));
-            im.setMatrixAt(idx++, m4);
-          }
-          // 骑凤仙人在最前（更靠檐角）
-          const tx = sx * topRoof.opts.width * 0.5 * 0.95;
-          const tz = sz * topRoof.opts.depth * 0.5 * 0.95;
-          m4.compose(
-            new THREE.Vector3(tx, topRoof.y + field.heightAt(tx, tz) + 0.3, tz),
-            q,
-            new THREE.Vector3(1, 1, 1),
-          );
-          imXian.setMatrixAt(xIdx++, m4);
+        const count = spec.bays;
+        for (let j = 0; j < count; j++) {
+          kit.add('Gallery', gw * ((j + .5) / count - .5), y, s * gd / 2, gw / count / 5,
+            delta, depth / 14, s > 0 ? 0 : Math.PI);
+        }
+        for (let j = 0; j < spec.depths; j++) {
+          kit.add('Gallery', gw * s / 2, y, gd * ((j + .5) / spec.depths - .5), gd / spec.depths / 5,
+            delta, depth / 14, s * Math.PI / 2);
         }
       }
-      im.count = idx;
-      group.add(im, imXian);
+      y += delta;
+      width *= .923;
+      depth *= .873;
     }
   }
-
-  // ── 宝顶（攒尖 / 灵霄金葫芦收头） ──────────────────────
-  let topY = topRoof.ridgeY;
   if (spec.finial) {
-    const scale = Math.max(1, topRoof.ridgeHeight * 0.14);
-    const finial = new THREE.Mesh(buildFinial(spec.finial, scale), giltBronzeMaterial(1.2));
-    finial.position.set(0, topRoof.ridgeY, 0);
-    group.add(finial);
-    topY += 4.6 * scale;
+    const scale = Math.max(.78, depth / 17);
+    kit.add(spec.finial === 'jinhulu' ? 'Hulu' : 'Moon', 0, y + (spec.roof === 'zanjian' ? 0 : depth / 29), 0, scale);
+    y += (spec.finial === 'jinhulu' ? 4.33 : 2.19) * scale;
+  }
+  kit.build(near);
+  if (opts.name) {
+    const plaque = buildPlaque(opts.name, Math.min(8.1, spec.bayWidth * (spec.bays >= 7 ? 1.1 : .852)));
+    plaque.position.set(0, floorY + h * .963, halfD + h * .138);
+    near.add(plaque);
   }
 
-  // ── 匾额 ──────────────────────────────────────────────
-  if (opts.name && detail === 'high') {
-    const plaque = buildPlaque(opts.name, Math.min(6, spec.bayWidth * 0.8));
-    plaque.position.set(0, floorY + spec.columnHeight + 0.6, grid.depth / 2 + 0.9);
-    group.add(plaque);
-  }
-
-  const height = topY;
-  return {
-    group,
-    colliders,
-    doorHoles: holes,
-    size: { width: roofW, depth: roofD, height },
-    floorY,
-  };
+  const source = palacePart(farPartName(spec));
+  const far = new THREE.Mesh(source.geometry, source.material);
+  far.userData.noCast = true;
+  const farRise = 16.9 + (spec.eaves - 1) * 3.29 + (spec.finial === 'jinhulu' ? 2.85 : spec.roof === 'zanjian' ? 1.5 : 0);
+  far.scale.set(roofW / 29, y / farRise, roofD / 15.52);
+  const lod = new BuildingLOD();
+  const range = opts.detail === 'low' ? 71 : Math.max(80, roofW * 3);
+  lod.addLevel(near, 0);
+  lod.addLevel(far, range, .095);
+  group.add(lod);
+  return { group, colliders, doorHoles: holes, size: { width: roofW, depth: roofD, height: y }, floorY };
 }
+
 
 /** 文档 02 §3.5：灵霄宝殿定式 */
 export const LINGXIAO: HallSpec = {
@@ -349,5 +181,3 @@ export const LINGXIAO: HallSpec = {
   tileColor: 'huang',
   doorNails: [9, 9], // 原文"金钉攒玉户"
 };
-
-export { mergeGeometries };

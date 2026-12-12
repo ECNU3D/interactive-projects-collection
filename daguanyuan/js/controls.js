@@ -29,8 +29,10 @@ export class WalkControls {
     this.joy = { x: 0, y: 0 };
 
     document.addEventListener('keydown', (e) => {
+      if (e.target?.closest?.('#time-panel') && !['Escape','KeyT','KeyM'].includes(e.code)) return;
       this.keys[e.code] = true;
       if (!this.enabled) return;
+      if (e.repeat && ['KeyM','KeyT','KeyF','Escape'].includes(e.code)) return;
       if (e.code === 'KeyF') this.flyMode = !this.flyMode;
       this.onKey?.(e.code);
     });
@@ -49,10 +51,25 @@ export class WalkControls {
     });
 
     this.dom.addEventListener('click', () => {
-      if (this.enabled && !this.locked && !this.isTouch) this.dom.requestPointerLock();
+      if (this.enabled && !this.frozen && !this.locked && !this.isTouch) this._lock();
     });
 
     if (this.isTouch) this._bindTouch();
+    else {
+      this.dom.addEventListener('pointerdown',e=>{
+        if(this.enabled && !this.frozen && !this.locked) this.dom.setPointerCapture(e.pointerId);
+      });
+      this.dom.addEventListener('pointermove',e=>{
+        if(this.enabled && !this.frozen && !this.locked && e.buttons===1) {
+          this.yaw -= e.movementX*.004;
+          this.pitch = Math.max(-1.5,Math.min(1.5,this.pitch-e.movementY*.004));
+        }
+      });
+    }
+  }
+
+  _lock() {
+    try { this.dom.requestPointerLock?.()?.catch(()=>{}); } catch { /* Embedded players can require drag-to-look. */ }
   }
 
   _bindTouch() {
@@ -74,6 +91,7 @@ export class WalkControls {
       };
       joy.addEventListener('touchstart', (e) => {
         e.preventDefault();
+        if(jid!==null || !this.enabled || this.frozen) return;
         const t = e.changedTouches[0]; jid = t.identifier; move(t);
       }, { passive: false });
       joy.addEventListener('touchmove', (e) => {
@@ -92,7 +110,8 @@ export class WalkControls {
     let lid = null, lx = 0, ly = 0;
     this.dom.addEventListener('touchstart', (e) => {
       e.preventDefault();
-      const t = e.changedTouches[e.changedTouches.length - 1];
+      if(lid!==null || !this.enabled || this.frozen) return;
+      const t = e.changedTouches[0];
       lid = t.identifier; lx = t.clientX; ly = t.clientY;
     }, { passive: false });
     this.dom.addEventListener('touchmove', (e) => {
@@ -114,7 +133,7 @@ export class WalkControls {
 
   start() {
     this.enabled = true;
-    if (!this.isTouch) this.dom.requestPointerLock?.();
+    if (!this.isTouch) this._lock();
   }
 
   toggleFly() { this.flyMode = !this.flyMode; }

@@ -3,11 +3,13 @@
  * 半透明深色底 + 一条金线，宋体白字，不用气泡框。
  */
 import { el } from './Hud';
+import { usesTouch } from '../core/Quality';
 import { store } from '../core/Store';
 import type { DialogueLine } from '../dialogue/types';
 
 export class DialogueBox {
   root: HTMLElement;
+  private readonly touch = usesTouch();
   private speaker: HTMLElement;
   private text: HTMLElement;
   private nextHint: HTMLElement;
@@ -22,6 +24,7 @@ export class DialogueBox {
     this.speaker = el('div', '', 'tg-dlg-speaker');
     const box = el('div', '', 'tg-dlg-box');
     this.text = el('div', '', 'tg-dlg-text');
+    this.text.setAttribute('aria-live', 'polite');
     this.nextHint = el('div', '', 'tg-dlg-next');
     this.topics = el('div', '', 'tg-topics');
     // 退出按钮：说书是线性播放、没有话题分支，玩家需要一个看得见的出口
@@ -74,18 +77,19 @@ export class DialogueBox {
   }
 
   showLine(line: DialogueLine, speakerName: string): void {
+    this.root.scrollTop = 0;
     this.speaker.textContent = speakerName;
     this.topics.innerHTML = '';
     // 停顿标记在字幕中隐去（三叠短语的重复必须保留，文档 04 §6.4）
     const clean = line.text.replace(/<#[\d.]+#>/g, '').replace(/\((laughs|chuckle|coughs|clear-throat|groans|breath|pant|inhale|exhale|gasps|sniffs|sighs|snorts|burps|lip-smacking|humming|hissing|emm|sneezes)\)/g, '……');
     this.text.textContent = clean;
     const s = store.get('settings');
-    const sizes = { small: 15, medium: 19, large: 23, huge: 28 } as const;
+    const sizes = this.touch ? { small: 14, medium: 17, large: 21, huge: 25 } : { small: 15, medium: 19, large: 23, huge: 28 };
     this.text.style.fontSize = `${sizes[s.subtitleSize]}px`;
     (this.text.parentElement as HTMLElement).style.background =
       s.subtitleContrast === 'high' ? 'rgba(0,0,0,.92)' : 'rgba(18,12,28,.72)';
     if (line.quote) {
-      const mark = el('span', 'quote-mark');
+      const mark = el('button', 'quote-mark');
       mark.textContent = '原文';
       mark.title = '点击查看出处';
       mark.addEventListener('click', (e) => {
@@ -94,13 +98,14 @@ export class DialogueBox {
       });
       this.text.append(mark);
     }
-    this.nextHint.textContent = s.autoAdvance ? '' : '点击继续 ▸';
+    this.nextHint.textContent = s.autoAdvance ? '' : this.touch ? '轻触继续 ▸' : '点击继续 ▸';
   }
 
   setTopics(topics: { label: string; goto: string }[]): void {
     this.topics.innerHTML = '';
+    if (topics.length) this.nextHint.textContent = '';
     for (const t of topics) {
-      const b = el('div', 'tg-topic');
+      const b = el('button', 'tg-topic');
       b.textContent = t.label;
       b.addEventListener('click', () => {
         this.topics.innerHTML = '';

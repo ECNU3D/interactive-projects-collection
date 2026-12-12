@@ -64,6 +64,7 @@ function paveRect(gb, x, z, w, d, ch = 'mandi', color = P.mandi) {
 
 /** 甬路：由折線鋪出的御路／花街 */
 export function path(gb, pts, w = 3.2, ch = 'mandi', color = P.mandi) {
+  if (gb.recordPath) return gb.recordPath(pts,w,ch,color);
   for (let i = 0; i < pts.length - 1; i++) {
     const [x0, z0] = pts[i], [x1, z1] = pts[i + 1];
     const len = Math.hypot(x1 - x0, z1 - z0);
@@ -97,7 +98,7 @@ export function buildCompound(scene, def) {
       const g = sideGate(side);
       if (!g) { wallRun(gb, { x0, z0, x1, z1, h, color, ch }); return; }
       const horiz = Math.abs(x1 - x0) > Math.abs(z1 - z0);
-      const t = horiz ? (g.at - x0) / (x1 - x0) : (g.at - z0) / (z1 - z0);
+      const t = horiz ? ((g.at ?? g.x) - x0) / (x1 - x0) : ((g.at ?? g.z) - z0) / (z1 - z0);
       wallRun(gb, { x0, z0, x1, z1, h, color, ch, gapAt: t, gapW: (g.w ?? 4.6) + 1.4 });
     };
     seg('S', def.x0, def.z1, def.x1, def.z1);
@@ -141,7 +142,7 @@ export function buildCompound(scene, def) {
       bays: b.bays ?? 3, bayW: b.bayW ?? 4.2, depth: b.depth ?? 7.5,
       rank: b.rank ?? 3, roofType: b.roof ?? null,
       name: b.name ?? null, couplet: b.couplet ?? null,
-      front: b.front ?? 'mixed', storey: b.storey ?? 1,
+      front: b.front ?? 'mixed', back: b.back ?? 'wall', storey: b.storey ?? 1,
       porch: b.porch ?? false, veranda: b.veranda ?? false,
       thatch: b.thatch ?? false, enterable: b.enterable ?? false,
       wallColor: b.wallColor ?? null, wallCh: b.wallCh ?? null,

@@ -52,7 +52,7 @@ const { YUAN_DEFS } = await import('../js/data/yuan.js');
 const world = await import('../js/world.js');
 const layout = await import('../js/layout.js');
 const { POIS } = await import('../js/pois.js');
-const { FIGURES, Crowd } = await import('../js/people.js');
+const { FIGURES, GROUPS, Crowd } = await import('../js/people.js');
 const { buildNav, navOk } = await import('../js/nav.js');
 const { INTERIORS } = await import('../js/interior.js');
 const { PLAQUES, COUPLETS, plaqueMisses } = await import('../js/plaques.js');
@@ -262,7 +262,9 @@ if (layout.TOUR) {
   const t0 = performance.now();
   buildNav();
   const navMs = performance.now() - t0;
-  const crowd = new Crowd({ add() {} });
+  const THREE = await import('three');
+  const proxy = { geometry: new THREE.BufferGeometry(), material: new THREE.MeshBasicMaterial() };
+  const crowd = new Crowd({ add() {} }, Object.fromEntries(GROUPS.map(g => [g.key, proxy])));
   const inside = (x, z) => layout.colliders.some(
     (b) => x > b.x0 - 0.3 && x < b.x1 + 0.3 && z > b.z0 - 0.3 && z < b.z1 + 0.3);
   // 嵌在台明立面裡：人在低處，卻站進了高出一截的台基輪廓
@@ -310,8 +312,8 @@ for (const [x, z, want] of probes) {
 // ---------------------------------------------------------------- 報告
 const line = (s) => console.log(s);
 line('════════ 紅樓夢 · 入府遊　自檢 ════════');
-line(`院落／裁剪單元　${cullables.length}`);
-line(`三角面　${(tris / 1000).toFixed(0)}k　頂點 ${(verts / 1000).toFixed(0)}k`);
+line(`布局檢查單元　${cullables.length}`);
+line(`布局檢查用幾何　三角面 ${(tris / 1000).toFixed(0)}k　頂點 ${(verts / 1000).toFixed(0)}k`);
 line(`碰撞盒 ${layout.colliders.length}　台基 ${layout.platforms.length}　分區 ${layout.REGIONS.length}`);
 line(`講解點 ${POIS.length}　主要人物 ${FIGURES.length}　可入室內 ${INTERIORS.length}`);
 line(`講解詞 ${Object.keys(narr).length}　音頻 ${mp3.size}　匾額 ${PLAQUES.length}　楹聯 ${COUPLETS.length} 對`);

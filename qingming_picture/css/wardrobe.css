@@ -1,0 +1,270 @@
+/* 虹桥灯约 · 试衣图及随身佩穗。 */
+svg.qm-portrait:not(.symbols) {
+  width: 100%;
+  height: auto;
+  display: block;
+  stroke: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+#content .qm-wardrobe h2 {
+  margin: 5px 0 12px;
+}
+.qm-tryon {
+  display: grid;
+  grid-template-columns: minmax(0, 35%) 1fr;
+  align-items: center;
+  gap: clamp(14px, 4vw, 23px);
+  padding: 7px 10px;
+  background: radial-gradient(ellipse at 32% 54%, #ecdab7, #e9d9b729);
+  border-block: 1px solid #a6814e85;
+}
+.qm-tryon strong {
+  color: var(--dye);
+  font: 600 clamp(21px, 4.7vw, 27px)/1.4 var(--kai);
+  letter-spacing: 0.065em;
+}
+.qm-tryon span {
+  display: block;
+  line-height: 1.62;
+  margin: 4px 0 7px;
+  font: 16px/1.5 var(--kai);
+  text-wrap: pretty;
+}
+.qm-tryon small {
+  color: #86522b;
+  font-size: 14px;
+}
+.qm-tryon small::before {
+  content: '◆';
+  font-size: 9px;
+  margin-right: 6px;
+  color: #b16c38;
+  vertical-align: 2px;
+}
+.qm-suits {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 5px;
+  margin-top: 12px;
+}
+#content .qm-suit {
+  display: grid;
+  grid-template-columns: 49px minmax(0, 1fr) auto;
+  gap: 13px;
+  align-items: center;
+  text-align: left;
+  border: 1px solid #b0996b75;
+  border-radius: 2px;
+  padding: 5px 12px 5px 9px;
+  color: var(--ink);
+  background: #fff7e190;
+  line-height: 1.35;
+}
+#content .qm-suit[aria-pressed='true'] {
+  border-color: var(--dye);
+  box-shadow: inset 3px 0 var(--dye);
+  background: #fff5da;
+  color: var(--dye);
+}
+.qm-suit b {
+  display: block;
+  font: 600 18px/1.42 var(--kai);
+  letter-spacing: 0.055em;
+}
+.qm-suit small {
+  font-size: 13px;
+  color: #695034;
+}
+.qm-suit em {
+  font: 600 15px var(--book);
+  color: #fff3d9;
+  letter-spacing: 0.06em;
+  min-width: 67px;
+  text-align: center;
+  background: #8f3023;
+  padding: 8px;
+  border-radius: 2px;
+}
+.qm-suit[aria-pressed='true'] em {
+  color: var(--dye);
+  background: none;
+}
+#content .qm-suit:disabled {
+  opacity: 1;
+  background: #b299670d;
+  color: #674f35;
+}
+.qm-suit:disabled svg {
+  opacity: 0.72;
+  filter: saturate(0.5);
+}
+.qm-suit:disabled em {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #714f31;
+  background: none;
+  padding: 1px;
+}
+@media (max-width: 520px), (max-height: 720px) {
+  .qm-tryon {
+    grid-template-columns: minmax(80px, 34%) 1fr;
+    padding: 7px 0;
+    gap: 11px;
+  }
+  .qm-tryon span,
+  .qm-suit em {
+    font-size: 14px;
+  }
+  .qm-tryon small {
+    font-size: 13px;
+  }
+  .qm-suit b {
+    font-size: 16px;
+  }
+  .qm-suit small {
+    font-size: 12px;
+  }
+  #content .qm-suit {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 9px;
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 360px) {
+  #content .qm-suit {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 6px;
+    padding: 6px;
+  }
+  .qm-suit em {
+    min-width: 53px;
+    padding: 7px 2px;
+  }
+  .qm-suit:disabled em,
+  .qm-suit small {
+    font-size: 11px;
+  }
+}
+@media (max-height: 620px) and (min-width: 520px) {
+  .qm-tryon {
+    grid-template-columns: 88px 1fr;
+    gap: 15px;
+  }
+  .qm-tryon span {
+    margin-block: 2px;
+  }
+  .qm-tryon strong {
+    font-size: 19px;
+  }
+}
+
+.qm-sling {
+  position: fixed;
+  pointer-events: none;
+  top: 78px;
+  left: 47px;
+  width: clamp(23px, 3.55vh, 39px);
+  transform-origin: 50% 0;
+  transform: translateX(-50%);
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 2px #31180177);
+}
+.qm-sling svg:not(.symbols) {
+  display: block;
+  width: 100%;
+  height: auto;
+  stroke: none;
+  transform-origin: 50% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qm-sling svg {
+    animation: qm-sway 5.3s ease-in-out infinite;
+  }
+  @keyframes qm-sway {
+    0%,
+    100% {
+      transform: rotate(-5deg);
+    }
+    25% {
+      transform: rotate(7deg);
+    }
+    52% {
+      transform: rotate(-3deg);
+    }
+    77% {
+      transform: rotate(4deg);
+    }
+  }
+}
+body:is(.film, .photo, .aboard) .qm-sling,
+body:has(dialog[open]) .qm-sling {
+  display: none;
+}
+@media (max-height: 510px) {
+  .qm-sling {
+    width: 18px;
+  }
+}
+@media (max-height: 358px) {
+  .qm-sling {
+    display: none;
+  }
+}
+/* Preserve room for the wardrobe footer on short displays. */
+@media (min-width: 540px) and (max-height: 825px) {
+  #sheet:has(.qm-wardrobe) {
+    max-height: min(94dvh, var(--sheet-h));
+    padding-block: 20px;
+  }
+  .qm-tryon {
+    grid-template-columns: 121px 1fr;
+  }
+  #content .qm-wardrobe + footer {
+    margin-top: 14px;
+  }
+}
+@media (min-width: 560px) and (max-height: 620px) and (orientation: landscape),
+  (max-width: 559px) and (max-height: 760px) {
+  .qm-suits {
+    margin-top: 6px;
+    gap: 3px;
+  }
+  #content .qm-suit {
+    grid-template-columns: 36px minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 1px 6px;
+    line-height: 1.15;
+  }
+  .qm-tryon {
+    grid-template-columns: min(34%, 90px) 1fr;
+    gap: 8px;
+    padding: 4px 0;
+  }
+  .qm-suit em {
+    min-width: 52px;
+    padding-inline: 4px;
+  }
+  #content .qm-wardrobe + footer {
+    align-items: center;
+    margin-top: 7px;
+  }
+  .qm-suit b {
+    line-height: 1.15;
+  }
+  #content .qm-wardrobe h2 {
+    margin-bottom: 6px;
+  }
+}
+@media (min-width: 560px) and (max-height: 620px) and (orientation: landscape) {
+  .qm-wardrobe {
+    display: contents;
+  }
+  .qm-suits {
+    grid-area: 1 / 2 / 5;
+    margin-top: 0;
+    align-self: center;
+  }
+}

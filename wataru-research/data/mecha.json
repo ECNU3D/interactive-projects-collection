@@ -1,0 +1,2177 @@
+[
+  {
+    "id": "mech-01-01",
+    "name": "龙神丸",
+    "jp": "龍神丸",
+    "aliases": [
+      "神龙斗士",
+      "龙神号",
+      "龙神丸（战部型）"
+    ],
+    "group": "龙神丸本体",
+    "area": "跨界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      1,
+      22,
+      44,
+      49,
+      51
+    ],
+    "summary": "金龙的化身，承继古代勇者的意志。小渡举起登龙剑召唤它，失去善心后一度无法成功。随旅程获得多种形态，可以视对手切换。",
+    "skills": "登龙剑、超力变身",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#01",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://tamashiiweb.com/item/13917/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/1882",
+      "https://www.sunrise-inc.co.jp/work/detail.php?cid=113",
+      "https://www.b-ch.com/titles/2000/",
+      "https://www.sohu.com/a/271030567_99981139"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World 设定图",
+        "url": "https://www.sunrise-world.net/img/titles/113/character05.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      },
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_001.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "modelGallery": "https://tamashiiweb.com/item/13917/",
+    "modelPhotoCount": 9,
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "cv": "玄田哲章",
+    "pilotIds": [
+      "char-01-01"
+    ]
+  },
+  {
+    "id": "mech-01-02",
+    "name": "狮子龙神丸",
+    "jp": "獅子龍神丸",
+    "aliases": [
+      "狮子龙神号"
+    ],
+    "group": "龙神丸超力变身",
+    "area": "第一界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      8,
+      9,
+      10,
+      12,
+      13,
+      14,
+      16,
+      19,
+      21,
+      24,
+      27,
+      29,
+      35,
+      38,
+      46
+    ],
+    "summary": "光之狮子认可小渡后赋予的第一种超力变身。金色外观，背部展开，擅长用光牵制对手，随后可切回基础形态用登龙剑收尾。",
+    "skills": "狮子光龙拳、光之屏障",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#02",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://bkso.baidu.com/item/狮子龙神丸/19206611",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://tamashiiweb.com/item/14015/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/359",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_002.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "guardian": "光之狮子",
+    "guardianJp": "光の獅子",
+    "element": "光",
+    "magatamaColor": "红",
+    "debut": 8,
+    "modelGallery": "https://tamashiiweb.com/item/14015/",
+    "modelPhotoCount": 10,
+    "episodeNote": "中文读者列出15个集号，日文爱好者统计16次。此处只列能查到的集号。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-03-10"
+    ]
+  },
+  {
+    "id": "mech-01-03",
+    "name": "凤凰龙神丸",
+    "jp": "鳳凰龍神丸",
+    "aliases": [
+      "凤凰龙神号"
+    ],
+    "group": "龙神丸超力变身",
+    "area": "第二界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      15,
+      17,
+      18,
+      20,
+      21,
+      22,
+      23,
+      26,
+      29,
+      37,
+      41,
+      43,
+      49
+    ],
+    "summary": "炎之凤凰赐予的飞行形态。剑、盾、双翼参与变形，机体可化为火鸟突进。面对第三界层的沙海与空中敌人也能发挥作用。",
+    "skills": "凤凰登龙剑、凤凰炎龙拳",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#03",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875266231313105000",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://tamashiiweb.com/item/14091/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/360",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_003.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "guardian": "炎之凤凰",
+    "guardianJp": "炎のフェニックス",
+    "element": "炎",
+    "magatamaColor": "橙",
+    "debut": 15,
+    "modelGallery": "https://tamashiiweb.com/item/14091/",
+    "modelPhotoCount": 10,
+    "episodeNote": "起始回及相关集数参照非官方观众索引，未逐帧核验。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-04-08"
+    ]
+  },
+  {
+    "id": "mech-01-04",
+    "name": "战神丸",
+    "jp": "戦神丸",
+    "aliases": [
+      "战神号",
+      "戰神丸"
+    ],
+    "group": "同伴魔神",
+    "area": "跨界层",
+    "pilot": "施巴拉古",
+    "pilotJp": "剣部シバラク",
+    "episodes": [
+      1,
+      15,
+      21
+    ],
+    "summary": "施巴拉古拨打粉红色 PHS 召唤的搭档。电话号码读音暗合机名，偶尔打不通。第二界层后可借助旋翼飞行。",
+    "skills": "野牛施巴拉古流叉字斩",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#04",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#メインの魔神",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/365"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World 设定图",
+        "url": "https://www.sunrise-world.net/img/titles/113/character07.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      },
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_007.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "pilotIds": [
+      "char-01-03"
+    ]
+  },
+  {
+    "id": "mech-01-05",
+    "name": "鸟神丸",
+    "jp": "鳥神丸",
+    "aliases": [
+      "鸟神号"
+    ],
+    "group": "同伴魔神",
+    "area": "跨界层",
+    "pilot": "麻雀",
+    "pilotJp": "スズメ",
+    "episodes": [
+      7,
+      15,
+      46
+    ],
+    "summary": "麻雀的飞行魔神，能在鸟形和人形间转换。为地面同伴提供空中支援，在城中救下坠落的圣树和多尔克。",
+    "skills": "鸟形飞行、人形变换、利爪攻击",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#05",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#メインの魔神",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/367"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World 设定图",
+        "url": "https://www.sunrise-world.net/img/titles/113/character04.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      },
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_008.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "pilotIds": [
+      "char-01-04"
+    ]
+  },
+  {
+    "id": "mech-01-06",
+    "name": "剑王龙神丸",
+    "jp": "剣王龍神丸",
+    "aliases": [
+      "剑王龙神号",
+      "劍王龍神丸"
+    ],
+    "group": "龙神丸超力变身",
+    "area": "第三界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      25,
+      27,
+      28,
+      30,
+      31,
+      33,
+      34,
+      36,
+      37,
+      39,
+      43,
+      44,
+      47,
+      49
+    ],
+    "summary": "黑钢剑王的重装形态，右臂与巨剑连为一体。能切开空间，代价是转向和移动较迟缓。肩臂不对称、红披风是辨识要点。",
+    "skills": "剑王登龙剑、切开次元",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#06",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875266231313105000",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://tamashiiweb.com/item/13848/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/361",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World 设定图",
+        "url": "https://www.sunrise-world.net/img/titles/113/character02.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      },
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_004.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "guardian": "黑钢之剑王",
+    "guardianJp": "黒鋼の剣王",
+    "element": "风、次元",
+    "magatamaColor": "黄",
+    "debut": 25,
+    "modelGallery": "https://tamashiiweb.com/item/13848/",
+    "modelPhotoCount": 8,
+    "episodeNote": "起始回及相关集数参照非官方观众索引，未逐帧核验。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-05-07"
+    ]
+  },
+  {
+    "id": "mech-01-07",
+    "name": "月光龙神丸",
+    "jp": "月光龍神丸",
+    "aliases": [
+      "月光龙神号"
+    ],
+    "group": "龙神丸超力变身",
+    "area": "第四界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      32,
+      35,
+      42
+    ],
+    "summary": "月之女神露露娜授予的魔法形态，背后有圆环。可穿透魔法屏障，也能恢复力量，适合应对幻术和封印。",
+    "skills": "月光登龙剑、月光轮、超力月光波",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m07.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#07",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875266231313105000",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://tamashiiweb.com/item/14266/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/362",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_005.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "guardian": "月之女神露露娜",
+    "guardianJp": "月の女神ルルナ",
+    "element": "月、夜",
+    "magatamaColor": "黄绿",
+    "debut": 32,
+    "modelGallery": "https://tamashiiweb.com/item/14266/",
+    "modelPhotoCount": 9,
+    "episodeNote": "起始回及相关集数参照非官方观众索引，未逐帧核验。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-07-08"
+    ]
+  },
+  {
+    "id": "mech-01-08",
+    "name": "邪虎丸",
+    "jp": "邪虎丸",
+    "aliases": [
+      "邪虎号"
+    ],
+    "group": "虎王座机",
+    "area": "第五界层至唐纳卡米城",
+    "pilot": "虎王",
+    "pilotJp": "虎王",
+    "episodes": [
+      36,
+      39,
+      41,
+      45,
+      46
+    ],
+    "summary": "虎王的可变形座机。虎王记忆遭篡改，昔日战友的机体反过来袭击小渡。恢复记忆后，在唐纳卡米城迎战多多。",
+    "skills": "猛虎形态、飞行",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m08.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#08",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#メインの魔神",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#サブタイトル",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/366"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_009.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "pilotIds": [
+      "char-01-06"
+    ]
+  },
+  {
+    "id": "mech-01-09",
+    "name": "白虎龙神丸",
+    "jp": "白虎龍神丸",
+    "aliases": [
+      "白虎龙神号"
+    ],
+    "group": "龙神丸超力变身",
+    "area": "第五界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      38,
+      40,
+      43,
+      44,
+      47,
+      49
+    ],
+    "summary": "冰牙白虎的冰系形态。白蓝配色和长尾最醒目，尾部吸入空气转化为寒气。后期能加装雷神之兜。",
+    "skills": "白虎冰牙拳、白虎登龙剑",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m09.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#09",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875946558427758610",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://tamashiiweb.com/item/13974/",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/363",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_006.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "guardian": "冰牙之白虎",
+    "guardianJp": "氷牙の白虎",
+    "element": "冰",
+    "magatamaColor": "蓝",
+    "debut": 38,
+    "modelGallery": "https://tamashiiweb.com/item/13974/",
+    "modelPhotoCount": 10,
+    "episodeNote": "起始回及相关集数参照非官方观众索引，未逐帧核验。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-08-08"
+    ]
+  },
+  {
+    "id": "mech-01-10",
+    "name": "超魔神龙神丸",
+    "jp": "超魔神龍神丸",
+    "aliases": [
+      "超魔神龙神号"
+    ],
+    "group": "龙神丸最终形态",
+    "area": "第七界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      50,
+      51
+    ],
+    "summary": "圣龙妃交出最后的勾玉，各界圣神的力量在此合一。面对由众生善心构成的铠甲，单凭力量已经无法解救大家。",
+    "skills": "圣神之力汇聚、剑王之剑",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m10.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#10",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875946558427758610",
+      "https://w.atwiki.jp/aniwotawiki/?page=+龍神丸(超魔神英雄伝ワタル)",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/10.php",
+      "https://tamashiiweb.com/item/14180/",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/358",
+      "https://www.sohu.com/a/145699556_710794"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World · 超魔神诞生",
+        "url": "https://www.sunrise-world.net/img/titles/113/scene18.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      }
+    ],
+    "guardian": "圣龙妃",
+    "guardianJp": "聖龍妃",
+    "element": "各界圣神之力",
+    "magatamaColor": "白",
+    "debut": 50,
+    "modelGallery": "https://tamashiiweb.com/item/14180/",
+    "modelPhotoCount": 10,
+    "episodeNote": "起始回及相关集数参照非官方观众索引，未逐帧核验。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-ex-02"
+    ]
+  },
+  {
+    "id": "mech-02-01",
+    "name": "多瓦尔特",
+    "jp": "ドーヴァルト",
+    "aliases": [
+      "ドーヴァルド",
+      "多伐尔特",
+      "多伐爾特"
+    ],
+    "group": "唐纳卡米家族",
+    "area": "跨界层",
+    "pilot": "多多",
+    "pilotJp": "ドード",
+    "episodes": [
+      7,
+      8,
+      29,
+      31,
+      36,
+      39,
+      43,
+      45,
+      46
+    ],
+    "summary": "多多的魔神，轮廓结合小丑和死神。通常与基础龙神丸势均力敌，后期与虎王的邪虎丸对垒。",
+    "skills": "巨镰、旋风光束（ワインドビーム，暂译）",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#ドナルカミ城",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#サブタイトル",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4712"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_010.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "pilotIds": [
+      "char-02-03"
+    ]
+  },
+  {
+    "id": "mech-02-02",
+    "name": "加鲁贝兰",
+    "jp": "ガルベラン",
+    "aliases": [
+      "加魯貝蘭"
+    ],
+    "group": "唐纳卡米家族",
+    "area": "跨界层",
+    "pilot": "多朗",
+    "pilotJp": "ドラン",
+    "episodes": [
+      14,
+      15
+    ],
+    "summary": "多朗的专用魔神，力量在多瓦尔特之上。臂部能像长鞭般伸展，后来出现了加强的 RX 型。",
+    "skills": "伸缩臂",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#ドナルカミ城",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#サブタイトル",
+      "https://bkso.baidu.com/item/加鲁贝兰/63167396",
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4713"
+    ],
+    "extraImages": [
+      {
+        "label": "万代频道机体图",
+        "url": "https://image2.b-ch.com/ttl2/2000/2000_mecha_011.jpg",
+        "source": "https://www.b-ch.com/titles/2000/?ttl_c=2000"
+      }
+    ],
+    "episodeNote": "第14、15集为对手表所列的交战回。更早的亮相说法存疑。",
+    "pilotIds": [
+      "char-02-04"
+    ]
+  },
+  {
+    "id": "mech-02-03",
+    "name": "路西昂",
+    "jp": "ルクシオン",
+    "aliases": [
+      "卢克西翁",
+      "盧克西翁"
+    ],
+    "group": "唐纳卡米家族",
+    "area": "跨界层",
+    "pilot": "多尔克",
+    "pilotJp": "ドルク",
+    "episodes": [
+      18,
+      25,
+      44
+    ],
+    "summary": "多尔克的紫红色有翼机。曾介入第三界层的时空事件，后来在暗黑列车出发前与小渡决斗，圣树冒险介入。",
+    "skills": "长剑、飞行",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#ドナルカミ城",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#サブタイトル",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4714"
+    ],
+    "episodeNote": "第18集为时空事件的关联线索，分集对手表列第25、44集。",
+    "pilotIds": [
+      "char-02-05"
+    ]
+  },
+  {
+    "id": "mech-03-01",
+    "name": "出其不意",
+    "jp": "トビデルゾン",
+    "aliases": [
+      "飞出来号",
+      "托比德爾宗"
+    ],
+    "group": "界层首领机",
+    "area": "第一界层",
+    "pilot": "出其不意",
+    "pilotJp": "トビデルン",
+    "episodes": [
+      8
+    ],
+    "summary": "第一界层首领的魔神。光之狮子山的山体本已难以保持平衡，它还能令岩柱突然升空，一度让龙神丸陷入苦战。",
+    "skills": "飞起的岩柱",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://bkso.baidu.com/item/狮子龙神丸/19206611",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4717"
+    ],
+    "pilotIds": [
+      "char-03-01"
+    ]
+  },
+  {
+    "id": "mech-03-02",
+    "name": "巨钢怪",
+    "jp": "ジャイガンダー",
+    "aliases": [
+      "巨钢达",
+      "巨鋼達"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "无人",
+    "pilotJp": "",
+    "episodes": [
+      1
+    ],
+    "summary": "暗黑达最先派入创界山的无人魔神。战神丸击倒它后，它又在村中起身，让失去记忆的小渡第一次面对召唤难题。",
+    "skills": "复起、飞行",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第一界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4718"
+    ]
+  },
+  {
+    "id": "mech-03-03",
+    "name": "蹦极王",
+    "jp": "バンジーキング",
+    "aliases": [
+      "邦吉王"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "蹦蹦极",
+    "pilotJp": "バンバンジー",
+    "episodes": [
+      2
+    ],
+    "summary": "蹦极镇的魔神，从空中弹落再回升。机体和令地面反复震动的城镇主题相呼应。",
+    "skills": "蹦极俯冲",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第一界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4719"
+    ],
+    "pilotIds": [
+      "char-03-02"
+    ]
+  },
+  {
+    "id": "mech-03-04",
+    "name": "触杀出局",
+    "jp": "タッチーアウト",
+    "aliases": [
+      "觸殺出局"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "三冠王",
+    "pilotJp": "サンカンオー",
+    "episodes": [
+      3
+    ],
+    "summary": "棒球选手造型，围绕投球和连续击球展开攻势。整个城镇被当成巨型棒球盘，街区也会被比赛波及。",
+    "skills": "消失的魔球、千本击球",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4720"
+    ],
+    "pilotIds": [
+      "char-03-03"
+    ]
+  },
+  {
+    "id": "mech-03-05",
+    "name": "妖怪屋",
+    "jp": "オバケンダー",
+    "aliases": [
+      "幽靈達"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "乌拉梅西",
+    "pilotJp": "ウラメシヤン",
+    "episodes": [
+      4
+    ],
+    "summary": "城堡般的外壳能伪装成鬼屋。正面的门忽然打开，里面藏着能探出很远的脖子，惊吓手法也成了战斗手段。",
+    "skills": "鬼屋变形、伸缩长颈",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第一界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4721"
+    ],
+    "pilotIds": [
+      "char-03-04"
+    ]
+  },
+  {
+    "id": "mech-03-06",
+    "name": "喧哗女王",
+    "jp": "クイーンカシマシーン",
+    "aliases": [
+      "喧嘩女王"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "小A、小B、小C",
+    "pilotJp": "エーコ、ビーコ、シーコ",
+    "episodes": [
+      5
+    ],
+    "summary": "小A、小B、小C分乘三台同型魔神。外观呼应当地要求人人装扮一致的规则，队长带头同步行动。",
+    "skills": "三机编队",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4722"
+    ],
+    "pilotIds": [
+      "char-03-06",
+      "char-03-05",
+      "char-03-07"
+    ]
+  },
+  {
+    "id": "mech-03-07",
+    "name": "龟壳甲",
+    "jp": "コウラッカー",
+    "aliases": [
+      "甲殼機器人"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "龟械",
+    "pilotJp": "カメニック",
+    "episodes": [
+      6
+    ],
+    "summary": "龟械亲手设计的赛车型魔神。硬壳和车轮保留了龟形赛车的特征，赛道上的较量转为魔神战。",
+    "skills": "赛车变形、龟甲防御",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_07.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4723"
+    ],
+    "pilotIds": [
+      "char-03-08"
+    ]
+  },
+  {
+    "id": "mech-03-08",
+    "name": "恶魔过山车",
+    "jp": "デビルコースター",
+    "aliases": [
+      "惡魔過山車"
+    ],
+    "group": "各地魔神",
+    "area": "第一界层",
+    "pilot": "最高螺旋",
+    "pilotJp": "トップスピン",
+    "episodes": [
+      7
+    ],
+    "summary": "游乐场镇的过山车型魔神。把惊险游乐设施变成移动的对手，与同集的高空挑战呼应。",
+    "skills": "高速移动、伸缩",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_08.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第一界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4724"
+    ],
+    "pilotIds": [
+      "char-03-09"
+    ]
+  },
+  {
+    "id": "mech-04-01",
+    "name": "邪恶岩浆",
+    "jp": "バッドマグマン",
+    "aliases": [
+      "巴德瑪格曼"
+    ],
+    "group": "界层首领机",
+    "area": "第二界层",
+    "pilot": "岩浆大地",
+    "pilotJp": "マグマ ダイチ",
+    "episodes": [
+      15
+    ],
+    "summary": "第二界层火山附近的首领机。能在空中同战神丸、鸟神丸交锋，灼热岩浆也是它的特征。",
+    "skills": "喷吐岩浆、空战",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4725"
+    ],
+    "pilotIds": [
+      "char-04-01"
+    ]
+  },
+  {
+    "id": "mech-04-02",
+    "name": "电视遥控",
+    "jp": "テレコーン",
+    "aliases": [
+      "電視康"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "露明",
+    "pilotJp": "ルーメン",
+    "episodes": [
+      9
+    ],
+    "summary": "购物成瘾的露明驾驶的家电型机体，机身上的电视可调出物品。露明中途换乘超级版，原机与新机在官网共用一项说明。",
+    "skills": "电视购物、调用商品",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第二界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4726"
+    ],
+    "pilotIds": [
+      "char-04-02"
+    ]
+  },
+  {
+    "id": "mech-04-03",
+    "name": "马口铁",
+    "jp": "ブリキンダー",
+    "aliases": [
+      "錫奇達"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "非常臭",
+    "pilotJp": "メチャクッサー",
+    "episodes": [
+      10
+    ],
+    "summary": "以老式铁皮玩具为造型的魔神。香气镇事件中，制造怪味香水的统治者用它压制龙神丸。",
+    "skills": "密集火力",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第二界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4727"
+    ],
+    "pilotIds": [
+      "char-04-03"
+    ]
+  },
+  {
+    "id": "mech-04-04",
+    "name": "螺旋桨",
+    "jp": "プロペラン",
+    "aliases": [
+      "螺旋槳"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "卡朋",
+    "pilotJp": "カンプーン",
+    "episodes": [
+      11
+    ],
+    "summary": "风扇构成整张脸，吹出的冷气会把目标封进难以融化的冰中。雪女和温泉村的冷热冲突贯穿这一回。",
+    "skills": "冻结吹风",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4728"
+    ],
+    "pilotIds": [
+      "char-04-04"
+    ]
+  },
+  {
+    "id": "mech-04-05",
+    "name": "链锯",
+    "jp": "チェーンソリー",
+    "aliases": [
+      "鏈鋸利"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "塔克洛斯",
+    "pilotJp": "タクロース",
+    "episodes": [
+      12
+    ],
+    "summary": "由伐木机械切换为战斗姿态。塔克洛斯企图砍倒母树，使树上承载的愿望也陷入危机。",
+    "skills": "伐木形态、战斗形态",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4729"
+    ],
+    "pilotIds": [
+      "char-04-05"
+    ]
+  },
+  {
+    "id": "mech-04-06",
+    "name": "热带炸弹",
+    "jp": "トロピカルボンバー",
+    "aliases": [
+      "熱帶轟炸機"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "多利安",
+    "pilotJp": "ドリアン",
+    "episodes": [
+      13
+    ],
+    "summary": "南国水果主题的机体。比赛结束后，多利安仍不肯罢休，把原本应当采摘和分享的果实变成了龙神丸与战神丸的麻烦。",
+    "skills": "水果炸弹",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4730"
+    ],
+    "pilotIds": [
+      "char-04-06"
+    ]
+  },
+  {
+    "id": "mech-04-07",
+    "name": "火焰喷射",
+    "jp": "チャッカブレス",
+    "aliases": [
+      "火焰噴射器"
+    ],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "奇娃杰",
+    "pilotJp": "チワッキー",
+    "episodes": [
+      14
+    ],
+    "summary": "吹风机造型，长尾像电源线。奇娃杰用它逼村民维持反常的热情，多朗还想借这股热力毁掉凤凰树。",
+    "skills": "电线尾鞭、胸口喷火",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_07.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第二界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4731"
+    ],
+    "pilotIds": [
+      "char-04-07"
+    ]
+  },
+  {
+    "id": "mech-05-01",
+    "name": "时间冲击",
+    "jp": "タイムショック",
+    "aliases": [
+      "時間衝擊"
+    ],
+    "group": "界层首领机",
+    "area": "第三界层",
+    "pilot": "利米特",
+    "pilotJp": "リミッター",
+    "episodes": [
+      18,
+      25
+    ],
+    "summary": "第三界层首领机。使小渡等人落入万年前的创界山，后来在圣林附近再次对上归来的队伍。剑王形态切开次元的力量在这里派上用场。",
+    "skills": "次元洞、时空放逐",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第三界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4732"
+    ],
+    "pilotIds": [
+      "char-05-01"
+    ]
+  },
+  {
+    "id": "mech-05-02",
+    "name": "战斗泳将",
+    "jp": "バトルスイマー",
+    "aliases": [
+      "戰鬥泳者"
+    ],
+    "group": "各地魔神",
+    "area": "第三界层",
+    "pilot": "卡纳奇",
+    "pilotJp": "カナヅッチー",
+    "episodes": [
+      16
+    ],
+    "summary": "酷热镇以滚烫的沙子代替泳池。这台泳者型魔神能从沙下制造蚁狮坑，让地面本身成为陷阱。",
+    "skills": "沙中潜游、流沙陷阱",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4733"
+    ],
+    "pilotIds": [
+      "char-05-02"
+    ]
+  },
+  {
+    "id": "mech-05-03",
+    "name": "星际保龄球",
+    "jp": "スターボーリング",
+    "aliases": [
+      "スターボウリング",
+      "星際保齡球"
+    ],
+    "group": "各地魔神",
+    "area": "第三界层",
+    "pilot": "波拉波拉",
+    "pilotJp": "ポーラーボーラー",
+    "episodes": [
+      17
+    ],
+    "summary": "能举起巨大铁球，把城中的保龄球比赛升级成魔神对决。外层特殊钢甚至能弹开登龙剑。",
+    "skills": "巨球投掷、特殊钢装甲",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4734"
+    ],
+    "pilotIds": [
+      "char-05-03"
+    ]
+  },
+  {
+    "id": "mech-05-04",
+    "name": "相扑大师",
+    "jp": "ハッケヨイノコッター",
+    "aliases": [
+      "發氣用力鋸"
+    ],
+    "group": "各地魔神",
+    "area": "第三界层",
+    "pilot": "沙之海",
+    "pilotJp": "スナノウミ",
+    "episodes": [
+      18
+    ],
+    "summary": "相扑力士形的魔神。手中的裁判扇兼有进攻和防护作用，连登龙剑也难以突破。",
+    "skills": "相扑掌击、军配格挡",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第三界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4735"
+    ],
+    "pilotIds": [
+      "char-05-04"
+    ]
+  },
+  {
+    "id": "mech-05-05",
+    "name": "红白裁判",
+    "jp": "コーハクダー",
+    "aliases": [
+      "琥珀達"
+    ],
+    "group": "各地魔神",
+    "area": "第三界层",
+    "pilot": "哈奇玛奇",
+    "pilotJp": "ハチマッキー",
+    "episodes": [
+      23
+    ],
+    "summary": "运动会主题的敏捷型魔神，接力棒与投掷器材都融入造型。操纵者借比赛夺走败者的善心。",
+    "skills": "接力棒变形、铅球投掷",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4736"
+    ],
+    "pilotIds": [
+      "char-05-05"
+    ]
+  },
+  {
+    "id": "mech-05-06",
+    "name": "沙地冲浪手",
+    "jp": "サンドボーダー",
+    "aliases": [
+      "沙海邊界"
+    ],
+    "group": "各地魔神",
+    "area": "第三界层",
+    "pilot": "冲沙阿卡",
+    "pilotJp": "オカサーフ",
+    "episodes": [
+      24
+    ],
+    "summary": "在沙浪上快速滑行，操纵者和魔神都擅长冲沙。速度使龙神丸难以追上，村庄也面临沙浪吞没的危险。",
+    "skills": "冲沙板滑行",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4737"
+    ],
+    "pilotIds": [
+      "char-05-06"
+    ]
+  },
+  {
+    "id": "mech-06-01",
+    "name": "电子魔神",
+    "jp": "エレクトロン",
+    "aliases": [
+      "電子"
+    ],
+    "group": "界层首领机",
+    "area": "古代创界山",
+    "pilot": "霹雳大王",
+    "pilotJp": "ビリビリマン",
+    "episodes": [
+      22
+    ],
+    "summary": "万年前地底世界的首领机。两拳相碰就会放电，供电设施让两台龙神丸陷入苦战，小渡不得不离开驾驶位置。",
+    "skills": "双拳放电",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4738"
+    ],
+    "pilotIds": [
+      "char-06-01"
+    ]
+  },
+  {
+    "id": "mech-06-02",
+    "name": "探照灯",
+    "jp": "ライトサーチ",
+    "aliases": [
+      "光探查者"
+    ],
+    "group": "各地魔神",
+    "area": "古代创界山",
+    "pilot": "瓦特",
+    "pilotJp": "ワット",
+    "episodes": [
+      19
+    ],
+    "summary": "车体般的魔神，头部与四肢都有发光装置。瓦特让城市昼夜通明，连魔神的外观也围绕照明设计。",
+    "skills": "多处光束",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#過去の第三界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4739"
+    ],
+    "pilotIds": [
+      "char-06-05"
+    ]
+  },
+  {
+    "id": "mech-06-03",
+    "name": "雷电猛兽",
+    "jp": "ラクライガー",
+    "aliases": [
+      "落雷加"
+    ],
+    "group": "各地魔神",
+    "area": "古代创界山",
+    "pilot": "雷电",
+    "pilotJp": "サンダール",
+    "episodes": [
+      20
+    ],
+    "summary": "万年前的电气小镇里，昔日摇滚乐手改用静电折磨街坊，他的魔神也擅长放电。",
+    "skills": "静电、电击",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#過去の第三界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4740"
+    ],
+    "pilotIds": [
+      "char-06-06"
+    ]
+  },
+  {
+    "id": "mech-06-04",
+    "name": "地狱列车",
+    "jp": "ヘルトレイン",
+    "aliases": [
+      "地獄列車"
+    ],
+    "group": "各地魔神",
+    "area": "古代创界山",
+    "pilot": "列车长",
+    "pilotJp": "トレーダー",
+    "episodes": [
+      21
+    ],
+    "summary": "只载救世主的神秘列车，车长将两位小渡诱上车。两台龙神丸并肩作战的场景与它相关。",
+    "skills": "列车变形、重装甲",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#過去の第三界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4741"
+    ],
+    "pilotIds": [
+      "char-06-07"
+    ]
+  },
+  {
+    "id": "mech-07-01",
+    "name": "冰霜女神",
+    "jp": "ヒョージンガー",
+    "aliases": [
+      "冰震加"
+    ],
+    "group": "界层首领机",
+    "area": "第四界层",
+    "pilot": "冰冷莎白",
+    "pilotJp": "フリザベート",
+    "episodes": [
+      32
+    ],
+    "summary": "第四界层统治者的专用魔神。法杖会放出冰焰，幻术也呼应了主人篡改虎王记忆的本领。",
+    "skills": "幻觉、冰焰",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4742"
+    ],
+    "pilotIds": [
+      "char-07-01"
+    ]
+  },
+  {
+    "id": "mech-07-02",
+    "name": "死亡拨号",
+    "jp": "デスダイヤル",
+    "aliases": [
+      "死亡撥號"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "提篮麻薯、提篮儿麻薯",
+    "pilotJp": "テルマッツ、テレマッツ",
+    "episodes": [
+      26
+    ],
+    "summary": "只准用电话交谈的城镇里，两兄弟共乘电话造型魔神。机内存有百万条诅咒记录，像施巴拉古的 PHS 一样怕水。",
+    "skills": "诅咒通讯录、畏水",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4743"
+    ],
+    "pilotIds": [
+      "char-07-02a",
+      "char-07-02b"
+    ]
+  },
+  {
+    "id": "mech-07-03",
+    "name": "收银机",
+    "jp": "レジスタンガー",
+    "aliases": [
+      "雷吉斯坦加"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "店长",
+    "pilotJp": "テン・チョー",
+    "episodes": [
+      27
+    ],
+    "summary": "魔神的条码光束会把人变成店内商品。小渡在便利店里寻找失踪的同伴，连摆在货架上的食物也变得可疑。",
+    "skills": "条码光束",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4744"
+    ],
+    "pilotIds": [
+      "char-07-03"
+    ]
+  },
+  {
+    "id": "mech-07-04",
+    "name": "噩梦",
+    "jp": "ナイトメアー",
+    "aliases": [
+      "奈特梅亞"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "棉被冬",
+    "pilotJp": "フトント",
+    "episodes": [
+      28
+    ],
+    "summary": "能对人和魔神施加相同的梦境效果。小渡主动入梦，在荒漠中依次看见同伴的物品和龙神丸。",
+    "skills": "诱发恶梦",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4745"
+    ],
+    "pilotIds": [
+      "char-07-04"
+    ]
+  },
+  {
+    "id": "mech-07-05",
+    "name": "恶魔相机",
+    "jp": "デビルシャッター",
+    "aliases": [
+      "惡魔沙特"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "帕特拉奇",
+    "pilotJp": "パッパラチッチ",
+    "episodes": [
+      29
+    ],
+    "summary": "拍照会把整块取景空间一同裁掉，留下黑暗。小渡被收入胶卷，要靠魔法相纸才能重返现实。",
+    "skills": "空间摄取、胶卷封锁",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4746"
+    ],
+    "pilotIds": [
+      "char-07-05"
+    ]
+  },
+  {
+    "id": "mech-07-06",
+    "name": "假面大师",
+    "jp": "マスカレーダー",
+    "aliases": [
+      "瑪斯卡雷達"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "假面",
+    "pilotJp": "カーメーン",
+    "episodes": [
+      30
+    ],
+    "summary": "操纵者让小渡与火美子交换人格。魔神隐去身躯、只留面具，借幻象从多方出现，连剑王也难以劈开它的火焰。",
+    "skills": "隐身、面具幻影、火焰",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4747"
+    ],
+    "pilotIds": [
+      "char-07-06"
+    ]
+  },
+  {
+    "id": "mech-07-07",
+    "name": "木偶傀儡师",
+    "jp": "マペッター",
+    "aliases": [
+      "瑪佩塔"
+    ],
+    "group": "各地魔神",
+    "area": "第四界层",
+    "pilot": "多利、玛利奥",
+    "pilotJp": "トーイ、マリ夫",
+    "episodes": [
+      31
+    ],
+    "summary": "外形围绕腹语师和人偶设计。三张牌对应不同魔法，抽中哪张就决定当前效果，呼应玩具镇中真假主人的谜题。",
+    "skills": "抽牌魔法",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_07.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第四界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4748"
+    ],
+    "pilotIds": [
+      "char-07-07a",
+      "char-07-07b"
+    ]
+  },
+  {
+    "id": "mech-08-01",
+    "name": "杀手幻影",
+    "jp": "キラーミラージュ",
+    "aliases": [
+      "奇拉米拉日"
+    ],
+    "group": "界层首领机",
+    "area": "第五界层",
+    "pilot": "零一",
+    "pilotJp": "ゼロワン",
+    "episodes": [
+      38
+    ],
+    "summary": "第五界层死亡之塔的首领机。驾驶者先用连续判断题堵住众人去路，魔神则兼有光与火的招式。",
+    "skills": "光束、火焰",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4749"
+    ],
+    "pilotIds": [
+      "char-08-01"
+    ]
+  },
+  {
+    "id": "mech-08-02",
+    "name": "恐龙会长",
+    "jp": "プレジデルス",
+    "aliases": [
+      "普雷吉德爾斯"
+    ],
+    "group": "各地魔神",
+    "area": "第五界层",
+    "pilot": "经济恐龙",
+    "pilotJp": "エコノミザウルス",
+    "episodes": [
+      33
+    ],
+    "summary": "玩具公司社长驾驶的恐龙型魔神，用粗壮尾巴逼退对手，口边雪茄吐出的烟则遮蔽视线。",
+    "skills": "甩尾、烟幕",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4750"
+    ],
+    "pilotIds": [
+      "char-08-02"
+    ]
+  },
+  {
+    "id": "mech-08-03",
+    "name": "鸭子射手",
+    "jp": "ダックシューター",
+    "aliases": [
+      "達克射手"
+    ],
+    "group": "各地魔神",
+    "area": "第五界层",
+    "pilot": "鸭葱",
+    "pilotJp": "カモネギー",
+    "episodes": [
+      34
+    ],
+    "summary": "驾驶者藏身于休憩之泉周围的高楼废墟。鸭子、候鸟和都市绿洲构成这一集的主题。",
+    "skills": "远距离攻击",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4751"
+    ],
+    "pilotIds": [
+      "char-08-04"
+    ]
+  },
+  {
+    "id": "mech-08-04",
+    "name": "战斗帝王",
+    "jp": "バトルグレート",
+    "aliases": [
+      "巴特爾格雷特"
+    ],
+    "group": "各地魔神",
+    "area": "第五界层",
+    "pilot": "一击必杀",
+    "pilotJp": "イッパツヤーン",
+    "episodes": [
+      35
+    ],
+    "summary": "电脑镇擂台上的格斗型魔神。它的驾驶者还在比赛中派出名为 Dream 的格斗机器人，官网把两者分开记述。",
+    "skills": "近身格斗",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4752"
+    ],
+    "pilotIds": [
+      "char-08-05"
+    ]
+  },
+  {
+    "id": "mech-08-05",
+    "name": "拖钓巨鲨",
+    "jp": "トローリングシャーク",
+    "aliases": [
+      "拖釣鯊"
+    ],
+    "group": "各地魔神",
+    "area": "第五界层",
+    "pilot": "浩也、达也",
+    "pilotJp": "ヒロ、タツ",
+    "episodes": [
+      36
+    ],
+    "summary": "兄弟两人共同驾驶的巨鲨型战舰，规模足以让众人在内部探险。兄弟连汽车都能钓走，小渡为救被带走的火美子设法登舰。",
+    "skills": "巨型舰体、内部空间",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_05.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第五界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4753"
+    ],
+    "pilotIds": [
+      "char-08-06b",
+      "char-08-06a"
+    ]
+  },
+  {
+    "id": "mech-08-06",
+    "name": "巨魔怪",
+    "jp": "ジャイガンデス",
+    "aliases": [
+      "巨钢迪斯",
+      "巨鋼迪斯"
+    ],
+    "group": "各地魔神",
+    "area": "第五界层",
+    "pilot": "工头大叔",
+    "pilotJp": "オヤッサーン",
+    "episodes": [
+      37
+    ],
+    "summary": "工厂镇生产的魔界魔神，外形与第1集袭击村庄的巨钢怪相近。心星人和魔神制造厂的秘密由此相连。",
+    "skills": "同型机量产",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_06.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4754"
+    ],
+    "pilotIds": [
+      "char-08-07"
+    ]
+  },
+  {
+    "id": "mech-09-01",
+    "name": "星尘",
+    "jp": "スターダスト",
+    "aliases": [
+      "斯塔達斯特"
+    ],
+    "group": "界层首领机",
+    "area": "第六界层",
+    "pilot": "守门",
+    "pilotJp": "キーパー",
+    "episodes": [
+      42
+    ],
+    "summary": "虹之祠守门人的魔神，有封住对方动作的魔法。绕过看不见的路、遵守不可回头的约束后，还有守门人这一关。",
+    "skills": "魔法定身",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4755"
+    ],
+    "pilotIds": [
+      "char-09-01"
+    ]
+  },
+  {
+    "id": "mech-09-02",
+    "name": "巨龙怪",
+    "jp": "ジャイガンドラ",
+    "aliases": [
+      "巨钢德拉",
+      "巨鋼德拉"
+    ],
+    "group": "各地魔神",
+    "area": "第六界层",
+    "pilot": "烧酒螺",
+    "pilotJp": "ツボヤッキー",
+    "episodes": [
+      39
+    ],
+    "summary": "长期挑战雷之银狼的重装魔神。圣神击退它时也受了重伤，影响了本界层的力量传承。",
+    "skills": "冲击波、厚重装甲",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4756"
+    ],
+    "pilotIds": [
+      "char-09-02"
+    ]
+  },
+  {
+    "id": "mech-09-03",
+    "name": "飞碟捕手",
+    "jp": "UFOゲッター",
+    "aliases": [
+      "UFO捕获者",
+      "UFO捕獲者"
+    ],
+    "group": "各地魔神",
+    "area": "第六界层",
+    "pilot": "章鱼冈太",
+    "pilotJp": "ゴンタコス",
+    "episodes": [
+      40
+    ],
+    "summary": "把抓娃娃机变成魔神的能力，忽然换位并放出发光球体。被球体抓住的人会失去行动自由。",
+    "skills": "瞬移、胶囊捕获",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_03.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第六界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4757"
+    ],
+    "pilotIds": [
+      "char-09-03"
+    ]
+  },
+  {
+    "id": "mech-09-04",
+    "name": "钓鱼家",
+    "jp": "フィッシンガー",
+    "aliases": [
+      "費辛加"
+    ],
+    "group": "各地魔神",
+    "area": "第六界层",
+    "pilot": "钓竿王",
+    "pilotJp": "ロッドマン",
+    "episodes": [
+      41
+    ],
+    "summary": "第六界层的钓鱼主题魔神。驾驶者把能引路的黄色鲸鱼关进鱼塘，使小渡一行无法顺利寻找虹之祠。",
+    "skills": "水下追击",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_04.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第六界層",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4758"
+    ],
+    "pilotIds": [
+      "char-09-04"
+    ]
+  },
+  {
+    "id": "mech-10-01",
+    "name": "魔导剑王",
+    "jp": "魔導剣王",
+    "aliases": [
+      "魔導劍王"
+    ],
+    "group": "魔界王座机",
+    "area": "第七界层",
+    "pilot": "暗黑达",
+    "pilotJp": "アンコクダー",
+    "episodes": [
+      49
+    ],
+    "summary": "暗黑达以小渡的善心为赌注时驾驶的巨大魔神。战斗受沙漏倒计时约束，之后对手换成暗黑达本尊。",
+    "skills": "魔界之力、重力压制",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g10_01.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/10.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/10.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#ドナルカミ城",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4715"
+    ],
+    "pilotIds": [
+      "char-10-01"
+    ]
+  },
+  {
+    "id": "mech-10-02",
+    "name": "暗黑列车",
+    "jp": "暗黒列車",
+    "aliases": [
+      "暗黑列車"
+    ],
+    "group": "运输列车",
+    "area": "第六界层至唐纳卡米城",
+    "pilot": "",
+    "pilotJp": "",
+    "episodes": [
+      40,
+      44,
+      45
+    ],
+    "summary": "把夺来的善心送往唐纳卡米城的列车。银狼无力开路后，主角团利用这条运输线潜入城中。官网把它列在第七界层魔神页。",
+    "skills": "运送善心、跨区域运输",
+    "status": "官网魔神图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g10_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/10.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/4716"
+    ],
+    "episodeNote": "第40集提及，44至45集涉及搭乘与潜入。"
+  },
+  {
+    "id": "mech-aux-01",
+    "name": "龙神丸（炎部型）",
+    "jp": "龍神丸（炎部型）",
+    "aliases": [
+      "炎部龙神丸",
+      "炎部型龙神号"
+    ],
+    "group": "同伴魔神",
+    "area": "古代创界山",
+    "pilot": "炎部渡",
+    "pilotJp": "炎部ワタル",
+    "episodes": [
+      21,
+      22
+    ],
+    "summary": "炎部渡在万年前召唤的龙神丸，能与战部渡的伙伴同时在场。剧中同名，括号只为区分两位救世主的搭档。",
+    "skills": "光龙拳、登龙剑、双龙神丸协同",
+    "status": "本篇同名机",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene07.jpg",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#メインの魔神"
+    ],
+    "imageNote": "官方同框剧照，左侧为炎部渡召唤的龙神丸。",
+    "episodeNote": "仅列相关桥段和代表回，未穷举全部登场。",
+    "cv": "玄田哲章",
+    "pilotIds": [
+      "char-06-02"
+    ]
+  },
+  {
+    "id": "mech-aux-02",
+    "name": "白虎龙神丸（雷神之兜）",
+    "jp": "白虎龍神丸（雷神の兜）",
+    "aliases": [
+      "白虎龙神号（雷神头盔）",
+      "雷神头盔",
+      "白虎龍神丸(雷神之兜)"
+    ],
+    "group": "龙神丸强化装备",
+    "area": "第六界层",
+    "pilot": "战部渡",
+    "pilotJp": "戦部ワタル",
+    "episodes": [
+      43,
+      47
+    ],
+    "summary": "第六界层的银狼圣神力量所剩无几，后来以雷神之兜强化白虎形态。第47集对唐纳卡米大王时，白虎使用了雷之力。",
+    "skills": "雷神之兜、冰牙雷龙拳",
+    "status": "本篇装备变化",
+    "image": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875946558427758610",
+      "https://srw.wingzero.tw/zh-TW/works/200/mecha/364"
+    ],
+    "guardian": "雷之银狼",
+    "guardianJp": "雷の銀狼",
+    "element": "冰、雷",
+    "episodeNote": "第43集为勾玉相关事件，第47集官方梗概明确记载白虎的雷电能力。",
+    "pilotIds": [
+      "char-01-01"
+    ],
+    "guardianIds": [
+      "char-09-05a",
+      "char-09-05b"
+    ]
+  },
+  {
+    "id": "mech-aux-03",
+    "name": "加鲁贝兰RX",
+    "jp": "ガルベランRX",
+    "aliases": [
+      "加鲁贝兰 RX"
+    ],
+    "group": "唐纳卡米家族",
+    "area": "唐纳卡米城",
+    "pilot": "多朗",
+    "pilotJp": "ドラン",
+    "episodes": [
+      45,
+      46
+    ],
+    "summary": "多朗在城中使用的强化机。万代频道资料把进化型写作 RX，官网第46集剧情只说明其性能大幅提升。",
+    "skills": "机体强化",
+    "status": "本篇改装机",
+    "image": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/?ttl_c=2000",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#ドナルカミ城",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#サブタイトル"
+    ],
+    "pilotIds": [
+      "char-02-04"
+    ],
+    "episodeNote": "万代频道确认 RX 命名。第45、46集据日文逐集对手表，官网第46集直接提到升级。"
+  },
+  {
+    "id": "mech-aux-04",
+    "name": "超级电视遥控",
+    "jp": "スーパーテレコーン",
+    "aliases": [],
+    "group": "各地魔神",
+    "area": "第二界层",
+    "pilot": "露明",
+    "pilotJp": "ルーメン",
+    "episodes": [
+      9
+    ],
+    "summary": "露明与小渡交战途中临时换乘的另一台机体。官网把这台机与普通版写在一起，只明确列出普通版的图。",
+    "skills": "超声波",
+    "status": "本篇换乘机",
+    "image": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#第二界層"
+    ],
+    "pilotIds": [
+      "char-04-02"
+    ]
+  },
+  {
+    "id": "mech-aux-05",
+    "name": "古代龙神丸",
+    "jp": "古代龍神丸",
+    "aliases": [
+      "古代龙神号",
+      "勇者龙神丸"
+    ],
+    "group": "关联人物",
+    "area": "第七界层",
+    "pilot": "",
+    "pilotJp": "",
+    "episodes": [
+      48,
+      51
+    ],
+    "summary": "与炎部渡留下的登龙剑相关的古代英雄。卷轴记载了勇者的传说，最终回小渡唤醒其力量。官网把他列在人物页，若统计魔神数量应单独列出。",
+    "skills": "响应善心、古代英雄显现",
+    "status": "官网人物图鉴",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g10_02.png",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/10.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "extraImages": [
+      {
+        "label": "Sunrise World · 古代勇者传说",
+        "url": "https://www.sunrise-world.net/img/titles/113/scene15.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      },
+      {
+        "label": "Sunrise World · 最终回的觉醒",
+        "url": "https://www.sunrise-world.net/img/titles/113/scene21.jpg",
+        "source": "https://www.sunrise-world.net/titles/pickup_113.php"
+      }
+    ],
+    "imageNote": "官网人物图鉴中的古代英雄形象。",
+    "episodeNote": "第48集为传说线索，第51集显现。",
+    "cv": "玄田哲章"
+  },
+  {
+    "id": "mech-aux-06",
+    "name": "银狼龙神丸",
+    "jp": "銀狼龍神丸",
+    "aliases": [
+      "银狼龙神号"
+    ],
+    "group": "未在正篇完成变身",
+    "area": "第六界层",
+    "pilot": "",
+    "pilotJp": "",
+    "episodes": [],
+    "summary": "资料中提及的第六形态，正篇没有完成这种变身。相关来源只描述早期片头的局部画面，雷神之兜实由白虎形态使用。",
+    "skills": "",
+    "status": "正篇未实现的构想",
+    "image": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php",
+      "https://ja.wikipedia.org/wiki/超魔神英雄伝ワタル#龍神丸バリエーション",
+      "https://www.bilibili.com/opus/875946558427758610"
+    ],
+    "episodeNote": "前期片头局部造型线索，不计入正篇出场。"
+  },
+  {
+    "id": "mech-aux-07",
+    "name": "格斗机器人 Dream",
+    "jp": "格闘戦士ロボット「ドリーム」",
+    "aliases": [
+      "Dream"
+    ],
+    "group": "关联机器人",
+    "area": "第五界层",
+    "pilot": "",
+    "pilotJp": "",
+    "episodes": [
+      35
+    ],
+    "summary": "电脑镇的擂台机器人，居民挑战失败就会被夺走善心。官网用“机器人”称呼它，另把战斗帝王列作当地统治者的座机。",
+    "skills": "擂台格斗",
+    "status": "本篇普通机器人",
+    "image": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ]
+  }
+]

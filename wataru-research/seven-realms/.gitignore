@@ -1,0 +1,5 @@
+node_modules/
+qa-*.jpg
+actor-*.png
+world-*.jpg
+*.log

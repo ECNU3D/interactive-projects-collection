@@ -1,0 +1,77 @@
+dialog.nightShift{--pine:#20514c;--rule:#d7c49d;--red:#9b3926;--brush:STKaiti,KaiTi,var(--song);width:min(625px,95vw);padding:0;background:#faf4e3;border:1px solid #ebd5a7;color:#243d39;border-radius:12px;scrollbar-width:thin}
+.nightShift header{height:55px;padding:0 15px 0 23px;background:linear-gradient(115deg,#143a38,#285d53);color:#fff6df;border-bottom:3px double #d6b673}
+.nightShift h2{font:700 23px var(--brush);letter-spacing:.16em}
+.nightShift h2:before{content:"汤";display:inline-block;transform:rotate(-6deg);color:#fff4c8;border:1px solid #ffe8a9;background:#a13929;border-radius:4px;letter-spacing:0;font-size:19px;padding:2px 3px;margin-right:13px}
+.nsBoard{padding:16px 22px 6px;line-height:1.5}
+.nsStatus,.nsBottom,.nsPreview,.nsButtons{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.nsStatus{font-size:14px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.nsStatus b{font:700 20px Georgia,serif;color:var(--red);vertical-align:baseline}
+.nsStock{display:inline-flex;gap:7px;align-items:center;font:13px/1.5 'Microsoft Yahei',sans-serif}
+.nsStock span{color:#52443d;background:#ebdfcb;padding:2px 7px;border-radius:4px;white-space:nowrap}
+.nsStock span+span{color:#185146;background:#d8e9d8}
+.nsStock span b{color:inherit;font:bold 16px Georgia,serif}
+.nsNote{font-size:14px;color:#79452a;padding:11px 0;text-align:center}
+.nsGuests,.nsRestock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.nsBoard button{touch-action:manipulation;border:1px solid var(--rule);border-radius:6px;background:#fffaeb;min-height:42px}
+.nsBoard button:hover:enabled{filter:none;border-color:#b05a33;box-shadow:0 0 0 2px #ba8f5933}
+.nsBoard button:disabled{cursor:default;filter:none;background:#efe8d9}
+.nsGuest{display:flex;flex-direction:column;align-items:center;gap:9px;padding:11px 10px 10px;box-shadow:0 2px 5px #5733160f}
+.nsWait{font-size:12px;letter-spacing:.07em;color:#5e6455}
+.nsWait.urgent{font-weight:bold;color:var(--red)}
+.nsWait.urgent:before{content:"!";display:inline-block;margin-right:5px;background:var(--red);color:white;border-radius:50%;font:700 11px/16px Arial;width:16px}
+.nsPortrait{display:block;width:min(104px,90%);height:auto;filter:drop-shadow(0 3px 3px #63442017)}
+.nsGuest strong{font:700 20px var(--brush)}
+.nsGuest em{color:var(--red);font:700 17px Georgia,serif}
+.nsServe{background:var(--pine);color:#fff8e6;letter-spacing:.13em;font-size:14px;line-height:37px;border-radius:4px;width:100%}
+.nsGuest:disabled .nsServe{background:#ded5c0;color:#715e4b}
+.nsGuest:disabled .nsPortrait{opacity:.59;filter:saturate(.62)}
+.nsPreview{padding:11px 0;color:#596658;font-size:13px;justify-content:flex-start}
+.nsPreview>span:last-child:not(.nsStock){margin-left:auto;color:#854329}
+.nsPreview .nsStock{font-size:12px}.nsPreview .nsStock b{font-size:13px}
+.nsRestock button{background:#f1e5cb;color:#594129;padding:9px 2px;font:700 17px var(--brush)}
+.nsRestock button:disabled{opacity:.45}
+.nsRestock small{display:block;font:13px 'Microsoft Yahei',sans-serif;margin-top:3px}
+.nsBottom{margin-top:12px;padding-top:2px;border-top:1px dashed var(--rule);color:#695f4f;font-size:13px}
+.nsBottom button{border:0;background:none;padding:4px 12px;font-weight:700;color:var(--pine)}
+.nsInfo,.nsEnd{padding:10px 2px 22px;font-size:15px;line-height:1.75}
+.nsInfo h3,.nsEnd h3{font:700 25px var(--brush);color:var(--red);margin:8px 0}
+.nsInfo>button,.nsButtons button{padding:6px 12px;background:var(--pine);color:#fff8e6;margin-top:17px;flex:1}
+.nsButtons button:last-child{color:var(--pine);background:#f2e8d0}
+.nsEnd{text-align:center}.nsEnd .nsPortrait{margin:auto;width:94px}
+.nsEnd strong{color:var(--pine);font:700 22px var(--brush)}
+@media(max-width:530px){
+ .nsBoard{padding:12px 10px 3px}.nsStatus{font-size:12px;padding-bottom:7px}
+ .nsStatus b{font-size:15px}.nightShift header{height:47px;padding:0 10px 0 15px}
+ .nightShift h2{font-size:20px}
+ .nsGuests,.nsRestock{gap:6px}
+ .nsGuest{padding:8px 4px 4px;gap:8px}
+ .nsGuest strong{font-size:16px}.nsGuest em{font-size:14px}
+ .nsWait{font-size:11px;letter-spacing:0}.nsWait.urgent:before{margin-right:2px}
+ .nsStock{font-size:12px;gap:3px}.nsStock span{padding:2px 4px}
+ .nsStock span b{font-size:14px}
+ .nsNote,.nsPreview{font-size:12px;padding:8px 0}
+ .nsRestock button{font-size:15px}
+ .nsRestock small{font-size:11px}
+ .nsPreview>span:last-child{font-size:11px}
+ .nsServe{font-size:13px;line-height:32px}
+ .nsBottom{margin-top:9px}
+ .nsButtons button{padding:6px 2px;font-size:13px}
+}
+@media(max-height:535px) and (min-width:520px){
+ .nightShift header{height:40px}.nightShift h2{font-size:19px}
+ .nsBoard{padding:5px 10px 2px}.nsStatus{padding-bottom:4px;font-size:13px}
+ .nsNote,.nsPreview{padding:4px 0;font-size:12px}
+ .nsGuest{display:grid;grid-template-columns:41% 59%;gap:4px 0;align-items:center;padding:5px}
+ .nsPortrait{grid-area:1/1/4/2;width:95%}
+ .nsGuest strong{font-size:16px}.nsGuest em{font-size:14px}
+ .nsGuest .nsWait{font-size:11px;letter-spacing:0}
+ .nsGuest .nsStock{gap:3px;justify-content:center}
+ .nsStock span{padding:1px 4px;font-size:12px}.nsStock span b{font-size:13px}
+ .nsServe{grid-column:1/-1;line-height:26px;font-size:13px}
+ .nsBottom{margin-top:5px}
+ .nsRestock button{padding-block:5px;font-size:15px}
+ .nsRestock small{display:inline;margin-left:5px;font-size:12px}
+ .nsEnd{padding:0}.nsEnd .nsPortrait{width:61px}.nsEnd p{margin:4px 0;font-size:13px}
+ .nsEnd h3{margin:4px 0;font-size:20px}.nsEnd strong{font-size:18px}
+ .nsEnd button{margin-top:6px}
+}

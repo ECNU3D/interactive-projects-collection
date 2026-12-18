@@ -1,0 +1,116 @@
+#part{font-size:12px;letter-spacing:.2em;color:#ffd699;margin-bottom:5px}
+#task{max-width:47vw}
+#journal{background:#893426e8;border-color:#f6d09d8a}
+#waypoint,#rideMeter{position:absolute;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.055em;text-shadow:0 1px 4px #162125}
+#waypoint{display:flex;align-items:center;flex-direction:column-reverse;transform:translate(-50%,-100%);gap:9px;cursor:pointer;pointer-events:auto;white-space:nowrap}
+#waypoint span,#rideMeter{padding:6px 12px;border-radius:18px;background:#192e30cb;border:1px solid #fee49c69;box-shadow:0 3px 14px #24262120;color:#ffe7b3}
+#waypoint i{display:block;width:10px;height:10px;background:#ffdc85;transform:rotate(45deg);outline:1px solid #fff8cdcc;outline-offset:3px;box-shadow:0 0 18px #ffdc85}
+#waypoint.turn span{background:#174441ec;color:#f0ffe2;border-color:#a0dec3}
+#waypoint.turn i{background:#95f2c8;outline-color:#dbfff5}
+#albumTitle:focus{outline:none;color:#923a2e}
+#rideMeter{top:28px;font-size:14px}
+#hud.inspecting #waypoint,#hud.portrait #waypoint,#hud.inspecting #rideMeter,#hud.portrait #rideMeter{display:none}
+#hud.ride.skyward #act{bottom:19%;right:50%;transform:translateX(50%)}
+dialog.event,dialog.notebook{border:1px solid #ffedc1;border-radius:14px;background:#fff8e8;width:min(606px,93vw);padding:0 24px 23px;box-shadow:0 12px 80px #18212975}
+.event header,.notebook header{background:#fff8e8;height:62px}
+.event h2,.notebook h2{font:700 22px var(--song);color:#213c3b;letter-spacing:.1em}
+.event h2:before,.notebook h2:before{content:"千";display:inline-grid;place-content:center;background:#9f392f;color:#fff5d7;font:19px KaiTi,serif;letter-spacing:0;border-radius:3px;width:27px;height:30px;margin-right:13px;transform:rotate(-4deg)}
+.eventBody>p{font:17px/1.85 var(--song);color:#2b3634;letter-spacing:.025em;margin:18px 0}
+.event .storyStill{object-fit:cover;max-height:min(31vh,295px);border-radius:5px;aspect-ratio:1.85}
+.event:has(.pipes) .storyStill,.event:has(.taut) .storyStill,.event:has(.trays) .storyStill,.event:has(.threads) .storyStill{display:none}
+#gamepad{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+#gamepad button,.notebook button:not(#close){color:#224143;border:1px solid #baab90;border-radius:5px;background:#fbf3df;padding:9px 16px;line-height:1.55}
+#gamepad button:hover,.notebook button:hover{filter:none;border-color:#915036;background:#fffcf3}
+#gamepad .accept,.notebook .row .accept,#gamepad #pull{background:#234748;color:#fff8dd;border-color:#234748;align-self:flex-end;padding:10px 26px;font-weight:600}
+#gamepad .accept:hover,.notebook .row .accept:hover,#gamepad #pull:hover{background:#346260}
+#gamepad .choices{display:grid;gap:8px}
+#gamepad .choices button{text-align:left}
+#gamepad .choices kbd,#gamepad .tiles button:before{font:600 13px Georgia,serif;text-align:center;border:1px solid #bc9b69;border-radius:5px;background:#f7e9cc;color:#873528;display:inline-grid;place-items:center;margin-right:12px;width:21px;height:23px;padding:0;vertical-align:middle}
+#gamepad .tiles button:before{content:attr(data-key);margin:0 8px 0 0;position:relative;top:-2px}
+.puzzling .eventBody>p.question{line-height:1.58;margin:12px 0}
+@media(max-width:510px),(pointer:coarse){#gamepad .tiles button:before{display:none}}
+#gamepad .choices .miss{color:#935d53;background:#f6e3cb}
+#gamepad .reply,#gamepad .solved{margin:0;font-size:14px;letter-spacing:.03em;color:#864331}
+#gamepad .reply:empty{display:none}
+#gamepad .solved{border-top:1px solid #e2ccb0;padding:13px 0 4px;color:#225657;font-size:16px}
+#gamepad .ticketcard{background:#edd29c;border:2px dashed #b89156;padding:15px 4px;text-align:center;font-size:15px}
+#gamepad .tiles,#gamepad .mini,#gamepad .trays,#gamepad .threads,#gamepad .braid{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+#gamepad .tiles button,#gamepad .signing{font:30px KaiTi,STKaiti,serif;color:#8b372b}
+#gamepad .signing{text-align:center;padding:9px 0 11px;border-bottom:1px solid #c4966d}
+#gamepad .tiles button:disabled{opacity:.25;cursor:default}
+#gamepad .mini button{padding:6px 15px}
+#gamepad .sweets{padding:8px;text-align:center;color:#9e4a2b;background:#efe0bb}
+#gamepad .trays{gap:6px}
+#gamepad .trays>div{flex:1;text-align:center;border:1px solid #cec09e;border-radius:6px;padding:15px 0 8px}
+#gamepad .trays strong{display:block;font-size:17px;margin:9px}
+#gamepad .trays button{font-size:18px;padding:2px 8px;margin:2px}
+.soot{display:flex;justify-content:center}
+.soot i{display:block;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 31% 40%,#332322 6%,#fff6da 8% 17%,transparent 19%),radial-gradient(circle at 69% 40%,#332322 6%,#fff6da 8% 17%,transparent 19%),#202228;box-shadow:0 1px 4px #241419a8}
+#gamepad .flow{display:flex;justify-content:center;gap:9px;color:#785237;line-height:1.25}
+.flow span:first-child{align-self:start;margin-top:1.35em}
+.flow span:last-child{align-self:end;margin-bottom:1.35em}
+#gamepad .pipes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;width:min(48vh,260px,80%);padding:7px;background:#3e352f;border-radius:8px}
+#gamepad .pipes button{color:#d6af71;aspect-ratio:1;width:100%;border:0;border-radius:2px;padding:0;background:#534a41}
+#gamepad .pipes button.wet{color:#61d9ce;background:#213f3d}
+#gamepad .pipes svg{display:block;width:100%;fill:none;stroke-linecap:round}
+#gamepad .taut{background:linear-gradient(90deg,#c49965 34%,#387765 34% 66%,#c49965 66%);height:24px;border-radius:20px;position:relative;margin:16px 0}
+.taut b{position:absolute;top:-8px;left:0;height:40px;width:8px;border:1px solid #8d491c;background:#ffe280;border-radius:8px;animation:tension 1.35s infinite alternate ease-in-out}
+@keyframes tension{to{left:calc(100% - 8px)}}
+#gamepad .threads button,#gamepad .braid span{color:#fff;background:var(--dye);border:none;text-shadow:0 1px 3px #28081283}
+#gamepad .threads button:disabled{opacity:.6;cursor:default}
+#gamepad .braid span{padding:6px 8px;border-radius:14px;opacity:.53}
+#gamepad .braid .nextThread{outline:2px solid #365653;outline-offset:2px;opacity:1}
+#gamepad .braid .woven{opacity:1;text-decoration:line-through}
+#gamepad .threads{margin:16px 0}
+.notebook .journalBanner{position:relative}
+.journalBanner img{height:166px;object-fit:cover;object-position:50% 36%;border-radius:6px}
+.journalBanner>div{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;align-items:start;padding:20px;background:linear-gradient(transparent 10%,#0e272ae6);border-radius:5px;color:#fff1cb}
+.journalBanner h3{font:700 22px var(--song);margin:6px 0}
+.notebook h4{border-top:1px solid #d4c6a8;padding-top:14px;margin:18px 0 8px;font:700 17px var(--song)}
+.items{display:flex;gap:6px;flex-wrap:wrap}
+.items span{background:#eee1c7;border-radius:4px;padding:3px 8px;font-size:13px}
+.notebook .contents{display:grid;grid-template-columns:1fr 1fr;list-style:none;padding:0;margin:0;color:#8a8274}
+.contents .past{color:#327267}.contents .here{color:#983426;font-weight:bold}
+.contents li:before{content:"·";padding-right:7px}.contents li.past:before{content:"✓"}.contents li.here:before{content:"◆"}
+.notebook .memos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.notebook .memos button,.memos span{font-size:12px;padding:6px!important;text-align:center}
+.memos span{border:1px dashed #d2c6a5;display:grid;place-content:center}
+.memos img{height:50px;object-fit:cover}
+@media(max-width:1160px){#rideMeter{top:92px}}
+@media(pointer:coarse),(max-width:760px){#task{max-width:93vw}#rideMeter{top:auto;bottom:19%;font-size:12px}#part{display:none}#waypoint{font-size:11px}#waypoint span{max-width:46vw;overflow:hidden;text-overflow:ellipsis}#waypoint i{width:7px;height:7px}#hud.ride.skyward #act{bottom:31%}}
+@media(max-width:480px){.event h2,.notebook h2{font-size:17px;letter-spacing:0}.notebook .contents{font-size:12px}dialog.event,dialog.notebook{padding:0 14px 14px}#gamepad .braid{gap:5px}#gamepad .braid span{font-size:12px;padding:5px}#gamepad .threads button{padding:8px 10px}.tools{right:7px}.tools button{padding:5px 4px}#place{max-width:53px;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}.notebook .row button{padding:7px 9px!important}#gamepad .tiles button{padding:8px 13px}}
+@media(max-height:520px){.event .storyStill{display:none}.event header,.notebook header{height:42px}.eventBody>p{margin:6px 0;font-size:14px}#gamepad .pipes{width:41vh}#gamepad{gap:6px}#gamepad .choices button{padding:6px 12px}}
+
+@media(max-height:520px) and (min-width:630px){
+ dialog.event{width:min(845px,96vw)}
+ .event section:has(.storyStill):not(:has(.pipes,.threads,.taut,.trays)){display:grid;grid-template-columns:44% 1fr;gap:18px;align-items:center}
+ .event .storyStill{display:block;max-height:none;aspect-ratio:1.85}
+ .eventBody{min-width:0}
+ .event .eventBody>p{line-height:1.55}
+ .event .choices button{padding:5px 9px!important;font-size:14px}
+ .event .choices{gap:5px}
+}
+@media(max-width:530px){
+ #waypoint span{max-width:58vw}
+ #rideMeter{width:max-content;max-width:89vw;text-align:center}
+}
+.notebook .contents{gap:3px 12px}
+.notebook .contents li{display:flex;align-items:center}
+.notebook .contents button[data-chapter]{border:0;border-radius:4px;background:transparent;color:inherit;text-align:left;padding:6px 2px;line-height:1.5;flex:1;font-weight:500}
+.notebook .contents li:before{padding-right:5px}
+.notebook .contents button[data-chapter]:hover,.notebook .contents button[data-chapter]:focus-visible{color:#a23927;background:#faedd4}
+@media(max-width:390px){.notebook .contents{gap:1px 4px}.notebook .contents button[data-chapter]{letter-spacing:0}}
+@media(min-width:830px) and (max-height:790px){
+ dialog.event.puzzling:has(.storyStill):not(:has(.pipes,.threads,.taut,.trays)){width:min(960px,96vw)}
+ .event.puzzling section:has(.storyStill):not(:has(.pipes,.threads,.taut,.trays)){display:grid;grid-template-columns:46% 1fr;gap:24px;align-items:center}
+ .puzzling .eventBody{min-width:0}
+ .puzzling .storyStill{max-height:none}
+ .puzzling #gamepad .tiles button{padding:7px 12px}
+ .puzzling .eventBody>p.question,.puzzling .dialogue{margin-top:0}
+}
+@media(max-width:829px) and (min-height:521px) and (max-height:750px){
+ .puzzling .storyStill{max-height:19vh}
+ .puzzling #gamepad .choices button{padding:6px 12px}
+ .puzzling #gamepad{gap:7px}
+ .puzzling #gamepad .signing{padding:4px}
+}

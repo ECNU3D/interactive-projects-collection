@@ -1,0 +1,145 @@
+{
+  "account": "量子书架",
+  "title": "中华一番 · 52集同人游戏",
+  "category": "游戏",
+  "visibility": "所有人可见",
+  "theme": "深色",
+  "appOnly": false,
+  "slug": "ujhIaxMJl7NeMQDI",
+  "preview": "https://www.bilibili.com/toy/preview/author_qoYo7j6R/index.html",
+  "file": "chuka-toy.zip",
+  "sha256": "0867c635037faee51899e253b6f2557c96317d96178527e958d0202911543a80",
+  "bytes": 43777401,
+  "cover": "cover.jpg",
+  "icon": "icon.png",
+  "video": "https://www.bilibili.com/video/BV1qkCRz5EsE/",
+  "videoTitle": "我用 GPT-6.3 Astra 把《中华小当家》全部52集做成了游戏！升龙饺子真的抬头了",
+  "status": "《中华一番 · 52集同人游戏》已公开上线。已核对正式游戏首页、账号动态以及原视频和上线实录的绑定。",
+  "bound": true,
+  "checkedAt": "2026-12-16T21:48+08:00",
+  "submittedAt": "2026-12-16T19:55+08:00",
+  "audit": {
+    "result": "公开可见",
+    "time": "2026-12-16T21:12+08:00",
+    "url": "https://www.bilibili.com/toy/publish/"
+  },
+  "edition": 3,
+  "changes": [
+    "游戏标题改为中华一番，包含桌面、手机、开场、首集、斗味大会和制作信息",
+    "独立 4:3 封面、500×500 图标和首页排版",
+    "公开投稿名使用中华一番 · 52集同人游戏"
+  ],
+  "binding": {
+    "bvid": "BV1qkCRz5EsE",
+    "bvids": ["BV1qmmSzgE4t", "BV1qkCRz5EsE"],
+    "result": "已在视频绑定列表确认两期视频均已绑定",
+    "checkedAt": "2026-12-16T21:48+08:00",
+    "count": 2
+  },
+  "launchVideo": {
+    "title": "《中华一番》52集同人游戏上线B站Toy！一部手机双人对决，你能赢阿飞吗？",
+    "url": "https://www.bilibili.com/video/BV1qmmSzgE4t/",
+    "publishedAt": "2026-12-16T21:46:32+08:00",
+    "record": "../上线实录/投稿记录.json"
+  },
+  "appeal": {
+    "submitted": false,
+    "file": "人工复核草稿.txt"
+  },
+  "history": [
+    {
+      "account": "量子书架",
+      "title": "中华小当家 · 52集同人游戏",
+      "category": "游戏",
+      "visibility": "所有人可见",
+      "theme": "深色",
+      "appOnly": false,
+      "slug": "B8LmCUlMAwrUQvso",
+      "preview": "https://www.bilibili.com/toy/preview/author_6pVoYmBH/index.html",
+      "file": "chuka-toy.zip",
+      "sha256": "fe8b12548fd1c3b0170d7820e9c1c235d7b3c5d42a2589a63f17e9412dad866c",
+      "bytes": 42765485,
+      "cover": "cover.jpg",
+      "icon": "icon.png",
+      "video": "https://www.bilibili.com/video/BV1qkCRz5EsE/",
+      "videoTitle": "我用 GPT-6.3 Astra 把《中华小当家》全部52集做成了游戏！升龙饺子真的抬头了",
+      "status": "公开发布审核未通过。未确认动态上线，视频尚未绑定。",
+      "bound": false,
+      "checkedAt": "2026-12-16T10:34:52.1290400+08:00",
+      "submittedAt": "2026-12-16T10:21+08:00",
+      "audit": {
+        "time": "2026-12-16T10:24+08:00",
+        "result": "内容审核未通过",
+        "message": "请检查 Toy 中的文案和图片内容，完成整改后重新提交。"
+      }
+    },
+    {
+      "account": "量子书架",
+      "title": "中华小当家 · 52集同人游戏",
+      "category": "游戏",
+      "visibility": "所有人可见",
+      "theme": "深色",
+      "appOnly": false,
+      "slug": "B8LmCUlMAwrUQvso",
+      "preview": "https://www.bilibili.com/toy/preview/author_JI3VNfQa/index.html",
+      "file": "chuka-toy.zip",
+      "sha256": "4f3c810ec2ff9c8e7a5ab6ab1ab2af5efa031de853aad927fb74769125a0fdb1",
+      "bytes": 43786108,
+      "cover": "cover.jpg",
+      "icon": "icon.png",
+      "video": "https://www.bilibili.com/video/BV1qkCRz5EsE/",
+      "videoTitle": "我用 GPT-6.3 Astra 把《中华小当家》全部52集做成了游戏！升龙饺子真的抬头了",
+      "status": "第 2 版公开发布审核未通过，未上线。原视频绑定失败，已绑定视频 0 个。",
+      "bound": false,
+      "checkedAt": "2026-12-16T10:59:37.7542533+08:00",
+      "submittedAt": "2026-12-16T10:53+08:00",
+      "audit": {
+        "time": "2026-12-16T10:56+08:00",
+        "result": "内容审核未通过",
+        "message": "请检查 Toy 中的文案和图片内容，完成整改后重新提交。",
+        "notice": "你的 Toy 版本审核未通过。如需了解详情，请联系客服。",
+        "url": "https://www.bilibili.com/toy/publish/notifications"
+      },
+      "edition": 2,
+      "changes": [
+        "91 处章节及图鉴文案",
+        "37 句对白重录",
+        "第 31 集四味拼盘过场重制",
+        "食用碱粉与粉包图",
+        "自制图标与首页同人、AI 标识"
+      ],
+      "binding": {
+        "attempted": true,
+        "bvid": "BV1qkCRz5EsE",
+        "result": "应用不存在或已被删除",
+        "count": 0
+      },
+      "appeal": {
+        "submitted": false,
+        "file": "人工复核草稿.txt"
+      }
+    }
+  ],
+  "upload": "发布记录中搜索「中华」无结果，通过「上传Toy」新建投稿。",
+  "dynamic": "量子书架主页动态已显示该作品。",
+  "initialReview": {
+    "audit": {
+      "time": "2026-12-16T20:06+08:00",
+      "result": "内容审核未通过",
+      "message": "请检查 Toy 中的文案和图片内容，完成整改后重新提交。",
+      "notice": "你的 Toy 版本审核未通过。如需了解详情，请联系客服。",
+      "url": "https://www.bilibili.com/toy/publish/notifications"
+    },
+    "binding": {
+      "attempted": true,
+      "bvid": "BV1qkCRz5EsE",
+      "result": "应用不存在或已被删除",
+      "count": 0
+    },
+    "status": "第三版《中华一番 · 52集同人游戏》已按公开可见提交。20:06 内容审核未通过，未上线。原视频绑定失败，已绑定视频 0 个。",
+    "dynamic": "选择所有人可见，已核对动态预览，未确认动态上线。",
+    "checkedAt": "2026-12-16T20:07:08+08:00"
+  },
+  "url": "https://www.bilibili.com/toy/ujhIaxMJl7NeMQDI/index.html",
+  "publishedAt": "2026-12-16T21:12+08:00"
+}

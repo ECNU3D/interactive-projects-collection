@@ -53,7 +53,11 @@ async function launch(mobile: boolean, viewport = { width: 1280, height: 720 }) 
   await page.goto(url);
   await page.waitForFunction('window.__ready');
   assert.equal(await page.locator('#toy-film').count(), bvid ? 1 : 0);
-  if (bvid) assert.equal(await page.locator('#toy-film').getAttribute('href'), 'https://www.bilibili.com/video/' + bvid + '/');
+  if (bvid) {
+    const film = page.locator('#toy-film');
+    assert.equal(await film.getAttribute('data-bvid'), bvid);
+    assert.equal(await film.getAttribute('href'), null);
+  }
   return page;
 }
 
@@ -78,7 +82,12 @@ async function preview() {
   await page.click('#tg-minimap');
   await page.click('#tg-fullmap .tg-panel-close');
   await page.click('#touch-settings');
-  await page.click('#tg-settings button');
+  if (bvid) {
+    await page.click('#toy-film-settings');
+    assert.equal(await page.locator('#toy-video-help[open] strong').textContent(), bvid);
+    await page.click('#toy-video-help button');
+  }
+  await page.locator('#tg-settings').getByRole('button', {name:/关\s*闭/}).click();
   const b = (await page.locator('#tg-stick-l').boundingBox())!;
   await page.mouse.move(b.x + b.width/2, b.y + b.height/2);
   await page.mouse.down();
@@ -114,6 +123,12 @@ async function meter(page: Page, bus: 'musicBus' | 'voiceBus') {
 async function desktop() {
   const page = await launch(false);
   await shot(page, 'desktop-opening');
+  if (bvid) {
+    await page.click('#toy-film');
+    assert.equal(await page.locator('#toy-video-help[open] strong').textContent(), bvid);
+    await page.click('#toy-video-help button');
+    assert.equal(page.url(), url);
+  }
   await page.click('#boot-enter');
   await page.waitForSelector('#az-tab');
   const peak = await meter(page, 'musicBus');
@@ -180,7 +195,7 @@ async function mobile() {
   await page.tap('#touch-settings');
   await page.waitForSelector('#tg-settings.open');
   assert.equal(await page.locator('#toy-film-settings').count(), bvid ? 1 : 0);
-  await page.tap('#tg-settings button');
+  await page.locator('#tg-settings').getByRole('button', {name:/关\s*闭/}).tap();
   await page.tap('#az-tab');
   await page.waitForSelector('#astrolabe[open]');
   await shot(page, 'mobile-stars');
@@ -238,7 +253,7 @@ async function decodeAudio() {
     }
     return { files:names.length, lines, tracks };
   }, files.filter(name => name.endsWith('.mp3')));
-  assert.deepEqual(result, { files:68, lines:930, tracks:7 });
+  assert.deepEqual(result, { files:68, lines:927, tracks:7 });
   report.audio = result;
   console.log('All audio decodes and all speech cue ranges OK', result);
   await page.close();

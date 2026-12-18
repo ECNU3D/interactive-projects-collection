@@ -1,0 +1,39 @@
+﻿编号,类别,名称,章节城市,通关获取,宽度,高度,素材文件,原始画稿,网页预览
+hero,主视觉,少年掌勺,,,1983,793,assets/art/hero.png,assets/art/hero.png,assets/view/hero.webp
+title,主视觉,寻味山河 · 题字,,,2172,724,assets/art/title.png,assets/art/title.png,assets/view/title.webp
+map,主视觉,六城行旅图,,,1774,887,assets/art/map.png,assets/art/map.png,assets/view/map.webp
+ending,主视觉,添双筷子,,,1774,887,assets/art/ending.png,assets/art/ending.png,assets/view/ending.webp
+cast-1,角色,陆小满,,,1122,1402,assets/art/cast-1.png,assets/art/cast-1.png,assets/view/cast-1.webp
+cast-2,角色,叶青,,,1122,1402,assets/art/cast-2.png,assets/art/cast-2.png,assets/view/cast-2.webp
+cast-3,角色,沈砚,,,1122,1402,assets/art/cast-3.png,assets/art/cast-3.png,assets/view/cast-3.webp
+cast-4,角色,顾婆婆,,,1122,1402,assets/art/cast-4.png,assets/art/cast-4.png,assets/view/cast-4.webp
+scene-1,场景,成都 · 顾家面馆,成都,,1672,941,assets/art/scene-1.png,assets/art/scene-1.png,assets/view/scene-1.webp
+scene-2,场景,重庆 · 山城渡口,重庆,,1672,941,assets/art/scene-2.png,assets/art/scene-2.png,assets/view/scene-2.webp
+scene-3,场景,荆州 · 洪湖荷塘,荆州,,1672,941,assets/art/scene-3.png,assets/art/scene-3.png,assets/view/scene-3.webp
+scene-4,场景,黄山 · 歪松茶栈,黄山,,1672,941,assets/art/scene-4.png,assets/art/scene-4.png,assets/view/scene-4.webp
+scene-5,场景,扬州 · 运河茶社,扬州,,1672,941,assets/art/scene-5.png,assets/art/scene-5.png,assets/view/scene-5.webp
+scene-6,场景,杭州 · 湖畔长席,杭州,,1672,941,assets/art/scene-6.png,assets/art/scene-6.png,assets/view/scene-6.webp
+food-1,食材,红辣椒,成都,捞面时机,362,365,assets/items/food-1.webp,assets/art/raw-food.png,assets/items/food-1.webp
+food-2,食材,手工细面,成都,捞面时机,352,365,assets/items/food-2.webp,assets/art/raw-food.png,assets/items/food-2.webp
+food-3,食材,鲜江鱼,重庆,码头寻鲜,362,365,assets/items/food-3.webp,assets/art/raw-food.png,assets/items/food-3.webp
+food-4,食材,青花椒,重庆,码头寻鲜,372,365,assets/items/food-4.webp,assets/art/raw-food.png,assets/items/food-4.webp
+food-5,食材,莲藕,荆州,荷塘翻牌,362,345,assets/items/food-5.webp,assets/art/raw-food.png,assets/items/food-5.webp
+food-6,食材,糯米,荆州,荷塘翻牌,352,345,assets/items/food-6.webp,assets/art/raw-food.png,assets/items/food-6.webp
+food-7,食材,嫩茶尖,黄山,茶香入臼,362,345,assets/items/food-7.webp,assets/art/raw-food.png,assets/items/food-7.webp
+food-8,食材,山香菇,黄山,茶香入臼,372,345,assets/items/food-8.webp,assets/art/raw-food.png,assets/items/food-8.webp
+food-9,食材,鲜河虾,扬州,早市蒸笼,362,376,assets/items/food-9.webp,assets/art/raw-food.png,assets/items/food-9.webp
+food-10,食材,小香葱,扬州,早市蒸笼,352,376,assets/items/food-10.webp,assets/art/raw-food.png,assets/items/food-10.webp
+food-11,食材,湖蟹,杭州,西湖传菜,362,376,assets/items/food-11.webp,assets/art/raw-food.png,assets/items/food-11.webp
+food-12,食材,金桂花,杭州,西湖传菜,372,376,assets/items/food-12.webp,assets/art/raw-food.png,assets/items/food-12.webp
+tool-1,厨具,竹柄漏勺,成都,捞面时机,512,512,assets/items/tool-1.webp,assets/art/raw-tools.png,assets/items/tool-1.webp
+tool-2,厨具,长柄铁锅,重庆,码头寻鲜,512,512,assets/items/tool-2.webp,assets/art/raw-tools.png,assets/items/tool-2.webp
+tool-3,厨具,陶砂锅,荆州,荷塘翻牌,512,512,assets/items/tool-3.webp,assets/art/raw-tools.png,assets/items/tool-3.webp
+tool-4,厨具,青石臼,黄山,茶香入臼,512,512,assets/items/tool-4.webp,assets/art/raw-tools.png,assets/items/tool-4.webp
+tool-5,厨具,竹蒸笼,扬州,早市蒸笼,512,512,assets/items/tool-5.webp,assets/art/raw-tools.png,assets/items/tool-5.webp
+tool-6,厨具,青瓷汤盅,杭州,西湖传菜,512,512,assets/items/tool-6.webp,assets/art/raw-tools.png,assets/items/tool-6.webp
+dish-1,成菜,红油担担面,成都,捞面时机,512,512,assets/items/dish-1.webp,assets/art/raw-dishes.png,assets/items/dish-1.webp
+dish-2,成菜,青花椒江鱼,重庆,码头寻鲜,512,512,assets/items/dish-2.webp,assets/art/raw-dishes.png,assets/items/dish-2.webp
+dish-3,成菜,蜜汁糯米藕,荆州,荷塘翻牌,512,512,assets/items/dish-3.webp,assets/art/raw-dishes.png,assets/items/dish-3.webp
+dish-4,成菜,茶香焖菇,黄山,茶香入臼,512,512,assets/items/dish-4.webp,assets/art/raw-dishes.png,assets/items/dish-4.webp
+dish-5,成菜,虾仁烧卖,扬州,早市蒸笼,512,512,assets/items/dish-5.webp,assets/art/raw-dishes.png,assets/items/dish-5.webp
+dish-6,成菜,桂花蟹酿橙,杭州,西湖传菜,512,512,assets/items/dish-6.webp,assets/art/raw-dishes.png,assets/items/dish-6.webp

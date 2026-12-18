@@ -1,0 +1,24 @@
+{
+  "name": "peace-star",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:toy": "node build.cjs && python tools/package-toy.py",
+    "test:toy": "node tools/test-toy.cjs",
+    "render-cast": "node tools/render-cast.cjs",
+    "pack-actors": "node tools/pack-actors.cjs",
+    "test:campaign": "node tools/test-campaign.cjs",
+    "test:rigs": "node tools/test-rigs.cjs",
+    "test:ui": "node tools/test-story-ui.cjs",
+    "test": "node tools/test-match.mjs && node tools/test-combat.mjs && node tools/test-optics.mjs && node tools/test-season.mjs && node tools/test-league.mjs && node tools/test-records.mjs",
+    "test:competition": "node tools/test-competition.cjs",
+    "test:audio": "node tools/test-audio.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1",
+    "three": "0.185.1",
+    "esbuild": "0.28.1",
+    "meshoptimizer": "1.1.1"
+  }
+}

@@ -1,0 +1,115 @@
+/* Rooftop relay */
+#puzzleBtn{display:flex;gap:9px;align-items:center;position:absolute;top:149px;left:0;padding:6px 14px 6px 10px;min-height:41px;border-radius:24px;font-size:15px;border:2px solid #ecf3ff;box-shadow:0 2px 0 #112343,0 4px 8px #14153650,inset 0 2px #ffffff42;background:linear-gradient(135deg,#7561d4,#493ca0);white-space:nowrap}
+#puzzleBtn svg{width:24px;height:24px;color:#fff996}
+#puzzleBtn strong{color:#ffea64;font-size:15px;letter-spacing:1px}
+#puzzleBtn small{font-size:11px;line-height:19px;border-radius:6px;padding:0 5px;color:#fff5bd;background:#322671}
+.battle #puzzleBtn,.solving #hud,.solving #skip,.solving #veil{display:none!important}
+.solving #screen{cursor:default}
+#optics{position:fixed;inset:0;outline:0;pointer-events:auto;background:linear-gradient(#100f3955,transparent 15%,transparent 82%,#10113670);--panel:#131f48f5;--line:#f8f4ff;--glint:#69e8ff;--gold:#ffdf58;--edge:clamp(13px,2.15vw,34px)}
+#opticTargets{position:absolute;inset:0}
+.opticMirror{position:absolute;transform:translate(-50%,-50%);border-radius:26%;outline:none;cursor:pointer}
+.opticMirror:focus-visible{outline:2px dashed #ffed51;outline-offset:-3px}
+#opticNav,#opticNumbers,#opticBottom,.opticActions,.opticTalk,#opticStages{display:flex;align-items:center}
+#opticNav,#opticNumbers,#opticBottom{position:absolute}
+#opticNav,#opticNumbers{top:max(var(--edge),env(safe-area-inset-top));gap:10px}
+#opticNav{left:max(var(--edge),env(safe-area-inset-left))}
+#opticNav button,#opticNumbers,.opticTalk,.opticActions button{color:white;background:linear-gradient(160deg,#314375,#101d44 80%);border:2px solid #c4dcff;box-shadow:0 4px 0 #0b142e,0 7px 11px #0c0b3438,inset 0 2px 0 #fff2;border-radius:16px}
+#opticNav button,.opticActions button{height:46px;display:flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;font-weight:900;white-space:nowrap}
+#opticNav button:not(:first-child){width:44px;padding:0;border-radius:50%;height:44px}
+#opticNav svg{width:22px;height:22px}
+#opticNumbers{right:max(var(--edge),env(safe-area-inset-right));padding:7px 16px;gap:14px;font-size:14px}
+#opticNumbers span{display:flex;align-items:center;gap:7px}
+#opticNumbers span+span{border-left:1px solid #9abfe655;padding-left:14px}
+#opticNumbers b{font:italic 1000 24px/30px Arial}
+#opticNumbers span:first-child b{color:var(--gold)}
+#opticNumbers svg{width:27px;height:27px;filter:drop-shadow(0 2px 0 #b55b15)}
+#opticNumbers small{font:italic bold 17px Arial;color:#d8e2ff}
+.opticTitle{position:absolute;top:clamp(12px,1.9vh,22px);left:50%;transform:translateX(-50%);text-align:center;white-space:nowrap;filter:drop-shadow(0 3px 0 #080f32a0)}
+#opticStages{justify-content:center;gap:7px}
+#opticStages button{background:var(--panel);border:2px solid #c6dfff;color:white;transform:skew(-10deg);height:29px;min-width:50px;font:italic 1000 17px Arial;letter-spacing:.6px;border-radius:9px}
+#opticStages button.done{background:#137779}
+#opticStages button.current{color:#15254a;background:linear-gradient(#fff89d,#ffc32b);border-color:#fffacd;box-shadow:inset 0 -2px #ec962c}
+#opticStages button:disabled{cursor:default;background:#171b41c7;border-color:#c8d9ff80;color:#d2ddff98;scale:1}
+#opticName{display:inline-block;color:white;font-size:clamp(20px,3.7vh,38px);font-weight:1000;line-height:1.23;letter-spacing:4px;padding-left:4px;margin:6px 0 0;paint-order:stroke fill;-webkit-text-stroke:6px #131d46}
+#opticBottom{left:max(var(--edge),env(safe-area-inset-left));right:max(var(--edge),env(safe-area-inset-right));bottom:max(clamp(16px,2.75vh,35px),env(safe-area-inset-bottom));justify-content:space-between;gap:10px;pointer-events:none}
+.opticTalk{max-width:min(52vw,540px);min-height:58px;border-radius:19px;padding:8px 20px 8px 69px;font-size:clamp(13px,1.24vw,16px);line-height:1.4;position:relative;text-shadow:0 2px 2px #080e27;white-space:normal}
+.opticTalk img{position:absolute;left:-6px;bottom:-2px;width:66px;height:66px;border-radius:50%;background:linear-gradient(#ffe36b,#f28d37);border:3px solid #fff;box-shadow:0 3px 0 #081636}
+#opticSpeaker{display:block;font-weight:950;color:#ffe570;font-size:.85em;margin-bottom:1px}
+#opticSpeaker.green{color:#71f4c7}
+.opticActions{gap:12px}
+.opticActions button{height:52px;gap:7px;padding:0 19px;font-size:17px;font-weight:900}
+.opticActions button:disabled{cursor:default;scale:1;filter:saturate(.8);color:#a0aed2;border-color:#8593b9}
+.opticActions #opticHint{background:linear-gradient(#fff781,#ffc334);color:#152145;box-shadow:0 4px 0 #753911,0 7px 11px #0c0b3438,inset 0 -4px #e29212;border-color:#fff8c1}
+#opticOverlay{position:absolute;inset:0;background:#070e3399;backdrop-filter:blur(4px);display:grid;place-items:center;padding:14px;grid-template-rows:minmax(0,1fr)}
+#opticCard{width:min(420px,100%);max-height:100%;padding:26px 34px 24px;text-align:center;border-radius:26px;background:radial-gradient(ellipse at top,#445d9c,#25366a 49%,#131f47);border:3px solid #c2e3ff;box-shadow:0 0 0 5px #192041,0 11px #0d183b,0 0 80px #469aff59;overflow:auto;animation:opticPop .22s ease-out}
+#opticCard,#opticCard *{touch-action:pan-y}
+@keyframes opticPop{from{transform:translateY(14px) scale(.93);opacity:.4}}
+.opticMedal{display:flex;justify-content:center}
+.opticMedal svg{width:64px;height:64px;filter:drop-shadow(0 4px 0 #aa5a02) drop-shadow(0 0 17px #ffc73192)}
+#opticLabel{letter-spacing:2px;font-size:14px;color:#8ef3ff;margin:15px 0 2px}
+#opticHeading{font-size:clamp(23px,4vh,32px);margin:4px 0 12px;line-height:1.3;text-shadow:0 3px 0 #0b1743}
+#opticDetails{font-size:15px;color:#dee8ff;line-height:1.65}
+#opticDetails p{margin:7px 0}
+#opticDetails .opticRecord{color:var(--gold);font-weight:900}
+#opticContinue{margin:23px auto 0;width:100%;height:50px}
+#opticContinue svg{width:20px}
+.opticLinks{display:flex;justify-content:center;gap:28px;font-size:14px;color:#c5dfff}
+.opticLinks button{margin-top:24px}
+@media(max-width:900px){
+ #opticNav,#opticNumbers{gap:6px}#opticNav button,#opticNav button:not(:first-child){height:39px;width:39px;border-radius:14px;padding:0}#opticNav span{display:none}
+ #opticNumbers{padding:3px 9px;font-size:12px}#opticNumbers span{gap:4px}#opticNumbers span+span{padding-left:6px}
+ #opticNumbers b{font-size:19px}#opticNumbers svg{width:23px;height:23px}#opticNumbers small{font-size:14px}
+ .opticActions{gap:7px}.opticActions button{height:43px;padding:0 12px;font-size:14px;border-radius:14px}
+ .opticTalk{font-size:13px;max-width:calc(100% - 270px);min-height:52px;padding:6px 13px 6px 57px}
+ .opticTalk img{width:57px;height:57px}
+}
+@media(max-width:570px) and (min-height:511px){
+ #opticBottom{flex-direction:column;bottom:max(5vh,env(safe-area-inset-bottom));gap:18px}
+ .opticTalk{max-width:100%;width:100%;padding:9px 14px 9px 66px;text-align:left;font-size:14px;min-height:63px}
+ .opticTalk img{width:66px;height:66px;left:-3px}
+ .opticActions{justify-content:center;width:100%;gap:9px}
+ .opticActions button{flex:1;height:48px;font-size:16px}
+ .opticTitle{top:10.5vh}
+ #opticName{font-size:25px}
+ #opticStages button{min-width:44px;height:26px}
+ .opticKeys{display:none}
+}
+@media(max-height:670px) and (min-width:571px),(max-height:510px){
+ #opticNav,#opticNumbers{top:10px}
+ .opticTitle{top:8px;display:flex;align-items:center;gap:12px}
+ #opticName{font-size:19px;margin:0;letter-spacing:2px}
+ #opticStages button{min-width:35px;height:25px;font-size:14px}
+ #opticNav button,#opticNav button:not(:first-child){height:34px;width:34px;padding:0;border-radius:12px}#opticNav span{display:none}
+ #opticNav svg{width:19px;height:19px}
+ #opticNumbers{padding:3px 8px;gap:5px}#opticNumbers b{font-size:18px;line-height:25px}#opticNumbers svg{width:20px;height:20px}
+ #opticNumbers span+span{padding-left:6px}
+ #opticBottom{bottom:10px}
+ .opticTalk{min-height:36px;max-width:calc(100% - 230px);padding:5px 9px 5px 44px;font-size:12px;border-radius:14px}
+ .opticTalk img{width:43px;height:43px}#opticSpeaker{display:none}
+ .opticActions button{padding:0 9px;gap:4px;font-size:13px;height:37px;border-radius:12px}
+ .opticActions{gap:6px}
+ .opticMedal,.opticKeys{display:none}#opticCard{padding:10px 24px 17px}#opticLabel{margin-top:4px}
+}
+@media(max-width:720px) and (max-height:510px){#opticName{display:none}.opticTalk{max-width:calc(100% - 210px)}.opticActions button{padding:0 7px}}
+@media(max-width:520px) and (max-height:510px){#opticNumbers span+span,#opticStages{display:none}.opticTalk{display:none}.opticActions{margin:auto}}
+@media(max-height:370px){
+ #opticCard{padding:6px 22px 11px}
+ #opticHeading{margin:3px 0 6px;font-size:21px}
+ #opticDetails{font-size:14px;line-height:1.45}
+ #opticContinue{margin-top:14px;height:42px}
+ #opticLabel{margin:3px 0}
+}
+@media(prefers-reduced-motion:reduce){#opticCard{animation:none}}
+
+
+.opticMirror.suggested::after{content:"";position:absolute;left:50%;width:41%;aspect-ratio:1;top:-44%;background:linear-gradient(#fff899,#ffbb00);clip-path:polygon(32% 0,68% 0,68% 44%,100% 44%,50% 100%,0 44%,32% 44%);transform:translateX(-50%);animation:opticPoint .48s ease-in-out infinite alternate}
+.opticMirror.suggested{filter:drop-shadow(0 2px 0 #844000) drop-shadow(0 1px 4px #ff9f08)}
+@keyframes opticPoint{to{transform:translate(-50%,15%)}}
+@media(prefers-reduced-motion:reduce){.opticMirror.suggested::after{animation:none}}
+@media(max-width:570px) and (min-height:511px) and (max-height:650px){
+ #opticBottom{bottom:12px;gap:10px}.opticTalk{min-height:40px;padding:7px 9px 7px 48px;font-size:12px}
+ .opticTalk img{width:44px;height:44px}#opticSpeaker{display:none}
+ .opticActions button{height:38px;font-size:14px}
+ .opticTitle{top:11vh;display:flex;align-items:center;gap:10px}
+ #opticName{font-size:18px;margin:0}#opticStages button{min-width:34px}
+}

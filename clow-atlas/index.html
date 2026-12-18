@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover">
+  <meta name="theme-color" content="#101032">
+  <title>库洛牌图鉴 · Clow Card Archive</title>
+  <link rel="icon" href="assets/crest.svg">
+  <link rel="preload" as="image" href="assets/twilight.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="assets/catalog.js" defer></script>
+  <script src="assets/models/pack.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+  <header>
+    <div class="brand"><img src="assets/crest.svg" alt=""><div><h1>库洛牌图鉴</h1><div class="subtitle">CLOW CARD ARCHIVE</div></div></div>
+    <nav aria-label="页面工具">
+      <button id="library" class="outline" aria-label="全部卡牌" aria-haspopup="dialog"><i data-icon="grid"></i><span>全部卡牌</span></button>
+      <button id="sound" class="round" aria-pressed="false" aria-label="打开音效" title="打开音效"><i data-icon="muted"></i></button>
+      <button id="expand" class="round" aria-label="进入全屏" title="进入全屏"><i data-icon="expand"></i></button>
+    </nav>
+  </header>
+  <main>
+    <div class="stage" id="stage">
+      <div id="aura" aria-hidden="true"></div>
+      <div class="seal-wrap" aria-hidden="true"><div id="seal"></div></div>
+      <div id="shadow" aria-hidden="true"></div>
+      <div class="stage-model" id="model">
+        <img id="placeholder" alt="风牌正面" src="assets/thumbs/C01.webp" draggable="false">
+        <canvas id="card" tabindex="0" role="img" aria-label="风牌的三维模型，可拖动旋转，滚轮缩放，双击翻面"></canvas>
+      </div>
+      <div id="flash"></div>
+      <button class="step prev" title="上一张（←）" id="prev" aria-label="上一张"><i data-icon="chevron"></i></button>
+      <button class="step next" title="下一张（→）" id="next" aria-label="下一张"><i data-icon="chevron"></i></button>
+      <div class="hint" id="hint"><span><i data-icon="drag"></i>拖动旋转</span><b></b><span class="desk"><i data-icon="mouse"></i>滚轮缩放</span><span class="touch">双指缩放</span><b></b><span>双击翻面</span></div>
+    </div>
+    <section id="profile" aria-label="当前卡牌" aria-live="polite">
+      <div class="serial"><span>N<span class="small-o">º</span> <span id="number">01</span></span><i></i><span class="total">53</span></div>
+      <div class="title-line"><h2 id="name">风</h2><div id="emblem" aria-hidden="true"></div></div>
+      <div id="english">THE WINDY</div>
+      <div class="filigree" aria-hidden="true"><span></span><i>✦</i><span></span></div>
+      <p id="power"></p>
+      <div class="info-actions">
+        <button id="more" class="outline" aria-haspopup="dialog"><i data-icon="book"></i><span>卡牌档案</span><i data-icon="chevron"></i></button>
+        <button id="favorite" aria-label="收藏卡牌" aria-pressed="false" title="收藏卡牌"><i data-icon="star"></i></button>
+      </div>
+    </section>
+    <aside class="tools" aria-label="模型操作">
+      <button data-action="flip" class="round" aria-label="翻面" title="翻面（空格）"><i data-icon="flip"></i><span>翻面</span></button>
+      <button data-action="in" class="round" aria-label="放大" title="放大（+）"><i data-icon="plus"></i><span>放大</span></button>
+      <button data-action="out" class="round" aria-label="缩小" title="缩小（−）"><i data-icon="minus"></i><span>缩小</span></button>
+      <button data-action="reset" class="round" aria-label="复位" title="复位（R）"><i data-icon="reset"></i><span>复位</span></button>
+    </aside>
+    <button class="outline" id="inspectDone" data-action="reset"><i data-icon="close"></i>退出放大</button><div class="pan-note"><span class="desk">按住 Shift 拖动平移</span><span class="touch">双指平移或缩放</span></div><div id="readout" role="status"></div>
+    <div id="error" hidden></div>
+  </main>
+  <canvas id="sparks" aria-hidden="true"></canvas>
+  <footer aria-label="快速选牌">
+    <div class="divider"><i></i><span>✦</span><i></i></div>
+    <div class="film">
+      <button id="backPage" class="page" aria-label="向前一组" title="向前一组"><i data-icon="double"></i></button>
+      <div id="reel" role="group" aria-label="卡牌缩略图"></div>
+      <button id="nextPage" class="page" aria-label="向后一组" title="向后一组"><i data-icon="double"></i></button>
+    </div>
+  </footer>
+  <dialog id="browser" aria-labelledby="titleList">
+    <div class="panel-title"><div><small>CLOW CARD ARCHIVE</small><h2 id="titleList">全部卡牌</h2></div>
+      <button data-close class="round" aria-label="关闭目录"><i data-icon="close"></i></button>
+    </div>
+    <div class="filters">
+      <div role="group" aria-label="筛选"><button id="filterAll" aria-pressed="true">全部 <span>53</span></button><button id="filterStars" aria-pressed="false"><i data-icon="star"></i>收藏 <span>0</span></button></div>
+      <label class="query"><i data-icon="search"></i><input id="search" type="search" autocomplete="off" aria-label="搜索卡名或编号" placeholder="搜索卡名或编号"></label>
+    </div>
+    <div id="grid"></div>
+  </dialog>
+  <dialog id="details" aria-labelledby="titleDetails">
+    <button data-close class="round" aria-label="关闭卡牌档案"><i data-icon="close"></i></button>
+    <div class="leaf">
+      <img id="detailImage" alt="">
+      <section>
+        <small id="detailSerial"></small>
+        <h2 id="titleDetails"></h2>
+        <div id="detailEnglish"></div>
+        <div class="facts"><div><small>初次登场</small><strong id="episode"></strong></div><div><small>转为小樱牌</small><strong id="transform"></strong></div></div>
+        <h3><i>✦</i> 魔法能力</h3><p id="ability"></p>
+        <h3><i>✦</i> 相关故事</h3><p id="story"></p>
+      </section>
+    </div>
+  </dialog>
+  <noscript>请启用 JavaScript 查看 3D 模型。</noscript>
+</body></html>

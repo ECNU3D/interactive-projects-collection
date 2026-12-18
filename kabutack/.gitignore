@@ -1,0 +1,9 @@
+/blender/work/
+/game/test-results/toy/
+/game/test-results/toy-shots/
+/game/test-results/launch/
+/blender/renders/
+/blender/**/__pycache__/
+/blender/b02/renders/
+/blender/b08/renders/
+*.blend1

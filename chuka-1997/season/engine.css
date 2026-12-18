@@ -1,0 +1,71 @@
+/* The game host owns its panel and outer padding. All board styles are scoped. */
+.mini-game {
+ --mg-text:#fff1d7;
+ --mg-gold:#f5d28f;
+ --mg-jade:#a2eacb;
+ --mg-edge:#b6955d80;
+ --mg-shadow:0 2px 4px #050b0c38,inset 0 1px #fffdcf0c;
+ width:100%;min-width:0;max-width:100%;
+ box-sizing:border-box;container-type:inline-size;
+ color:var(--mg-text);text-align:center;
+ font:normal 15px/1.48 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+ user-select:none;-webkit-user-select:none;
+ -webkit-tap-highlight-color:transparent;
+}
+.mini-game *{box-sizing:border-box}
+.mini-game img{pointer-events:none;-webkit-user-drag:none;max-width:100%}
+.mini-game .mini-img{width:52px;height:52px;display:block;object-fit:contain;filter:drop-shadow(0 3px 4px #03040155)}
+.mini-game :is(.mini-row,.mini-grid){margin-block:8px;min-width:0}
+.mini-game :is(.mini-row,.mini-grid):first-child{margin-top:0}
+.mini-game :is(.mini-row,.mini-grid):last-child{margin-bottom:0}
+.mini-game .mini-grid{display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));gap:6px;align-items:stretch}
+.mini-game .mini-grid>*{min-width:0;max-width:100%}
+.mini-game .mini-row{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+.mini-game .mini-note{font-size:14px;color:var(--mg-gold);text-wrap:pretty;line-height:1.6;text-align:center;margin:7px auto}
+.mini-game .mini-note:first-child{margin-top:0}
+.mini-game .mini-note:last-child{margin-bottom:0}
+.mini-game .lead{font-family:inherit;font-size:clamp(19px,4.8cqi,27px);color:var(--mg-gold);font-weight:700;text-align:center;line-height:1.36}
+.mini-game [data-act],.mini-game .piece{
+ display:inline-flex;justify-content:center;align-items:center;gap:5px;
+ border:1px solid var(--mg-edge);border-radius:9px;
+ box-shadow:var(--mg-shadow);
+ background:linear-gradient(165deg,#264342ee,#102527ed);color:var(--mg-text);
+ min-height:44px;min-width:min(100%,44px);max-width:100%;
+ font:inherit;font-weight:500;line-height:1.4;
+ padding:7px 10px;overflow-wrap:anywhere;
+}
+.mini-game [data-act]{
+ cursor:pointer;touch-action:manipulation;
+ transition:filter .13s,border-color .13s,transform .13s;
+}
+.mini-game .piece{display:flex;width:100%;padding:4px}
+.mini-game .mini-grid>[data-act]{padding-inline:6px}
+.mini-game [data-act].tile{flex-direction:column;gap:4px;padding-block:9px}
+/* Keep the two samples and both rows of taste marks visible together. */
+.mini-game[data-round="41"] [data-act].tile{flex-direction:row;padding-block:5px}
+.mini-game [data-act].hot{background:linear-gradient(#b34229,#812514);border-color:#f5ba758f;box-shadow:inset 0 1px 0 #ffdf9430,0 2px 6px #21080345;color:#fff5d5}
+.mini-game [data-act].on{background:linear-gradient(158deg,#845522,#5d360f);border-color:#ffd487;color:#fff5cf;box-shadow:inset 0 0 16px #ffb23e30,0 0 0 1px #ffbf5340}
+.mini-game [data-act].done{background:linear-gradient(#195d4e,#104337);color:var(--mg-jade);border-color:#7bdbadad}
+.mini-game [data-act]:is(.dim,:disabled){cursor:default;opacity:.53}
+.mini-game [data-act]:is(.done,.on):disabled{opacity:.94}
+.mini-game [data-act]:focus-visible{outline:2px solid #ffe7ad;outline-offset:2px}
+@media (hover:hover){
+ .mini-game [data-act]:enabled:hover{filter:brightness(1.18);border-color:#f2cd87}
+}
+.mini-game [data-act]:enabled:active{transform:translateY(1px);filter:brightness(1.25)}
+.mini-game .mini-meter{height:8px;margin:10px 0;border-radius:8px;overflow:hidden;background:#02080880;box-shadow:inset 0 1px 2px #08050070}
+.mini-game .mini-meter i{height:100%;display:block;background:linear-gradient(90deg,#a97335,#ffdd8a);box-shadow:0 0 6px #d5995573;border-radius:8px}
+.mini-game input[type=range]{accent-color:#e7b468;cursor:grab;min-height:28px;max-width:100%}
+.mini-game.mini-paused *{animation-play-state:paused!important}
+@container (max-width:390px){
+ .mini-game [data-act],.mini-game .piece{font-size:14px;padding:6px}
+ .mini-game .mini-note{font-size:13px}
+ .mini-game .mini-grid>[data-act]{padding-inline:3px}
+ .mini-game .mini-grid,.mini-game .mini-row{gap:5px;margin-block:6px}
+ .mini-game [data-act].tile{gap:3px;padding-block:6px}
+ .mini-game .mini-img{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+ .mini-game *{animation:none!important;transition:none!important}
+}
+

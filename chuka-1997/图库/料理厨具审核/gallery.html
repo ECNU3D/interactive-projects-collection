@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中华小当家 · 料理与厨具设定总览</title>
+<link rel="icon" href="../../assets/logo.png">
+<link rel="stylesheet" href="../人物重绘审核/style.css">
+<link rel="stylesheet" href="style.css">
+<script src="../../icons.js" defer></script>
+<script src="collection.js" defer></script>
+<script src="gallery.js" defer></script>
+<style>
+body{overflow-y:auto}
+header .brand,.overview{margin:0 auto}.bar,.overview{width:min(94vw,1580px)}
+.bar{margin:auto;display:flex;align-items:center;justify-content:space-between}header .brand{margin:0}header a.red{display:flex;color:white;background:var(--accent);font-size:14px;font-weight:600;padding:9px 17px;border-radius:8px}
+.overview{overflow:visible;scrollbar-gutter:auto;padding-bottom:35px}
+.findrow,.gHead,.cardHeading,.cardHeading div,nav,footer .links{display:flex;align-items:center;gap:13px}
+.findrow{margin:22px 0;justify-content:space-between;flex-wrap:wrap}
+nav{gap:6px}nav a{background:#fffefa;border:1px solid var(--rule);padding:6px 16px;border-radius:8px}nav a[aria-current=true]{background:var(--pale);border-color:#e8c4b8;color:var(--accent);font-weight:600}
+.search{width:min(300px,100%);background:var(--panel)}.legend{color:var(--light);font-size:13px;display:flex;gap:14px;align-items:center}.legend strong{color:var(--ink)}
+#wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(442px,100%),1fr));gap:20px}
+.gHead{grid-column:1/-1;font-size:18px;margin:13px 0 0;color:#623c25}.gHead small{font-size:13px;color:#9d3e26}.gHead:after{content:"";background:#ded7ce;flex:1;height:1px}
+.gcard{display:block;overflow:hidden;transition:border-color .15s}.gcard:hover{text-decoration:none;border-color:#c77961}
+.cardHeading{padding:11px 13px;justify-content:space-between}.cardHeading b{font-size:16px}.cardHeading small,.sub{font-size:12px;color:var(--light)}
+.sub{padding:8px 13px;display:flex;align-items:center;justify-content:space-between}.sub em{font-style:normal;color:var(--accent)}
+.pair{display:grid;grid-template-columns:3fr 1fr;background:#e7dfd2;gap:2px}
+.pair img{width:100%;display:block;aspect-ratio:1.5}
+.pair img+img{height:100%;object-fit:contain;background:#2c2824}
+footer{border-top:1px solid var(--rule);margin-top:26px;padding-top:15px}footer a{color:var(--accent)}
+@media(max-width:720px){header a.red{font-size:12px;padding:7px 10px}nav a{font-size:12px;padding:6px 9px}nav{gap:5px}.findrow{margin:14px 0;gap:8px}#wall{gap:12px}.cardHeading div{gap:8px}.cardHeading b{font-size:14px}.cardHeading small{font-size:11px}.cardHeading div small{display:none}.legend{font-size:11px;gap:8px}.search{width:100%}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="bar"><div class="brand"><a href="../index.html"><img src="../../assets/logo.png" alt="中华小当家"></a><span></span>料理与厨具</div><a class="red" id="start" href="index.html">逐张审核 →</a></div></header>
+<main class="overview">
+<div class="findrow">
+ <nav><a href="#all">全部</a><a href="#dishes">料理</a><a href="#tools">传说厨具</a><a href="#infer">整图推演</a></nav>
+ <label class="search"><input id="q" type="search" aria-label="搜索设定" placeholder="菜名、厨师、剧情、第 16 集"></label>
+</div>
+<div class="legend"><strong id="count"></strong>左侧为写实设定，右侧为动画参考。点击进入审核。</div>
+<div id="wall"></div>
+<footer><div class="links"><a href="../高清料理图库/图片索引.csv" download>料理索引 CSV</a><a href="../高清厨具图库/图片索引.csv" download>厨具索引 CSV</a></div><a href="../游戏素材/index.html">游戏素材库 ↗</a><a href="../人物重绘审核/index.html">人物审核 ↗</a><a href="../index.html">图库总览 ↗</a></footer>
+</main></body></html>

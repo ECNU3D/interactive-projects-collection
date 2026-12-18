@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>神龙斗士 · 创界山七境</title><link href="game.css" rel="stylesheet"><link href="atlas.css" rel="stylesheet"></head>
+<body>
+<canvas id="scene" aria-label="创界山第三人称冒险"></canvas>
+<svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="crest" viewBox="0 0 100 84"><path fill="currentColor" d="M1 8l25 12 24 29 24-29L99 8 73 50 50 73 27 50zM50 0l12 19-12 20-12-20zM5 40l20 14 18 24-26-15zm90 0L75 54 57 78l26-15z"/><path fill="#e74e29" d="M50 9l6 10-6 10-6-10z"/></symbol>
+<symbol id="mapicon" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
+<symbol id="soundicon" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="pauseicon" viewBox="0 0 24 24"><path stroke-width="4" d="M8 4v16M16 4v16"/></symbol>
+<symbol id="sword" viewBox="0 0 32 32"><path d="M3 29l7-7m-5-5l10 10m-7-8L23 4l6-1-1 6-15 15Z"/></symbol>
+</defs></svg>
+<div id="vignette"></div><div id="flash"></div>
+<section id="title" hidden>
+ <div id="brand"><div class="eyeline"><span></span><svg class="em"><use href="#crest"/></svg><span></span></div>
+ <h1>神龙斗士</h1><div class="sub"><b></b>创界山七境<b></b></div></div>
+ <div id="opening"><button class="gold choice" id="start">启程</button><button id="newGame" class="choice" hidden>重新启程</button><button class="choice" id="guide">操作指南</button></div>
+ <div class="stamp"><i></i>山海探境　·　自动存档</div>
+</section>
+<div id="quick"><button id="journal" title="委托与背包 L" hidden><svg viewBox="0 0 24 24"><path d="M5 4h15v16H5q-2 0-2-2V6q0-2 2-2zM8 4v16m3-11h6m-6 4h4"/></svg></button><button id="map" title="地图与传送 M"><svg><use href="#mapicon"/></svg></button><button id="sound" title="音乐与音效"><svg><use href="#soundicon"/></svg></button><button id="pause" title="暂停 Esc"><svg><use href="#pauseicon"/></svg></button></div>
+<section id="hud" hidden>
+ <div id="profile"><img id="face" alt=""><div><strong id="name"></strong><small id="health"></small><div class="bar"><i id="hp"></i></div><div class="bar endurance"><i id="stam"></i></div><div id="ult"><i></i></div></div></div>
+ <button id="meal" title="吃饭团 T"><svg viewBox="0 0 24 24"><path fill="#fff5d8" d="M4 20Q0 18 3 12L9 4Q12 0 15 4L21 12Q24 18 20 20Z"/><rect fill="#275351" stroke="none" x="8" y="13" width="8" height="7" rx="1"/></svg> <b id="mealCount">3</b> <kbd>T</kbd></button>
+ <div id="route" hidden><svg id="north" viewBox="0 0 32 32"><path d="M16 1L29 29 16 23 3 29Z" fill="#ffdb75"/><path d="M16 1V23L3 29Z" fill="#fff9dc"/></svg><span id="direction"></span></div>
+ <div id="climate" hidden></div>
+ <div id="quest"><div><b id="where"></b><span id="jewels"></span></div><div id="task"></div><div id="task2"></div><button id="hint">线索 <kbd>H</kbd></button></div>
+ <canvas id="radar" width="336" height="336" aria-label="小地图"></canvas>
+ <div id="boss" hidden><strong id="bossname"></strong><div class="bar"><i id="bhp"></i></div><div id="warning"></div></div>
+ <div id="labels"></div>
+ <button id="prompt" hidden></button><div id="toast" hidden></div><div id="announce" hidden></div>
+ <div id="keys"><span><kbd>WASD</kbd> 移动</span><span><kbd>R</kbd> <b id="rkey">跳跃</b></span><span><kbd>M</kbd> 地图</span><span id="logKey"><kbd>L</kbd> 委托</span><span><kbd>J</kbd> 斩击</span><span><kbd>K</kbd> 防御</span><span><kbd>空格</kbd> 闪避</span><span><kbd>Q</kbd> <b id="skill">绝技</b></span><span id="formKey"><kbd>F</kbd> 变身</span></div>
+ <div id="touch"><div id="pad"><i></i></div><button data-key="j"><svg><use href="#sword"/></svg></button><button data-key="k">防</button><button data-key="space">闪</button><button data-key="q">技</button><button data-key="r">跃</button><button data-key="f">变</button></div>
+</section>
+<div id="veil" hidden><div id="panel"></div></div>
+<div id="talk" hidden><div id="charpic"></div><div><b id="who"></b><p id="line"></p><button id="advance"></button></div></div>
+<section id="cinema" hidden><b id="cinemaName"></b><button id="skip">跳过 ▸▸</button></section>
+<div id="loading"><svg class="em"><use href="#crest"/></svg><b>创界山七境</b><p id="loadingText">唤醒龙神丸…</p></div>
+<script src="game.js"></script></body></html>
+
+
+

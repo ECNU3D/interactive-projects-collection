@@ -1,0 +1,5227 @@
+[
+  {
+    "id": "img-char-01-01",
+    "name": "战部渡",
+    "jp": "戦部ワタル",
+    "group": "人物设定",
+    "area": "全程",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#01"
+    ],
+    "relatedIds": [
+      "char-01-01"
+    ]
+  },
+  {
+    "id": "img-char-01-02",
+    "name": "火美子",
+    "jp": "忍部ヒミコ",
+    "group": "人物设定",
+    "area": "全程",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#02"
+    ],
+    "relatedIds": [
+      "char-01-02"
+    ]
+  },
+  {
+    "id": "img-char-01-03",
+    "name": "施巴拉古",
+    "jp": "剣部シバラク",
+    "group": "人物设定",
+    "area": "全程",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#03"
+    ],
+    "relatedIds": [
+      "char-01-03"
+    ]
+  },
+  {
+    "id": "img-char-01-04",
+    "name": "麻雀",
+    "jp": "スズメ",
+    "group": "人物设定",
+    "area": "全程",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#04"
+    ],
+    "relatedIds": [
+      "char-01-04"
+    ]
+  },
+  {
+    "id": "img-char-01-05",
+    "name": "圣树",
+    "jp": "聖樹",
+    "group": "人物设定",
+    "area": "全程",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#05"
+    ],
+    "relatedIds": [
+      "char-01-05"
+    ]
+  },
+  {
+    "id": "img-char-01-06",
+    "name": "虎王",
+    "jp": "虎王",
+    "group": "人物设定",
+    "area": "第四至第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/01.php#06"
+    ],
+    "relatedIds": [
+      "char-01-06"
+    ]
+  },
+  {
+    "id": "img-char-02-01",
+    "name": "唐纳卡米大王",
+    "jp": "ドナルカミ大王",
+    "group": "人物设定",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g02_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php"
+    ],
+    "relatedIds": [
+      "char-02-01"
+    ]
+  },
+  {
+    "id": "img-char-02-02",
+    "name": "唐纳卡米女王",
+    "jp": "ドナルカミ女王",
+    "group": "人物设定",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g02_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php"
+    ],
+    "relatedIds": [
+      "char-02-02"
+    ]
+  },
+  {
+    "id": "img-char-02-03",
+    "name": "多多",
+    "jp": "ドード",
+    "group": "人物设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g02_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php"
+    ],
+    "relatedIds": [
+      "char-02-03"
+    ]
+  },
+  {
+    "id": "img-char-02-04",
+    "name": "多朗",
+    "jp": "ドラン",
+    "group": "人物设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g02_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php"
+    ],
+    "relatedIds": [
+      "char-02-04"
+    ]
+  },
+  {
+    "id": "img-char-02-05",
+    "name": "多尔克",
+    "jp": "ドルク",
+    "group": "人物设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g02_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/02.php"
+    ],
+    "relatedIds": [
+      "char-02-05"
+    ]
+  },
+  {
+    "id": "img-char-03-01",
+    "name": "出其不意",
+    "jp": "トビデルン",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-01"
+    ]
+  },
+  {
+    "id": "img-char-03-02",
+    "name": "蹦蹦极",
+    "jp": "バンバンジー",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-02"
+    ]
+  },
+  {
+    "id": "img-char-03-03",
+    "name": "三冠王",
+    "jp": "サンカンオー",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-03"
+    ]
+  },
+  {
+    "id": "img-char-03-04",
+    "name": "乌拉梅西",
+    "jp": "ウラメシヤン",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-04"
+    ]
+  },
+  {
+    "id": "img-char-03-05",
+    "name": "小B",
+    "jp": "ビーコ",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-05"
+    ]
+  },
+  {
+    "id": "img-char-03-06",
+    "name": "小A",
+    "jp": "エーコ",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-06"
+    ]
+  },
+  {
+    "id": "img-char-03-07",
+    "name": "小C",
+    "jp": "シーコ",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-07"
+    ]
+  },
+  {
+    "id": "img-char-03-08",
+    "name": "龟械",
+    "jp": "カメニック",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-08"
+    ]
+  },
+  {
+    "id": "img-char-03-09",
+    "name": "最高螺旋",
+    "jp": "トップスピン",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_09.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-09"
+    ]
+  },
+  {
+    "id": "img-char-03-10",
+    "name": "光之狮子",
+    "jp": "光の獅子",
+    "group": "人物设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g03_10.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/03.php"
+    ],
+    "relatedIds": [
+      "char-03-10"
+    ]
+  },
+  {
+    "id": "img-char-04-01",
+    "name": "岩浆大地",
+    "jp": "マグマ ダイチ",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-01"
+    ]
+  },
+  {
+    "id": "img-char-04-02",
+    "name": "露明",
+    "jp": "ルーメン",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-02"
+    ]
+  },
+  {
+    "id": "img-char-04-03",
+    "name": "非常臭",
+    "jp": "メチャクッサー",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-03"
+    ]
+  },
+  {
+    "id": "img-char-04-04",
+    "name": "卡朋",
+    "jp": "カンプーン",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-04"
+    ]
+  },
+  {
+    "id": "img-char-04-05",
+    "name": "塔克洛斯",
+    "jp": "タクロース",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-05"
+    ]
+  },
+  {
+    "id": "img-char-04-06",
+    "name": "多利安",
+    "jp": "ドリアン",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-06"
+    ]
+  },
+  {
+    "id": "img-char-04-07",
+    "name": "奇娃杰",
+    "jp": "チワッキー",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-07"
+    ]
+  },
+  {
+    "id": "img-char-04-08",
+    "name": "炎之凤凰",
+    "jp": "炎のフェニックス",
+    "group": "人物设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g04_08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/04.php"
+    ],
+    "relatedIds": [
+      "char-04-08"
+    ]
+  },
+  {
+    "id": "img-char-05-01",
+    "name": "利米特",
+    "jp": "リミッター",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-01"
+    ]
+  },
+  {
+    "id": "img-char-05-02",
+    "name": "卡纳奇",
+    "jp": "カナヅッチー",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-02"
+    ]
+  },
+  {
+    "id": "img-char-05-03",
+    "name": "波拉波拉",
+    "jp": "ポーラーボーラー",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-03"
+    ]
+  },
+  {
+    "id": "img-char-05-04",
+    "name": "沙之海",
+    "jp": "スナノウミ",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-04"
+    ]
+  },
+  {
+    "id": "img-char-05-05",
+    "name": "哈奇玛奇",
+    "jp": "ハチマッキー",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-05"
+    ]
+  },
+  {
+    "id": "img-char-05-06",
+    "name": "冲沙阿卡",
+    "jp": "オカサーフ",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-06"
+    ]
+  },
+  {
+    "id": "img-char-05-07",
+    "name": "黑钢剑王",
+    "jp": "剣王",
+    "group": "人物设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g05_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/05.php"
+    ],
+    "relatedIds": [
+      "char-05-07"
+    ]
+  },
+  {
+    "id": "img-char-06-01",
+    "name": "霹雳大王",
+    "jp": "ビリビリマン",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-01"
+    ]
+  },
+  {
+    "id": "img-char-06-02",
+    "name": "炎部渡",
+    "jp": "炎部ワタル",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-02"
+    ]
+  },
+  {
+    "id": "img-char-06-03",
+    "name": "忍部咲夜",
+    "jp": "忍部サクヤ",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-03"
+    ]
+  },
+  {
+    "id": "img-char-06-04",
+    "name": "剑部荒事",
+    "jp": "剣部アラゴト",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-04"
+    ]
+  },
+  {
+    "id": "img-char-06-05",
+    "name": "瓦特",
+    "jp": "ワット",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-05"
+    ]
+  },
+  {
+    "id": "img-char-06-06",
+    "name": "雷电",
+    "jp": "サンダール",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-06"
+    ]
+  },
+  {
+    "id": "img-char-06-07",
+    "name": "列车长",
+    "jp": "トレーダー",
+    "group": "人物设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g06_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/06.php"
+    ],
+    "relatedIds": [
+      "char-06-07"
+    ]
+  },
+  {
+    "id": "img-char-07-01",
+    "name": "冰冷莎白",
+    "jp": "フリザベート",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-01"
+    ]
+  },
+  {
+    "id": "img-char-07-02a",
+    "name": "提篮麻薯、提篮儿麻薯",
+    "jp": "テルマッツ、テレマッツ",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-02a",
+      "char-07-02b"
+    ]
+  },
+  {
+    "id": "img-char-07-03",
+    "name": "店长",
+    "jp": "テン·チョー",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-03"
+    ]
+  },
+  {
+    "id": "img-char-07-04",
+    "name": "棉被冬",
+    "jp": "フトント",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-04"
+    ]
+  },
+  {
+    "id": "img-char-07-05",
+    "name": "帕特拉奇",
+    "jp": "パッパラチッチ",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-05"
+    ]
+  },
+  {
+    "id": "img-char-07-06",
+    "name": "假面",
+    "jp": "カーメーン",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-06"
+    ]
+  },
+  {
+    "id": "img-char-07-07a",
+    "name": "多利、玛利奥",
+    "jp": "トーイ、マリ夫",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-07a",
+      "char-07-07b"
+    ]
+  },
+  {
+    "id": "img-char-07-08",
+    "name": "露露娜",
+    "jp": "ルルナ",
+    "group": "人物设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g07_08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/07.php"
+    ],
+    "relatedIds": [
+      "char-07-08"
+    ]
+  },
+  {
+    "id": "img-char-08-01",
+    "name": "零一",
+    "jp": "ゼロワン",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-01"
+    ]
+  },
+  {
+    "id": "img-char-08-02",
+    "name": "经济恐龙",
+    "jp": "エコノミザウルス",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-02"
+    ]
+  },
+  {
+    "id": "img-char-08-03",
+    "name": "秘书鸟",
+    "jp": "ヒショチョー",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-03"
+    ]
+  },
+  {
+    "id": "img-char-08-04",
+    "name": "鸭葱",
+    "jp": "カモネギー",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-04"
+    ]
+  },
+  {
+    "id": "img-char-08-05",
+    "name": "一击必杀",
+    "jp": "イッパツヤーン",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-05"
+    ]
+  },
+  {
+    "id": "img-char-08-06a",
+    "name": "达也、浩也",
+    "jp": "タツ、ヒロ",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-06a",
+      "char-08-06b"
+    ]
+  },
+  {
+    "id": "img-char-08-07",
+    "name": "工头大叔",
+    "jp": "オヤッサーン",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-07"
+    ]
+  },
+  {
+    "id": "img-char-08-08",
+    "name": "冰牙白虎",
+    "jp": "氷牙の白虎",
+    "group": "人物设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g08_08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/08.php"
+    ],
+    "relatedIds": [
+      "char-08-08"
+    ]
+  },
+  {
+    "id": "img-char-09-01",
+    "name": "守门",
+    "jp": "キーパー",
+    "group": "人物设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g09_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php"
+    ],
+    "relatedIds": [
+      "char-09-01"
+    ]
+  },
+  {
+    "id": "img-char-09-02",
+    "name": "烧酒螺",
+    "jp": "ツボヤッキー",
+    "group": "人物设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g09_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php"
+    ],
+    "relatedIds": [
+      "char-09-02"
+    ]
+  },
+  {
+    "id": "img-char-09-03",
+    "name": "章鱼冈太",
+    "jp": "ゴンタコス",
+    "group": "人物设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g09_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php"
+    ],
+    "relatedIds": [
+      "char-09-03"
+    ]
+  },
+  {
+    "id": "img-char-09-04",
+    "name": "钓竿王",
+    "jp": "ロッドマン",
+    "group": "人物设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g09_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php"
+    ],
+    "relatedIds": [
+      "char-09-04"
+    ]
+  },
+  {
+    "id": "img-char-09-05a",
+    "name": "玛琳、阿库娅",
+    "jp": "マリン、アクア",
+    "group": "人物设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g09_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/09.php"
+    ],
+    "relatedIds": [
+      "char-09-05a",
+      "char-09-05b"
+    ]
+  },
+  {
+    "id": "img-char-10-01",
+    "name": "暗黑达",
+    "jp": "アンコクダー",
+    "group": "人物设定",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g10_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/10.php"
+    ],
+    "relatedIds": [
+      "char-10-01"
+    ]
+  },
+  {
+    "id": "img-char-10-02",
+    "name": "古代龙神丸",
+    "jp": "古代龍神丸",
+    "group": "人物设定",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/character/img/pct_g10_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/10.php"
+    ],
+    "relatedIds": [
+      "char-10-02",
+      "mech-aux-05"
+    ]
+  },
+  {
+    "id": "img-mech-01-01",
+    "name": "龙神丸",
+    "jp": "龍神丸",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#01"
+    ],
+    "relatedIds": [
+      "mech-01-01",
+      "char-ex-01"
+    ]
+  },
+  {
+    "id": "img-mech-01-02",
+    "name": "狮子龙神丸",
+    "jp": "獅子龍神丸",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#02"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "img-mech-01-03",
+    "name": "凤凰龙神丸",
+    "jp": "鳳凰龍神丸",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#03"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "img-mech-01-04",
+    "name": "战神丸",
+    "jp": "戦神丸",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#04"
+    ],
+    "relatedIds": [
+      "mech-01-04"
+    ]
+  },
+  {
+    "id": "img-mech-01-05",
+    "name": "鸟神丸",
+    "jp": "鳥神丸",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#05"
+    ],
+    "relatedIds": [
+      "mech-01-05"
+    ]
+  },
+  {
+    "id": "img-mech-01-06",
+    "name": "剑王龙神丸",
+    "jp": "剣王龍神丸",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#06"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "img-mech-01-07",
+    "name": "月光龙神丸",
+    "jp": "月光龍神丸",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#07"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "img-mech-01-08",
+    "name": "邪虎丸",
+    "jp": "邪虎丸",
+    "group": "魔神设定",
+    "area": "第五界层至唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#08"
+    ],
+    "relatedIds": [
+      "mech-01-08"
+    ]
+  },
+  {
+    "id": "img-mech-01-09",
+    "name": "白虎龙神丸",
+    "jp": "白虎龍神丸",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m09.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#09"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "img-mech-01-10",
+    "name": "超魔神龙神丸",
+    "jp": "超魔神龍神丸",
+    "group": "魔神设定",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_m10.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/01.php#10"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "img-mech-02-01",
+    "name": "多瓦尔特",
+    "jp": "ドーヴァルト",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php"
+    ],
+    "relatedIds": [
+      "mech-02-01"
+    ]
+  },
+  {
+    "id": "img-mech-02-02",
+    "name": "加鲁贝兰",
+    "jp": "ガルベラン",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php"
+    ],
+    "relatedIds": [
+      "mech-02-02"
+    ]
+  },
+  {
+    "id": "img-mech-02-03",
+    "name": "路西昂",
+    "jp": "ルクシオン",
+    "group": "魔神设定",
+    "area": "跨界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g02_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/02.php"
+    ],
+    "relatedIds": [
+      "mech-02-03"
+    ]
+  },
+  {
+    "id": "img-mech-03-01",
+    "name": "出其不意",
+    "jp": "トビデルゾン",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-01"
+    ]
+  },
+  {
+    "id": "img-mech-03-02",
+    "name": "巨钢怪",
+    "jp": "ジャイガンダー",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-02"
+    ]
+  },
+  {
+    "id": "img-mech-03-03",
+    "name": "蹦极王",
+    "jp": "バンジーキング",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-03"
+    ]
+  },
+  {
+    "id": "img-mech-03-04",
+    "name": "触杀出局",
+    "jp": "タッチーアウト",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-04"
+    ]
+  },
+  {
+    "id": "img-mech-03-05",
+    "name": "妖怪屋",
+    "jp": "オバケンダー",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-05"
+    ]
+  },
+  {
+    "id": "img-mech-03-06",
+    "name": "喧哗女王",
+    "jp": "クイーンカシマシーン",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-06"
+    ]
+  },
+  {
+    "id": "img-mech-03-07",
+    "name": "龟壳甲",
+    "jp": "コウラッカー",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-07"
+    ]
+  },
+  {
+    "id": "img-mech-03-08",
+    "name": "恶魔过山车",
+    "jp": "デビルコースター",
+    "group": "魔神设定",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g03_08.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/03.php"
+    ],
+    "relatedIds": [
+      "mech-03-08"
+    ]
+  },
+  {
+    "id": "img-mech-04-01",
+    "name": "邪恶岩浆",
+    "jp": "バッドマグマン",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-01"
+    ]
+  },
+  {
+    "id": "img-mech-04-02",
+    "name": "电视遥控",
+    "jp": "テレコーン",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-02"
+    ]
+  },
+  {
+    "id": "img-mech-04-03",
+    "name": "马口铁",
+    "jp": "ブリキンダー",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-03"
+    ]
+  },
+  {
+    "id": "img-mech-04-04",
+    "name": "螺旋桨",
+    "jp": "プロペラン",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-04"
+    ]
+  },
+  {
+    "id": "img-mech-04-05",
+    "name": "链锯",
+    "jp": "チェーンソリー",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-05"
+    ]
+  },
+  {
+    "id": "img-mech-04-06",
+    "name": "热带炸弹",
+    "jp": "トロピカルボンバー",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-06"
+    ]
+  },
+  {
+    "id": "img-mech-04-07",
+    "name": "火焰喷射",
+    "jp": "チャッカブレス",
+    "group": "魔神设定",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g04_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/04.php"
+    ],
+    "relatedIds": [
+      "mech-04-07"
+    ]
+  },
+  {
+    "id": "img-mech-05-01",
+    "name": "时间冲击",
+    "jp": "タイムショック",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-01"
+    ]
+  },
+  {
+    "id": "img-mech-05-02",
+    "name": "战斗泳将",
+    "jp": "バトルスイマー",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-02"
+    ]
+  },
+  {
+    "id": "img-mech-05-03",
+    "name": "星际保龄球",
+    "jp": "スターボーリング",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-03"
+    ]
+  },
+  {
+    "id": "img-mech-05-04",
+    "name": "相扑大师",
+    "jp": "ハッケヨイノコッター",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-04"
+    ]
+  },
+  {
+    "id": "img-mech-05-05",
+    "name": "红白裁判",
+    "jp": "コーハクダー",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-05"
+    ]
+  },
+  {
+    "id": "img-mech-05-06",
+    "name": "沙地冲浪手",
+    "jp": "サンドボーダー",
+    "group": "魔神设定",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g05_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/05.php"
+    ],
+    "relatedIds": [
+      "mech-05-06"
+    ]
+  },
+  {
+    "id": "img-mech-06-01",
+    "name": "电子魔神",
+    "jp": "エレクトロン",
+    "group": "魔神设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php"
+    ],
+    "relatedIds": [
+      "mech-06-01"
+    ]
+  },
+  {
+    "id": "img-mech-06-02",
+    "name": "探照灯",
+    "jp": "ライトサーチ",
+    "group": "魔神设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php"
+    ],
+    "relatedIds": [
+      "mech-06-02"
+    ]
+  },
+  {
+    "id": "img-mech-06-03",
+    "name": "雷电猛兽",
+    "jp": "ラクライガー",
+    "group": "魔神设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php"
+    ],
+    "relatedIds": [
+      "mech-06-03"
+    ]
+  },
+  {
+    "id": "img-mech-06-04",
+    "name": "地狱列车",
+    "jp": "ヘルトレイン",
+    "group": "魔神设定",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g06_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/06.php"
+    ],
+    "relatedIds": [
+      "mech-06-04"
+    ]
+  },
+  {
+    "id": "img-mech-07-01",
+    "name": "冰霜女神",
+    "jp": "ヒョージンガー",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-01"
+    ]
+  },
+  {
+    "id": "img-mech-07-02",
+    "name": "死亡拨号",
+    "jp": "デスダイヤル",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-02"
+    ]
+  },
+  {
+    "id": "img-mech-07-03",
+    "name": "收银机",
+    "jp": "レジスタンガー",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-03"
+    ]
+  },
+  {
+    "id": "img-mech-07-04",
+    "name": "噩梦",
+    "jp": "ナイトメアー",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-04"
+    ]
+  },
+  {
+    "id": "img-mech-07-05",
+    "name": "恶魔相机",
+    "jp": "デビルシャッター",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-05"
+    ]
+  },
+  {
+    "id": "img-mech-07-06",
+    "name": "假面大师",
+    "jp": "マスカレーダー",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-06"
+    ]
+  },
+  {
+    "id": "img-mech-07-07",
+    "name": "木偶傀儡师",
+    "jp": "マペッター",
+    "group": "魔神设定",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g07_07.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/07.php"
+    ],
+    "relatedIds": [
+      "mech-07-07"
+    ]
+  },
+  {
+    "id": "img-mech-08-01",
+    "name": "杀手幻影",
+    "jp": "キラーミラージュ",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-01"
+    ]
+  },
+  {
+    "id": "img-mech-08-02",
+    "name": "恐龙会长",
+    "jp": "プレジデルス",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-02"
+    ]
+  },
+  {
+    "id": "img-mech-08-03",
+    "name": "鸭子射手",
+    "jp": "ダックシューター",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-03"
+    ]
+  },
+  {
+    "id": "img-mech-08-04",
+    "name": "战斗帝王",
+    "jp": "バトルグレート",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-04"
+    ]
+  },
+  {
+    "id": "img-mech-08-05",
+    "name": "拖钓巨鲨",
+    "jp": "トローリングシャーク",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_05.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-05"
+    ]
+  },
+  {
+    "id": "img-mech-08-06",
+    "name": "巨魔怪",
+    "jp": "ジャイガンデス",
+    "group": "魔神设定",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g08_06.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/08.php"
+    ],
+    "relatedIds": [
+      "mech-08-06"
+    ]
+  },
+  {
+    "id": "img-mech-09-01",
+    "name": "星尘",
+    "jp": "スターダスト",
+    "group": "魔神设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php"
+    ],
+    "relatedIds": [
+      "mech-09-01"
+    ]
+  },
+  {
+    "id": "img-mech-09-02",
+    "name": "巨龙怪",
+    "jp": "ジャイガンドラ",
+    "group": "魔神设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php"
+    ],
+    "relatedIds": [
+      "mech-09-02"
+    ]
+  },
+  {
+    "id": "img-mech-09-03",
+    "name": "飞碟捕手",
+    "jp": "UFOゲッター",
+    "group": "魔神设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_03.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php"
+    ],
+    "relatedIds": [
+      "mech-09-03"
+    ]
+  },
+  {
+    "id": "img-mech-09-04",
+    "name": "钓鱼家",
+    "jp": "フィッシンガー",
+    "group": "魔神设定",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g09_04.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/09.php"
+    ],
+    "relatedIds": [
+      "mech-09-04"
+    ]
+  },
+  {
+    "id": "img-mech-10-01",
+    "name": "魔导剑王",
+    "jp": "魔導剣王",
+    "group": "魔神设定",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g10_01.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/10.php"
+    ],
+    "relatedIds": [
+      "mech-10-01"
+    ]
+  },
+  {
+    "id": "img-mech-10-02",
+    "name": "暗黑列车",
+    "jp": "暗黒列車",
+    "group": "魔神设定",
+    "area": "第六界层至唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/img/pct_g10_02.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/10.php"
+    ],
+    "relatedIds": [
+      "mech-10-02"
+    ]
+  },
+  {
+    "id": "img-world-01",
+    "name": "创界山",
+    "jp": "創界山",
+    "group": "世界与道具",
+    "area": "神部界",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/01.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-01"
+    ]
+  },
+  {
+    "id": "img-world-02",
+    "name": "岩原与游乐城",
+    "jp": "第一界層",
+    "group": "世界与道具",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/02.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-02"
+    ]
+  },
+  {
+    "id": "img-world-03",
+    "name": "六朵花与彩虹花蕾",
+    "jp": "第二界層",
+    "group": "世界与道具",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/03.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-03"
+    ]
+  },
+  {
+    "id": "img-world-04",
+    "name": "唐纳卡米城",
+    "jp": "ドナルカミ城",
+    "group": "世界与道具",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/04.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-04"
+    ]
+  },
+  {
+    "id": "img-world-05",
+    "name": "流沙与水晶林",
+    "jp": "第三界層",
+    "group": "世界与道具",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/05.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-05"
+    ]
+  },
+  {
+    "id": "img-world-06",
+    "name": "古代创界山",
+    "jp": "過去の創界山",
+    "group": "世界与道具",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/06.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-06"
+    ]
+  },
+  {
+    "id": "img-world-07",
+    "name": "冰雪王国",
+    "jp": "第四界層",
+    "group": "世界与道具",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/07.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-07"
+    ]
+  },
+  {
+    "id": "img-world-08",
+    "name": "高楼与机械都市",
+    "jp": "第五界層",
+    "group": "世界与道具",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/08.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-08"
+    ]
+  },
+  {
+    "id": "img-world-09",
+    "name": "海上的圣岛",
+    "jp": "第六界層",
+    "group": "世界与道具",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/09.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-09"
+    ]
+  },
+  {
+    "id": "img-world-10",
+    "name": "失落的圣龙殿",
+    "jp": "第七界層",
+    "group": "世界与道具",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/10.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/"
+    ],
+    "relatedIds": [
+      "world-10"
+    ]
+  },
+  {
+    "id": "img-world-11",
+    "name": "蹦极石",
+    "jp": "バンジーロック",
+    "group": "世界与道具",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/11.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-11"
+    ]
+  },
+  {
+    "id": "img-world-12",
+    "name": "光之狮子山",
+    "jp": "光の獅子の山",
+    "group": "世界与道具",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/12.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-12"
+    ]
+  },
+  {
+    "id": "img-world-13",
+    "name": "悠悠球",
+    "jp": "ヨーヨー",
+    "group": "世界与道具",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/13.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-13"
+    ]
+  },
+  {
+    "id": "img-world-14",
+    "name": "PHS 随身电话",
+    "jp": "ＰＨＳ",
+    "group": "世界与道具",
+    "area": "随队",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/14.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-14"
+    ]
+  },
+  {
+    "id": "img-world-15",
+    "name": "凤凰果实",
+    "jp": "鳳凰の実",
+    "group": "世界与道具",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/15.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-15"
+    ]
+  },
+  {
+    "id": "img-world-16",
+    "name": "瓶中小宠物",
+    "jp": "もんペット",
+    "group": "世界与道具",
+    "area": "创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/16.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-16"
+    ]
+  },
+  {
+    "id": "img-world-17",
+    "name": "圣林",
+    "jp": "聖なる森",
+    "group": "世界与道具",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/17.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-17"
+    ]
+  },
+  {
+    "id": "img-world-18",
+    "name": "虹之祠",
+    "jp": "虹の祠",
+    "group": "世界与道具",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/18.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ],
+    "relatedIds": [
+      "world-18"
+    ]
+  },
+  {
+    "id": "img-ep-01",
+    "name": "第 01 集 · 忘了自己是救世主",
+    "jp": "ボクは救世主",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/01.jpg",
+    "summary": "善心与记忆",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-01"
+    ]
+  },
+  {
+    "id": "img-ep-02",
+    "name": "第 02 集 · 谷底的蹦极石",
+    "jp": "バンジージャンプで万事休す！",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/02.jpg",
+    "summary": "山谷取石",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-02"
+    ]
+  },
+  {
+    "id": "img-ep-03",
+    "name": "第 03 集 · 球场里的房子",
+    "jp": "消える魔球をカッ飛ばせ！",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/03.jpg",
+    "summary": "龙之手套",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-03"
+    ]
+  },
+  {
+    "id": "img-ep-04",
+    "name": "第 04 集 · 谁能吓倒鬼怪迷",
+    "jp": "求む！こわ～いお化け",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/04.jpg",
+    "summary": "恐惧幻术",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-04"
+    ]
+  },
+  {
+    "id": "img-ep-05",
+    "name": "第 05 集 · 第二颗纽扣",
+    "jp": "怖ろし！おそろい女子高生",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/05.jpg",
+    "summary": "校服纽扣与挂饰",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-05"
+    ]
+  },
+  {
+    "id": "img-ep-06",
+    "name": "第 06 集 · 房屋也来赛跑",
+    "jp": "ぶっ飛び村の大レース",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/06.jpg",
+    "summary": "赛车与领航",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-06"
+    ]
+  },
+  {
+    "id": "img-ep-07",
+    "name": "第 07 集 · 借游乐场上山",
+    "jp": "恐怖の絶叫マシン勝負",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/07.jpg",
+    "summary": "魔神结界与反向蹦极",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-07"
+    ]
+  },
+  {
+    "id": "img-ep-08",
+    "name": "第 08 集 · 山顶老人的试炼",
+    "jp": "超力変身！龍神丸",
+    "group": "分集剧照",
+    "area": "第一界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/08.jpg",
+    "summary": "狮子龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-08"
+    ]
+  },
+  {
+    "id": "img-ep-09",
+    "name": "第 09 集 · 萤火虫的水源",
+    "jp": "ホタルの里は夢の島",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/09.jpg",
+    "summary": "六朵花与八音盒",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-09"
+    ]
+  },
+  {
+    "id": "img-ep-10",
+    "name": "第 10 集 · 香水镇最后的玫瑰",
+    "jp": "ブリキの花はメチャクッサー！",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/10.jpg",
+    "summary": "玫瑰制香",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php"
+    ],
+    "relatedIds": [
+      "ep-10"
+    ]
+  },
+  {
+    "id": "img-ep-11",
+    "name": "第 11 集 · 冰封温泉",
+    "jp": "雪女のお熱いラブストーリー",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/11.jpg",
+    "summary": "温泉源头",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-11"
+    ]
+  },
+  {
+    "id": "img-ep-12",
+    "name": "第 12 集 · 星星从哪儿来",
+    "jp": "願い星ほし～い！",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/12.jpg",
+    "summary": "许愿星与母树",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-12"
+    ]
+  },
+  {
+    "id": "img-ep-13",
+    "name": "第 13 集 · 不能入口的水果",
+    "jp": "フルフル村の危険な果実",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/13.jpg",
+    "summary": "水果赛跑",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-13"
+    ]
+  },
+  {
+    "id": "img-ep-14",
+    "name": "第 14 集 · 凤凰树前的烈火",
+    "jp": "燃える心にご用心",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/14.jpg",
+    "summary": "村民的火焰与凤凰树",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-14"
+    ]
+  },
+  {
+    "id": "img-ep-15",
+    "name": "第 15 集 · 火山上的彩虹花蕾",
+    "jp": "炎の変身！鳳凰龍神丸",
+    "group": "分集剧照",
+    "area": "第二界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/15.jpg",
+    "summary": "凤凰龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-15"
+    ]
+  },
+  {
+    "id": "img-ep-16",
+    "name": "第 16 集 · 流沙里的城镇",
+    "jp": "砂漠で泳げばOH，HOT！",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/16.jpg",
+    "summary": "圣树保护小渡",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-16"
+    ]
+  },
+  {
+    "id": "img-ep-17",
+    "name": "第 17 集 · 保龄球场的黑市",
+    "jp": "ボーリーくんでストライク！",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/17.jpg",
+    "summary": "剑王之剑的线索",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-17"
+    ]
+  },
+  {
+    "id": "img-ep-18",
+    "name": "第 18 集 · 赌上善心的相扑",
+    "jp": "ドスコーイ！砂漠の大相撲",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/18.jpg",
+    "summary": "断剑与时空危机",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-18"
+    ]
+  },
+  {
+    "id": "img-ep-19",
+    "name": "第 19 集 · 地图少了一层",
+    "jp": "ボクは救世主！君も救世主？",
+    "group": "分集剧照",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/19.jpg",
+    "summary": "六层地图与炎部渡",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-19"
+    ]
+  },
+  {
+    "id": "img-ep-20",
+    "name": "第 20 集 · 两个救世主争正统",
+    "jp": "ビリビリ男のバチバチ攻撃！",
+    "group": "分集剧照",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/20.jpg",
+    "summary": "身份竞争",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php"
+    ],
+    "relatedIds": [
+      "ep-20"
+    ]
+  },
+  {
+    "id": "img-ep-21",
+    "name": "第 21 集 · 只载救世主的列车",
+    "jp": "激走！魔神列車の旅",
+    "group": "分集剧照",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/21.jpg",
+    "summary": "圣林与天之龙马",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-21"
+    ]
+  },
+  {
+    "id": "img-ep-22",
+    "name": "第 22 集 · 跨越时代的双龙神丸",
+    "jp": "最強コンビだ！ダブル龍神丸",
+    "group": "分集剧照",
+    "area": "古代创界山",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/22.jpg",
+    "summary": "两位救世主联手",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-22"
+    ]
+  },
+  {
+    "id": "img-ep-23",
+    "name": "第 23 集 · 回到运动会现场",
+    "jp": "帰ってきたら運動会",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/23.jpg",
+    "summary": "天之龙马与队友重聚",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-23"
+    ]
+  },
+  {
+    "id": "img-ep-24",
+    "name": "第 24 集 · 沙下的圣泉",
+    "jp": "聖なる森の謎",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/24.jpg",
+    "summary": "圣杯的指引",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-24"
+    ]
+  },
+  {
+    "id": "img-ep-25",
+    "name": "第 25 集 · 水晶林中的剑",
+    "jp": "復活！剣王の剣",
+    "group": "分集剧照",
+    "area": "第三界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/25.jpg",
+    "summary": "剑王龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-25"
+    ]
+  },
+  {
+    "id": "img-ep-26",
+    "name": "第 26 集 · 面对面也得打电话",
+    "jp": "電話の町の魔法兄弟",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/26.jpg",
+    "summary": "通话限制",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-26"
+    ]
+  },
+  {
+    "id": "img-ep-27",
+    "name": "第 27 集 · 收银台上的小渡",
+    "jp": "コンビニ魔神でいらっしゃいませ！",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/27.jpg",
+    "summary": "条码变身",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-27"
+    ]
+  },
+  {
+    "id": "img-ep-28",
+    "name": "第 28 集 · 一个人的噩梦",
+    "jp": "眠いぞ眠いぞ大ピンチ！",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/28.jpg",
+    "summary": "主动入梦",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-28"
+    ]
+  },
+  {
+    "id": "img-ep-29",
+    "name": "第 29 集 · 被拍走的街道",
+    "jp": "シャッターチャンスはこわいぞ～！",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/29.jpg",
+    "summary": "魔法相纸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-29"
+    ]
+  },
+  {
+    "id": "img-ep-30",
+    "name": "第 30 集 · 醒来成了火美子",
+    "jp": "僕がヒミコで、ヒミコが僕？",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/30.jpg",
+    "summary": "人格互换",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php"
+    ],
+    "relatedIds": [
+      "ep-30"
+    ]
+  },
+  {
+    "id": "img-ep-31",
+    "name": "第 31 集 · 整座城都是人偶",
+    "jp": "人形の町のワタルコレクション",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/31.jpg",
+    "summary": "圣树的记忆",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-31"
+    ]
+  },
+  {
+    "id": "img-ep-32",
+    "name": "第 32 集 · 冰雪女王的假记忆",
+    "jp": "まやかしの女神フリザベート",
+    "group": "分集剧照",
+    "area": "第四界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/32.jpg",
+    "summary": "月光龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-32"
+    ]
+  },
+  {
+    "id": "img-ep-33",
+    "name": "第 33 集 · 恐龙城的玩具梦",
+    "jp": "夢見る恐竜トイノドン",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/33.jpg",
+    "summary": "小玉与恐龙大将军",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-33"
+    ]
+  },
+  {
+    "id": "img-ep-34",
+    "name": "第 34 集 · 大楼间的泉水",
+    "jp": "いこいの泉を守るでフン！",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/34.jpg",
+    "summary": "被误解的离别",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-34"
+    ]
+  },
+  {
+    "id": "img-ep-35",
+    "name": "第 35 集 · 擂台外的机器人",
+    "jp": "デンノータウンの格闘ロボット",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/35.jpg",
+    "summary": "格斗机器人 Dream",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-35"
+    ]
+  },
+  {
+    "id": "img-ep-36",
+    "name": "第 36 集 · 有人钓走了汽车",
+    "jp": "釣られちゃった救世主！",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/36.jpg",
+    "summary": "巨鲨战舰",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-36"
+    ]
+  },
+  {
+    "id": "img-ep-37",
+    "name": "第 37 集 · 工厂中的星形印记",
+    "jp": "謎のドルクか？スズメの謎か？",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/37.jpg",
+    "summary": "麻雀与心星人",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-37"
+    ]
+  },
+  {
+    "id": "img-ep-38",
+    "name": "第 38 集 · 高塔只给两个答案",
+    "jp": "○か×か！デス・タワーの戦い",
+    "group": "分集剧照",
+    "area": "第五界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/38.jpg",
+    "summary": "白虎龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-38"
+    ]
+  },
+  {
+    "id": "img-ep-39",
+    "name": "第 39 集 · 圣岛上的两位伤员",
+    "jp": "海の聖神　雷の銀狼",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/39.jpg",
+    "summary": "雷之银狼与勾玉",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-39"
+    ]
+  },
+  {
+    "id": "img-ep-40",
+    "name": "第 40 集 · 海上城镇的抓物机",
+    "jp": "シバラク父さん、がんばる！",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/40.jpg",
+    "summary": "暗黑列车的去向",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php"
+    ],
+    "relatedIds": [
+      "ep-40"
+    ]
+  },
+  {
+    "id": "img-ep-41",
+    "name": "第 41 集 · 救回黄色鲸鱼",
+    "jp": "黄色い鯨マレス",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/41.jpg",
+    "summary": "鲸鱼马雷斯",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-41"
+    ]
+  },
+  {
+    "id": "img-ep-42",
+    "name": "第 42 集 · 跟着蓝星，别回头",
+    "jp": "ワタルの心はあっち向いてホイ！",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/42.jpg",
+    "summary": "看不见的道路",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-42"
+    ]
+  },
+  {
+    "id": "img-ep-43",
+    "name": "第 43 集 · 多多的孤注一掷",
+    "jp": "激闘！ワタル対ドード",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/43.jpg",
+    "summary": "勾玉与灵魂之滴",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-43"
+    ]
+  },
+  {
+    "id": "img-ep-44",
+    "name": "第 44 集 · 熔炉前的告白",
+    "jp": "心を呼ぶ心",
+    "group": "分集剧照",
+    "area": "第六界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/44.jpg",
+    "summary": "圣树与多尔克",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-44"
+    ]
+  },
+  {
+    "id": "img-ep-45",
+    "name": "第 45 集 · 潜入唐纳卡米城",
+    "jp": "潜入！ドナルカミ城",
+    "group": "分集剧照",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/45.jpg",
+    "summary": "分头行动",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-45"
+    ]
+  },
+  {
+    "id": "img-ep-46",
+    "name": "第 46 集 · 虎王的两个朋友",
+    "jp": "友情のラスト・バトル！",
+    "group": "分集剧照",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/46.jpg",
+    "summary": "友情与救援",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-46"
+    ]
+  },
+  {
+    "id": "img-ep-47",
+    "name": "第 47 集 · 城底的父王",
+    "jp": "ドナルカミ城の最期",
+    "group": "分集剧照",
+    "area": "唐纳卡米城",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/47.jpg",
+    "summary": "唐纳卡米一家的分裂",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-47"
+    ]
+  },
+  {
+    "id": "img-ep-48",
+    "name": "第 48 集 · 从海底升起的第七层",
+    "jp": "第七界層　新たなる戦い！",
+    "group": "分集剧照",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/48.jpg",
+    "summary": "龙神丸的来历",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-48"
+    ]
+  },
+  {
+    "id": "img-ep-49",
+    "name": "第 49 集 · 沙漏中的伙伴",
+    "jp": "出現！魔界王アンコクダー",
+    "group": "分集剧照",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/49.jpg",
+    "summary": "善心之珠",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-49"
+    ]
+  },
+  {
+    "id": "img-ep-50",
+    "name": "第 50 集 · 最后一枚勾玉",
+    "jp": "誕生！超魔神龍神丸",
+    "group": "分集剧照",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/50.jpg",
+    "summary": "超魔神龙神丸",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-50"
+    ]
+  },
+  {
+    "id": "img-ep-51",
+    "name": "第 51 集 · 放下剑的救世主",
+    "jp": "みんなの心",
+    "group": "分集剧照",
+    "area": "第七界层",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/51.jpg",
+    "summary": "古代的约定与回家",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ],
+    "relatedIds": [
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-001",
+    "name": "动画主视觉",
+    "jp": "超魔神英雄伝ワタル",
+    "group": "主视觉",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/img/pct_mainv.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-002",
+    "name": "日文标题标识",
+    "jp": "超魔神英雄伝ワタル",
+    "group": "主视觉",
+    "image": "https://www.sunrise-world.net/img/titles/113/logo.png",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-003",
+    "name": "作品海报",
+    "jp": "超魔神英雄伝ワタル",
+    "group": "主视觉",
+    "image": "https://www.sunrise-world.net/img/titles/113/main.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-004",
+    "name": "战部渡",
+    "jp": "戦部ワタル",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character01.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01"
+    ]
+  },
+  {
+    "id": "pic-005",
+    "name": "龙神丸",
+    "jp": "龍神丸",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character05.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-ex-01",
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-006",
+    "name": "剑王龙神丸",
+    "jp": "剣王龍神丸",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character02.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-007",
+    "name": "施巴拉古与火美子",
+    "jp": "剣部シバラク（左）　忍部ヒミコ（右）",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character06.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-03",
+      "char-01-02"
+    ]
+  },
+  {
+    "id": "pic-008",
+    "name": "战神丸",
+    "jp": "戦神丸",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character07.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "mech-01-04"
+    ]
+  },
+  {
+    "id": "pic-009",
+    "name": "虎王",
+    "jp": "虎王",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character09.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-06"
+    ]
+  },
+  {
+    "id": "pic-010",
+    "name": "麻雀",
+    "jp": "スズメ",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character03.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-04"
+    ]
+  },
+  {
+    "id": "pic-011",
+    "name": "鸟神丸",
+    "jp": "鳥神丸",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character04.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "mech-01-05"
+    ]
+  },
+  {
+    "id": "pic-012",
+    "name": "圣树 ①",
+    "jp": "聖樹",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character10.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-05"
+    ]
+  },
+  {
+    "id": "pic-013",
+    "name": "圣树 ②",
+    "jp": "聖樹",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character11.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-05"
+    ]
+  },
+  {
+    "id": "pic-014",
+    "name": "唐纳卡米大王与女王",
+    "jp": "ドナルカミ大王　ドナルカミ女王",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character08.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-01",
+      "char-02-02"
+    ]
+  },
+  {
+    "id": "pic-015",
+    "name": "多多",
+    "jp": "ドード",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character15.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-03"
+    ]
+  },
+  {
+    "id": "pic-016",
+    "name": "多朗",
+    "jp": "ドラン",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character12.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-04"
+    ]
+  },
+  {
+    "id": "pic-017",
+    "name": "多尔克 ①",
+    "jp": "ドルク",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character13.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-05"
+    ]
+  },
+  {
+    "id": "pic-018",
+    "name": "多尔克 ②",
+    "jp": "ドルク",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character14.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-05"
+    ]
+  },
+  {
+    "id": "pic-019",
+    "name": "暗黑达 ①",
+    "jp": "アンコクダ―",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character16.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-10-01"
+    ]
+  },
+  {
+    "id": "pic-020",
+    "name": "暗黑达 ②",
+    "jp": "アンコクダ―",
+    "group": "角色与魔神剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/character17.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-10-01"
+    ]
+  },
+  {
+    "id": "pic-021",
+    "name": "失去善心",
+    "jp": "SUNRISE WORLD · Scene 01",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene01.jpg",
+    "summary": "相关线索 · 战部渡、暗黑达。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "char-10-01",
+      "ep-01"
+    ]
+  },
+  {
+    "id": "pic-022",
+    "name": "故友重逢",
+    "jp": "SUNRISE WORLD · Scene 02",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene02.jpg",
+    "summary": "相关线索 · 战部渡、火美子、施巴拉古。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "char-01-02",
+      "char-01-03",
+      "ep-01"
+    ]
+  },
+  {
+    "id": "pic-023",
+    "name": "麻雀和悬赏",
+    "jp": "SUNRISE WORLD · Scene 03",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene03.jpg",
+    "summary": "相关线索 · 麻雀。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-04",
+      "ep-02",
+      "ep-07"
+    ]
+  },
+  {
+    "id": "pic-024",
+    "name": "寻找小渡的圣树",
+    "jp": "SUNRISE WORLD · Scene 04",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene04.jpg",
+    "summary": "相关线索 · 圣树。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-05",
+      "ep-02",
+      "ep-15"
+    ]
+  },
+  {
+    "id": "pic-025",
+    "name": "圣龙妃的指引",
+    "jp": "SUNRISE WORLD · Scene 05",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene05.jpg",
+    "summary": "相关线索 · 圣龙妃、圣树。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-ex-02",
+      "char-01-05"
+    ]
+  },
+  {
+    "id": "pic-026",
+    "name": "两位救世主",
+    "jp": "SUNRISE WORLD · Scene 06",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene06.jpg",
+    "summary": "相关线索 · 战部渡、炎部渡。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "char-06-02",
+      "ep-19",
+      "ep-20"
+    ]
+  },
+  {
+    "id": "pic-027",
+    "name": "跨越时代的双龙神丸",
+    "jp": "SUNRISE WORLD · Scene 07",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene07.jpg",
+    "summary": "相关线索 · 战部渡、炎部渡。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "char-06-02",
+      "ep-22",
+      "mech-aux-01"
+    ]
+  },
+  {
+    "id": "pic-028",
+    "name": "圣林与剑王",
+    "jp": "SUNRISE WORLD · Scene 08",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene08.jpg",
+    "summary": "相关线索 · 黑钢剑王。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-05-07",
+      "ep-25"
+    ]
+  },
+  {
+    "id": "pic-029",
+    "name": "虎王的记忆",
+    "jp": "SUNRISE WORLD · Scene 09",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene09.jpg",
+    "summary": "相关线索 · 冰冷莎白、虎王。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-07-01",
+      "char-01-06",
+      "ep-30",
+      "ep-32"
+    ]
+  },
+  {
+    "id": "pic-030",
+    "name": "冰雪女王的心事",
+    "jp": "SUNRISE WORLD · Scene 10",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene10.jpg",
+    "summary": "相关线索 · 冰冷莎白、麻雀。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-07-01",
+      "char-01-04",
+      "ep-32"
+    ]
+  },
+  {
+    "id": "pic-031",
+    "name": "小玉与白虎",
+    "jp": "SUNRISE WORLD · Scene 11",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene11.jpg",
+    "summary": "相关线索 · 冰牙白虎。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-08-08",
+      "ep-33",
+      "ep-38"
+    ]
+  },
+  {
+    "id": "pic-032",
+    "name": "麻雀的星形印记",
+    "jp": "SUNRISE WORLD · Scene 12",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene12.jpg",
+    "summary": "相关线索 · 麻雀。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-04",
+      "ep-37"
+    ]
+  },
+  {
+    "id": "pic-033",
+    "name": "虎王对上小渡",
+    "jp": "SUNRISE WORLD · Scene 13",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene13.jpg",
+    "summary": "相关线索 · 虎王、战部渡。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-06",
+      "char-01-01",
+      "ep-32",
+      "ep-38",
+      "ep-44"
+    ]
+  },
+  {
+    "id": "pic-034",
+    "name": "多多和虎王",
+    "jp": "SUNRISE WORLD · Scene 14",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene14.jpg",
+    "summary": "相关线索 · 多多、虎王。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-03",
+      "char-01-06",
+      "ep-45",
+      "ep-46"
+    ]
+  },
+  {
+    "id": "pic-035",
+    "name": "追溯龙神丸的古文书",
+    "jp": "SUNRISE WORLD · Scene 15",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene15.jpg",
+    "summary": "相关线索 · 古代龙神丸。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-10-02",
+      "ep-48",
+      "mech-aux-05"
+    ]
+  },
+  {
+    "id": "pic-036",
+    "name": "虎王与翔龙子相见",
+    "jp": "SUNRISE WORLD · Scene 17",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene17.jpg",
+    "summary": "相关线索 · 虎王、翔龙子。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-06",
+      "char-ex-03",
+      "ep-50"
+    ]
+  },
+  {
+    "id": "pic-037",
+    "name": "超魔神龙神丸诞生",
+    "jp": "SUNRISE WORLD · Scene 18",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene18.jpg",
+    "summary": "相关线索 · 圣龙妃。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-ex-02",
+      "ep-50",
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-038",
+    "name": "唐纳卡米家族的争执",
+    "jp": "SUNRISE WORLD · Scene 16",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene16.jpg",
+    "summary": "相关线索 · 多朗、多多。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-04",
+      "char-02-03",
+      "ep-47",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-039",
+    "name": "多多一行寻找善心",
+    "jp": "SUNRISE WORLD · Scene 19",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene19.jpg",
+    "summary": "相关线索 · 多多。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-02-03",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-040",
+    "name": "放下剑的小渡",
+    "jp": "SUNRISE WORLD · Scene 20",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene20.jpg",
+    "summary": "相关线索 · 战部渡、暗黑达。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "char-10-01",
+      "ep-50",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-041",
+    "name": "龙神丸的觉醒",
+    "jp": "SUNRISE WORLD · Scene 21",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene21.jpg",
+    "summary": "相关线索 · 龙神丸。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-ex-01",
+      "ep-51",
+      "mech-aux-05"
+    ]
+  },
+  {
+    "id": "pic-042",
+    "name": "虎王与母亲",
+    "jp": "SUNRISE WORLD · Scene 22",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene22.jpg",
+    "summary": "相关线索 · 虎王、圣龙妃。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-06",
+      "char-ex-02",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-043",
+    "name": "前往心星界",
+    "jp": "SUNRISE WORLD · Scene 23",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene23.jpg",
+    "summary": "相关线索 · 麻雀、圣树、多尔克。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-04",
+      "char-01-05",
+      "char-02-05",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-044",
+    "name": "回到现世",
+    "jp": "SUNRISE WORLD · Scene 24",
+    "group": "情节特写",
+    "image": "https://www.sunrise-world.net/img/titles/113/scene24.jpg",
+    "summary": "相关线索 · 战部渡。集号用于定位剧情，未核对截图时间。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "char-01-01",
+      "ep-51"
+    ]
+  },
+  {
+    "id": "pic-045",
+    "name": "第二层的花与丛林",
+    "jp": "SUNRISE WORLD · World 01",
+    "group": "环境剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/world01.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "world-03"
+    ]
+  },
+  {
+    "id": "pic-046",
+    "name": "第四层的严寒",
+    "jp": "SUNRISE WORLD · World 02",
+    "group": "环境剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/world02.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "world-07"
+    ]
+  },
+  {
+    "id": "pic-047",
+    "name": "第五层的现代都市",
+    "jp": "SUNRISE WORLD · World 03",
+    "group": "环境剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/world03.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "world-08"
+    ]
+  },
+  {
+    "id": "pic-048",
+    "name": "第六层的海面",
+    "jp": "SUNRISE WORLD · World 04",
+    "group": "环境剧照",
+    "image": "https://www.sunrise-world.net/img/titles/113/world04.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ],
+    "relatedIds": [
+      "world-09"
+    ]
+  },
+  {
+    "id": "pic-049",
+    "name": "万代频道横版海报",
+    "jp": "超魔神英雄伝ワタル",
+    "group": "主视觉",
+    "image": "https://image2.b-ch.com/fix/2000h.png?impolicy=fitin&ww=960&hh=540",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-050",
+    "name": "战部渡",
+    "jp": "戦部ワタル",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_001.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-01"
+    ]
+  },
+  {
+    "id": "pic-051",
+    "name": "火美子",
+    "jp": "忍部ヒミコ",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_002.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-02"
+    ]
+  },
+  {
+    "id": "pic-052",
+    "name": "施巴拉古",
+    "jp": "剣部シバラク",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_003.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-03"
+    ]
+  },
+  {
+    "id": "pic-053",
+    "name": "麻雀",
+    "jp": "スズメ",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_004.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-04"
+    ]
+  },
+  {
+    "id": "pic-054",
+    "name": "圣树",
+    "jp": "聖樹",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_005.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-05"
+    ]
+  },
+  {
+    "id": "pic-055",
+    "name": "唐纳卡米大王",
+    "jp": "ドナルカミ大王",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_006.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-02-01"
+    ]
+  },
+  {
+    "id": "pic-056",
+    "name": "唐纳卡米女王",
+    "jp": "ドナルカミ女王",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_007.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-02-02"
+    ]
+  },
+  {
+    "id": "pic-057",
+    "name": "多朗",
+    "jp": "ドラン",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_008.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-02-04"
+    ]
+  },
+  {
+    "id": "pic-058",
+    "name": "多尔克",
+    "jp": "ドルク",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_009.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-02-05"
+    ]
+  },
+  {
+    "id": "pic-059",
+    "name": "多多",
+    "jp": "ドード",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_010.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-02-03"
+    ]
+  },
+  {
+    "id": "pic-060",
+    "name": "虎王",
+    "jp": "虎王",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_chara_011.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "char-01-06"
+    ]
+  },
+  {
+    "id": "pic-061",
+    "name": "龙神丸",
+    "jp": "龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_001.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-01",
+      "char-ex-01"
+    ]
+  },
+  {
+    "id": "pic-062",
+    "name": "狮子龙神丸",
+    "jp": "獅子龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_002.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-063",
+    "name": "凤凰龙神丸",
+    "jp": "鳳凰龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_003.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-064",
+    "name": "剑王龙神丸",
+    "jp": "剣王龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_004.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-065",
+    "name": "月光龙神丸",
+    "jp": "月光龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_005.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-066",
+    "name": "白虎龙神丸",
+    "jp": "白虎龍神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_006.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-067",
+    "name": "战神丸",
+    "jp": "戦神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_007.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-04"
+    ]
+  },
+  {
+    "id": "pic-068",
+    "name": "鸟神丸",
+    "jp": "鳥神丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_008.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-05"
+    ]
+  },
+  {
+    "id": "pic-069",
+    "name": "邪虎丸",
+    "jp": "邪虎丸",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_009.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-01-08"
+    ]
+  },
+  {
+    "id": "pic-070",
+    "name": "多多的魔神",
+    "jp": "ドーヴァルド",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_010.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-02-01"
+    ]
+  },
+  {
+    "id": "pic-071",
+    "name": "多朗的魔神",
+    "jp": "ガルベラン",
+    "group": "万代频道图鉴",
+    "image": "https://image2.b-ch.com/ttl2/2000/2000_mecha_011.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.b-ch.com/titles/2000/"
+    ],
+    "relatedIds": [
+      "mech-02-02"
+    ]
+  },
+  {
+    "id": "pic-072",
+    "name": "龙神丸 · 01 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_aRDJ5InC_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-073",
+    "name": "龙神丸 · 02 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-074",
+    "name": "龙神丸 · 03 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-075",
+    "name": "龙神丸 · 04 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-076",
+    "name": "龙神丸 · 05 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-077",
+    "name": "龙神丸 · 06 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-078",
+    "name": "龙神丸 · 07 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-079",
+    "name": "龙神丸 · 08 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-080",
+    "name": "龙神丸 · 09 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 龍神丸（超魔神英雄伝ワタル Ver.）",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013917_00KqWKWh_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/"
+    ],
+    "relatedIds": [
+      "mech-01-01"
+    ]
+  },
+  {
+    "id": "pic-081",
+    "name": "狮子龙神丸 · 01 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_cbE5UjcR_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-082",
+    "name": "狮子龙神丸 · 02 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-083",
+    "name": "狮子龙神丸 · 03 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-084",
+    "name": "狮子龙神丸 · 04 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-085",
+    "name": "狮子龙神丸 · 05 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-086",
+    "name": "狮子龙神丸 · 06 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-087",
+    "name": "狮子龙神丸 · 07 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-088",
+    "name": "狮子龙神丸 · 08 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-089",
+    "name": "狮子龙神丸 · 09 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-090",
+    "name": "狮子龙神丸 · 10 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 獅子龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014015_evAWr1JT_11.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14015/"
+    ],
+    "relatedIds": [
+      "mech-01-02"
+    ]
+  },
+  {
+    "id": "pic-091",
+    "name": "凤凰龙神丸 · 01 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_FPsVZscN_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-092",
+    "name": "凤凰龙神丸 · 02 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-093",
+    "name": "凤凰龙神丸 · 03 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-094",
+    "name": "凤凰龙神丸 · 04 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-095",
+    "name": "凤凰龙神丸 · 05 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-096",
+    "name": "凤凰龙神丸 · 06 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-097",
+    "name": "凤凰龙神丸 · 07 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-098",
+    "name": "凤凰龙神丸 · 08 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-099",
+    "name": "凤凰龙神丸 · 09 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-100",
+    "name": "凤凰龙神丸 · 10 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 鳳凰龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014091_lEptxNKN_11.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14091/"
+    ],
+    "relatedIds": [
+      "mech-01-03"
+    ]
+  },
+  {
+    "id": "pic-101",
+    "name": "剑王龙神丸 · 01 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_n8LEGgY4_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-102",
+    "name": "剑王龙神丸 · 02 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-103",
+    "name": "剑王龙神丸 · 03 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-104",
+    "name": "剑王龙神丸 · 04 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-105",
+    "name": "剑王龙神丸 · 05 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-106",
+    "name": "剑王龙神丸 · 06 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-107",
+    "name": "剑王龙神丸 · 07 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-108",
+    "name": "剑王龙神丸 · 08 / 08",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 剣王龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013848_xSQZKw9Y_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13848/"
+    ],
+    "relatedIds": [
+      "mech-01-06"
+    ]
+  },
+  {
+    "id": "pic-109",
+    "name": "月光龙神丸 · 01 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_OBFl3oVh_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-110",
+    "name": "月光龙神丸 · 02 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-111",
+    "name": "月光龙神丸 · 03 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-112",
+    "name": "月光龙神丸 · 04 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-113",
+    "name": "月光龙神丸 · 05 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-114",
+    "name": "月光龙神丸 · 06 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-115",
+    "name": "月光龙神丸 · 07 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-116",
+    "name": "月光龙神丸 · 08 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-117",
+    "name": "月光龙神丸 · 09 / 09",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 月光龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014266_CkW1mW3y_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14266/"
+    ],
+    "relatedIds": [
+      "mech-01-07"
+    ]
+  },
+  {
+    "id": "pic-118",
+    "name": "白虎龙神丸 · 01 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_OqdisAJI_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-119",
+    "name": "白虎龙神丸 · 02 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-120",
+    "name": "白虎龙神丸 · 03 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-121",
+    "name": "白虎龙神丸 · 04 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-122",
+    "name": "白虎龙神丸 · 05 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-123",
+    "name": "白虎龙神丸 · 06 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-124",
+    "name": "白虎龙神丸 · 07 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-125",
+    "name": "白虎龙神丸 · 08 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-126",
+    "name": "白虎龙神丸 · 09 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-127",
+    "name": "白虎龙神丸 · 10 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 白虎龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000013974_A3OIPxd4_11.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/13974/"
+    ],
+    "relatedIds": [
+      "mech-01-09"
+    ]
+  },
+  {
+    "id": "pic-128",
+    "name": "超魔神龙神丸 · 01 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_bcN0TjGe_01.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-129",
+    "name": "超魔神龙神丸 · 02 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_03.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-130",
+    "name": "超魔神龙神丸 · 03 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_04.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-131",
+    "name": "超魔神龙神丸 · 04 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_05.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-132",
+    "name": "超魔神龙神丸 · 05 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_06.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-133",
+    "name": "超魔神龙神丸 · 06 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_07.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-134",
+    "name": "超魔神龙神丸 · 07 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_08.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-135",
+    "name": "超魔神龙神丸 · 08 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_09.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-136",
+    "name": "超魔神龙神丸 · 09 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_10.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-137",
+    "name": "超魔神龙神丸 · 10 / 10",
+    "jp": "NXEDGE STYLE [MASHIN UNIT] 超魔神龍神丸",
+    "group": "模型摄影",
+    "image": "https://tamashiiweb.com/storage/images/products/imported/item_0000014180_e9Z5DNTa_11.jpg",
+    "summary": "魂ウェブ NXEDGE STYLE 商品摄影。用于观察不同角度与立体结构，造型细节请对照动画图鉴。",
+    "sources": [
+      "https://tamashiiweb.com/item/14180/"
+    ],
+    "relatedIds": [
+      "mech-01-10"
+    ]
+  },
+  {
+    "id": "pic-138",
+    "name": "蓝光专题图 01",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/top01b.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-139",
+    "name": "蓝光专题图 02",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/top02.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-140",
+    "name": "蓝光专题图 03",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/top03.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-141",
+    "name": "蓝光专题图 04",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/top04.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-142",
+    "name": "收藏盒",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/box.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-143",
+    "name": "包装展开图",
+    "jp": "Blu-ray BOX",
+    "group": "蓝光与制作档案",
+    "image": "https://www.mashin-eiyuuden-wataru.net/bluray/images/packege.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-144",
+    "name": "蓝光预约宣传图",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2019/01/201901231529557883.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=5198"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-145",
+    "name": "画质对比 · SD",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2019/01/201901231527042545.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=5198"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-146",
+    "name": "画质对比 · HD",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2019/01/201901231527227042.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=5198"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-147",
+    "name": "蓝光发售公告配图",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/12/201812261923115984.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=5125"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-148",
+    "name": "色指定与角色设定的存档量",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/11/201811051753126370.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4937"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-149",
+    "name": "修复版预告制作 ①",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810311334081926.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4906"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-150",
+    "name": "修复版预告制作 ②",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810311334421913.png",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4906"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-151",
+    "name": "修复工作记录 01",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810121827593613.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-152",
+    "name": "修复工作记录 02",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810121827422676.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-153",
+    "name": "修复工作记录 03",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810121829144795.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-154",
+    "name": "修复工作记录 04",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810121829446127.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-155",
+    "name": "修复工作记录 05",
+    "jp": "SUNRISE · 制作資料",
+    "group": "蓝光与制作档案",
+    "image": "https://img.sunrise-inc.co.jp/images/2018/10/201810121831486936.jpg",
+    "summary": "",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-156",
+    "name": "战部渡生日头像 01",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon01.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-157",
+    "name": "战部渡生日头像 02",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon02.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-158",
+    "name": "战部渡生日头像 03",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon03.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-159",
+    "name": "战部渡生日头像 04",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon04.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-160",
+    "name": "战部渡生日头像 05",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon05.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-161",
+    "name": "战部渡生日头像 06",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon06.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-162",
+    "name": "战部渡生日头像 07",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon07.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-163",
+    "name": "战部渡生日头像 08",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon08.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-164",
+    "name": "战部渡生日头像 09",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon09.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-165",
+    "name": "战部渡生日头像 10",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/twitter/icon10.png",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-166",
+    "name": "35 周年壁纸 1080x1920",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/wallpaper/wallpaper_1080x1920.jpg",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/wallpaper.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-167",
+    "name": "35 周年壁纸 1080x2160",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/wallpaper/wallpaper_1080x2160.jpg",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/wallpaper.php"
+    ],
+    "relatedIds": []
+  },
+  {
+    "id": "pic-168",
+    "name": "35 周年壁纸 1080x2340",
+    "jp": "シリーズ共通",
+    "group": "系列纪念特典",
+    "image": "https://www.mashin-eiyuuden-wataru.net/special/wallpaper/wallpaper_1080x2340.jpg",
+    "summary": "系列纪念物，未按本篇造型分类。官方仅供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/wallpaper.php"
+    ],
+    "relatedIds": []
+  }
+]

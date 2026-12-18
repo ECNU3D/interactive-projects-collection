@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>变身精修对比 · 铁甲小宝</title>
+  <link rel="stylesheet" href="compare.css">
+  <script defer src="checks.js"></script>
+  <script defer src="compare.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <a id="home" href="index.html">← 模型总览</a>
+    <a class="filled" href="refined.mp4">播放 50 秒精修合集</a>
+  </nav>
+</header>
+<main>
+  <div id="roster" role="group" aria-label="选择角色"></div>
+  <section aria-label="新旧视频同步对比">
+    <div class="duo">
+      <figure><video playsinline muted id="previous" preload="auto"></video><figcaption>上一版</figcaption></figure>
+      <figure><video playsinline muted id="current" preload="auto"></video><figcaption>精修版</figcaption></figure>
+    </div>
+    <div id="bar">
+      <button id="play" class="filled">播放</button>
+      <button id="prev" aria-label="上一帧">‹</button>
+      <button id="next" aria-label="下一帧">›</button>
+      <input id="seek" type="range" min="0" max="299" value="0" step="1" aria-label="同步定位帧">
+      <output id="time"></output>
+      <select id="speed" aria-label="播放速度"><option>1×</option><option>0.5×</option><option>0.25×</option></select>
+      <button id="sound">开声音</button>
+    </div>
+    <div id="moments" role="group" aria-label="定位到精修版的关键动作"></div>
+  </section>
+  <div class="heading"><h1 id="name"></h1><a id="model">打开 3D 模型 ↗</a></div>
+  <p id="changes"></p>
+  <p id="limits"></p>
+  <div class="more">
+    <a id="review">逐项审核</a>
+    <a id="reference" target="_blank" rel="noopener">原剧片段</a>
+    <a id="photos">档案照片</a>
+    <a id="blend">Blender 工程</a>
+  </div>
+  <p class="hint">左右两段按相同时间播放，动作顺序和落点有调整。点击上方动作名定位到精修版对应画面。按空格播放或暂停，用左右方向键逐帧看。</p>
+</main>
+</body></html>

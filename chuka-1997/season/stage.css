@@ -1,0 +1,159 @@
+/* Let the scenery stay still between lines. Only the speaking character
+   changes focus. The four cutouts from the first episode share its backdrop. */
+#app>.story:not(.film-bar),.theatre .star-portrait,.theatre .held,.theatre .dish-scene img{animation:none}
+#air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+body.calm :is(.theatre,.dialogue,.food,.recall) *,body.calm .game-shell,body.suspended .story *{animation:none!important;transition:none!important}
+.theatre.duet{gap:clamp(24px,11vw,164px);align-items:flex-start}
+.speaker{display:flex;justify-content:center;isolation:isolate;position:relative;flex:none;height:104%;aspect-ratio:.59;transform-origin:center bottom;min-width:0;max-width:38%}
+.speaker .star-portrait{width:100%;height:100%;max-width:100%;max-height:none;inset:auto;align-self:flex-end}
+.speaker.listening{transform:scale(.9);filter:saturate(.58) brightness(.76)}
+.speaker.listening.memory{filter:sepia(.78) brightness(1.06);mask-image:linear-gradient(#000 52%,transparent 99%)}
+.speaker.listening.memory .nameplate{bottom:32%}
+.speaker.speaking{z-index:1}
+.story-header,.dialogue{position:relative;z-index:2}
+.ep-2 .actor-cutout[alt="小当家"]{scale:-1 1}
+.theatre.duet .actor-cutout{pointer-events:none}
+.speaker.listening .star-portrait{border-color:#847359;outline-color:#ffedc260}
+.speaker .nameplate,.scene-title,.set-name{font-family:var(--art);color:#ffdf99;text-shadow:0 1px 5px #000;position:absolute}
+.nameplate{writing-mode:vertical-rl;bottom:14%;left:0;transform:translateX(-50%);background:linear-gradient(#9e2717,#5d2016);line-height:1.4;border:1px solid #ffd487;padding:.56em .11em;box-shadow:0 0 0 3px #190d08db,0 10px 12px #1f0f0690;letter-spacing:.1em;font-size:clamp(18px,3.3vh,35px);white-space:nowrap}
+.listening .nameplate{background:#0d2426}
+.speaker:last-child .nameplate{left:auto;right:0;transform:translateX(50%)}
+.set-name{top:12%;left:50%;transform:translateX(-50%);font-size:clamp(25px,4vh,45px);letter-spacing:.12em;writing-mode:vertical-rl;color:#fff1cb;white-space:nowrap;text-shadow:0 0 5px #091010,0 2px 6px #000}
+.set-name:before,.set-name:after{content:'';display:inline-block;height:6vh;width:1px;margin:.45em .72em;background:linear-gradient(transparent,#efcf89)}
+.set-name:after{background:linear-gradient(#efcf89,transparent)}
+.scene-title{font-size:clamp(30px,5.5vh,70px);letter-spacing:.25em}
+.ep-2.duet{gap:clamp(20px,4vw,78px)}
+.ep-2 .speaker{aspect-ratio:.88}
+.actor-cutout{align-self:flex-end;height:130%;max-width:unset;object-fit:contain;mask-image:linear-gradient(#000 78%,transparent);filter:drop-shadow(1px 8px 14px #050a097a)}
+.speaker .actor-cutout{height:100%;max-width:124%;margin-bottom:-3%;object-position:center bottom;transform:scale(1.25);transform-origin:50% 26%}
+.ep-2 .nameplate{left:10%}.ep-2 .speaker:last-child .nameplate{right:10%}
+.ep-2 .actor-cutout{mask-image:linear-gradient(#000 86%,transparent)}
+.ep-2:not(.duet) .actor-cutout{height:103%;max-width:50%;transform:scale(1.12);transform-origin:center 35%}
+.dialogue{background:radial-gradient(ellipse at 16% -18%,#34534ce8,transparent 70%),linear-gradient(152deg,#102b2bfa,#071719fc);box-shadow:0 -12px 36px #08151678,0 9px 22px #02090c70}
+.dialogue .spread:first-child small{color:#dec794}
+.dish-scene{flex:0 1 auto;min-height:0;border:none;background:transparent;cursor:zoom-in;padding:0;position:relative;isolation:isolate}
+.dish-scene:before{content:'';position:absolute;inset:0 -10% 10%;background:radial-gradient(ellipse,#f4cd844d 0%,transparent 68%);z-index:-1}
+.dish-scene img{min-height:0;width:100%;object-fit:contain;max-height:41vh}
+.theatre .dish-scene span{display:flex;align-items:center;gap:.45em;position:relative;box-shadow:0 4px 11px #03151c70;border-color:#ddbf7999}
+.film-edit{position:absolute;right:4vw;bottom:4vh;display:flex;align-items:center;gap:8px}
+.film-edit .speed{min-width:80px;font-size:14px}
+.film-edit .btn[aria-pressed=true]{color:var(--gold);border-color:var(--gold)}
+#app .timeline{animation:none!important;transform:scaleX(var(--played,0))}
+@media(max-width:620px) and (orientation:portrait){
+ .film-edit{bottom:3vh}
+ .film-edit .btn{height:37px;min-height:36px}
+ .film-edit .round{width:37px}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .film-edit .btn{height:35px;min-height:34px}
+ .film-edit .round{width:35px}
+ body[data-view=film] .caption h1{font-size:min(4.9vw,9vh)}
+ body[data-view=film] .caption{padding-left:4vw;width:100%}
+}
+.dish-scene span:after{content:'+';border-radius:50%;display:grid;place-content:center;width:1em;height:1em;border:1px solid currentColor;font:16px/1 sans-serif}
+.enlarged img{height:min(55vh,580px);width:100%;object-fit:contain}
+.theatre.solo .dish-scene{position:relative;inset:auto;width:65%}
+/* Cooking station and notebook. */
+.food,.recall{border:0;padding:0;background:transparent;position:relative;min-width:0;cursor:zoom-in}
+.food:after,.recall span{position:absolute;bottom:0;right:0;display:flex;align-items:center;gap:4px;padding:2px 9px;color:#f6d699;line-height:1.6;font-size:13px;border:1px solid #d1a36680;background:#0a2022ef;border-radius:20px}
+.food:after{content:'手记  +'}
+.recall{width:46%}.recall img{width:100%}
+.food>img{animation:plate-in .33s ease-out}
+.food[data-state=working]:before,.food[data-state=done]:before{content:'';position:absolute;inset:5%;background:radial-gradient(ellipse,#ffcc7e52,transparent 70%)}
+.food[data-state=done]>img{animation:plate-in .5s ease-out}
+@keyframes plate-in{from{opacity:.4;transform:translateY(9px) scale(.93)}to{opacity:1;transform:none}}
+.tray{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);width:100%;height:100%;align-items:stretch;gap:6px 2px;padding:9px 5px 22px;border:1px solid #b28a513d;border-radius:8px;outline:1px solid #cdb26e33;outline-offset:-5px;background:radial-gradient(ellipse at 50% 35%,#9b633333,#1f1509a8),repeating-linear-gradient(1deg,#44290863 0,#311c0d33 2px,#6c431745 3px,#44290863 7px),#30231a;box-shadow:inset 1px 6px 15px #130c078c,0 5px 13px #030d0d52}
+.tray>span{min-width:0;display:flex;flex-direction:column;align-items:center}
+.food .tray img{flex:1;min-height:0;height:auto;filter:drop-shadow(1px 4px 3px #070502c0)}
+.tray b{font-size:13px;line-height:1.4;font-weight:400;letter-spacing:.08em;text-shadow:0 1px 4px #000}
+.open-notes{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:12px 25px}
+.open-notes .study{height:min(40vh,351px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.study img{min-height:0;max-height:86%;object-fit:contain;filter:drop-shadow(1px 11px 9px #08141799)}
+.study b{font:26px/1.28 var(--art);color:var(--gold)}
+.sample-list{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.sample-list button{border:1px solid #efc57440;background:#0215165c;font-size:14px;padding:6px 2px;display:flex;align-items:center;flex-direction:column;border-radius:6px}
+.sample-list button[aria-pressed=true]{border-color:#e8c789;color:var(--gold);background:#eab8711a}
+.sample-list button img{height:clamp(42px,10vh,78px);object-fit:contain}
+.open-notes p{grid-column:1/-1;text-align:center;color:#f6dca5;letter-spacing:.055em;font:18px/1.7 var(--serif)}
+@media(hover:hover){.food:hover:after,.recall:hover span,.dish-scene:hover span{color:#fff8e8;border-color:#fff4ac}}
+@media(max-width:820px),(max-height:550px) and (orientation:landscape){
+ .tray{padding:3px;gap:0}.tray b{display:none}
+ .food:after{right:0;bottom:-4px;line-height:1.22;font-size:11px;padding:2px 5px}
+ .speaker{height:min(104%,55vw);align-self:flex-end}
+ .set-name{font-size:clamp(19px,4vw,32px)}
+}
+@media(max-width:580px) and (orientation:portrait){
+ .theatre.with-food .dish-scene{position:absolute;right:0;bottom:4%;width:49%}
+ .theatre.with-food .dish-scene img{max-height:26vh}
+ .theatre.solo .dish-scene{position:relative;inset:auto;width:88%;margin:auto}
+ .theatre.with-food .star-portrait{max-width:56vw}
+ .theatre.duet{gap:3%;padding-top:1vh}
+ .speaker{max-width:46%;height:auto;width:45%;max-height:93%}
+ .speaker .star-portrait{aspect-ratio:.59;height:auto;max-height:100%}
+ .speaker .nameplate{left:11%;font-size:17px;bottom:10%;max-height:78%;padding:.44em .1em;white-space:normal}
+ .speaker:last-child .nameplate{right:11%}
+ .set-name{writing-mode:horizontal-tb;top:3%;font-size:clamp(19px,3.7vh,31px)}
+ .set-name:before,.set-name:after{width:7vw;height:1px;background:#f2d393;vertical-align:middle}
+ .ep-2 .speaker{height:90%;width:48%;max-width:48%}
+ .ep-2 .speaker .actor-cutout{height:100%;width:135%;max-width:135%}
+ .ep-2:not(.duet) .actor-cutout{align-self:flex-end;margin-right:auto;height:auto;width:65%;max-width:65%}
+ .ep-2.choose .actor-cutout{margin:auto;align-self:flex-start}
+ .theatre .dish-scene span{font-size:17px}
+ .dish-scene span:after{font-size:12px;flex:none}
+ .open-notes{display:block}.study b{font-size:21px}
+ .open-notes .study{height:25vh;margin-bottom:12px}
+ .sample-list{grid-template-columns:repeat(4,1fr);gap:4px}
+ .sample-list button{font-size:12px;padding:2px}
+ .sample-list button img{height:42px}
+ .open-notes p{font-size:16px}
+}
+@media(max-width:580px) and (max-height:750px) and (orientation:portrait){
+ .theatre .set-name{display:none}
+}
+@media(max-height:550px) and (min-width:520px) and (orientation:landscape){
+ .theatre.duet{gap:6%}
+ .theatre.duet .speaker{width:44%;max-width:40vh;height:auto;max-height:90%;align-self:center}
+ .theatre.duet.ep-2 .speaker{width:44%;height:87%;max-width:56vh}
+ .theatre .speaker .star-portrait{width:100%;height:auto;max-width:100%;max-height:100%}
+ .set-name{display:none}
+ .theatre .speaker .nameplate{bottom:5%;padding:3px 1px;font-size:clamp(12px,4.1vh,16px);letter-spacing:0;line-height:1.2;max-height:95%;white-space:normal}
+ .theatre .speaker:first-of-type .nameplate{left:2%}
+ .theatre .speaker:last-child .nameplate{right:2%}
+ .ep-2 .speaker .actor-cutout{max-width:115%}
+ .ep-2.choose .actor-cutout{grid-column:1;grid-row:2/4;justify-self:center;max-width:92%;max-height:94%;align-self:center}
+ .ep-2.with-food .actor-cutout{margin-right:auto}
+ .ep-2:not(.duet) .actor-cutout{transform:none}
+ .theatre .dish-scene span{font-size:15px;line-height:1.2;padding:4px}
+ .dish-scene span:after{display:none}
+ .open-notes .study{height:34vh}
+ .sample-list button img{height:32px}
+ .sample-list button{font-size:12px;padding:2px}
+}
+
+
+/* On the narrow landscape layout the picture may be hidden, but the
+   notebook still has its own touch target beside the episode controls. */
+.pocket-notes{display:none}
+@media(max-height:370px) and (min-width:520px) and (orientation:landscape),
+       (max-height:550px) and (max-width:760px) and (min-width:520px) and (orientation:landscape){
+ .theatre.with-food .star-portrait{width:min(74%,39vh);height:auto}
+ .theatre.with-food .dish-scene{width:51%;bottom:2%}
+ .theatre .dish-scene span{padding:2px 4px;font-size:13px}
+ .game-shell .story-header>.row:first-child,.game-shell .story-id{min-width:0}
+ .game-shell .story-id small{display:none}
+ .game-shell .story-header .pocket-notes{display:inline-flex;min-height:34px;padding:5px 9px;font-size:13px;color:var(--gold)}
+ .game-shell .story-header>.row:last-child{flex:none}
+ .brief{justify-content:safe center}
+ #board[data-round="43"] .hc-curd{min-height:38px}
+ #board[data-round="43"]{padding-block:4px}
+}
+
+
+@media(max-height:350px) and (orientation:landscape){
+ #board[data-round="52"]{padding-block:3px}
+ #board .hc-bird,#board .hc-soup{width:71px;height:71px}
+ #board :is(.hc-bird,.hc-soup) img{width:100%!important;height:100%!important}
+ #board .hc-banquet{min-height:0;padding-block:2px}
+ #board .hc-relic img{width:40px!important;height:40px!important}
+}
+

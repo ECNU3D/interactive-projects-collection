@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>千与千寻 · 空间图志</title>
+  <link rel="stylesheet" href="atlas/atlas.css">
+</head>
+<body>
+<div class="page">
+<header>
+  <a class="back" href="index.html" title="回到美术图册"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M2 10 16 3l14 7-14 7zM2 16l14 7 14-7M2 22l14 7 14-7"/></svg>动画美术档案</a>
+  <div class="links"><a href="index.html#places">场地图册 ↗</a><a href="spatial-notes.md" target="_blank" rel="noopener">考据笔记 ↗</a></div>
+</header>
+<div class="title">
+  <h1>千与千寻<span>·</span>空间图志</h1>
+  <nav aria-label="图志章节"><button data-page="world">世界路线</button><button data-page="house">油屋剖面</button><button data-page="light">昼夜与水位</button></nav>
+</div>
+<main>
+  <div id="stages" role="group" aria-label="选择剧情或观察角度"></div>
+  <div id="atlas">
+    <div class="plate">
+      <div id="map"></div>
+      <div class="tools">
+        <div id="key"></div>
+        <div class="actions">
+          <button id="expand" aria-label="放大图版" title="放大图版"><svg viewBox="0 0 20 20"><path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg><span>放大</span></button>
+          <button id="save" title="下载矢量图版" aria-label="保存当前图版为 SVG"><svg viewBox="0 0 20 20"><path d="M10 2v11M5 8l5 5 5-5M3 13v4h14v-4"/></svg><span>保存图版</span></button>
+        </div>
+      </div>
+    </div>
+    <aside id="info" aria-live="polite"></aside>
+  </div>
+  <div id="route"></div>
+  <div id="compare" hidden></div>
+  <section id="index"></section>
+</main>
+<footer>图示按影片中的行程与相对高差整理。位置、朝向、建筑轮廓和水域边界仅作示意。含结局。<br>
+剧照 © 2001 Hayao Miyazaki/Studio Ghibli, NDDTM　·　<a href="https://www.ghibli.jp/works/chihiro/" target="_blank" rel="noopener">吉卜力作品页 ↗</a>　·　<a href="index.html#sources">全部资料</a></footer>
+</div>
+<dialog id="zoom"><div class="dialogbar"><strong></strong><button data-close>关闭 ×</button></div><div class="canvas"></div><div class="caption"></div></dialog>
+<script src="atlas/notes.js"></script>
+<script src="atlas/draw.js"></script>
+<script src="atlas/app.js"></script>
+</body>
+</html>

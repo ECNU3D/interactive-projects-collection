@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>铁甲小宝 · 模型总览</title>
+  <link rel="stylesheet" href="gallery.css">
+  <script defer src="../../photos.js"></script>
+  <script defer src="../characters.js"></script>
+  <script defer src="gallery.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><path d="m3 6 1.5 1.5L7 4m3 2h11M3 12l1.5 1.5L7 10m3 2h11M3 18l1.5 1.5L7 16m3 2h11"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.4"/><circle cx="9" cy="9" r="1.5"/><path d="m3 17 4-3.6 3 2.6 5-6 6 6"/></symbol>
+    <symbol id="movie" viewBox="0 0 24 24"><path d="M3 7v12h17V7H3Z"/><path d="m9 10 5 3-5 3Z" stroke="none" fill="currentColor"/><path d="M6 3h11"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7L12 2ZM3 7l9 5 9-5m-9 5v10"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m7 5 7 7-7 7m11-14v14"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 5Q6 3 8 4l13 7q2 1 0 2L8 20q-2 1-2-1Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6Zm8 0h4v16h-4Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="audio" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap">
+      <h1>
+        <svg class="brand" viewBox="0 0 38 38" aria-hidden="true">
+          <rect width="38" height="38" rx="9" fill="currentColor"/>
+          <path fill="#fff" d="M8 8h9l-5 9H4zm13 0h9l4 9h-9zM4 21h8l5 9H8zm22 0h8l-4 9h-9z"/>
+          <circle cx="19" cy="19" r="4.4" fill="white"/>
+        </svg>
+        铁甲小宝<span>模型总览</span>
+      </h1>
+      <nav>
+        <a href="../../index.html" aria-label="影像档案" id="archive"><svg><use href="#photo"/></svg><span>影像档案</span></a>
+        <a id="changes" href="compare.html" aria-label="精修对比"><svg viewBox="0 0 24 24"><path d="M12 2v20M8 5H3v14h5m8-14h5v14h-5M16 9l3 3-3 3M8 9l-3 3 3 3"/></svg><span>精修对比</span></a>
+        <a id="audit" href="audit.html" aria-label="逐项审核"><svg><use href="#list"/></svg><span>逐项审核</span></a>
+        <a class="dark" href="collection.mp4"><svg><use href="#movie"/></svg>本批合集</a>
+      </nav>
+    </div>
+  </header>
+  <noscript>请启用 JavaScript 浏览模型。也可以直接<a href="collection.mp4">播放本批合集</a>。</noscript>
+  <main class="wrap">
+    <section class="feature" aria-label="动画放映">
+      <div class="intro">
+        <div class="eyebrow"><b id="number"></b><span id="series"></span><span id="kind"></span></div>
+        <h2 id="name"></h2>
+        <p id="story"></p>
+        <div class="actions">
+          <a id="review" class="primary"><svg><use href="#cube"/></svg>进入 3D 审核</a>
+          <button id="sound"><svg><use href="#mute"/></svg><span>开启声音</span></button>
+        </div>
+      </div>
+      <div class="screen">
+        <div class="picture">
+          <video id="preview" muted playsinline preload="metadata"></video>
+          <p id="failure" hidden>视频暂时无法播放，可打开 3D 审核查看动画。</p>
+        </div>
+        <div class="sequence">
+          <span id="position"></span>
+          <button id="continuous" aria-pressed="true" title="按目录顺序连续播放">连播<i></i></button>
+        </div>
+        <div class="transport">
+          <button id="prev" aria-label="上一位" title="上一位"><svg><use href="#next"/></svg></button>
+          <button id="toggle" aria-label="播放" title="播放"><svg><use href="#play"/></svg></button>
+          <button id="forward" aria-label="下一位" title="下一位"><svg><use href="#next"/></svg></button>
+          <input type="range" step="0.01" min="0" max="10" value="0" id="seek" aria-label="预览进度">
+          <time id="elapsed">0:00</time>
+          <button id="fullscreen" aria-label="全屏播放" title="全屏播放"><svg><use href="#expand"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="catalog" aria-label="角色目录">
+      <div class="tools">
+        <div class="filters" aria-label="筛选角色" role="group">
+          <button data-filter="new" aria-pressed="true">本批新增 <span></span></button>
+          <button data-filter="all">全部 <span></span></button>
+          <button data-filter="change">变形与合体 <span></span></button>
+          <button data-filter="action">动作与换装 <span></span></button>
+        </div>
+        <label><svg><use href="#search"/></svg><input id="query" type="search" aria-label="搜索角色或编号" placeholder="搜索角色或编号" autocomplete="off"></label>
+      </div>
+      <div id="grid"></div>
+      <div id="empty" hidden><p>没有找到匹配的角色</p><button id="clear">显示所有角色</button></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>选择角色进入 3D 审核，点击播放键预览动画。</p>
+    <a href="#top">回到顶部<svg><use href="#up"/></svg></a>
+  </footer>
+</body>
+</html>

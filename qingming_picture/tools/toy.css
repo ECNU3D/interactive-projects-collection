@@ -1,0 +1,48 @@
+:root {
+  --toy-top:max(var(--sdk-top,0px),var(--floor-t,0px));
+  --toy-bottom:max(var(--sdk-bottom,0px),var(--floor-b,0px));
+  --toy-left:max(var(--sdk-left,0px),env(safe-area-inset-left));
+  --toy-right:max(var(--sdk-right,0px),env(safe-area-inset-right));
+}
+#sheet {
+  inset:var(--toy-top) var(--toy-right) var(--toy-bottom) var(--toy-left);
+  max-height:min(90dvh,calc(100dvh - var(--toy-top) - var(--toy-bottom) - 12px));
+  max-width:min(550px,92vw,calc(100vw - var(--toy-left) - var(--toy-right) - 12px));
+}
+.toy-license summary { cursor:pointer; color:var(--red); }
+.toy-license pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:12px; line-height:1.5; user-select:text; }
+@media (pointer:coarse), (max-width:700px), (max-height:500px) and (max-width:980px) {
+  :root { --floor-t:90px; --floor-b:70px; }
+  .brand, #mission { left:max(14px,var(--toy-left)); }
+  #hud-corner, body.play #hud-corner { right:max(14px,var(--toy-right)); }
+  #narration-box { bottom:calc(var(--toy-bottom) + 37px); }
+  #reply { top:calc(var(--toy-top) + 82px); bottom:auto; }
+  .aboard #interact, #skip { bottom:calc(var(--toy-bottom) + 50px); }
+  #joystick { left:max(20px,var(--toy-left)); }
+}
+@media (orientation:portrait) and (max-width:700px) {
+  .intro { bottom:max(16%,calc(var(--toy-bottom) + 94px)); }
+  #joystick { bottom:max(25%,calc(var(--toy-bottom) + 59px)); }
+}
+@media (orientation:landscape) and (max-height:510px) {
+  :root { --floor-t:clamp(42px,12dvh,60px); --floor-b:clamp(26px,9dvh,44px); }
+  .notes { bottom:var(--toy-bottom); }
+  .intro { top:54%; --size:min(9vw,13vh); }
+  #story-status { display:none; }
+  #joystick { bottom:calc(var(--toy-bottom) + 25px); }
+}
+@media (max-width:560px) {
+  #sheet:has(.seals) {padding-block:19px}
+  #content:has(.seals) h2 {margin:5px 0 9px}
+  #content:has(.seals) p {margin:7px 0;line-height:1.46}
+  #content .seals {margin:9px 0;gap:1px 7px}
+  #content .seals > * {padding:4px 0}
+  #content:has(.seals) .fieldNote {padding:7px 0;margin:8px 0}
+  #content:has(.seals) .fieldNote p {font-size:14px}
+}
+
+body.sailing #lantern-run {
+  --lr-top: max(3.4vh, calc(var(--toy-top) + 8px), 14px);
+  --lr-bottom: max(4vh, calc(var(--toy-bottom) + 6px), 15px);
+  --lr-side: max(3.5vw, var(--toy-left), var(--toy-right),14px);
+}

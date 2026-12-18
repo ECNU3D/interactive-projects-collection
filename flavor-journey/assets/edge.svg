@@ -1,0 +1,3 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="42" viewBox="0 0 1536 42" preserveAspectRatio="none">
+<filter id="e" x="0%" y="-100%" width="100%" height="400%"><feTurbulence baseFrequency=".115 .41" numOctaves="4" seed="8" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="17" xChannelSelector="R" yChannelSelector="G"/></filter>
+<g fill="#f7f0e2" filter="url(#e)"><path d="M-20 7Q34 18 110 17L96 13L171 21L275 20L237 18L417 24L354 18L561 25L605 23L586 27L731 22L822 29L890 23L881 26L1059 19L1047 22L1156 16L1113 22L1216 20L1205 16L1402 17L1361 13L1433 15L1550 7V56H-20Z"/><path d="M0 3L194 17L72 12L0 9ZM1290 13L1478 4L1420 10ZM432 16L516 17L490 20ZM948 19L1090 14L1027 18Z"/></g></svg>

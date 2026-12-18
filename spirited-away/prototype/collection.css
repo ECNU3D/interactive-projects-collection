@@ -1,0 +1,151 @@
+/* Travel stamp album. Keep game actions, transient rewards and the journal separate. */
+#collectionBtn{position:relative}
+#collectionBtn.fresh:after{content:"";position:absolute;right:0;top:-2px;background:#f6ba5f;border:1px solid #ffedaf;width:7px;height:7px;border-radius:50%}
+#findRelic,#awardNotice{position:absolute;right:26px;border-radius:7px;box-shadow:0 3px 18px #13202242}
+#findRelic{bottom:92px;background:#164942ea;color:#fff6d4;border:1px solid #ffd991;padding:11px 17px;font-size:14px}
+#findRelic:after{content:"✦";margin-left:9px;color:#ffdb8d}
+#awardNotice{display:flex;align-items:center;gap:9px;top:16%;background:#fdf5dfed;color:#253f3c;padding:6px 22px 6px 9px;border-left:4px solid #a83e28;animation:stampIn .35s ease-out}
+@keyframes stampIn{from{opacity:0;transform:translateX(12px)}}
+#awardNotice small{font-size:11px;color:#8c3a25;letter-spacing:.12em}
+#awardNotice b{display:block;font:700 18px/1.5 var(--song)}
+#hud:is(.portrait,.inspecting,.ride) #findRelic,#hud:is(.portrait,.inspecting) #awardNotice{display:none}
+.inkBadge{display:block;width:54px;flex:none}
+.inkBadge svg{display:block;width:100%;height:auto;aspect-ratio:1}
+.inkBadge.faint{filter:sepia(.8) saturate(.62);opacity:.48}
+#toBook{display:flex;align-items:center;gap:5%;width:100%;color:#204c48;font-size:14px;line-height:1.35;background:#f3e8d0;border-block:1px dashed #bbaa88;padding:4px 12px;margin-top:15px;text-align:left}
+#toBook strong{font:24px var(--song);margin-left:auto}
+#toBook .inkBadge{width:40px}
+#toBook em,.collection em{font-size:.85em;font-style:normal;opacity:.78;font-weight:400}
+dialog.collection{--pine:#20514b;--quiet:#6b6658;--rule:#d7c5a2;--rust:#9c3a2b;width:min(860px,95vw);background:#fbf5e5;color:#2e403d;padding:0 28px 18px;scrollbar-color:#b8a98a transparent;scrollbar-width:thin}
+.collection header{height:63px;margin:0 -28px;padding:0 23px 0 28px;background:#194841;color:#fff6da;box-shadow:inset 0 -4px #153c37,inset 0 -5px #d4b676}
+.collection h2{font-size:22px;letter-spacing:.16em}
+.collection h2:before{content:'旅';display:inline-block;font:18px/1.25 KaiTi,var(--song);background:#a63223;border:1px solid #ffedbf;outline:1px solid #b7492b;border-radius:3px;padding:0 1px 0 3px;margin-right:14px;transform:rotate(-7deg)}
+.collection h3{margin:0;font:700 18px/1.4 var(--song);color:#263d38}
+.bookTabs,.bookFilter,.bookFoot,.folioButtons,.boxTitle{display:flex;align-items:center}
+.bookTabs{justify-content:space-around;border-bottom:1px solid var(--rule)}
+.bookTabs button{font:700 17px/1.35 var(--song);color:#5c6455;flex:1;white-space:nowrap;padding:17px 0 13px;border-bottom:3px solid transparent}
+.bookTabs button[aria-pressed=true]{color:var(--rust);border-color:currentColor}
+.bookTabs b,.boxTitle>b:last-child{font:600 14px/1.3 Arial;margin-left:7px}
+.bookFilter{margin-top:16px;gap:6px}
+.bookFilter button{font-size:13px;border-radius:3px;padding:4px 17px;border:1px solid var(--rule);color:#4a5649}
+.bookFilter button[aria-pressed=true],.folioButtons button.solid{color:#fff8e2;background:var(--pine);border-color:var(--pine)}
+.bookHint,.origin,.bookFoot{font-size:13px;color:var(--quiet)}
+.bookHint{margin:10px 0 13px}
+.stampGrid,.relicGrid,.postGrid{display:grid;gap:10px}
+.stampGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mark,.relicGrid button,.postGrid button{border:1px solid #dbceb4;background:#f7efdc;border-radius:5px;position:relative}
+.mark{display:flex;align-items:center;gap:12px;padding:12px;min-height:89px}
+.mark small,.relicGrid small{position:absolute;top:9px;right:10px;color:#786a54;font-size:11px}
+.mark .inkBadge{width:62px}
+.mark span:not(.inkBadge){font-size:12px;color:#635f53;display:block;margin-top:4px;line-height:1.6}
+.mark.received,.relicGrid .filled{background:#fffaf0;border-color:#cea563}
+.received small,.filled small,.postInfo span{color:var(--rust)}
+.received .inkBadge,.filled .inkBadge{filter:drop-shadow(0 3px 2px #9b6e3529)}
+.boxTitle{margin:14px 0 8px;gap:8px;color:var(--pine)}
+.boxTitle>b:first-child{font:700 16px var(--song)}
+.bookMeter{margin-left:auto;width:13%;height:5px;background:#e9dfc8}
+.bookMeter i{display:block;height:100%;background:#ac4935}
+.relicGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.relicGrid button{padding:9px 3px;line-height:1.45}
+.relicGrid .inkBadge,.envelope .inkBadge{width:72px;margin:0 auto 4px}
+.relicGrid b{display:block;font:700 15px/1.5 var(--song)}
+.relicGrid span:last-child,.postInfo small{font-size:12px;color:var(--quiet)}
+.relicGrid .missing{border-style:dashed}
+.relicGrid .missing .inkBadge,.turnWrap .faint{filter:brightness(.55) sepia(1) grayscale(.52);opacity:.28}
+.postGrid{grid-template-columns:repeat(3,1fr);margin-top:19px;gap:16px}
+.postGrid button{padding:9px;background:#fffbef;box-shadow:0 3px 5px #6a4e2810}
+.envelope{aspect-ratio:5/3;display:grid;place-items:center;position:relative;background:linear-gradient(32deg,transparent 49%,#cfba9466 50%,transparent 51%),linear-gradient(-32deg,transparent 49%,#cfba9466 50%,transparent 51%),#e8dabf}
+.envelope .inkBadge{background:#f4ebd4;border-radius:50%;border:2px dotted #b89e78;padding:6px}
+.envelope canvas,#print canvas{width:100%;display:block}
+.postInfo{padding:13px 4px 7px}
+.postInfo b{display:block;font:700 18px/1.9 var(--song)}
+.postInfo span{font-size:13px}
+.collection button:hover,#toBook:hover{filter:none;color:#993d2d;border-color:#ad6849}
+.collection header button:focus-visible{outline-offset:-5px;border-radius:6px}
+.collection header button:hover,.collection button.solid:hover,.bookFilter button[aria-pressed=true]:hover{color:#ffe5a3}
+.bookFoot{justify-content:space-between;margin-top:17px;padding-top:12px;border-top:1px dashed var(--rule)}
+.bookFoot button{font-weight:700;color:var(--pine)}
+.relicDetail{display:grid;grid-template-columns:42% 1fr;align-items:center;gap:5%;padding:22px 0 6px}
+.turnWrap{text-align:center;color:var(--quiet)}
+#turntable{display:grid;place-items:center;border-radius:50%;border:1px solid #ded0af;outline:1px dashed #d1bc92;outline-offset:-7px;aspect-ratio:1;margin:0 auto 6px;background:radial-gradient(ellipse at 50% 84%,#775f3a31 0,transparent 19%) 50% 81%/100% 20% no-repeat,radial-gradient(ellipse at 50% 37%,#fffdf3 10%,#efe4c6 82%);width:100%;max-width:316px}
+#turntable .inkBadge{width:62%}
+#turntable canvas{width:100%;height:100%;cursor:grab;touch-action:none;filter:drop-shadow(2px 9px 7px #774a3f29)}
+#turntable canvas:active{cursor:grabbing}
+.relicText{padding:6px 5px 6px 0;font-size:15px}
+.relicText small{font-size:13px;color:var(--rust);letter-spacing:.1em}
+.relicText h3{font-size:28px;margin-top:6px}
+.relicText details{background:#f4e9d2;padding:9px 15px;font-size:14px;margin-top:16px;color:#494c3f}
+.relicText summary{color:var(--pine);cursor:pointer;font-weight:bold}
+.folioButtons{gap:10px;margin-top:20px}
+.folioButtons button{padding:8px 17px;border:1px solid #b9a88b;border-radius:4px;font-size:14px}
+.letter{text-align:center;padding-top:15px}
+.letter h3{margin:12px auto 2px}
+.letter .folioButtons{justify-content:center;margin-top:11px}
+#print{width:min(100%,94vh);margin:auto}
+@media(pointer:coarse),(max-width:779px){
+ #findRelic{bottom:159px;right:19px;padding:9px 14px;font-size:13px}
+ #awardNotice{top:auto;right:15px;bottom:31%;padding:4px 10px}
+ #awardNotice b{font-size:15px}
+ #awardNotice .inkBadge{width:40px}
+}
+@media(max-width:760px){
+ dialog.collection{padding:0 14px 14px}
+ .collection header{margin:0 -14px;padding:0 13px;height:51px}
+ .collection h2{font-size:18px}
+ .bookTabs button{font-size:15px}
+ .bookTabs b{display:block;margin:4px 0 0;font-size:13px}
+ .mark{padding:10px;gap:8px}
+ .mark .inkBadge{width:47px}
+ .mark h3{font-size:16px}
+ .mark small{position:static;margin-left:auto;flex:none;width:44px;text-align:center;font-size:10px;line-height:1.3}
+ .bookFilter button{flex:1;padding-inline:0}
+ .bookHint,.bookFoot{font-size:12px}
+ .postGrid{grid-template-columns:1fr;gap:8px}
+ .postGrid button{display:grid;grid-template-columns:50% 1fr;align-items:center}
+ .postInfo{padding:0}
+ .postInfo b{font-size:16px}
+ .postInfo span{font-size:12px}
+ .envelope .inkBadge{width:min(17vw,66px)}
+ .relicGrid{gap:6px}
+ .relicGrid .inkBadge{width:50px}
+ .relicGrid small{font-size:10px;top:3px;right:4px}
+ #toBook{font-size:12px;gap:4%;padding:4px 7px}
+ #toBook .inkBadge{width:30px}
+}
+@media(max-width:620px){
+ .stampGrid{grid-template-columns:1fr;gap:7px}
+ .mark{min-height:75px}
+ .mark small{width:56px}
+ .relicGrid{grid-template-columns:1fr 1fr}
+ .relicGrid b{font-size:14px}
+ .relicDetail{display:block;padding:13px 3px 0}
+ #turntable{width:min(51vw,28vh)}
+ .relicText{font-size:14px}
+ .relicText h3{font-size:22px}
+ .relicText p{margin-top:6px}
+ .folioButtons{margin-top:12px}
+ .folioButtons button{padding:7px 11px}
+}
+@media(max-width:480px){
+ #hud .tools:has(#rain:not([hidden])) #film{display:none}
+ #toBook{gap:3%;padding:4px 2px}
+ #toBook .inkBadge{width:25px}
+}
+@media(max-width:360px){
+ #awardNotice{bottom:56%;right:8px}
+ #toast{width:max-content;max-width:85vw}
+}
+@media(max-width:388px){#hud .tools #film{display:none}#hud .tools button{padding-inline:4px}#toBook .inkBadge{display:none}}
+@media(pointer:coarse){.bookKey,#findRelic kbd{display:none}}
+@media(max-height:530px){
+ .relicText{padding:0 5px 0 0;font-size:14px}
+ .relicText p,.relicText details,.relicText h3,.relicText .folioButtons{margin-top:5px}
+ .relicText h3{font-size:20px}
+ .relicText details{font-size:13px;padding:6px 10px}
+ .relicText .folioButtons button{padding-block:6px}
+ .collection header{height:42px}
+ .relicDetail{padding-top:8px}
+ #turntable{max-width:51vh}
+ #awardNotice{top:72px;bottom:auto;transform:scale(.8);transform-origin:right top}
+ #findRelic{bottom:149px}
+}

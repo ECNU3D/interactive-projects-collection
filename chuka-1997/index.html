@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fcf7ec">
+<title>中华小当家 · 1997 年版全 52 集资料馆</title>
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="data/first.js"></script>
+<script defer src="data/last.js"></script>
+<script defer src="data/stills.js"></script>
+<script defer src="data/guide.js"></script>
+<script defer src="data/plates.js"></script>
+<script defer src="icons.js"></script>
+<script defer src="review.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="brand" href="#episodes" aria-label="中华小当家首页"><img src="assets/logo.png" width="153" height="53" alt="中華一番！"></a>
+  <nav aria-label="资料分类"></nav>
+  <button data-cmd="checklist" id="review"></button>
+</div></header>
+<main class="wrap">
+  <div id="cover"></div>
+  <section id="library">
+    <div class="toolbar">
+      <div class="head"><h2></h2><small id="count"></small></div>
+      <div class="find">
+        <label id="search"><span></span><input type="search" aria-label="搜索当前分类" maxlength="80" autocomplete="off"></label>
+        <select id="status" aria-label="筛选审核状态"><option value="-1">全部状态</option><option value="0">待审核</option><option value="1">已通过</option><option value="2">需修改</option></select>
+        <div id="layout"></div>
+      </div>
+    </div>
+    <div id="filters"></div>
+    <div id="grid"></div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© 小川悦司／讲谈社・日本动画公司　1997 年版电视动画</span><button data-cmd="sources">版本及资料来源</button></div></footer>
+<button id="top" data-cmd="top" aria-label="返回顶部" hidden></button>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<dialog id="viewer" aria-label="显示完整参考图"></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<noscript>请在浏览器中启用 JavaScript，或打开 docs 里的分集资料。</noscript>
+</body>
+</html>

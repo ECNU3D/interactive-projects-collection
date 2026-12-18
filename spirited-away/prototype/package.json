@@ -1,0 +1,20 @@
+{
+  "name": "chihiro-scene-study",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.cjs",
+    "build:toy": "node tools/package-toy.cjs",
+    "test:toy": "node tools/package-toy.cjs --check",
+    "phone": "node phone.cjs --open",
+    "test:touch": "node devices-test.cjs",
+    "test:webkit": "node devices-test.cjs --webkit",
+    "test": "node build.cjs && node test.cjs && node audio-test.cjs && node score-test.cjs && node replay.cjs && node route.cjs && node route.cjs --perfect && node regatta-test.cjs && node shift-test.cjs && node devices-test.cjs && node phone-test.cjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.1",
+    "playwright": "1.62.1",
+    "qrcode-generator": "2.0.4"
+  }
+}

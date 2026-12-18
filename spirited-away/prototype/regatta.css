@@ -1,0 +1,148 @@
+#regatta{--gold:#ffdc99;--ink:#13383b;--sky:#b4f4f3;--brush:STXingkai,KaiTi,STKaiti,var(--song);--edge:max(24px,env(safe-area-inset-left),env(safe-area-inset-right));--rt:max(22px,env(safe-area-inset-top));--rb:max(22px,env(safe-area-inset-bottom));position:fixed;inset:0;z-index:6;color:#fff8e3;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;font-size:15px;line-height:1.5;font-variant-numeric:tabular-nums}
+#regatta button{touch-action:manipulation;min-height:44px;border-radius:6px;border:1px solid #ffebc455;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:6px 15px;transition:background .18s}
+#regatta svg,#raceBtn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+#regatta button:hover{filter:none;background-color:#fff4cd24}
+#regatta button:active{transform:scale(.965)}
+#regatta .rGo{background:linear-gradient(105deg,#ffe7b1,#f1b967);border-color:#ffecc2;font:700 19px var(--song);color:#483321;min-height:52px;letter-spacing:.11em;box-shadow:inset 0 0 0 3px #ecc27e,inset 0 0 0 4px #bb803f8a}
+#regatta .rGo:hover{filter:brightness(1.08)}
+.rTop{position:absolute;display:flex;gap:10px;right:var(--edge);top:var(--rt);z-index:2}
+#regatta .rTop button{border-radius:40px;background:#0d2d3cc9;backdrop-filter:blur(8px);font-size:14px}
+#regatta .rTop button:hover{background-color:#204953}
+#regatta .rIcon{min-width:44px;padding:0}
+#regatta[data-phase=lobby]{display:flex;align-items:safe center;background:linear-gradient(90deg,#081f31f7,#102c3deb 23%,#102b40ba 37%,#12213000 67%)}
+.rPier{margin-left:max(6vw,var(--edge));padding:var(--rt) 0 var(--rb);width:min(387px,41vw);text-shadow:0 2px 8px #09222f99}
+.rTitle{display:flex;align-items:center;gap:14px}
+.rTitle span{display:block;font:clamp(52px,5.6vw,90px)/1.14 var(--brush);letter-spacing:.055em}
+.rTitle small{display:inline-block;writing-mode:vertical-rl;background:#a73528;border:1px solid #fff2b8;border-radius:3px;font:17px var(--brush);letter-spacing:.11em;padding:4px 1px;transform:rotate(6deg)}
+.rTips{font-size:14px;margin:15px 0 30px;letter-spacing:.11em}
+.rTips b,.rStart p b{color:var(--gold)}
+.rTips i,.rStart p i{color:#80f7ff;font-style:normal}
+.rTips em,.rStart p em{color:#ffad91;font-style:normal}
+.rChoose,.rSet,.rDo{display:flex;align-items:stretch;gap:9px}
+.rChoose{border-bottom:1px solid #ffebbd55;gap:22px}
+#regatta .rChoose button{border:none;padding:5px 0 9px;border-radius:0;border-bottom:3px solid transparent;opacity:.72}
+#regatta .rChoose .chosen{border-color:var(--gold);color:var(--gold);opacity:1}
+#regatta .rChoose button:last-child{margin-left:auto;opacity:1;font-size:14px}
+.rLabel{margin:23px 0 11px;display:flex;align-items:center;justify-content:space-between;font:700 16px var(--song);letter-spacing:.07em}
+.rLabel small{font:13px 'Microsoft Yahei',sans-serif;letter-spacing:.02em;color:#ffefd0}
+#regatta .rSet button{flex:1;padding:5px;background:#19344696;color:#f5f1e4}
+#regatta .rSet button:hover{background:#386167}
+#regatta .rSet .chosen{background:#fff4d6;color:var(--ink);border-color:var(--gold);font-weight:700}
+.rBoats span{display:flex;filter:brightness(1.55)}
+.rBoats .chosen span{filter:none}
+.rOptions p{font-size:14px;line-height:1.65;margin:12px 0 22px;color:#ffefd2}
+.rDo button{flex:1}
+.rDo button.rGo{flex:3}
+.rFoot{font-size:12px;color:#d5e3e3;margin-top:15px;text-align:center}
+.rFinger{display:none}
+@media(pointer:coarse){.rFinger{display:block}.rKey{display:none}}
+.rVeil{min-height:100%;padding:var(--rt) 12px var(--rb);display:grid;place-items:center;background:#09213170;backdrop-filter:blur(5px)}
+.rPaper{width:min(100%,460px);padding:27px 34px;background:linear-gradient(165deg,#143c45fa,#102639fa);border-radius:10px;box-shadow:inset 0 0 0 4px #13343c,inset 0 0 0 5px #d5b27857,0 14px 65px #0a243957;border:1px solid #e2bf80a8}
+.rPaper h2{font:36px/1.3 var(--brush);letter-spacing:.1em;margin:0 auto 16px;text-align:center;color:#fff2d0}
+.rPaper p{font-size:14px;line-height:1.8;color:#eaf0e6;margin:0 0 14px}
+.rPaper p b{color:var(--gold)}
+.rPaper>.rGo,.rPaper>.rHome{width:100%;margin-top:4px}
+#regatta .rPaper .rHome{border:0;font-size:14px}
+.rPaper .rDo+.rDo{margin-top:12px}
+.rTotal{text-align:center;border-block:1px solid #e5c38357;padding:14px 0}
+.rTotal small{font-size:14px;color:var(--gold);letter-spacing:.06em}
+.rTotal strong{display:block;font:700 56px/1.25 Georgia,serif;color:var(--gold)}
+.rPaper .rAgainst{margin:10px 0;text-align:center;color:var(--sky)}
+.rStats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px 0;margin-bottom:14px;border-block:1px dashed #f3ebcd47}
+.rStats span{font-size:12px;color:#b3cdce;text-align:center}
+.rStats b{display:block;color:#fff4d0;font:700 21px Georgia,serif}
+.rPaper table{width:100%;text-align:left;border-collapse:collapse;font-size:14px;margin-bottom:15px}
+.rPaper th,.rPaper td{padding:10px 2px;border-bottom:1px solid #e8d5ba54}
+.rPaper td:last-child,.rPaper th:last-child{text-align:right;color:var(--gold)}
+#regatta .rPaper td button{min-height:36px;padding:3px 9px;font-size:13px;white-space:nowrap}
+#regatta .rPaper td{padding-block:4px}
+#regatta .rReplay{border-radius:26px;min-width:75px;font-size:14px;padding-inline:10px}
+@media(max-width:380px){#regatta .rPaper td button{padding-inline:4px;font-size:11px}#regatta .rReplay{font-size:12px;min-width:56px;padding-inline:6px}}
+#regatta:is([data-phase=run],[data-phase=countdown]){overflow:hidden;touch-action:none;background:linear-gradient(#0a1e32a8,transparent 22%,transparent 82%,#061f32a6);text-shadow:0 1px 6px #0d2134}
+.rMeters,.rLine,#rBuff{position:absolute;top:var(--rt);left:var(--edge);pointer-events:none}
+#rScore{font:700 36px/1 Georgia,serif}
+#rCombo{font-weight:bold;color:var(--gold);margin-left:13px}
+#rDelta{display:block;margin-top:7px;color:#fff9eb;font-size:13px}
+.rLine{left:50%;width:30vw;transform:translateX(-50%);font-size:14px}
+.rLine>div{display:flex;justify-content:space-between}
+.rTravel{height:5px;margin-top:8px;border-radius:10px;position:relative;background:#142c4780}
+.rTravel i{display:block;width:100%;background:var(--gold);transform-origin:left;border-radius:10px}
+.rTravel b{display:block;position:absolute;width:9px;height:9px;top:-2px;transform:rotate(45deg);background:#befaff;box-shadow:0 0 4px #02759f}
+.rSteer{position:absolute;bottom:var(--rb);left:max(var(--edge),5vw);right:max(var(--edge),5vw);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#regatta .rSteer button{background:#0b2a3cbd;backdrop-filter:blur(6px);border-color:#fffeceaa;touch-action:none}
+#regatta .rArrow{width:70px;height:70px;border-radius:50%}
+#regatta .rArrow svg{width:27px;height:27px}
+#regatta .rPower{flex-direction:column;font-size:16px;min-width:144px;border-radius:32px;gap:3px;padding:7px 14px}
+#regatta .rPower.rReady{background:#0e4c57e0;border-color:#bffaff;color:#c8ffff;box-shadow:0 0 17px #41fff333}
+#regatta .rPower span{display:flex;align-items:center;gap:4px}
+#rFuel i{width:22px;height:5px;border-radius:4px;background:#ffffff38}
+#rFuel i.full{background:#71f1ff;box-shadow:0 0 7px #97ffff88}
+#rBuff{top:calc(var(--rt) + 68px);font-size:13px;color:#a6ffff}
+.rStart,#rNote{position:absolute;left:50%;top:45%;transform:translate(-50%,-50%);pointer-events:none;text-align:center}
+#rCount{font:italic 700 116px Georgia;filter:drop-shadow(0 7px 22px #452b32ab)}
+.rStart p{font-size:15px;background:#0d293cdb;white-space:nowrap;padding:9px 17px;border-radius:25px}
+#rNote{top:27%;font:700 26px var(--song);color:#ffe299;text-shadow:0 2px 4px #291024,0 0 15px #462616}
+#rNote:is([data-kind=blue],[data-kind=guard],[data-kind=boost]){color:#a3ffff}
+#rNote:is([data-kind=hit],[data-kind=miss]){color:#ffddd5}
+@media(max-height:670px){
+ .rPier{width:min(352px,44vw)}.rTitle span{font-size:49px}.rTips{margin:7px 0 12px}.rLabel{margin:14px 0 8px}.rOptions p{margin:9px 0 12px}.rFoot{margin-top:9px}
+ #regatta .rArrow{width:54px;height:54px}
+ #regatta .rPower{min-width:112px;padding:5px 13px;font-size:14px}
+}
+@media(max-width:759px),(max-height:510px),(max-aspect-ratio:123/100){
+ #regatta{--edge:max(13px,env(safe-area-inset-left),env(safe-area-inset-right));--rt:max(12px,env(safe-area-inset-top));--rb:max(12px,env(safe-area-inset-bottom));font-size:14px}
+ #regatta .rTop{gap:7px}
+ #regatta .rTop button{font-size:13px;padding:5px 11px;min-height:40px;min-width:40px}
+ #regatta .rTop .rIcon{padding:5px}
+ .rTips{font-size:13px;letter-spacing:.035em}
+ .rSet,.rDo{gap:6px}.rChoose{gap:16px}
+ #regatta .rSet button{padding:4px;gap:4px}
+ .rLabel{margin:14px 0 7px;font-size:15px}.rLabel small{font-size:12px}
+ .rOptions p{font-size:13px;margin:10px 0 16px}
+ .rPaper{padding:22px}.rPaper h2{font-size:31px}
+ #rScore{font-size:28px}#rDelta,#rBuff{font-size:11px}.rLine{font-size:12px}#rBuff{top:calc(var(--rt) + 53px)}
+ #rNote{font-size:20px}
+ #regatta .rArrow{width:60px;height:60px}
+ #regatta .rPower{min-width:112px;font-size:15px}
+}
+@media(max-aspect-ratio:123/100),(max-width:759px) and (min-height:511px){
+ #regatta[data-phase=lobby]{align-items:safe flex-end;justify-content:center;background:linear-gradient(#10293f50,transparent 23%,#0b233a10 33%,#102f41eb 54%,#0b2439fc 88%)}
+ .rPier{margin:0;width:min(440px,100% - 36px);padding-top:calc(var(--rt) + 65px)}
+ .rTitle{position:absolute;top:var(--rt);left:var(--edge);gap:4px}
+ .rTitle span{font-size:clamp(30px,8vw,49px)}.rTitle small{font-size:12px}
+ .rTips{margin:0 0 10px;text-align:center}
+ .rFoot{margin-top:10px}
+ #regatta .rTop button{font-size:12px;gap:3px;padding:4px 9px}
+}
+@media(max-width:590px){
+ .rLine{top:calc(var(--rt) + 76px);width:calc(100% - 2 * var(--edge));font-size:11px}
+ .rTravel{margin-top:5px;height:4px}
+ #rNote{top:23%;font-size:19px}
+ #regatta .rSteer{bottom:max(var(--rb),3vh)}
+ .rPaper table{font-size:12px}.rPaper{padding:20px 17px}
+}
+@media(max-height:510px) and (min-aspect-ratio:124/100){
+ #regatta[data-phase=lobby]{background:linear-gradient(90deg,#0a2135f0,#112b3ce3 38%,#12263e00 78%)}
+ .rPier{width:min(343px,52vw);padding-block:8px;margin-left:max(3vw,var(--edge))}
+ .rTitle{position:static;display:flex}.rTitle span{font-size:34px}
+ .rTitle small{font-size:12px}.rTips{display:none}
+ #regatta .rChoose button{padding:3px 0;min-height:34px;font-size:13px}
+ .rLabel{margin:6px 0 3px;font-size:13px}
+ #regatta .rSet button{min-height:37px;padding:3px}
+ .rOptions p{margin:5px 0 7px;font-size:12px}
+ #regatta .rGo{min-height:42px;font-size:16px}
+ .rFoot{margin-top:5px;font-size:11px}
+ .rPaper{width:min(560px,100%);padding:15px 23px}
+ .rPaper h2{font-size:26px;margin-bottom:7px}
+ .rPaper p{font-size:13px;line-height:1.55;margin-bottom:8px}
+ .rTotal{padding:4px 0}.rTotal strong{display:inline-block;margin:0 17px;font-size:30px}.rTotal span,.rTotal small{font-size:12px}
+ .rStats{grid-template-columns:repeat(6,1fr);gap:5px;padding:8px 0;margin:8px 0}
+ .rStats b{font-size:16px}.rStats span{font-size:11px}.rPaper .rAgainst{margin:7px 0}
+ #regatta .rArrow{width:53px;height:53px}
+ .rSteer{bottom:var(--rb)}
+ #regatta .rPower{font-size:13px;padding:3px 6px}
+ #rNote{top:26%;font-size:17px}
+ #rCount{font-size:66px}
+ .rLine{top:var(--rt);width:27vw;font-size:11px}
+}
+@media(max-width:364px){.rTitle small{display:none}.rTitle span{font-size:26px}.rTitle{top:calc(var(--rt) + 7px)}.rFoot{font-size:11px}.rBoats svg{display:none}}

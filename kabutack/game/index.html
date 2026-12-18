@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#103658">
+<title>铁甲小宝 · 和平星大作战</title>
+<link rel="icon" href="assets/B01.png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="puzzle.css">
+<link rel="stylesheet" href="season.css">
+<link rel="stylesheet" href="competition.css">
+<script defer src="play.js"></script>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff597"/><stop offset=".54" stop-color="#ffdd27"/><stop offset="1" stop-color="#ff9513"/></linearGradient>
+    <symbol id="star" viewBox="0 0 32 32"><path d="M16 2 20.6 11 30.5 12.5 23.2 19.7 25 30 16 25 7 30 8.8 19.7 1.5 12.5 11.4 11Z" fill="url(#gold)" stroke="#fff3ae" stroke-width="2.4" stroke-linejoin="round"/><path d="m16 5-2.8 9-8-.3 7-1.1Z" fill="#fff"/></symbol>
+    <symbol id="bolt" viewBox="0 0 24 28"><path d="M11 1 2 16h8L7 27 23 10h-9l6-9Z" fill="currentColor"/></symbol>
+    <symbol id="flag" viewBox="0 0 28 28"><path fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" d="m3 26 4-23"/><path fill="currentColor" fill-rule="evenodd" d="M7 4Q12 1 17 4T27 4L24 18Q19 21 14 18T4 18Z M7 4l-1 5 5-1 1-5Zm9 5 1-5 5 1-1 5ZM10 13l1-5 5 1-1 5Zm10 2 1-5 5-1-1 5ZM5 14l5-1-1 4-5 1Zm9 4 1-4 5 1-1 4Z"/></symbol>
+    <symbol id="swap" viewBox="0 0 24 24"><path d="M3 8h17l-4-4m5 12H4l4 4" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="vol" viewBox="0 0 24 24"><path fill="currentColor" d="M2 8h4l6-5v18l-6-5H2Z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+    <symbol id="off" viewBox="0 0 24 24"><path fill="currentColor" d="M2 8h4l6-5v18l-6-5H2Z"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="cupIcon" viewBox="0 0 28 28"><path d="M7 4h14v6c0 5-3 8-7 8s-7-3-7-8ZM10 21h8l3 4H7Z" fill="currentColor"/><path d="M7 6H2q0 8 6 8M21 6h5q0 8-6 8M14 15v7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><path d="m14 6 1.3 2.7 3 .4-2.2 2.1.6 3-2.7-1.4-2.7 1.4.6-3-2.2-2.1 3-.4Z" fill="#fff"/></symbol>
+    <symbol id="filmIcon" viewBox="0 0 28 28"><rect x="1" y="3" width="26" height="22" rx="4" fill="#122d51" stroke="#adfcff" stroke-width="1.8"/><rect x="6" y="6" width="16" height="16" rx="2" fill="#0895be"/><path stroke="#afffff" stroke-width="2" stroke-dasharray="2.5 2" d="M4 6v16M24 6v16"/><path fill="#ffdf4b" d="m14 7 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.3-4.5 2.3.9-5-3.6-3.5 5-.7Z"/></symbol>
+    <symbol id="lockIcon" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3M5 10h14v11H5zM12 15v1" stroke="currentColor" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="restart" viewBox="0 0 24 24"><path d="M3.5 4v6h6M4 10a8.5 8.5 0 1 1 .6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></symbol>
+    <symbol id="route" viewBox="0 0 24 24"><path d="M7 18h9a4 4 0 0 0 0-8h-3M4 13V3l5 3-5 3M6.5 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm6.5-8 3-3m-3 3 3 3" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="2.1"/></symbol>
+    <symbol id="gear" viewBox="0 0 24 24"><g stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"><path d="M3 6h4m5 0h9M3 18h9m5 0h4"/><circle cx="9.5" cy="6" r="2.5"/><circle cx="14.5" cy="18" r="2.5"/></g></symbol>
+    <symbol id="mouse" viewBox="0 0 18 22"><rect x="2" y="1.5" width="14" height="19" rx="7" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 2v7M2 9h14" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  </defs>
+</svg>
+<canvas id="screen" tabindex="0" aria-label="和平星大作战，拖动调整街道视角"></canvas>
+<div id="fx"></div>
+<div id="hud">
+  <div class="profile">
+    <div class="nameplate">
+      <b id="name">卡布达</b><small id="power">能量已满</small>
+      <div class="energy"><div id="fill"></div></div><svg><use href="#bolt"/></svg>
+    </div>
+    <button id="swapHero" aria-label="切换角色 Q" title="切换角色 Q">
+      <img id="portrait" src="assets/B01.png" alt="">
+      <span><kbd>Q</kbd><svg><use href="#swap"/></svg></span>
+    </button>
+    <div id="armor" hidden><svg viewBox="0 0 24 26"><path d="M12 2 22 6V13Q22 20 12 24 2 20 2 13V6Z" fill="#27bbec" stroke="currentColor" stroke-width="2.4"/><path d="M12 6 18 8V12Q18 17 12 20Z" fill="currentColor"/></svg><b id="armorText"></b></div>
+    <button id="showAwards" aria-label="成就与隐藏胶片 C" title="成就与隐藏胶片 C"><svg><use href="#cupIcon"/></svg></button>
+    <button id="storyBtn" title="剧情冒险 T"><svg aria-hidden="true"><use href="#star"/></svg>剧情冒险 <strong id="storyCount">0/52</strong><small>▶</small></button>
+    <button id="puzzleBtn" title="前往天台解谜 P"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round"><path d="m4 16 12-12 4 4L8 20zM2 11h6M13 16v6M19 15v4M17 17h4"/></svg>星光解谜 <strong id="puzzleCount">0/3</strong><small>›</small></button>
+    <button id="quest" title="查看碎片线索"><svg><use href="#star"/></svg>和平星碎片 <strong id="found">0</strong><i>/ 3</i><b>›</b></button>
+  </div>
+  <div id="utilities">
+    <button class="round" id="settings" aria-label="画面与声音" title="画面与声音"><svg><use href="#gear"/></svg></button>
+    <button class="round" id="sound" aria-label="音效开关 M" title="音效开关 M"><svg><use id="speaker" href="#vol"/></svg></button>
+    <button class="round" id="pause" aria-label="暂停 Esc" title="暂停 / 操作说明 / 重置游戏 Esc"><svg><use href="#stop"/></svg></button>
+    <div class="map"><canvas id="map" width="360" height="360" aria-label="小地图"></canvas><b id="location">星光商店街</b></div>
+  </div>
+  <div id="scoreboard" class="matchOnly">
+    <div class="teams"><b>红队</b><strong id="red">0</strong><div id="timer"></div><strong id="blue">0</strong><b>蓝队</b></div><div id="rule">率先拿到 3 分</div>
+  </div>
+  <div id="markers"><span id="player">1P</span><span id="player2" hidden>2P</span><span id="target">★</span></div>
+  <button id="tactic" class="matchOnly" title="切换战术 R"><svg><use href="#route"/></svg><b id="tacticName">均衡</b><kbd>R</kbd></button>
+  <div id="rivalHud" hidden><b id="rivalName"></b><span id="rivalPower"></span><button id="rivalTactic" title="蓝队战术 U"><b id="bluePlan"></b> <kbd>U</kbd></button></div>
+  <div id="toast" hidden role="status"></div>
+  <div id="callout" hidden></div>
+  <button id="hint" hidden><kbd>E</kbd><b id="action"></b></button>
+  <div id="stick"><div></div></div>
+  <div class="controls">
+    <span><kbd>WASD</kbd>移动</span>
+    <span id="look"><svg><use href="#mouse"/></svg>拖动视角</span>
+    <button data-key="Space"><kbd>空格</kbd>跳跃</button>
+    <button data-key="ShiftLeft"><kbd>Shift</kbd><b id="run">冲刺</b></button>
+    <button data-key="KeyJ"><kbd>J</kbd>出拳</button>
+    <button data-key="KeyE"><kbd>E</kbd><b id="use">互动</b></button>
+  </div>
+  <div class="actions">
+    <button class="pill" id="super"><svg><use href="#bolt"/></svg><b id="superText">超级变身</b><kbd>F</kbd></button>
+    <button class="pill gold" id="race" title="2V2 争夺赛与星光杯 B"><svg><use href="#flag"/></svg><b>2V2 争夺赛</b><kbd>B</kbd></button>
+  </div>
+  <div id="vsKeys" hidden></div>
+  <div id="twinPads" hidden></div>
+</div>
+<div id="replayBar" hidden><strong id="replayTitle"></strong><div><i id="replayFill"></i></div><button id="returnResult">返回赛报</button></div>
+<button id="skip" hidden>跳过变身　»</button>
+<div id="veil" hidden>
+  <section id="dialog" role="dialog" aria-modal="true" aria-labelledby="heading">
+    <div class="stripe"></div><div class="crest"><svg><use href="#star"/></svg></div>
+    <div id="tag"></div><h1 id="heading"></h1><div id="details"></div>
+    <button id="expand" hidden>进入全屏</button>
+    <div class="buttons"><button id="primary" class="pill gold"></button><button id="secondary"></button><button id="third"></button></div>
+    <button id="tune" hidden><svg><use href="#gear"/></svg>画面与声音</button>
+    <button id="resetGame" class="resetGame" aria-haspopup="dialog" hidden><svg aria-hidden="true"><use href="#restart"/></svg>重置整个游戏</button>
+  </section>
+</div>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetNotice">
+  <div class="resetBadge"><svg aria-hidden="true"><use href="#restart"/></svg></div>
+  <h2 id="resetTitle">从头开始？</h2>
+  <div class="resetStats">
+    <div>剧情通关<strong id="resetStory"></strong></div>
+    <div>和平星碎片<strong id="resetShards"></strong></div>
+    <div>争夺赛胜场<strong id="resetWins"></strong></div>
+    <div>解谜通关<strong id="resetPuzzles"></strong></div>
+  </div>
+  <p id="resetNotice">将清空全部进度、和平星、战绩、奖杯、成就和隐藏胶片，回到商店街街口。保留画面和声音设置。<b>重置后无法恢复。</b></p>
+  <div class="resetActions">
+    <button id="resetCancel" class="pill gold" autofocus>取消</button>
+    <button id="resetConfirm" class="pill">确认重置</button>
+  </div>
+</dialog>
+<div id="loading"><svg><use href="#star"/></svg><b>和平星大作战</b><span id="status">正在前往星光商店街…</span></div>
+</body>
+</html>

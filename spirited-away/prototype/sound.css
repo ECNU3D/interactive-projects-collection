@@ -1,0 +1,88 @@
+#audioBtn{border-radius:50%;width:38px;height:38px;padding:0;display:grid;place-items:center}
+#audioBtn:not(.muted) #mute,#audioBtn.muted #wave{display:none}
+#wake,#caption{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);padding:9px 19px;color:#fff8e8;white-space:nowrap;font-size:14px;text-shadow:0 1px 6px #000;border-radius:24px;background:#10282fce;border:1px solid #dfcea759;backdrop-filter:blur(7px)}
+#caption{bottom:max(64px,10%);padding:6px 21px;font:600 18px/1.5 var(--song);letter-spacing:.055em;white-space:normal;width:max-content;max-width:82%;text-align:center;background:linear-gradient(90deg,transparent,#12252ecc 12% 88%,transparent);border:none;border-radius:0;pointer-events:none;backdrop-filter:none}
+#hud.ride #caption{bottom:15%}
+#hud.skyward #caption{bottom:31%}
+#hud.inspecting #caption,#hud.portrait #caption{display:none}
+@media(min-width:760px) and (pointer:fine){
+ #wake{left:auto;right:62px;transform:none;bottom:auto;top:77px;font-size:13px;padding:8px 14px}
+ #wake::before{content:"";position:absolute;right:18px;top:-5px;width:9px;height:9px;transform:rotate(45deg);background:#182f33;border-left:1px solid #dfcea759;border-top:1px solid #dfcea759}
+}
+.dialogue{display:grid;gap:6px;margin-top:14px}
+.dialogue button{display:flex;align-items:center;gap:13px;background:#f6eedc;text-align:left;width:100%;border:1px solid transparent;border-radius:7px;padding:11px 13px;color:#2b3c3a;font:17px/1.65 var(--song)}
+.dialogue button:hover,.dialogue .speaking{filter:none;background:#fffbef;border-color:#c89c74}
+.dialogue button b{font-size:15px;color:#933626;white-space:nowrap}
+.dialogue button i{color:#568178;font-size:12px;margin-left:auto}
+.dialogue button.speaking i{font-size:0}
+.dialogue button.speaking i:after{content:'Ⅱ';font-size:16px;font-weight:700;color:#9d3728}
+.dialogue button.voiceEnable{padding:3px 8px;font:13px sans-serif;width:auto}
+.account{margin:8px 0 16px;color:#715844;font-size:13px}
+.account summary{cursor:pointer;width:fit-content}
+.account p{font:16px/1.7 var(--song);padding:7px 4px}
+dialog.audioPage{width:min(510px,94vw);padding:0 24px 14px;border-radius:14px;background:#fff8e8;color:#213e3d}
+.audioPage header{background:#fff8e8;height:56px}
+.audioPage h2{font:700 22px var(--song)}
+.audioPage .musicBar{display:grid;grid-template-columns:1fr auto;align-items:center;padding:12px 18px 9px;background:repeating-radial-gradient(ellipse 122px 84px at 103% 124%,transparent 0 12px,#f6dca412 13px,transparent 14px 17px),radial-gradient(ellipse at 85% 125%,#48807b,transparent 65%),linear-gradient(115deg,#182f33,#305550);border-radius:8px;color:#fff2d0;gap:8px}
+.audioPage .musicBar small{font-size:12px;letter-spacing:.2em}
+.audioPage h3{font:700 22px var(--song);margin:4px 0 0}
+.audioPage .playhead{grid-column:1/-1;display:flex;align-items:center;gap:14px}
+#trackTime{font:12px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+#trackSeek{accent-color:#ffe29d;margin:0;width:100%;min-width:0;cursor:pointer;height:22px;touch-action:pan-y}
+.audioPage .playlist{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:10px}
+.audioPage section button{color:#2b4c4c;padding:8px 11px;background:#f7efd9;border:1px solid #d6c7ae;border-radius:6px;font-size:13px}
+.audioPage .playlist button{padding:6px 2px;font-size:12px}
+.audioPage .playlist button[aria-pressed=true]{background:#943c2c;color:#fff8ea;border-color:#943c2c}
+.audioPage section button:hover,.audioPage section button.speaking{filter:none;border-color:#ad5244;background:#f4ddc4;color:#923a2e}
+.audioPage .faders{display:grid;gap:10px;margin:16px 2px;color:#354239}
+.faders label{display:grid;align-items:center;grid-template-columns:auto 1fr 28px;gap:15px;font-size:14px}
+.faders input{width:100%;min-width:0;accent-color:#963c2c;cursor:pointer;touch-action:pan-y}
+.faders output{font:15px Georgia;text-align:right}
+.audioPage h4{font:700 17px var(--song);padding-top:13px;border-top:1px solid #d8ceba;margin:0 0 12px}
+.audioPage .cast{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.audioPage .soundBtns{display:flex;gap:6px;margin:16px 0 10px;flex-wrap:wrap}
+.audioPage .soundBtns button{background:#28524f;color:#fff4e0}
+@media(max-width:880px),(pointer:coarse){
+ #caption,#hud.ride #caption,#hud.skyward #caption{max-width:72%;bottom:32%;font-size:14px;letter-spacing:0}
+ #wake{font-size:12px;bottom:12%;padding:7px 9px}
+}
+@media(max-width:560px){
+ dialog.audioPage{padding:0 14px 14px}
+ .audioPage header{height:52px}
+ .audioPage .musicBar{padding:10px 13px 8px}
+ .audioPage .faders{gap:7px;margin:14px 2px}
+ .faders input{height:24px}
+ #audioBtn{width:30px;height:30px}
+ .dialogue button{font-size:15px;gap:8px;padding:8px}
+ .tools{gap:3px}
+ .audioPage section button{padding:8px 6px}
+ #hud .tools button{padding:5px}
+ #caption,#hud.ride #caption{max-width:89%;bottom:29%}
+}
+@media(max-width:408px),(min-width:640px) and (max-width:780px) and (max-height:535px){
+ .audioPage .playlist{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .audioPage .playlist button:first-child{grid-column:span 2}
+}
+@media(max-width:359px){
+ .audioPage .cast{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:640px) and (max-height:535px){
+ dialog.audioPage{width:min(830px,94vw);padding:0 18px 10px}
+ .audioPage header{height:44px}
+ .audioPage section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+ .audioPage .musicBar{padding:9px 13px 5px;gap:4px}
+ .audioPage .musicBar small{display:block;line-height:1.4}
+ .audioPage .audioMix{grid-column:2;grid-row:1/span 4}
+ .audioPage .faders{margin:0 2px 10px}
+ .audioPage .playlist{margin-top:8px}
+ .audioPage .soundBtns{margin:9px 0 0}
+ .audioPage .soundBtns button,.audioPage .cast button{padding:6px 4px}
+ .audioPage #audioError{font-size:12px;line-height:1.5;margin:7px 0 0}
+}
+@media(max-width:416px){#hud:not(.ride) .tools:has(#time:not([hidden])) #face{display:none}}
+@media(max-height:510px){
+ .dialogue{margin-top:0}
+ .dialogue button{font-size:14px;line-height:1.45;padding:6px}
+ .account{margin:4px 0 7px}
+ #caption,#hud.ride #caption{font-size:14px;bottom:31%}
+}

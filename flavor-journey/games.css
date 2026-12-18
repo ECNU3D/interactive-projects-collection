@@ -1,0 +1,219 @@
+.cook-game {
+  --ink: #372820;
+  --clay: #b83c20;
+  --gold: #e7aa40;
+  --jade: #246253;
+  container-type: inline-size;
+  color: var(--ink);
+  font: 15px/1.55 "PingFang SC", "Microsoft YaHei", sans-serif;
+  text-align: center;
+  padding: 5px 0 3px;
+}
+
+.cook-game *, .cook-game *::before, .cook-game *::after { box-sizing: border-box; }
+.cook-game button {
+  color: inherit;
+  font: inherit;
+  border: 0;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+}
+.cook-game button:disabled { cursor: default; opacity: 1; }
+.cook-game button:focus-visible { outline: 3px solid var(--jade); outline-offset: 2px; }
+.cook-game img { pointer-events: none; display: block; object-fit: contain; mix-blend-mode: multiply; filter: brightness(1.07); }
+.cook-game .cg-rule { text-wrap: pretty; }
+.cook-game .cg-strip {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 3cqw, 22px);
+  width: min(100%, 530px);
+  margin: 13px auto 17px;
+  padding: 8px 14px;
+  background: #422f23;
+  color: #fff8e8;
+  border-radius: 6px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cook-game .cg-progress { flex: 1; display: flex; gap: 4px; }
+.cook-game .cg-progress i { flex: 1; height: 6px; background: #75563e; border-radius: 3px; }
+.cook-game .cg-progress .cg-full { background: #ffc457; box-shadow: 0 0 9px #ffc45755; }
+.cook-game .cg-score { color: #ffdb8f; }
+.cook-game .cg-board { margin: auto; width: min(100%, 540px); }
+.cook-game .cg-note { margin: 14px auto 0; font-size: 14px; font-weight: 600; color: var(--jade); }
+.cook-game .cg-note.cg-warn { color: var(--clay); }
+.cook-game .cg-controls:not(:empty) { margin-top: 15px; }
+.cook-game .cg-action {
+  background: linear-gradient(#c84c2c, #ac3117);
+  border: 1px solid #9a311b;
+  border-radius: 7px;
+  min-width: 150px;
+  padding: 9px 28px;
+  box-shadow: inset 0 0 0 2px #ffffff1f, 0 3px 0 #7f2816;
+  color: #fff8e8;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+.cook-game .cg-action:active { transform: translateY(2px); box-shadow: 0 1px 0 #7f2816; }
+
+.cook-game .cg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(5px, 1.7cqw, 12px);
+}
+.cook-game .cg-card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2px;
+  border: 1px solid #dabf8a;
+  padding: 6px 0;
+  border-radius: 9px;
+  background: linear-gradient(150deg, #fffdf6, #fff4de);
+  box-shadow: 0 2px 0 #9d72443b;
+  color: #573d2c;
+  font-size: clamp(12px, 3cqw, 14px);
+  font-weight: 600;
+}
+.cook-game .cg-card img { width: 92%; height: clamp(43px, 15cqw, 76px); }
+.cook-game .cg-card span { display: block; line-height: 1.45; }
+.cook-game .cg-card:enabled:active { transform: translateY(2px); }
+.cook-game .cg-card.cg-error { border-color: #c45131; background: #ffdfd1; }
+.cook-game .cg-card.cg-lit {
+  background: radial-gradient(#fff8dd 10%, #ffdb75 85%);
+  color: #702f13;
+  border-color: #d39322;
+  box-shadow: 0 0 0 2px #ffd169, 0 0 16px #ffbd3da6;
+}
+.cook-game .cg-card.cg-used { background: #e2eadc; border-color: #92ac96; color: #35584f; }
+.cook-game .cg-used img { opacity: .4; }
+.cook-game .cg-used::after {
+  content: "✓";
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  border-radius: 50%;
+  background: var(--jade);
+  color: #fff;
+  width: 20px;
+  height: 20px;
+  line-height: 20px;
+}
+
+.cook-game .cg-noodles { display: flex; justify-content: center; gap: 10px; }
+.cook-game .cg-noodles img { width: clamp(78px, 24cqw, 128px); aspect-ratio: 1; }
+.cook-game .cg-track, .cook-game .cg-guide { position: relative; margin: 26px 4% 0; }
+.cook-game .cg-track {
+  height: 21px;
+  background: #664433;
+  border: 2px solid #412e22;
+  border-radius: 50px;
+  box-shadow: inset 0 2px 4px #0003;
+}
+.cook-game .cg-track i {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 30%;
+  transform: translateX(-50%);
+  border-inline: 2px solid #fff0b6;
+  background: repeating-linear-gradient(120deg, #ffc653 0 9px, #f6b239 9px 18px);
+}
+.cook-game .cg-track b {
+  position: absolute;
+  top: -10px;
+  transform: translateX(-50%);
+  width: 10px;
+  height: 37px;
+  border: 2px solid #fffbeb;
+  border-radius: 5px;
+  background: #d7391d;
+  box-shadow: 0 2px 5px #49271b66;
+}
+.cook-game .cg-guide { margin-top: 11px; display: flex; justify-content: space-between; font-size: 13px; color: #755d44; }
+.cook-game .cg-guide strong { position: absolute; transform: translateX(-50%); color: #925206; }
+
+.cook-game .cg-order, .cook-game .cg-mortar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  margin: 0 0 12px;
+  font-size: 19px;
+  color: var(--clay);
+}
+.cook-game .cg-order span { min-width: 4em; font-weight: bold; color: var(--ink); font-variant-numeric: tabular-nums; }
+.cook-game .cg-pairs .cg-hidden {
+  border: 1px solid #395945;
+  box-shadow: inset 0 0 0 3px #32635a, inset 0 0 0 4px #d4b77b, 0 2px 0 #203d36;
+  background:
+    radial-gradient(circle, #e3bd8030 1px, transparent 1.5px) 0 0 / 12px 12px,
+    linear-gradient(145deg, #44796e, #204940);
+}
+.cook-game .cg-hidden > * { visibility: hidden; }
+.cook-game .cg-hidden::after {
+  content: "荷";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font: clamp(25px, 8cqw, 42px)/1 Brush, KaiTi, serif;
+  color: #fce3aa;
+}
+.cook-game .cg-mortar img { width: 73px; height: 73px; }
+.cook-game .cg-steam, .cook-game .cg-dishes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cook-game .cg-steam { margin-top: 44px; }
+.cook-game .cg-steam img { height: clamp(72px, 22cqw, 124px); }
+.cook-game .cg-steam .cg-lit .cg-vapor,
+.cook-game .cg-steam .cg-lit .cg-vapor::before,
+.cook-game .cg-steam .cg-lit .cg-vapor::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 20px;
+  border-left: 3px solid var(--clay);
+  border-radius: 100% 0 0 35%;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-30%) skew(-4deg);
+}
+.cook-game .cg-steam .cg-lit .cg-vapor::before { left: -11px; top: 4px; height: 16px; }
+.cook-game .cg-steam .cg-lit .cg-vapor::after { left: 10px; top: 4px; height: 16px; }
+.cook-game.cg-failed .cg-card img { height: clamp(40px, 13cqw, 64px); }
+@media (prefers-reduced-motion: no-preference) {
+  .cook-game .cg-steam .cg-lit .cg-vapor { animation: cook-rise .7s ease-in-out infinite alternate; }
+}
+@keyframes cook-rise {
+  from { opacity: .7; top: -26px; }
+  to { opacity: 1; top: -31px; }
+}
+.cook-game .cg-countdown { margin-top: 20px; background: #ecd8b1; height: 6px; border-radius: 5px; }
+.cook-game .cg-countdown i { display: block; height: 100%; background: var(--clay); border-radius: inherit; }
+.cook-game .cg-menu {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 3px;
+  list-style: none;
+  margin: 0 0 13px;
+  padding: 0;
+  font-size: 13px;
+}
+.cook-game .cg-menu li { border-radius: 4px; background: #f1e4c9; padding: 4px 0; }
+.cook-game .cg-menu .cg-current { background: var(--clay); color: #fff8e8; }
+.cook-game .cg-menu .cg-served { color: #54695d; background: #e2eadc; text-decoration: line-through; }
+@media (hover: hover) {
+  .cook-game .cg-card:enabled:hover { border-color: #b58034; box-shadow: 0 0 0 1px #b58034; }
+  .cook-game .cg-action:hover { filter: brightness(1.06); }
+}
+@container (max-width: 465px) {
+  .cook-game .cg-menu { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .cook-game .cg-rule { font-size: 14px; }
+  .cook-game .cg-order, .cook-game .cg-mortar { font-size: 16px; gap: 12px; }
+  .cook-game .cg-strip { padding: 8px; font-size: 13px; }
+  .cook-game .cg-dishes img { height: clamp(42px, 18cqw, 72px); }
+  .cook-game .cg-steam .cg-card { font-size: 11px; }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "seven-realms",
+  "private": true,
+  "type":"module",
+  "scripts": {"build":"node build.cjs","package":"node build.cjs --zip"},
+  "dependencies": {"three":"0.160.0"},
+  "devDependencies":{"esbuild":"0.28.1"}
+}

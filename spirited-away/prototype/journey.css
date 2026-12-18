@@ -1,0 +1,127 @@
+/* Keep the playable centre clear in both orientations. */
+:root{--l:max(env(safe-area-inset-left),25px);--r:max(env(safe-area-inset-right),25px);--t:max(env(safe-area-inset-top),22px);--b:max(env(safe-area-inset-bottom),22px);--glass:#112d32d9;--line:#fff0cc66}
+html,body{overscroll-behavior:none;-webkit-text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#hud{background:linear-gradient(180deg,#061c2c88,transparent 18%,transparent 78%,#081e2b78)}
+.brand{top:var(--t);left:var(--l);text-shadow:0 2px 5px #15272a}
+.brand h1{font:32px/1.06 STXingkai,KaiTi,STKaiti,var(--song);letter-spacing:.08em}
+.brand i{width:34px;height:41px;font:28px STKaiti,KaiTi,var(--song);box-shadow:0 2px 6px #25152190}
+#place{font-size:12px;font-weight:500;color:#fff0c8;letter-spacing:.25em}
+.tools{top:var(--t);right:var(--r);gap:8px}
+#hud .tools button{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0 15px;height:42px;min-width:42px;background:var(--glass);border-radius:24px;border-color:var(--line);box-shadow:0 3px 14px #0d2a3233;font-size:14px}
+#hud .tools button:is(#audioBtn,#moreTools){padding:0;width:42px}
+.tools svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#hud .tools #raceBtn{color:#4c3023;background:linear-gradient(#fff4cf,#f5ca88);font-weight:700;border-color:#ffedb9;box-shadow:0 2px 14px #4c362648,inset 0 0 0 2px #d29d5b89}
+#hud .tools #raceBtn svg{width:22px;height:22px;stroke-width:1.6}
+#hud .tools #moreTools[aria-expanded=true]{background:#f8e5bf;color:#284445}
+#hud .tools #journal{background:#8f3729ee}
+#hud #wake{left:auto;top:calc(var(--t) + 53px);bottom:auto;right:calc(var(--r) + 38px);font-size:12px;padding:7px 14px;transform:none;z-index:1}
+#hud #wake:before{right:28px}
+#travelTools{position:absolute;right:var(--r);top:calc(var(--t) + 52px);color:#263e40;width:min(320px,100vw - var(--l) - var(--r));pointer-events:auto;z-index:5;box-shadow:0 8px 24px #12252155;background:#fff7e5f7;backdrop-filter:blur(14px);border-radius:10px;border:1px solid #ffe9ba;max-height:calc(100% - var(--t) - var(--b) - 52px);overflow:auto;padding:12px;font-size:14px}
+#travelTools>div:first-child{display:grid;grid-template-columns:repeat(2,1fr);gap:5px}
+#travelTools button{min-height:42px;padding:5px 10px;border:1px solid #98773947;border-radius:5px}
+#travelTools small{color:#a45d39;margin-left:6px}
+#travelTools button:hover{color:#823721;background:#fffaef;filter:none;border-color:#b99576}
+#travelTools .quality{margin-top:10px;padding-top:10px;border-top:1px solid #cfc4ad;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.quality span{padding:0 6px;font-weight:bold}
+#travelTools .quality button{flex:1;min-height:38px;border:0}
+#travelTools .quality [aria-pressed=true]{background:#245250;color:#fff6d9}
+#task{bottom:var(--b);left:var(--l);padding:12px 40px 12px 17px;background:linear-gradient(90deg,#0f2a32e8,#0f2b32ac 70%,transparent);border-left-color:#ffd996;pointer-events:none}
+#way{font:700 21px/1.6 STKaiti,KaiTi,var(--song)}
+#sub{font-size:13px;color:#fff2d0}
+#bar{bottom:var(--b);right:var(--r);padding:9px 12px;background:var(--glass);font-size:12px}
+#bar kbd{font:600 12px/1.1 Arial,sans-serif;border:1px solid #fff6d877;color:#fff3d5;background:#ecf3df12;padding:3px 5px;margin-right:5px}
+#waypoint span{background:#132f34e0;border-color:#ffde90b3;padding:7px 14px}
+#waypoint{touch-action:none;-webkit-touch-callout:none}
+#waypoint:active span{background:#1a4849}
+.notebook .sideGames{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.notebook .sideGames button:not(#close){padding:10px 5px;color:#ffefd2;border:0;background:linear-gradient(110deg,#784133,#9b5437);font-size:12px;line-height:1.7}
+.notebook .sideGames #toRace{background:linear-gradient(110deg,#164b51,#326665)}
+.notebook .sideGames b{display:block;letter-spacing:.08em;font:700 18px/1.65 STKaiti,KaiTi,var(--song)}
+.notebook .sideGames button:not(#close):hover{filter:brightness(1.12)}
+#waypoint i{box-shadow:0 0 13px #ffbe39,0 0 3px #2b371c}
+#waypoint:not(.turn) i{animation:wayGlow 2.2s ease-in-out infinite}
+@keyframes wayGlow{50%{box-shadow:0 0 18px 4px #ffc874b0,0 0 4px #544639;transform:translateY(3px) rotate(45deg)}}
+#hud.hasAction #act{border-color:#ffdc99b8;color:#fff5da;box-shadow:0 3px 14px #182a354f;background:#153735ef}
+#hud.skyward #rideMeter,#hud.ride #rideMeter{max-width:80vw}
+#hud.portrait #joystick,#hud.portrait #mobileRun,#hud.inspecting #travelTools,#hud.portrait #travelTools{display:none}
+dialog{max-height:calc(100vh - var(--t) - var(--b));max-height:calc(100dvh - var(--t) - var(--b));max-width:calc(100vw - var(--l) - var(--r));overscroll-behavior:contain}
+dialog button#close{min-width:40px;min-height:40px}
+@media(min-width:1161px) and (max-width:1330px){#hud.ride #rideMeter{left:45%}}
+@media(min-width:760px) and (pointer:fine){#hud:not(.ride) #caption{bottom:max(14%,117px)}}
+@media(min-width:640px) and (max-width:815px){#bar{font-size:11px;padding:6px}#bar kbd{font-size:10px;margin-right:2px;padding-inline:3px}#task{padding-right:12px}}
+@media(max-width:780px),(pointer:coarse){
+ :root{--l:max(14px,env(safe-area-inset-left));--r:max(14px,env(safe-area-inset-right));--t:max(14px,env(safe-area-inset-top));--b:max(14px,env(safe-area-inset-bottom))}
+ .brand h1{font-size:25px}.brand i{font-size:22px;width:29px;height:36px}
+ #place{font-size:11px}
+ .tools{gap:5px}
+ #hud .tools button{font-size:13px;gap:4px;min-width:40px;height:40px;padding:0 11px}
+ #hud .tools button:is(#audioBtn,#moreTools){width:40px}
+ #task,#hud.ride #task{top:calc(var(--t) + 57px);bottom:auto;max-width:88vw;left:var(--l);padding:6px 27px 6px 10px}
+ #part{display:none}#way{font-size:16px}#sub{font-size:12px;line-height:1.5}
+ #waypoint span{padding:7px 10px}
+ #hud.ride #act{bottom:var(--b);right:var(--r)}
+ #hud.ride.skyward #act{right:50%;bottom:calc(var(--b) + 112px);transform:translateX(50%)}
+ #hud #rideMeter{top:auto;bottom:calc(var(--b) + 83px);max-width:88vw}
+ #hud.ride.skyward #rideMeter{bottom:calc(var(--b) + 166px)}
+ #hud #wake{right:var(--r);top:auto;bottom:calc(var(--b) + 96px)}
+ #hud.ride #wake{display:none}
+}
+@media(pointer:coarse){
+ #bar,#act kbd{display:none}
+ #hud #mobileRun{bottom:calc(var(--b) + 6px);right:var(--r);width:62px;height:62px;color:#fff4cf;border-color:#ffe9b3b8}
+ #hud #mobileRun:active{background:#27685ae6}
+ #joystick{bottom:var(--b);left:var(--l);width:116px;height:116px;backdrop-filter:blur(3px);background:radial-gradient(#dff4dc08 39%,#14344385 40%,#17364560);box-shadow:inset 0 0 0 5px #eefbff12}
+ #joystick div{width:40%;height:40%;inset:30%;border:1px solid #fffeeecc;box-shadow:0 3px 9px #122b34a1}
+ #hud.hasAction:not(.ride) #act{bottom:calc(var(--b) + 82px);right:var(--r);min-height:45px;padding:10px 15px;max-width:calc(100% - var(--l) - var(--r) - 115px);white-space:normal}
+ #findRelic{bottom:calc(var(--b) + 138px);right:var(--r);min-height:44px}
+ #hud:not(.ride) #caption{bottom:calc(var(--b) + 196px);font-size:14px;max-width:94%;padding-inline:13px}
+ #hud:not(.ride) #rideMeter{bottom:calc(var(--b) + 136px)}
+ #hud.ride .train-watch button{bottom:var(--b)}
+}
+@media(max-width:580px){
+ :root{--l:max(10px,env(safe-area-inset-left));--r:max(10px,env(safe-area-inset-right));--t:max(11px,env(safe-area-inset-top))}
+ .brand{height:40px;gap:5px}
+ .brand h1,.brand i{display:none}
+ #place{margin:0;max-width:calc(100vw - 262px - var(--l) - var(--r));white-space:normal;line-height:1.45;letter-spacing:0;font-size:13px;font-weight:600;color:#fff8e4}
+ .tools button:is(#collectionBtn,#journal) svg{display:none}
+ #hud .tools button{padding-inline:9px}
+ #hud .tools #raceBtn svg{width:17px}
+ #hud .tools #raceBtn{padding-inline:8px}
+ .tools{gap:4px}
+ #task,#hud.ride #task{top:calc(var(--t) + 51px);max-width:94vw}
+ #hud.ride:not(.skyward) #act{max-width:45vw;white-space:normal;padding:8px 10px;font-size:12px;min-height:43px}
+ #hud #rideMeter{font-size:11px}
+ #hud #wake{bottom:calc(var(--b) + 138px)}
+ #express button{padding-inline:5px}
+ #studio button{min-width:26px}
+}
+@media(max-width:363px){
+ #place{max-width:58px;font-size:11px}
+ #hud .tools #raceBtn svg{display:none}
+ #hud .tools button{padding:0 7px}
+ .tools{gap:3px}
+ #hud #studio{max-width:99vw}
+ #studio #lensPair,#studio #backLens{font-size:11px;padding-inline:5px}
+ #lensLabel{font-size:11px;padding-inline:1px}
+ #express button{font-size:11px;padding:6px 4px}
+ #travelTools button{padding-inline:5px}
+}
+@media(max-height:510px){
+ :root{--t:max(8px,env(safe-area-inset-top));--b:max(8px,env(safe-area-inset-bottom))}
+ #task,#hud.ride #task{top:calc(var(--t) + 47px);max-width:45vw;padding-block:3px}
+ #way{font-size:14px}#sub{font-size:11px}
+ #hud:not(.ride) #caption,#hud.ride #caption{bottom:15%;max-width:50%;font-size:13px}
+ #hud #wake{bottom:var(--b);left:50%;right:auto;transform:translateX(-50%)}
+ #joystick{height:94px;width:94px}
+ #hud #mobileRun{height:54px;width:54px}
+ #hud.hasAction:not(.ride) #act{bottom:calc(var(--b) + 68px);font-size:13px}
+ #findRelic{bottom:calc(var(--b) + 122px)}
+ #hud.ride.skyward #rideMeter{bottom:calc(var(--b) + 64px)}
+ #hud.ride.skyward #act{bottom:var(--b)}
+ #hud.ride:not(.skyward) #rideMeter{top:auto;bottom:calc(var(--b) + 58px)}
+ #travelTools{padding:8px}
+ #travelTools .quality{padding-top:6px;margin-top:6px}
+ #travelTools button{min-height:39px}
+}
+@media(prefers-reduced-motion:reduce){#waypoint i{animation:none!important}}

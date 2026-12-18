@@ -1,0 +1,35 @@
+dialog.event.riverBath{width:min(650px,95vw)}
+.riverStep{display:grid;gap:10px;color:#294642;--jade:#215357}
+.riverStep .riverMeter,.riverStep .riverControls{display:flex;align-items:center;gap:10px}
+.riverStep .riverMeter strong{font-weight:500;letter-spacing:.07em;font-size:13px}
+.riverStep .riverMeter progress{flex:1;min-width:20px;appearance:none;height:8px;border-radius:8px;background:#e4d6bc;border:0;overflow:hidden}
+.riverStep progress::-webkit-progress-bar{background:#e4d6bc}
+.riverStep progress::-webkit-progress-value{background:linear-gradient(90deg,#256260,#5eaea4)}
+.riverStep progress::-moz-progress-bar{background:#397b72}
+.riverStep .riverMeter output{font-size:14px;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.riverStep #riverAim{display:block;touch-action:none;cursor:crosshair;outline:0;width:100%;height:auto;max-width:100%;border-radius:6px;box-shadow:0 1px 3px #453c2f4a}
+.riverStep #riverAim:focus-visible{outline:2px solid #b28348;outline-offset:1px}
+.riverStep .riverControls button{padding:7px 4px;min-height:42px;flex:1;border:1px solid #b79f79;border-radius:5px;white-space:nowrap;line-height:1.35;font-size:14px;background:#faf2dc}
+.riverStep .riverControls button[aria-pressed=true]{background:var(--jade);border-color:var(--jade);color:#fff5d6}
+.riverStep .riverControls span{display:inline-block;font-size:11px;min-width:18px;line-height:18px;text-align:center;border-radius:50%;background:#ddbe74;color:#3e4128;margin-left:7px}
+.riverStep .riverControls #riverGuide{border-color:#b35e3b;color:#943e32}
+.riverStep .riverControls kbd{font-size:11px;color:inherit;padding:0 4px;border:1px solid currentColor;background:none;opacity:.72}
+.riverStep p{margin:0;font:16px/1.5 var(--song);color:#644126}
+.riverStep small{font-size:12px;color:#656953}
+@media(pointer:coarse),(max-width:520px){.riverStep .riverControls kbd{display:none}}
+@media(max-width:520px){
+ .riverStep{gap:9px}
+ .riverStep .riverControls{gap:5px}
+ .riverStep .riverControls button{font-size:12px}
+ .riverStep .riverControls span{margin-left:4px}
+ .riverStep p{font-size:14px}
+}
+@media(max-height:550px) and (min-width:560px){
+ .riverStep{grid-template-columns:minmax(0,1fr) minmax(142px,33%);grid-template-rows:auto auto 1fr;gap:7px 14px}
+ .riverStep .riverViewport{grid-row:1/4;grid-column:1;display:grid;place-items:center}
+ .riverStep #riverAim{width:min(100%,108dvh)}
+ .riverStep .riverControls{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .riverStep .riverControls button{font-size:13px;min-height:36px}
+ .riverStep kbd,.riverStep small{display:none}
+ .riverStep p{font-size:14px}
+}

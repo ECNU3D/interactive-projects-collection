@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>千与千寻 · 琥珀川的名字</title>
+<meta name="theme-color" content="#163435">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="sound.css">
+<link rel="stylesheet" href="trail.css">
+<link rel="stylesheet" href="river.css">
+<link rel="stylesheet" href="watch.css">
+<link rel="stylesheet" href="collection.css">
+<link rel="stylesheet" href="regatta.css">
+<link rel="stylesheet" href="journey.css">
+<link rel="stylesheet" href="shift.css">
+</head>
+<body>
+<main id="view"></main>
+<div id="load"><strong>千与千寻</strong><span>正在翻开旅途手记…</span></div>
+<div id="hud" hidden>
+<div class="brand"><i>油</i><div><h1>千与千寻</h1><div id="place">红桥</div></div></div>
+<div class="tools">
+ <button id="raceBtn" title="海原灯赛 L" aria-label="海原灯赛"></button>
+ <button id="journal" title="查看手记与线索 J"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5V19Q7 17 12 20Q17 17 22 19V5Q16 3 12 6V20"/></svg>手记</button>
+ <button id="collectionBtn" title="成就、隐藏藏物与明信片 K"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6.5"/><path d="M8 15L6 22L12 19L18 22L16 15M10 9L12 7L14 9L12 11Z"/></svg>成就</button>
+ <button id="audioBtn" aria-label="声音设置" title="声音设置 O"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z" fill="currentColor"/><path id="wave" d="M16 8q4 4 0 8 M19 5q7 7 0 14"/><path id="mute" d="m16 9 6 6m0-6-6 6"/></svg></button>
+ <button id="moreTools" aria-label="旅途菜单" aria-expanded="false" aria-controls="travelTools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6H21M3 12H21M3 18H15"/></svg></button>
+</div>
+<div id="travelTools" hidden>
+ <div>
+ <button id="jump">场景选览 <small>M</small></button>
+ <button id="help">操作指南 <small>H</small></button>
+ <button id="shiftBtn">油屋夜班 <small>Y</small></button>
+ <button id="repeatBtn">重听任务 <small>N</small></button>
+ <button id="face">千寻近景 <small>G</small></button>
+ <button id="film">剧照对照 <small>F</small></button>
+ <button id="time" hidden></button>
+ <button id="rain" hidden></button>
+ <button id="paintBtn">手绘开关 <small>B</small></button>
+ <button id="screenBtn">全屏游玩</button>
+ </div>
+ <div class="quality"><span>画质</span><button data-quality="auto">自动</button><button data-quality="light">流畅</button><button data-quality="high">精细</button></div>
+</div>
+<button id="wake">♪　点击或按键开启声音</button>
+<div id="caption" hidden></div>
+<div id="waypoint" title="点按转身，长按向路标走。按 Q 也可以转身。" hidden><i></i><span></span></div>
+<div id="rideMeter" hidden></div>
+<div id="task"><div id="part" hidden></div><div id="way"></div><div id="sub"></div></div>
+<div id="bar"><kbd>WASD</kbd>移动　<kbd>Shift</kbd>跑　<kbd>Q</kbd>朝向目标　<kbd>E</kbd>互动</div>
+<div id="express" aria-label="千寻近景">
+<div class="takes"><span>原片机位</span><button data-shot="19">019 挥手</button><button data-shot="23">023 饭团</button><button data-shot="49">049 告别</button><button data-shot="50">050 回望</button></div>
+<div id="moods"></div><button id="returnWalk">返回漫游</button></div>
+<div id="studio"><button id="prevLens" aria-label="上一个机位">‹</button><span id="lensLabel"></span><button id="nextLens" aria-label="下一个机位">›</button><button id="lensPair">对照</button><button id="backLens">返回漫游</button></div>
+<div id="awardNotice" role="status" hidden></div>
+<button id="findRelic" hidden></button>
+<button id="act" hidden></button>
+<div id="joystick"><div></div></div>
+<button id="mobileRun">跑</button>
+</div>
+<div id="regatta" role="region" aria-label="海原灯赛" hidden></div>
+<div id="toast" hidden aria-live="polite"></div>
+<dialog><header><h2></h2><button id="close" aria-label="关闭">×</button></header><section></section></dialog>
+<script src="game.js"></script>
+</body></html>

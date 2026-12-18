@@ -91,15 +91,22 @@ def entry(bvid: str | None) -> str:
     """
     if bvid:
         settings = '<button id="boot-settings">设置</button>'
-        film = (f'<a id="toy-film" data-bvid="{bvid}" '
-                f'href="https://www.bilibili.com/video/{bvid}/">观看视频</a>')
+        film = f'<button type="button" id="toy-film" data-bvid="{bvid}">观看视频</button>'
         html = replace_one(html, settings, f'<div class="toy-links">{settings}{film}</div>')
         rules += """
       .toy-links { display:flex; align-items:baseline; }
-      #toy-film, #tg-settings #toy-film-settings { padding:0 10px; margin:0;
+      #boot #toy-film, #tg-settings #toy-film-settings { padding:0 10px; margin:0;
+        border:0; background:none; cursor:pointer; box-shadow:none;
         color:#ffe2a8; font:14px/44px "Songti SC",STSong,serif; letter-spacing:.12em;
         text-decoration:underline; text-underline-offset:4px; }
       #tg-settings #toy-film-settings { float:right; margin-top:-10px; }
+      #toy-video-help { padding:18px; color:#efe5d4; border:1px solid #a5814e;
+        background:#141c24; max-width:85vw; border-radius:10px; text-align:center; }
+      #toy-video-help::backdrop { background:#080d15ba; }
+      #toy-video-help strong { display:block; user-select:all; -webkit-user-select:all;
+        font:20px/2 monospace; color:#ffe2a8; }
+      #toy-video-help button { color:#ffe2a8; border:0; padding:12px 20px;
+        background:none; cursor:pointer; }
       @media (max-height:480px) { #boot #boot-settings { padding-inline:12px; } }
         """
     # Toy hosting serves index.html for secondary page requests. Deliver attribution
@@ -112,12 +119,13 @@ def entry(bvid: str | None) -> str:
 
 
 # The public Toy edition keeps the exploration and puzzle story, but leaves out
-# the graphic punishment passages and the adjacent banter. The source game,
+# the graphic punishment passages, adjacent banter and insults. The source game,
 # including its verbatim quotations and corresponding voices, is unchanged.
 OMIT = {
     *(f'lore_zhanyaotai_{i:02}' for i in range(1, 7)),
     'w_lj_06', 'w_lj_07', 'junfa_01', 'junfa_02',
     'w_jl_02', 'w_jl_03', 'qingzui_03',
+    'w_cm_xixue_01', 'w_cm_bima_01', 'w_jc_pinji_06',
 }
 # This line continues with the cauldron story after a pause in the original recording.
 TRIM_MS = {'lore_doushuaigong_05': 3302}
@@ -135,6 +143,21 @@ def abridge_text(data: str) -> str:
             raise ValueError('Review Toy dialogue cut: ' + line)
         item = matches[0]
         data = replace_one(data, item + ',' if item + ',' in data else ',' + item, '')
+    data = replace_one(data, '骂人解闷', '随口打趣')
+    data = replace_one(data, '见考据栏白名单', '《西游记》')
+    # The recordings already contain the pauses and acting directions. Remove
+    # production cues from the text shared by subtitles and the quotation panel.
+    def clean_dialogue(match: re.Match) -> str:
+        text = re.sub(r'<#[\d.]+#>', '', match.group(2))
+        text = re.sub(r'\((chuckle|clear-throat|gasps|laughs|breath|sighs)\)', '……', text)
+        return match.group(1) + text + '"'
+
+    data = re.sub(r'(\{id:"\w+",[^{}]{0,240}?text:")([^"]*)"', clean_dialogue, data)
+    # A narrator's lead-in followed by a quotation is a retelling as a whole.
+    data = re.sub(r'(\{id:"lore_\w+",speaker:"npc",text:"[^"]*：[^"]*"),quote:!0',
+                  r'\1', data)
+    if any(s in data for s in ('脓包', '下贱之役', '骂人解闷', '见考据栏白名单')):
+        raise ValueError('Review the public Toy dialogue and annotations')
     data = replace_one(data, '再日后，斩妖台上砍你不死，老君把你收进', '老君把你收进')
     return replace_one(data,
         '「押去斩妖台下，绑在降妖柱上，刀砍斧剁，枪刺剑刳，莫想伤及其身。」此刻它还空着。没有 NPC，没有音乐，没有台词。',

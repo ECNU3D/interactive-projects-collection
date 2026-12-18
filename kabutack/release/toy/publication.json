@@ -1,0 +1,28 @@
+{
+  "platform": "哔哩哔哩 Toy",
+  "creator": "量子书架",
+  "title": "铁甲小宝 · 和平星大作战",
+  "path": "mYSTwt3keo4tmm00",
+  "submittedAt": "2026-12-16T10:20+08:00",
+  "visibility": "所有人可见",
+  "category": "游戏",
+  "appOnly": false,
+  "theme": "深色",
+  "zip": "kabutack-toy.zip",
+  "sha256": "0c6117ea77c4309f917f5b77a24b3e58967fc7156212bef159297bce231e25eb",
+  "cover": "cover.jpg",
+  "icon": "icon.jpg",
+  "status": "已通过审核，公开可见",
+  "url": "https://www.bilibili.com/toy/mYSTwt3keo4tmm00/index.html",
+  "dashboard": "https://www.bilibili.com/toy/publish/",
+  "targetVideo": "https://www.bilibili.com/video/BV1FdC9z2EEa/",
+  "videoBinding": "已绑定",
+  "verifiedBinding": {
+    "bvid": "BV1FdC9z2EEa",
+    "title": "我用 GPT-6.3 Astra 把《铁甲小宝》52集做成了52个小游戏！卡布达，超级变身！",
+    "duration": "03:01",
+    "verifiedOn": "2026-12-16",
+    "check": "刷新发布记录并重新进入此作品设置，视频绑定显示已绑定视频 1 个，该稿件可解除绑定。"
+  },
+  "preview": "已在 B 站发布平台检查移动端与 PC 端预览。"
+}

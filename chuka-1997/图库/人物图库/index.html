@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>人物原图核对 · 中华小当家 1997</title>
+<link rel="icon" href="../../assets/logo.png">
+<link rel="stylesheet" href="reference.css">
+<script defer src="../../data/first.js"></script>
+<script defer src="../../data/last.js"></script>
+<script defer src="../../data/guide.js"></script>
+<script defer src="../人物重绘审核/cast.js"></script>
+<script defer src="reference.js"></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+  <a class="brand" href="../index.html"><img src="../../assets/logo.png" alt="中华小当家"><span>动画图库</span></a>
+  <nav><a href="../index.html">图库总览</a><a href="../../index.html#episodes">剧情审核</a><a href="../人物重绘审核/index.html">写实稿对照 ↗</a></nav>
+ </div>
+</header>
+<main class="wrap">
+ <div class="heading">
+  <div><div class="kicker">1997 年版　/　电视动画全 52 集</div><h1>人物原图核对</h1></div>
+  <div id="stats"></div>
+ </div>
+ <div class="layout">
+  <aside>
+   <div class="line"><h2>按集查图</h2><button id="reset">全部集数</button></div>
+   <div id="epGrid" aria-label="集数"></div>
+   <div class="refs"><a href="逐集核对.csv" download>逐集核对表 ↓</a><a href="图片来源.csv" download>图片来源表 ↓</a></div>
+   <details id="gaps">
+    <summary>待核与收录说明</summary>
+    <p><a href="#ep-15">第 15 集</a>的「リャン」仅查到<a href="https://mediaarts-db.artmuseums.go.jp/id/M42241" target="_blank" rel="noopener noreferrer">配音署名 ↗</a>，待确认中文名及画面，暂未计入图库。</p>
+    <p>按分集配音表、剧情资料和<a href="https://bgm.tv/subject/1934/characters" target="_blank" rel="noopener noreferrer">角色表 ↗</a>核对，包含回忆和重要提及。未逐帧统计无名群众。</p>
+    <p>保留原动画剧照与公开角色图。按集查看时，同一人物会沿用其他集数的清晰画面。</p>
+   </details>
+  </aside>
+  <section aria-label="人物">
+   <div class="toolbar">
+    <div id="filters"></div>
+    <label class="search"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" aria-label="搜索姓名、别名或身份" placeholder="搜姓名、别名或身份"></label>
+   </div>
+   <div id="current"></div>
+   <div class="results line"><span id="count" role="status"></span><select aria-label="排列顺序" id="sort"><option value="priority">优先看补图与修正</option><option value="ep">按首次关联集数</option><option value="id">按图库编号</option></select></div>
+   <div id="cards"></div>
+  </section>
+ </div>
+</main>
+<footer class="wrap">图像权利归原权利人所有。仅供本地核对，点开人物可查看对应剧照及出处。</footer>
+<dialog id="dialog" aria-labelledby="name">
+ <div class="line dbar"><span id="number"></span><button id="close" aria-label="关闭">×</button></div>
+ <div id="panel"></div>
+ <div class="line dbottom"><button id="prev">← 上一位</button><span id="position"></span><button id="next">下一位 →</button></div>
+</dialog>
+</body>
+</html>

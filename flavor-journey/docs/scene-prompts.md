@@ -1,0 +1,50 @@
+# 六章场景原画
+
+六幅场景均由内置 Image Gen 按文字提示独立生成，没有上传参考图。每幅原图都是 1672 × 941 像素的 PNG，接近 16∶9。下方英文原始提示词中的 2048 × 1152 是请求尺寸。游戏中的城镇与建筑为想象场景。
+
+审核时建议横向展示完整原画。如果卡片需要裁为方形，可以用下表中的 CSS `object-position` 保留重点。
+
+| 场景 | 原图 | 建议位置 |
+| --- | --- | --- |
+| 成都 · 雨后面馆 | [scene-1.png](../assets/art/scene-1.png) | 70% 50% |
+| 重庆 · 夕照江帆 | [scene-2.png](../assets/art/scene-2.png) | 58% 50% |
+| 荆州 · 荷塘采藕 | [scene-3.png](../assets/art/scene-3.png) | 50% 50% |
+| 黄山 · 云海茶庄 | [scene-4.png](../assets/art/scene-4.png) | 55% 50% |
+| 扬州 · 运河早市 | [scene-5.png](../assets/art/scene-5.png) | 57% 50% |
+| 杭州 · 西湖夜宴 | [scene-6.png](../assets/art/scene-6.png) | 50% 50% |
+
+## 1. 成都 · 雨后面馆
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: Chengdu after a sunshower. A delightful teahouse lane in old Sichuan where a humble open-front noodle shop under tiled eaves extends towards us from the center right. Sunny scarlet lanterns, a lively little outdoor kitchen with earthen stove and clean wisps of steam from the boiling broth, vermilion chilies in woven trays, stacked bowls. A couple of distant diners. Slanting golden sunlight breaking through a canopy of lush green plane trees, bright gaps of blue sky, dappled gold and deep jade shadows dancing across the wet paving. Inviting atmosphere of a first morning on a journey.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.
+
+## 2. 重庆 · 夕照江帆
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: Chongqing mountain city wharf at fiery late sunset. Dramatic sweeping diagonal vista from a riverside stone staircase in the foreground that leads down to a harbor full of a few majestic tall amber junk sails and small moored skiffs. Timber stilt houses stepping up steep dark green slopes to the left in cascading tiers, a handful of glowing red lanterns under a cookshop's eaves, the Yangtze gleaming liquid gold at the center, sun disk above distant jagged blue mountain silhouettes on the right, spectacular coral-pink clouds across turquoise sky. Lively, steep and full of travel adventure.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.
+
+## 3. 荆州 · 荷塘采藕
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: A brilliant, serene midsummer morning on a lotus lake by Jingzhou. Sea of giant luminous emerald lotus leaves with a few gracefully towering rose-pink blossoms framing the lower foreground. At center a small wooden sampan with a tiny straw-hatted boatman harvesting lotus roots glides along a sparkling rippling aquamarine opening in the leaves. Willow branches frame one upper corner and a gracefully curved lakeside Chinese pavilion on a little pier sits to one side in the middle distance. Shimmering turquoise reflections, pale blue mountains, large fluffy white clouds against a piercing azure sky, fresh summer breeze.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.
+
+## 4. 黄山 · 云海茶庄
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: Glorious sunrise on Huangshan mountain tea slopes in Anhui. A dramatic sea of low ivory mist curls between iconic jagged granite peaks crowned by ancient pines, outlined in a luminous honey-colored sky. Sinuous rows of bright spring green tea bushes curve down the mountainside. A rambling light stone path leads to a picturesque whitewashed Chinese Huizhou tea lodge with black tiled roofs, tall stepped horse-head gables, open timber veranda, wicker trays of drying tea and tiny farmworkers. Warm golden rims of light and emerald shadows, scale of a real mountain, quiet anticipation.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.
+
+## 5. 扬州 · 运河早市
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: Yangzhou canal-side morning market and breakfast stalls. The defining motif is a graceful grey stone arch bridge and its full near-circular reflection in the serene blue-green canal in the center, a little covered wooden skiff, silvery willow leaves and rows of whitewashed Jiangnan teahouses. In the right foreground a dim sum stall with warm sunlight on tall stacks of round bamboo steamers, wisps of vapor rising off freshly steamed plump buns, white porcelain tea cups. Some tiny customers. Clear pale peach and sky blue early morning, a few glowing coral lanterns, peaceful yet bustling, sense of arrival.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.
+
+## 6. 杭州 · 西湖夜宴
+
+Use case: illustration-story. Asset type: premium panoramic background illustration for one chapter of an original Chinese culinary adventure visual novel. Generate ONE full-bleed wide 16:9 landscape, high resolution 2048x1152. Subject: Glorious climactic festival banquet on the shore of West Lake in old Hangzhou at moonrise. Wide view from an elegant outdoor Chinese lakeside restaurant terrace. In the foreground, diners' low tables laden with small dishes and cups lit by spectacular garlands of glowing vermilion round silk lanterns adorning the sweeping dark tiled eaves. Clear sightline across the middle of the canvas towards an expansive dark sapphire lake with golden reflections of illuminated boats and a distant glowing multi-storey Chinese pagoda on the mountain shore. Above it, a bright full moon, a pair of delicate golden and coral fireworks blossoming in deep indigo sky. Intimate, joyful and triumphant.
+
+Art direction: stunning hand-painted theatrical anime background, bold clarity of classic cel animation, refined ink contours on foreground forms and layered gouache brushwork further away. Vibrant clean colors, rich warm and cool contrast, glorious natural light, distinct foreground/midground/background, cinematic atmosphere that feels lived in. Evoke preindustrial China. Readable iconic silhouettes and strong focal point within center 60% even at thumbnail size. Human figures only tiny distant accents. No text of any kind, no calligraphy, no lettering on signs or lanterns, no logo, no frame, no overlay or interface, no modern objects, no famous characters. No photorealism, no 3D rendering.

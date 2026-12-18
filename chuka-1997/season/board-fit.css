@@ -1,0 +1,215 @@
+/* Leave the scene visible around the workbench, including on notched phones. */
+.game-shell {
+ --edge:max(env(safe-area-inset-left,0px),env(safe-area-inset-right,0px));
+ max-width:min(1170px,calc(100% - 2 * var(--edge) - 12px));
+ padding-top:env(safe-area-inset-top,0px);
+ padding-bottom:max(12px,env(safe-area-inset-bottom,0px));
+}
+.game-shell .story-header>.row:first-child,.game-shell .story-id{min-width:0}
+.game-shell .story-id strong{white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.game-shell .story-header>.row:last-child{flex:none}
+.game-shell .brief h2{color:#ffdfa7;text-shadow:0 2px 3px #261908a8}
+.game-shell .brief p{color:#f9ebd5;text-wrap:pretty}
+.game-shell .tray{background-color:#492e1b;box-shadow:inset 0 2px 18px #100800bf,0 4px 12px #03080885}
+.game-shell .food:after{color:#ffe4ac;border-color:#dabb7da6}
+.game-shell .play-menu .btn{
+ background:#102929;border-color:#d8b36d47;border-radius:6px;
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.game-shell .play-menu [data-op=hint]{color:#ffda92}
+.game-shell .play-menu [data-op=retry]{color:#c2d7cf}
+.game-shell .play-menu .btn:active{background:#36514a}
+@media (hover:hover){
+ .game-shell .play-menu .btn:hover{background:#23453e;border-color:#e9be7691;color:#fff8e5}
+}
+.game-shell #score{color:#ffe3a2;line-height:1.1}
+.game-shell #stars{white-space:nowrap}
+.game-shell .tip{
+ display:grid;place-items:center;text-wrap:pretty;background:#041517a1;
+ box-shadow:inset 0 1px 0 #edd09126;line-height:1.45;
+}
+.game-shell .tip.good{background:#114638a6;box-shadow:inset 0 1px 0 #8dd9a357}
+.game-shell .tip.bad{background:#632e208f;box-shadow:inset 0 1px 0 #ff9f774d}
+.game-shell #board{overflow-anchor:none;-webkit-touch-callout:none}
+.game-shell #board [data-act]:focus-visible{outline:3px solid #fff3b6;outline-offset:1px}
+.game-shell #board [data-act].hot{border-color:#ffcb87a1}
+.game-shell #board .mini-note{color:#ffdb93}
+.game-shell #board .mini-meter i{transition:width .17s ease}
+.game-shell #board .mini-meter{box-shadow:inset 0 1px 2px #030a0b88,0 1px 0 #ffefbe24}
+.game-shell #board .mini-grid>[data-act]:disabled:not(.done,.on){opacity:.65}
+.game-shell #board [data-act].on{box-shadow:inset 0 0 16px #ffb23e30,0 0 0 1px #ffbf5366}
+.game-shell #board[data-round="26"] .mini-grid img{display:inline-block}
+
+/* The night patrol's inline max-width alone shrinks its grid to one glyph per
+   column. Fix its width before centering, and keep the slicing ruler aligned. */
+.game-shell #board[data-round="50"]>div:nth-child(2){width:100%;margin:6px auto!important}
+.game-shell #board[data-round="50"] [data-act]{font-weight:600}
+.game-shell #board[data-round="50"] [data-act].hot{opacity:1}
+.game-shell #board .ha-block{max-width:414px;padding-inline:7px}
+.game-shell #board .ha-cut svg{max-width:none!important}
+.game-shell #board .ha-ruler{gap:1px}
+@media(min-width:821px) and (min-height:681px){
+ .game-shell{padding-bottom:clamp(28px,5vh,68px)}
+ .game-shell .workspace{gap:clamp(16px,2vw,32px)}
+ .game-shell .brief,.game-shell .play-panel{min-height:min(60vh,585px);display:flex;flex-direction:column;justify-content:center}
+ .game-shell .brief{padding:clamp(17px,1.8vw,30px)}
+ .game-shell .brief .food{flex:auto;min-height:160px}
+ .game-shell .brief .food:after{bottom:6px;right:6px}
+ .game-shell .brief .tray{padding:14px 7px 34px}
+ .game-shell .brief .prep-status{font-size:13px;color:#d9b87d}
+ .game-shell .brief h2{margin-block:4px 9px}
+ .game-shell .brief p{line-height:1.68}
+ .game-shell .play-menu .btn{padding-inline:12px}
+ .game-shell #board{flex:auto;min-height:clamp(348px,45vh,465px)}
+ .game-shell #board .mini-grid{gap:8px}
+ .game-shell #board .mini-note{font-size:15px}
+ .game-shell .tip{min-height:50px}
+}
+@media(min-width:1100px) and (pointer:fine){
+ .game-shell:not(.cup-board) .play-menu:after{
+  content:'方向键选择  ·  回车确认';order:1;color:#c6c9b7;
+  font-size:13px;text-align:center;
+ }
+ .game-shell:not(.cup-board) .play-menu .row:last-child{order:2}
+}
+@media(max-width:820px){
+ .game-shell .head .btn.round{width:40px;height:40px}
+ .game-shell .story-header{gap:6px}
+ .game-shell .story-id{max-width:none}
+ .game-shell .story-id strong{font-size:15px}
+ .game-shell .story-id small{letter-spacing:0;white-space:nowrap}
+ .game-shell .play-menu .btn{padding-inline:8px;min-height:40px}
+ .game-shell .play-menu .row{gap:6px}
+ .game-shell .play-menu{gap:4px}
+ .game-shell .food:after{bottom:0;right:0;padding:3px 6px}
+}
+@media(max-width:580px) and (min-height:741px){
+ .game-shell .workspace{padding:0 0 3vh}
+ .game-shell .play-panel{padding:9px 12px 12px}
+ .game-shell .brief{padding:12px}
+ .game-shell .brief h2{font-size:26px}
+ .game-shell .brief .tray{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 4px 19px;gap:2px}
+ .game-shell .play-menu strong{font-size:28px}
+ .game-shell .tip{min-height:53px;padding:6px}
+}
+@media(max-width:370px){
+ .game-shell .play-menu .row{gap:4px}
+ .game-shell .play-menu .btn{padding-inline:6px;font-size:13px}
+ .game-shell .play-menu .btn .ic{width:14px}
+ .game-shell .brief .food{width:20%}
+ .game-shell .brief p{letter-spacing:0}
+ .game-shell .story-id strong{font-size:14px}
+}
+
+/* Small tablets and short desktop windows have room for both columns. */
+@media(min-width:660px) and (max-width:820px) and (min-height:551px) and (max-height:760px){
+ .game-shell .workspace{
+  display:grid;grid-template-columns:minmax(208px,33%) minmax(0,1fr);
+  padding:0;gap:12px;
+ }
+ .game-shell .brief{flex-direction:column;align-items:stretch}
+ .game-shell .brief .food{width:100%;max-width:none;height:152px}
+ .game-shell .play-panel{padding:10px 12px}
+}
+@media(min-width:660px) and (min-height:551px) and (max-height:680px){
+ .game-shell .story-header{min-height:54px;padding:5px 0}
+ .game-shell .workspace{gap:12px}
+ .game-shell .play-panel{padding:8px 15px 12px}
+ .game-shell #board{min-height:clamp(315px,56vh,374px);padding:6px 0}
+ .game-shell .brief{padding:15px}
+ .game-shell .brief h2{font-size:29px}
+ .game-shell .brief p{line-height:1.6}
+ .game-shell .play-menu{padding-bottom:5px}
+ .game-shell .tip{padding:6px;font-size:14px}
+}
+
+/* A tiny phone in landscape gets the whole height for gestures. The controls
+   stay outside the work area even when a long hint expands to three lines. */
+@media(min-width:480px) and (max-height:550px) and (orientation:landscape){
+ .game-shell{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ .game-shell .story-header .btn.round{width:38px;height:38px}
+ .game-shell .play-menu .text{padding-inline:5px;min-height:38px}
+ .game-shell .play-menu .row{gap:4px}
+ .game-shell .play-menu{padding:3px 5px;gap:3px}
+ .game-shell .brief{justify-content:safe center}
+ .game-shell .tip{padding:6px}
+ .game-shell #board{overscroll-behavior:contain}
+}
+@media(min-width:480px) and (max-height:400px) and (orientation:landscape){
+ .game-shell{
+  display:grid;grid-template-columns:minmax(214px,36%) minmax(0,1fr);
+  grid-template-rows:auto minmax(0,1fr) auto auto;gap:5px 12px;width:97%;
+  padding-top:max(5px,env(safe-area-inset-top,0px));
+ }
+ .game-shell .workspace{display:contents}
+ .game-shell .head{grid-column:1;grid-row:1;min-height:0;padding:0}
+ .game-shell .head .row{gap:5px}
+ .game-shell .head .story-id{display:block}
+ .game-shell .head .story-id small{display:none}
+ .game-shell .head .story-id strong{font-size:14px}
+ .game-shell .brief{grid-column:1;grid-row:2;padding:8px 11px}
+ .game-shell .play-menu{grid-row:3}
+ .game-shell .play-menu .text .ic{display:none}
+ .game-shell .play-menu .stars{font-size:10px}
+ .game-shell .tip{grid-row:4;min-height:36px}
+ .game-shell #board{grid-row:1/5;padding:5px 9px}
+ .game-shell #board [data-act]{min-height:40px}
+ .game-shell #board .mini-grid,.game-shell #board .mini-row{margin-block:3px}
+}
+@media(min-width:480px) and (max-width:680px) and (max-height:400px) and (orientation:landscape){
+ .game-shell .head .btn.round{width:36px;height:36px}
+ .game-shell .head .story-id{display:none}
+ .game-shell .head>.row:last-child{flex:1;justify-content:space-between}
+ .game-shell .play-menu .text{padding-inline:4px;font-size:12px}
+}
+@media(min-width:480px) and (max-width:519px) and (max-height:550px) and (orientation:landscape){
+ .game-shell,.game-shell .workspace{grid-template-columns:187px minmax(0,1fr);column-gap:6px}
+ .game-shell .brief .food,.game-shell .play-menu .ic{display:none}
+ .game-shell .head .pocket-notes{display:inline-flex;min-height:36px;padding:4px 10px}
+ .game-shell .brief p,.game-shell .tip{font-size:12px}
+ .game-shell #board{padding-inline:5px}
+}
+
+/* Keep the same buttons and board coordinate systems on low-height phones.
+   Trim spacing and the illustrations, leaving drag targets at finger size. */
+@media(max-width:659px) and (min-height:551px) and (max-height:640px),
+      (max-width:479px) and (max-height:550px),(max-width:550px) and (max-height:550px) and (orientation:portrait){
+ .game-shell{padding-bottom:max(6px,env(safe-area-inset-bottom,0px))}
+ .game-shell .story-header{padding:4px 0;min-height:48px}
+ .game-shell .workspace{padding:0;gap:6px}
+ .game-shell .brief{padding:8px;gap:7px}
+ .game-shell .brief h2{font-size:21px;line-height:1.2;margin:0 0 2px}
+ .game-shell .brief p{font-size:13px;line-height:1.35}
+ .game-shell .brief .food{height:68px}
+ .game-shell .brief .eyebrow{display:none}
+ .game-shell .play-panel{padding:5px 8px 8px}
+ .game-shell .play-menu{padding-bottom:4px}
+ .game-shell #board{min-height:0;padding:4px 0}
+ .game-shell .tip{min-height:39px;padding:4px;font-size:13px}
+}
+@media(max-width:659px) and (max-height:609px),(max-height:370px) and (orientation:landscape){
+ .game-shell #board .mini-grid,.game-shell #board .mini-row{margin-block:3px;gap:4px}
+ .game-shell #board .mini-note{margin-block:4px;line-height:1.4}
+ .game-shell #board .mini-meter{margin-block:5px}
+ .game-shell #board .mini-img{width:34px;height:34px}
+ .game-shell #board [data-act]{padding-block:4px;min-height:40px}
+ .game-shell #board [data-act].tile{gap:2px}
+ .game-shell #board .ha-mill svg{height:46px}
+ .game-shell #board .ha-glass{height:72px}
+ .game-shell #board .ha-pan{max-width:78px}
+ .game-shell #board .ha-pot span{height:25px}
+ .game-shell #board .ha-pot{padding-block:4px}
+ .game-shell #board .hb-basket{width:min(224px,100%)}
+ .game-shell #board .hb-pan{height:74px}
+ .game-shell #board .hb-valve{height:32px}
+ .game-shell #board .hb-temp{padding-block:3px!important}
+ .game-shell #board .hc-vessel{min-height:168px}
+ .game-shell #board .hc-stove{min-height:62px}
+ .game-shell #board .hc-banquet>div:first-child{height:85px;width:85px}
+ .game-shell #board :is(.hc-bird,.hc-soup) img{width:100%!important;height:100%!important}
+ .game-shell #board[data-round="6"] [data-act]{padding-block:0}
+ .game-shell #board[data-round="14"] .tile{flex-direction:row}
+ .game-shell #board[data-round="41"] .tile img{width:36px!important;height:36px!important}
+ .game-shell #board[data-round="41"]>div:nth-child(3){padding-block:4px!important}
+ .game-shell #board[data-round="45"] .mini-grid>div{padding-block:4px!important}
+}

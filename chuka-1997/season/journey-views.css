@@ -1,0 +1,570 @@
+/* Episode guide and collections. Keep the cutout clear of system controls. */
+:is([data-view=list],[data-view=library],[data-view=awards],[data-view=cinema],[data-view=talk],[data-view=result]) #app {
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  -webkit-text-size-adjust:100%;
+}
+:is([data-view=list],[data-view=library],[data-view=awards],[data-view=cinema]) .page>.head {
+  padding-block:clamp(6px,1.5vh,18px);
+  min-height:0;
+  margin-bottom:10px;
+  border-image:linear-gradient(90deg,#d3a36099,#ebd6a344,#d3a36099) 1;
+}
+:is([data-view=list],[data-view=library],[data-view=awards],[data-view=cinema]) .head h2 {
+  color:#ffe4af;
+  text-shadow:0 2px 7px #201204;
+  white-space:nowrap;
+}
+:is([data-view=list],[data-view=library],[data-view=awards],[data-view=cinema]) .btn:focus-visible {
+  outline:2px solid #fff5b6;
+  outline-offset:-4px;
+}
+.journey-keys {
+  font:13px/1.5 "Microsoft YaHei",sans-serif;
+  letter-spacing:.04em;
+  color:#dbd1b7;
+  padding-left:20px;
+  border-left:1px solid var(--line);
+  margin-left:8px;
+}
+@media(max-width:940px),(hover:none){.journey-keys{display:none}}
+
+/* All twelve chapter paintings form two rows on desktop, a strip on touch. */
+[data-view=list] .journey-route {
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-bottom:clamp(12px,2vh,24px);
+}
+[data-view=list] .journey-chapter {
+  display:none;
+  padding:0;
+  width:36px;
+  min-height:44px;
+  color:var(--gold);
+}
+.journey-chapter::before {
+  content:'';
+  width:8px;
+  height:8px;
+  border:solid currentColor;
+  border-width:2px 2px 0 0;
+  transform:translateX(-2px) rotate(45deg);
+}
+.journey-chapter:first-child::before {transform:translateX(2px) rotate(-135deg)}
+[data-view=list] .chapter-tabs {
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  flex:1;
+  margin:0;
+  padding:1px;
+  scrollbar-width:none;
+}
+[data-view=list] .chapter-tabs::-webkit-scrollbar {display:none}
+[data-view=list] .chapter-tabs .btn {
+  --shade:linear-gradient(105deg,#071b1ef5,#0e222693 90%);
+  background:var(--shade),var(--chapter-scene) center 44%/cover;
+  text-shadow:0 1px 5px #000;
+  padding:7px 10px;
+  gap:9px;
+  min-height:clamp(44px,6.6vh,66px);
+  font:600 clamp(14px,1.13vw,16px)/1.4 var(--serif);
+  letter-spacing:.02em;
+  justify-content:flex-start;
+}
+[data-view=list] .chapter-tabs .btn small {
+  color:#efc38c;
+  font:italic 16px Georgia;
+  letter-spacing:0;
+}
+[data-view=list] .chapter-tabs .btn.sel {
+  --shade:linear-gradient(105deg,#992f1bf7,#8a341baf);
+  color:#fff5d4;
+  border-color:#f9d191;
+  box-shadow:inset 0 0 0 3px #8e361650,inset 0 0 0 4px #f6ca7f42;
+}
+[data-view=list] .chapter-tabs .i-check {
+  position:absolute;
+  top:1px;
+  right:1px;
+  width:14px;
+  height:14px;
+  color:#aaf3c9;
+  stroke-width:3;
+  filter:drop-shadow(0 1px 2px #071c19);
+}
+[data-view=list] .select-wrap {grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(16px,2vw,30px)}
+[data-view=list] .select-list {position:relative;min-width:0}
+/* The guide centers the selected button by subtracting the scroller's
+   offset. Keep both relative to the same parent, including after rotation. */
+[data-view=list] :is(.chapter-tabs,.mini-tabs,.entries) {position:static}
+[data-view=list] .mini-tabs {gap:5px}
+[data-view=list] .mini-tabs .btn {
+  flex:1;
+  font-weight:500;
+  font-size:14px;
+  min-height:39px;
+  padding:5px;
+  color:#d0cbb8;
+  background:#0b1b1cac;
+  border-color:#c5a6773b;
+}
+[data-view=list] .mini-tabs .sel {
+  color:#ffe6b4;
+  border-color:#f1c889;
+  background:linear-gradient(125deg,#79522aea,#462b19c9);
+}
+[data-view=list] .entries {gap:7px;overscroll-behavior-y:contain}
+@media(min-width:821px) and (min-height:551px) and (max-height:675px) {
+  [data-view=list] .entries {max-height:calc(100dvh - 194px);overflow-y:auto}
+}
+[data-view=list] .entries .btn {
+  gap:clamp(10px,1.2vw,19px);
+  padding:8px clamp(10px,1.25vw,19px);
+  min-height:clamp(64px,8.6vh,88px);
+  letter-spacing:0;
+  border-color:#b38f5b57;
+  background:linear-gradient(94deg,#162f30ef,#081a1eed);
+}
+[data-view=list] .entries .sel {
+  border-color:#f1c176;
+  background:linear-gradient(100deg,#774426e8,#422c1fef 65%,#29221cee);
+  box-shadow:inset 4px 0 0 #e6af62;
+}
+[data-view=list] .entries .sel small {color:#f5d9ab}
+[data-view=list] .entries .sel strong {color:#ffebc4}
+[data-view=list] .entries b {font-variant-numeric:tabular-nums}
+[data-view=list] .chapter-dish {
+  width:clamp(48px,6vh,66px);
+  aspect-ratio:1;
+  object-fit:contain;
+  filter:drop-shadow(1px 4px 4px #0006);
+}
+[data-view=list] .chapter-dish.still {object-fit:cover;border-radius:50%}
+[data-view=list] .preview {top:max(10px,env(safe-area-inset-top));background:#0d2426}
+[data-view=list] .preview-image {
+  height:clamp(166px,27vh,335px);
+  padding:clamp(18px,2.2vw,32px);
+}
+[data-view=list] .preview-image::before {
+  background:linear-gradient(0deg,#0d2426,transparent 50%),linear-gradient(102deg,#051519db,transparent 88%);
+}
+[data-view=list] .preview-image img {
+  width:54%;
+  right:2%;
+  filter:drop-shadow(0 10px 11px #050a0dac);
+}
+[data-view=list] .preview-image>div {
+  max-width:54%;
+  text-shadow:0 1px 3px #000,0 1px 10px #030c10;
+}
+[data-view=list] .preview-image h2 {color:#ffe4ac;letter-spacing:.03em}
+[data-view=list] .preview-image .eyebrow {letter-spacing:0;color:#f5e2bf;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+[data-view=list] .preview section {padding:clamp(16px,2.4vh,26px) clamp(18px,2.25vw,30px)}
+[data-view=list] .preview p {margin:8px 0;min-height:0}
+[data-view=list] .preview .spread {gap:5px}
+[data-view=list] .start-btns {border-top:1px solid var(--line);padding-top:12px}
+[data-view=list] .branch-link {margin:-9px auto 8px}
+@media(hover:hover){
+  [data-view=list] :is(.chapter-tabs,.entries,.mini-tabs) .btn:hover {filter:brightness(1.23);border-color:#f1c889}
+}
+@media(max-width:1190px),(max-height:675px){
+  [data-view=list] .journey-chapter {display:inline-flex}
+  [data-view=list] .chapter-tabs {display:flex;flex-wrap:nowrap}
+  [data-view=list] .chapter-tabs .btn {padding-inline:13px}
+}
+@media(max-width:1040px){
+  [data-view=list] .chapter-dish {display:none}
+  [data-view=list] .start-btns .btn {padding:6px;gap:5px;letter-spacing:0}
+  [data-view=list] .preview-image .eyebrow {font-size:13px}
+}
+@media(max-width:820px),(max-height:550px) and (orientation:landscape){
+  :is([data-view=list],[data-view=library],[data-view=awards],[data-view=cinema]) .page>.head {padding-block:6px;margin-bottom:6px}
+  [data-view=list] .journey-route {gap:4px;margin-bottom:7px}
+  [data-view=list] .journey-chapter {width:32px;min-height:41px}
+  [data-view=list] .chapter-tabs {gap:6px}
+  [data-view=list] .chapter-tabs .btn {font-size:14px;min-height:41px;padding:4px 9px;gap:5px}
+  [data-view=list] .chapter-tabs .btn small {font-size:14px}
+  [data-view=list] .select-wrap {gap:9px}
+  [data-view=list] .mini-tabs {gap:4px;padding-bottom:7px}
+  [data-view=list] .mini-tabs .btn {font-size:13px;min-height:36px;padding:4px;letter-spacing:0}
+  [data-view=list] .entries {gap:5px;max-height:clamp(115px,calc(100dvh - 515px),36dvh);overflow-y:auto}
+  [data-view=list] .entries .btn {gap:8px;padding:6px 9px;min-height:55px}
+  [data-view=list] .entries b {min-width:24px;font-size:21px}
+  [data-view=list] .entries strong {font-size:15px}
+  [data-view=list] .entries small {margin:2px 0 0;font-size:12px}
+  [data-view=list] .preview-image {height:clamp(82px,14dvh,165px);padding:12px 15px}
+  [data-view=list] .preview-image>div {max-width:61%}
+  [data-view=list] .preview-image h2 {font-size:clamp(25px,3.6vh,34px);margin-top:3px}
+  [data-view=list] .preview section {padding:10px 14px 13px}
+  [data-view=list] .preview p {font-size:14px;line-height:1.5;margin:5px 0}
+  [data-view=list] .preview .spread,[data-view=list] .preview .text {font-size:13px}
+  [data-view=list] .preview .text {min-height:34px;gap:4px;padding:3px}
+  [data-view=list] .start-btns {padding-top:8px}
+  [data-view=list] .start-btns .btn {min-height:44px}
+  [data-view=list] .branch-link {margin:-4px 0 4px}
+}
+@media(max-width:365px),(max-height:660px) and (orientation:portrait){
+  [data-view=list] .entries strong {font-size:14px}
+  [data-view=list] .entries .btn {gap:6px;padding-inline:7px}
+  [data-view=list] .entries b {min-width:20px;font-size:18px}
+  [data-view=list] .mini-tabs .btn {font-size:12px;padding:4px 2px}
+  [data-view=list] .preview-image {height:78px;padding:8px 12px}
+  [data-view=list] .preview-image .eyebrow {font-size:12px}
+  [data-view=list] .preview h3 {font-size:16px}
+  [data-view=list] .preview p {font-size:13px;margin-bottom:0}
+  [data-view=list] .preview section {padding:7px 12px 10px}
+  [data-view=list] .preview .spread {font-size:12px}
+  [data-view=list] .start-btns .btn {font-size:13px;padding-inline:4px;min-height:40px}
+}
+@media(max-height:550px) and (min-width:520px) and (orientation:landscape){
+  [data-view=list] .page {padding-bottom:5px}
+  [data-view=list] .select-wrap {grid-template-columns:minmax(0,.91fr) minmax(0,1.09fr)}
+  [data-view=list] .entries {max-height:calc(100dvh - 154px - env(safe-area-inset-bottom));padding:0}
+  [data-view=list] .entries strong {font-size:14px}
+  [data-view=list] .entries .btn {gap:6px;padding-inline:7px}
+  [data-view=list] .entries b {min-width:21px;font-size:18px}
+  [data-view=list] .preview-image {height:clamp(60px,calc(100dvh - 289px),136px);padding:8px 12px}
+  [data-view=list] .preview-image .eyebrow {font-size:12px}
+  [data-view=list] .preview-image h2 {font-size:23px;margin:0}
+  [data-view=list] .preview section {padding:5px 10px 9px}
+  [data-view=list] .preview p {margin:2px 0;font-size:13px;line-height:1.45}
+  [data-view=list] .start-btns {padding-top:5px}
+  [data-view=list] .start-btns .btn {min-height:39px;font-size:14px}
+  [data-view=list] .preview .text {min-height:31px}
+}
+@media(max-height:430px) and (min-width:520px) and (orientation:landscape){
+  [data-view=list] .preview h3 {display:none}
+  [data-view=list] .preview-image>div {max-width:65%}
+}
+@media(max-height:550px) and (min-width:520px) and (max-width:760px) and (orientation:landscape){
+  [data-view=list] .mini-tabs .btn {font-size:12px;padding:3px 2px}
+  [data-view=list] .preview .spread {font-size:12px}
+  [data-view=list] .start-btns .btn {font-size:13px;padding:5px 3px}
+}
+
+/* Bind the pager to the screen and let only the cards scroll. Page changes
+   replace the gallery, so each new page starts at the first card. */
+[data-view=library] .book-page {
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  min-height:0;
+  padding-bottom:clamp(6px,1.7vh,22px);
+}
+[data-view=library] :is(.head,.lib-tabs,.pagination) {flex-shrink:0}
+[data-view=library] .lib-tabs .btn {flex:1}
+[data-view=library] .lib-tabs .sel,[data-view=awards] .mini-tabs .sel {
+  border-color:#f0c67e;
+  background:linear-gradient(128deg,#ab341eee,#73201bdd);
+  color:#fff2cb;
+}
+[data-view=library] .lib-tabs .sel small {color:#ffe0ad}
+[data-view=library] .gallery {
+  min-height:0;
+  overflow:auto;
+  touch-action:pan-y pinch-zoom;
+  grid-auto-rows:clamp(170px,calc((100dvh - 280px) / 2),340px);
+  gap:clamp(8px,1.4vw,16px);
+  margin:clamp(7px,1.5vh,18px) 0;
+}
+[data-view=library] .gallery-tools {grid-auto-rows:min(450px,55dvh)}
+[data-view=library] .card {
+  display:grid;
+  grid-template: minmax(0,1fr) auto auto / minmax(0,1fr);
+  justify-items:center;
+  padding:12px 7px;
+  gap:5px;
+  border-radius:7px;
+  background:radial-gradient(ellipse at 50% 30%,#314241e8,#102528e8 70%,#071719);
+}
+[data-view=library] .card.open {
+  border-color:#d8ab65ad;
+  background:radial-gradient(ellipse at 50% 34%,#564835dc,#203937f5 65%,#0c1e21);
+}
+[data-view=library] .specimen,[data-view=library] .specimen>img {height:100%;min-height:0}
+[data-view=library] .specimen img {filter:drop-shadow(0 7px 7px #06100f70);transition:transform .2s}
+[data-view=library] .specimen .portrait {max-width:98%;position:relative}
+[data-view=library] .specimen .portrait img {position:absolute}
+[data-view=library] .card strong {
+  color:#ffe5b4;
+  white-space:normal;
+  text-wrap:balance;
+  line-height:1.35;
+  font-family:var(--serif);
+  letter-spacing:.02em;
+}
+[data-view=library] .card small {color:#ded6bf;line-height:1.35}
+[data-view=library] .locked .specimen img {filter:saturate(.36) brightness(.71)}
+[data-view=library] .locked .specimen svg {
+  top:-5px;
+  right:0;
+  left:auto;
+  transform:none;
+  width:28px;
+  height:28px;
+  color:#eac794;
+  padding:6px;
+  background:#09181be3;
+  border:1px solid #d8b67c55;
+}
+[data-view=library] .pagination {gap:18px}
+[data-view=library] .pagination span {
+  min-width:78px;
+  text-align:center;
+  font-family:Georgia,serif;
+  font-variant-numeric:tabular-nums;
+}
+[data-view=library] .pagination .btn {width:61px;border-radius:6px;background:#173131}
+@media(hover:hover){
+  [data-view=library] .card:hover {border-color:#f0c67e}
+  [data-view=library] .card:hover .specimen>img {transform:translateY(-2px) scale(1.04)}
+}
+@media(max-width:1050px){
+  [data-view=library] .gallery:not(.gallery-tools) {grid-auto-rows:clamp(145px,calc((100dvh - 255px) / 3),240px)}
+}
+@media(max-width:820px){
+  [data-view=library] .gallery:not(.gallery-tools) {grid-auto-rows:clamp(126px,calc((100dvh - 235px) / 4),214px)}
+  [data-view=library] .card {padding:8px 5px;gap:4px}
+}
+@media(max-width:580px){
+  [data-view=library] .gallery-tools {grid-auto-rows:clamp(140px,calc((100dvh - 178px) / 3),260px)}
+  [data-view=library] .locked .specimen svg {top:-4px;right:-1px;width:22px;height:22px;padding:4px}
+  [data-view=library] .card small {font-size:12px}
+  [data-view=library] .card strong {font-size:14px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  [data-view=library] .lib-tabs .btn {min-height:36px;flex-direction:row;padding:3px;gap:6px;font-size:14px}
+  [data-view=library] .gallery:not(.gallery-tools) {grid-auto-rows:clamp(122px,36dvh,176px);grid-template-columns:repeat(4,minmax(0,1fr))}
+  [data-view=library] .gallery-tools {grid-template-columns:repeat(3,minmax(0,1fr))}
+  [data-view=library] .card {padding:6px;gap:3px;font-size:14px}
+  [data-view=library] .pagination .round {height:37px}
+}
+
+/* Preserve the full dialogue and give playback and choice buttons a clear
+   focus state without making a mobile player reach below the portrait. */
+[data-view=talk] .story {height:100%;min-height:0}
+[data-view=talk] .story-id strong {text-wrap:balance}
+[data-view=talk] .dish-scene::before {inset-inline:-2%}
+/* Episode 2 uses transparent cutouts that extend past the art frame.
+   Clip only the transformed scenery, never the speech or choice panel. */
+[data-view=talk] .ep-2.duet {overflow:clip}
+@media(max-width:580px) and (orientation:portrait){
+  [data-view=talk] .ep-2.duet {margin-inline:-3vw;padding-inline:3vw}
+}
+@media(max-width:580px) and (max-height:740px) and (orientation:portrait){
+  [data-view=talk] .ep-2.duet {margin-inline:-2vw;padding-inline:2vw}
+}
+@media(max-height:550px) and (orientation:landscape){
+  [data-view=talk] .ep-2.duet .speaker .actor-cutout {
+    width:115%;
+    height:auto;
+    max-height:83%;
+    align-self:center;
+    object-position:center bottom;
+    transform-origin:center;
+    mask-image:linear-gradient(#000 74%,transparent);
+  }
+  [data-view=talk] .ep-2.duet .speaker .nameplate {bottom:12%}
+}
+[data-view=talk] .dialogue {
+  border-color:#d6ab68ab;
+  background:radial-gradient(ellipse at 10% -10%,#305149ed,transparent 74%),linear-gradient(156deg,#102b2bfa,#071719fe);
+  box-shadow:inset 0 0 0 4px #06131770,inset 0 0 0 5px #e4bc7226,0 -9px 29px #0614145c,0 9px 22px #02090c68;
+}
+[data-view=talk] .dialogue h2 {text-shadow:1px 2px 6px #051211}
+[data-view=talk] .dialogue .round {height:38px;width:38px}
+[data-view=talk] .dialog-actions .text {padding-inline:9px}
+[data-view=talk] .dialog-actions .text.active {
+  border-color:var(--line);
+  color:#ffdc96;
+  background:#62462366;
+}
+[data-view=talk] .choice {
+  border-color:#e1b16b;
+  background:linear-gradient(100deg,#183a37fc,#0a1c21fc);
+  box-shadow:inset 3px 0 0 #dbaa6d,0 5px 15px #0004;
+}
+[data-view=talk] .choice b {
+  min-width:24px;
+  line-height:23px;
+  text-align:center;
+  background:#a13925;
+  border:1px solid #f8c67b;
+  color:#fff0bd;
+  border-radius:3px;
+  padding-inline:4px;
+}
+@media(hover:hover){
+  [data-view=talk] .choice:hover {
+    color:#fff5cf;
+    background:linear-gradient(105deg,#73512cf5,#482d1df5);
+    border-color:#ffda96;
+  }
+}
+@media(max-width:820px),(max-height:550px) and (orientation:landscape){
+  [data-view=talk] .dialog-actions .text {padding-inline:5px;min-height:40px}
+  [data-view=talk] .dialog-actions>.row {gap:3px}
+}
+@media(max-width:580px){
+  [data-view=talk] .dialogue p {min-height:3.4em}
+  [data-view=talk] .dialogue .round {height:36px;width:36px}
+  [data-view=talk] .choice {min-height:44px}
+}
+@media(max-width:365px),(max-height:380px) and (orientation:landscape){
+  [data-view=talk] .dialog-actions .text {padding-inline:3px}
+  [data-view=talk] .dialog-actions>.row {gap:1px}
+  [data-view=talk] .dialogue .round {height:34px;width:34px}
+}
+@media(max-height:550px) and (orientation:landscape){
+  [data-view=talk] .dialogue p {min-height:0}
+  [data-view=talk] .choice b {font-size:12px;line-height:20px;min-width:21px;padding-inline:2px}
+  [data-view=talk] .story-id {min-width:0}
+  [data-view=talk] .story-header>.row {min-width:0}
+}
+
+/* Prize plate. The first episode has a plain image, later ones a button
+   wrapping the dish. In both cases use the full allotted image width. */
+[data-view=result] .result {
+  border-color:#e6bd76c9;
+  background:radial-gradient(ellipse at 16% 12%,#34483ff8,transparent 54%),linear-gradient(158deg,#112e30fa,#091b1efc);
+}
+[data-view=result] .result h1 {color:#ffedc8;text-shadow:0 2px 6px #091610}
+[data-view=result] .reward {
+  position:relative;
+  isolation:isolate;
+  background:radial-gradient(ellipse 34% 66% at 28% 50%,#e9b66230,transparent 95%);
+}
+[data-view=result] .recall img {width:100%}
+[data-view=result] .reward .stars i {color:#938064}
+[data-view=result] .reward .stars .lit {color:#ffd381;filter:drop-shadow(0 1px 5px #f8a2345e)}
+[data-view=result] .reward .score b {color:#ffe19e;text-shadow:0 2px 14px #f6a04f33}
+[data-view=result] .drops {text-wrap:pretty}
+[data-view=result] .links .text {min-width:38px}
+@keyframes journey-star {
+  0% {opacity:0;transform:translateY(-10px) scale(1.35) rotate(-12deg)}
+  85% {transform:scale(.91)}
+}
+@media(prefers-reduced-motion:no-preference){
+  [data-view=result]:not(.calm) .reward .lit {animation:journey-star .36s ease-out .12s backwards}
+  [data-view=result]:not(.calm) .reward .lit:nth-child(2) {animation-delay:.24s}
+  [data-view=result]:not(.calm) .reward .lit:nth-child(3) {animation-delay:.36s}
+}
+@media(max-height:550px) and (min-width:520px) and (orientation:landscape){
+  [data-view=result] .result-wrap {padding-block:8px}
+  [data-view=result] .result {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(294px,1.3fr);
+    align-items:center;
+    gap:4px 16px;
+    width:min(97%,970px);
+    padding:14px 16px;
+  }
+  [data-view=result] .journey-prize {grid-column:1;grid-row:1/span 4}
+  [data-view=result] .result .eyebrow {font-size:12px}
+  [data-view=result] .result h1 {font-size:clamp(26px,8.6vh,41px)}
+  [data-view=result] .result .reward {margin:0;gap:4%}
+  [data-view=result] .result .reward img {height:min(39vh,165px)}
+  [data-view=result] .result .reward .stars {font-size:18px;margin:4px 0}
+  [data-view=result] .score b {font-size:clamp(36px,11vh,55px)}
+  [data-view=result] .reward p,[data-view=result] .recap,[data-view=result] .loss-summary {font-size:13px;letter-spacing:0}
+  [data-view=result] .result .drops {margin:5px 0;padding:6px 0;line-height:1.5;font-size:14px}
+  [data-view=result] .result .links {margin:0;gap:5px}
+  [data-view=result] .result .links .btn {min-height:36px;padding:4px;font-size:13px}
+  [data-view=result] .result-actions {gap:6px}
+  [data-view=result] .result-actions .btn {font-size:14px;letter-spacing:0;min-height:42px;padding:5px 4px;gap:3px}
+  [data-view=result] .result-actions .ic {width:15px}
+  [data-view=result] .result.finale .journey-prize {grid-row:1/span 2}
+  [data-view=result] .result.finale .drops {grid-column:1;grid-row:3/span 2;border:0}
+  [data-view=result] .season-summary {margin:0;padding:7px 0;border-block-end:none}
+  [data-view=result] .summary-title {font-size:24px}
+  [data-view=result] .summary-title span {font-size:13px;padding:2px 5px}
+  [data-view=result] .season-figures {margin:6px 0;font-size:12px}
+  [data-view=result] .season-figures b {font-size:18px}
+  [data-view=result] .season-figures small {font-size:12px}
+  [data-view=result] .season-summary p {font-size:13px}
+  [data-view=result] .summary-links {gap:6px}
+  [data-view=result] .summary-links .btn {padding:4px 7px;min-height:37px;font-size:14px;margin-top:6px}
+}
+@media(max-width:670px) and (max-height:550px) and (orientation:landscape){
+  [data-view=result] .result {padding:9px 11px;gap:3px 8px}
+  [data-view=result] .result .drops {font-size:12px;line-height:1.45}
+  [data-view=result] .result-actions .btn {font-size:13px}
+  [data-view=result] .result-actions .ic {display:none}
+  [data-view=result] .result .reward {gap:0}
+  [data-view=result] .result .reward img {height:32vh}
+  [data-view=result] .result .reward .stars {font-size:15px}
+}
+@media(max-height:710px) and (orientation:portrait){
+  [data-view=result] .result-wrap {padding-block:6px}
+  [data-view=result] .result.finale {padding:11px 12px 8px}
+  [data-view=result] .result.finale .eyebrow {font-size:12px}
+  [data-view=result] .result.finale h1 {font-size:27px;line-height:1.25}
+  [data-view=result] .result.finale .reward {margin:3px 0}
+  [data-view=result] .result.finale .reward img {height:clamp(78px,14vh,102px)}
+  [data-view=result] .result.finale .reward .stars {font-size:16px;margin:0}
+  [data-view=result] .result.finale .reward p {font-size:12px}
+  [data-view=result] .result.finale .drops {margin:5px 0 7px;padding:4px 0;font-size:12px;line-height:1.45}
+  [data-view=result] .result.finale .links {margin:4px 0 0}
+  [data-view=result] .result.finale .links .text {min-height:36px;font-size:13px}
+  [data-view=result] .season-summary {margin-top:6px;padding:5px 0 7px}
+  [data-view=result] .summary-title {font-size:22px}
+  [data-view=result] .season-figures {margin:6px 0}
+  [data-view=result] .season-summary p {font-size:13px}
+  [data-view=result] .summary-links .btn {margin-top:5px;font-size:13px;padding-inline:9px}
+}
+
+/* Album dividers retain the gold line weight of the episode guide. */
+[data-view=cinema] .films h3 {
+  display:flex;
+  align-items:center;
+  gap:16px;
+  margin:clamp(14px,2.2vh,25px) 0 0;
+  font-size:clamp(17px,1.65vw,24px);
+  letter-spacing:.06em;
+}
+[data-view=cinema] .films h3::after {
+  content:'';
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,#d8b36d7d,transparent);
+}
+[data-view=cinema] .film-grid {margin:12px 0 20px}
+[data-view=cinema] .clip {gap:6px;text-shadow:0 1px 4px #031113}
+[data-view=cinema] .clip::before {background:linear-gradient(0deg,#041216f5,#0310138a 38%,transparent 87%)}
+[data-view=cinema] .clip .ic {
+  background:#071a1db3;
+  border:1px solid #eed4a551;
+  border-radius:50%;
+  width:26px;
+  height:26px;
+  padding:5px;
+  fill:#ffdf9a;
+  stroke:none;
+}
+[data-view=cinema] .clip strong {line-height:1.35}
+[data-view=cinema] .clip small {line-height:1.35}
+[data-view=awards] .award-intro p {text-wrap:balance}
+[data-view=awards] .earned {background:linear-gradient(138deg,#4b3a29ef,#14292cf7);border-color:#dcb26da8}
+[data-view=awards] .honor .spread {gap:6px}
+[data-view=awards] .honor small {white-space:nowrap}
+@media(max-width:580px){
+  [data-view=cinema] .clip {padding:8px}
+  [data-view=cinema] .clip .ic {position:absolute;top:6px;right:6px;width:22px;height:22px}
+  [data-view=cinema] .clip strong {font-size:13px}
+  [data-view=awards] .mini-tabs .btn {flex:1;min-height:39px}
+  [data-view=awards] .award-intro {padding-block:6px 13px}
+}
+@media(max-width:365px){
+  [data-view=awards] .award-intro {font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+  [data-view=awards] .head .gold .ic {display:none}
+  [data-view=awards] .head .gold {min-height:36px}
+}
+[data-view=film] .film-bar {
+  top:max(4vh,env(safe-area-inset-top));
+  right:max(4vw,env(safe-area-inset-right));
+}
+[data-view=film] .film-edit {
+  bottom:max(4vh,env(safe-area-inset-bottom));
+  right:max(4vw,env(safe-area-inset-right));
+}

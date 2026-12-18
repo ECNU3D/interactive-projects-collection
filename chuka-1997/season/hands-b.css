@@ -1,0 +1,249 @@
+/* Hands-on boards, episodes 22–35. Keep each original button usable by touch and keyboard. */
+.mini-game :is(.hb-pin:enabled,.hb-pleat button,.hb-knot,.hb-scale,.hb-broth,.hb-broth button),
+.mini-game:is([data-round="24"],[data-round="25"]) button.tile:enabled,
+.mini-game[data-round="31"] [data-act] {
+ touch-action:none;cursor:grab;
+}
+.mini-game .hb-slot {
+ outline:2px solid #ffdf83;outline-offset:-2px;
+ box-shadow:inset 0 0 16px #ffcc584f,0 0 9px #fbb25450;
+}
+.mini-game button.hb-warn{outline:2px solid #fa856d;outline-offset:-2px}
+.mini-game button[data-act].hb-lift:is(:enabled,:active) {
+ position:relative;z-index:4;pointer-events:none;
+ transition:none;transform:var(--carry) scale(.89) rotate(-4deg);
+ filter:drop-shadow(0 8px 6px #0908018f);opacity:.82
+}
+
+/* Steel rolling pin and stacked wrappers */
+.mini-game .hb-dough {
+ min-width:0;border-radius:8px;padding:12px 0;
+ background:radial-gradient(ellipse at 50% 57%,#bb814138,#0a0c0d4d),repeating-linear-gradient(90deg,#362318 0 2px,#432e20 4px,#392618 7px);
+ border:1px solid #c298603b;
+}
+.mini-game .hb-dough>div{height:69px;position:relative;transform-origin:center bottom}
+.mini-game .hb-dough>div>span{
+ position:absolute;left:9%;width:82%;height:24px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 40%,#fff5cf 22%,#efd49f 58%,#c98e55);
+ box-shadow:inset 0 -2px 2px #f7cb8d,0 2px 2px #4e2c10;outline:1px solid #a07547ba;
+}
+.mini-game .hb-pin[data-act]{flex-direction:column;gap:3px;min-height:56px;padding:2px 0 5px;line-height:1;color:#ffdd9c}
+.mini-game .hb-pin i{
+ width:92%;height:7px;position:relative;z-index:1;display:grid;place-items:center;
+ background:linear-gradient(#85421e,#f2bc73 40%,#793211);border-radius:4px;
+ transform:translateY(var(--push,0));filter:drop-shadow(0 2px 3px #100800b8);pointer-events:none
+}
+.mini-game .hb-pin i::before{
+ content:"";width:68%;height:16px;margin:-5px 0;border-radius:4px;
+ background:linear-gradient(90deg,#19182061,transparent 11% 85%,#130e276b),linear-gradient(#3a4342,#deddd4 18%,#faf1cd 28%,#929588 52%,#454846 78%,#868f8b);
+ box-shadow:inset 1px 0 #f4db93,inset -1px 0 #edc382;
+}
+
+/* Split bamboo steamer and dough folds */
+.mini-game .hb-basket{
+ position:relative;display:grid;place-items:center;
+ width:min(260px,100%);margin:auto;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#51301200 42%,#170c03c9 58%,#dc9b5a 59%,#ab5e2d 62%,#e6af6f 63%,#663715 65%,#b1763e),
+ repeating-linear-gradient(0deg,#6c3f1a 0 1px,#a86832 1px 8px,#7e4a1e 10px);
+ border:5px double #d79956;box-shadow:0 4px 8px #1008039e,inset 0 0 10px #281306;
+}
+.mini-game .hb-pleat{position:absolute;width:44px;transform:translate(-50%,-50%)}
+.mini-game .hb-pleat::before {
+ content:"";position:absolute;left:31%;top:47%;width:38%;height:36px;
+ background:linear-gradient(90deg,#ba783c,#ffecaf 26%,#a86e35 48%,#f5d18b 79%,#b96d2d);
+ border-radius:40% 40% 65% 65%;transform-origin:center top;transform:rotate(var(--axis));
+ box-shadow:0 2px 4px #28150b66;
+}
+.mini-game .hb-pleat button{position:relative;border-radius:50%;font-size:17px;border:2px solid #c19b60;background:radial-gradient(at 40% 20%,#80502c,#321708)}
+.mini-game .hb-pleat button.done{border-color:#95d8ad;background:radial-gradient(at 40% 20%,#3c8b70,#09483c);color:#edffe9}
+.mini-game .hb-squeeze{z-index:1}
+.mini-game .hb-squeeze button{box-shadow:0 0 10px #ffcf63,0 0 0 2px #fdda93}
+
+/* Setting the table and preparing the shrimp */
+.mini-game[data-round="24"] [data-act^="s"]{min-height:76px;border-color:#d1a665b8}
+.mini-game[data-round="24"] [data-act^="s"]:not(.tile){border-style:dashed;background:#19191473}
+.mini-game[data-round="25"] [data-act].hb-job{padding-block:6px}
+.mini-game[data-round="25"] .hb-job:disabled{opacity:.82}
+.mini-game[data-round="25"] .hb-job.hb-slot{opacity:1;background:linear-gradient(#8d5b26,#59340f)}
+.mini-game .hb-portion{display:grid;pointer-events:none}
+.mini-game .hb-roll{display:grid;grid-area:1/1;position:relative;transition:opacity .14s}
+.mini-game .hb-roll+.hb-roll,.mini-game .hb-fold .hb-roll:first-child{opacity:0}
+.mini-game .hb-fold .hb-roll+.hb-roll{opacity:1}
+.mini-game .hb-roll:is([data-fold="2"],[data-fold="3"])::after{
+ content:"";position:absolute;left:40%;top:15%;width:15%;height:70%;
+ transform:rotate(32deg) translateX(-4px);border-radius:3px;
+ background:linear-gradient(90deg,#ba733d,#f6d69d 20%,#fff0ba 55%,#edc992);
+ box-shadow:1px 1px 2px #885329c9;
+}
+.mini-game .hb-roll[data-fold="3"]::after{width:29%;transform:rotate(32deg) translateX(-2px)}
+.mini-game[data-round="25"] .hb-batch{outline:1px solid #f6d29a;outline-offset:-2px}
+
+/* Silver scales over the bream */
+.mini-game .hb-fish{position:relative;isolation:isolate}
+.mini-game .hb-fish::before{
+ content:"";position:absolute;inset:0 20% 20% 0;z-index:-1;border-radius:10px;
+ background:linear-gradient(#050e1280,#050e1233),var(--fish) center/cover no-repeat,#673921;
+ box-shadow:inset 0 0 20px #120c0cd9;
+}
+.mini-game .hb-scale{height:44px;display:grid;place-items:center;border-radius:9px;border:1px solid #f8db9830}
+.mini-game .hb-scale b{
+ width:77%;height:84%;border-radius:5px 5px 72% 72%;pointer-events:none;
+ background:linear-gradient(115deg,#fff5d04a,transparent 60%),
+ repeating-radial-gradient(ellipse at top,transparent 0 3px,#2a403d40 5px,transparent 6px),
+ radial-gradient(ellipse at top,#324954,#8dacb7 48%,#e3e8e2 53%,#587379 58%,#d6d6ac 66%,#515850);
+ box-shadow:0 3px 4px #0d0f129c,inset 0 -1px 1px #e4e4c4;
+}
+.mini-game :is(.hb-scraper,.hb-skimmer){position:absolute;left:0;top:0;z-index:2;pointer-events:none;opacity:0;filter:drop-shadow(0 3px 3px #1406087a)}
+.mini-game .hb-scraper::before{
+ content:"";position:absolute;left:-10px;top:-19px;width:20px;height:38px;
+ border-radius:30%;background:repeating-linear-gradient(0deg,#e6bd7b 0 3px,#82522c 3px 5px);
+ border:1px solid #ffd388;
+}
+.mini-game :is(.hb-scraper,.hb-skimmer)::after{
+ content:"";position:absolute;left:7px;top:-4px;width:42px;height:9px;
+ background:linear-gradient(90deg,#f7d081 0 15%,transparent 20%),linear-gradient(#905234,#e4a264 33%,#663213 90%);
+ border-radius:3px 9px 9px 3px
+}
+
+/* A twenty-division measuring board and four twine knots */
+.mini-game .hb-links {
+ position:relative;display:flex;margin:43px 0 16px;padding-bottom:14px;
+ background:repeating-linear-gradient(90deg,#dca753 0 2px,transparent 2px 20%) left bottom/100% 12px no-repeat,
+ repeating-linear-gradient(90deg,#c7a9739e 0 1px,transparent 1px 5%) left bottom/100% 7px no-repeat;
+ border-bottom:1px solid #d79246;
+}
+.mini-game .hb-knot {
+ position:absolute;top:-33px;height:80px;display:flex;justify-content:center;
+ transform:translateX(-50%);align-items:flex-start;isolation:isolate;
+}
+.mini-game .hb-knot b{
+ min-width:24px;padding:1px 4px;border:1px solid #c1975d;border-radius:7px;
+ font-size:14px;color:#ffdb91;background:linear-gradient(#604425,#332716);
+}
+.mini-game .hb-knot::before,.mini-game .hb-knot::after{
+ content:"";position:absolute;z-index:-1;top:18px;width:6px;height:58px;transform:rotate(4deg);
+ border-radius:5px;background:repeating-linear-gradient(155deg,#805322 0 1px,#d9ac62 1px 3px,#f8da91 3px 4px);
+ box-shadow:0 1px 2px #301709;
+}
+.mini-game .hb-knot::after{transform:rotate(-4deg)}
+.mini-game .hb-knot.hb-tight {filter:drop-shadow(0 0 5px #ffe9a6);z-index:1}
+
+/* Broth and strainer */
+.mini-game .hb-broth {
+ width:min(100%,294px);margin:auto;position:relative;overflow:hidden;display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:18px 22px;
+ border-radius:40%;border:6px double #e4b873;
+ background:radial-gradient(ellipse at 22% 8%,#ffe9b07a,transparent 25%),
+ radial-gradient(circle at 10px 16px,#ffd48650 1px,transparent 2px) 0 0/39px 27px,
+ radial-gradient(ellipse,#b9671a,#955219 65%,#40230a 88%);
+ box-shadow:inset 0 0 0 4px #4e2f19,inset 0 0 25px 6px #2c150d,0 4px 8px #11080688;
+}
+.mini-game .hb-broth button{box-shadow:none}
+.mini-game .hb-broth button>span{transition:opacity .12s,scale .12s;pointer-events:none}
+.mini-game .hb-skimmed>span{opacity:.13;scale:.5}
+.mini-game .hb-oil>span{outline:2px solid #ffc5b1;filter:hue-rotate(-41deg)}
+.mini-game .hb-skimmer::before{
+ content:"";position:absolute;left:-23px;top:-23px;width:34px;height:34px;border-radius:50%;
+ border:3px solid #e6c485;outline:1px solid #492b14;
+ background:repeating-linear-gradient(45deg,#f9dd9480 0 1px,transparent 1px 4px),
+ repeating-linear-gradient(-45deg,#f8df9670 0 1px,transparent 1px 4px),#85532552;
+}
+.mini-game .hb-skimmer::after{left:16px;top:-7px;width:70px}
+
+/* Current and steering */
+.mini-game .hb-river {
+ position:relative;isolation:isolate;border-radius:12px;overflow:hidden;
+ background:repeating-radial-gradient(ellipse 110% 45% at 65% 0,#83c9bd1e 0 1px,transparent 3px 14px),
+ linear-gradient(170deg,#1d4946,#286066 30%,#174b53 75%,#0c3438);
+ box-shadow:inset 0 0 16px #040b0c9c;
+}
+.mini-game .hb-current,.mini-game .hb-raft,.mini-game .hb-wave{display:grid;place-items:center;height:49px;position:relative}
+.mini-game .hb-current.hb-channel{border-radius:18px;box-shadow:inset 0 -2px 0 #aae8db69;background:#43877f6e}
+.mini-game .hb-rock i{
+ position:relative;width:76%;height:72%;border-radius:44% 60% 45% 53%;
+ background:radial-gradient(ellipse at 20% 50%,#bfafa038 4%,transparent 40%),linear-gradient(155deg,#b2aa92 3%,#6a6558 32%,#4c4942 55%,#272721 88%);
+ box-shadow:0 4px 3px #042425a6,0 4px 0 #a8e7dc98,inset 1px 2px 1px #eee8d94d;
+}
+.mini-game .hb-rock:nth-child(odd) i{width:63%;height:65%;transform:rotate(-11deg)}
+.mini-game .hb-rock i::after{
+ content:"";position:absolute;bottom:-1px;right:-5px;width:45%;height:55%;border-radius:68% 43% 54% 45%;
+ background:linear-gradient(135deg,#7b7361,#383835);box-shadow:1px 3px 2px #112722a3
+}
+.mini-game .hb-wave::before,.mini-game .hb-wave::after{
+ content:"";position:absolute;top:16px;width:47%;height:9px;border-radius:50%;border-bottom:2px solid #97ddd77d;transform:rotate(-7deg)
+}
+.mini-game .hb-wave::after{top:21px;width:34%;margin-left:10px}
+.mini-game .hb-current.hb-land{outline:2px dashed #ffe389;outline-offset:-2px;border-radius:10px}
+.mini-game .hb-raft{touch-action:none;cursor:grab;z-index:2}
+.mini-game .hb-raft i{
+ display:grid;place-items:center;width:84%;height:41px;border-radius:8px;pointer-events:none;
+ background:linear-gradient(transparent 14%,#633514 14% 20%,transparent 20% 80%,#633514 80% 86%,transparent 86%),
+ repeating-linear-gradient(90deg,#77501e,#dfb273 4px,#c08844 7px,#704717 9px);
+ box-shadow:0 3px 3px #0e221fcf,inset 0 1px 2px #ffe195;
+ font:700 13px/1 "Microsoft YaHei",sans-serif;color:#311b09;text-shadow:0 1px #f3d08f;
+}
+.mini-game .hb-river svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:none;stroke:#ffdb8a;stroke-width:3px}
+.mini-game .hb-river path+path{stroke-dasharray:4 3;stroke:#d2f6eb}
+
+/* Leg, shank and thick cut, with placement previews */
+.mini-game[data-round="29"] [data-act^="p"]:enabled{touch-action:none;cursor:grab}
+.mini-game .hb-cut{display:flex;align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.mini-game .hb-steak{
+ display:grid;place-items:center;width:100%;height:30px;border-radius:6px;font-size:12px;
+ color:#fff2d0;text-shadow:0 1px 3px #2d0300,0 0 2px #230500;
+ background:linear-gradient(#31060052,#30070055),var(--cut) center/140% auto no-repeat,var(--piece);
+ border:1px solid var(--piece)
+}
+.mini-game[data-round="29"] .hb-fit{background:linear-gradient(#48775b,#285f46);box-shadow:inset 0 0 0 1px #abe7aa}
+.mini-game[data-round="29"] .hb-block{background:#742e20;box-shadow:inset 0 0 0 1px #f79779}
+
+/* Pan of hot oil, spring rolls and three-stop fire control */
+.mini-game .hb-wok{display:flex;align-items:center;justify-content:space-around}
+.mini-game .hb-wok>span{display:grid;justify-items:center}
+.mini-game .hb-pan{
+ display:grid;place-content:center;position:relative;height:84px;width:min(57%,205px);
+ border-radius:48%;border:5px double #a2937e;
+ background:radial-gradient(ellipse,#d69537 10%,#a7641b 49%,#643811 59%,#211c16 62%,#514641 71%,#736451);
+ box-shadow:0 3px 3px #1c0803,0 calc(3px + var(--heat)*1px) calc(5px + var(--heat)*6px) #f98322d6,
+ inset 0 -2px 4px #13120c;
+}
+.mini-game .hb-pan::before,.mini-game .hb-pan::after{
+ content:"";position:absolute;top:32%;left:-14px;width:10px;height:24%;border:4px solid #a2937e;border-right:none;border-radius:7px 0 0 7px;
+}
+.mini-game .hb-pan::after{left:auto;right:-14px;transform:scaleX(-1)}
+.mini-game .hb-pan b{
+ position:relative;width:86px;height:16px;margin:1px;border-radius:5px;
+ background:radial-gradient(ellipse,#fffa 0 7%,transparent 15%) 0 0/9px 7px,
+ radial-gradient(ellipse,#ae611887 0 5%,transparent 18%) 0 0/6px 5px,
+ linear-gradient(90deg,#b78b57 2%,transparent 6%,transparent 92%,#ac783c),
+ linear-gradient(#ccad77,#fff4d4 30%,#e6c58f 72%,#a67138);
+ transform:rotate(-7deg);box-shadow:0 3px 4px #491d05de,inset 0 0 2px #925b2a;
+}
+.mini-game .hb-pan b::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ background:radial-gradient(ellipse,#d0752480 0 9%,transparent 22%) 1px 2px/7px 8px,
+ linear-gradient(#a95417,#ffca66 26%,#cc691f 76%,#7e3207);opacity:var(--toast);
+}
+.mini-game .hb-pan b:nth-child(2){margin-left:7px}
+.mini-game .hb-pan i{
+ position:absolute;top:calc(14% + var(--n)*10%);left:calc(12% + mod(var(--n),2)*71% + mod(var(--n),3)*2%);
+ width:6px;height:6px;border-radius:50%;border:1px solid #ffeb9bbf;
+ box-shadow:5px 2px 0 -1px #ffcd7788;
+ animation:hb-bubble calc(1s - var(--heat)*.26s) calc(var(--n)*-.18s) infinite ease-in-out;
+}
+@keyframes hb-bubble{from{transform:translateY(4px) scale(.5);opacity:.8}to{transform:translateY(-8px) scale(1.4);opacity:0}}
+.mini-game .hb-pan.hb-hot b{filter:brightness(.59)}
+.mini-game .hb-pan.hb-ready{border-color:#ffda81}
+.mini-game .hb-stove,.mini-game .hb-stove button{touch-action:none;cursor:ew-resize}
+.mini-game .hb-valve{position:relative;height:36px;display:flex;align-items:center;justify-content:center}
+.mini-game .hb-valve::before{
+ content:"";width:67%;height:8px;border-radius:9px;background:linear-gradient(90deg,#d7bb70,#f99842,#b3401e);
+ box-shadow:0 1px 1px #fadeac42,inset 0 2px 2px #230d08b8
+}
+.mini-game .hb-valve i{
+ position:absolute;width:28px;height:28px;transform:translateX(-50%);border-radius:50%;
+ border:2px solid #ffdda3;background:radial-gradient(ellipse,#412311 20%,#b8792d 28%,#d6a25a 45%,#673712 63%);
+ box-shadow:0 3px 5px #0b0907ad
+}
+.mini-game .hb-stove .mini-grid{margin-top:0}
+.mini-game .hb-stove [data-act].tile{min-height:48px;padding-block:4px;gap:0}

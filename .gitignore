@@ -54,3 +54,27 @@ desktop.ini
 # Three.js browser distribution is a required static asset, not a local build cache
 !三国/vendor/three/build/
 !三国/vendor/three/build/three.module.js
+
+# Large media, release packages and review renders stay on the local machine
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.zip
+*.blend
+*.blend1
+chuka-1997/通关实录/
+chuka-1997/上线实录/
+chuka-1997/宣传片/
+chuka-1997/图库/游戏素材/
+chuka-1997/图库/高清人物图库/
+chuka-1997/图库/高清料理图库/
+chuka-1997/图库/高清厨具图库/
+kabutack/review/**/models/
+kabutack/review/**/stills/
+kabutack/review/**/*.png
+kabutack/review/**/*.jpg
+kabutack/review/**/*.glb
+kabutack/release/walkthrough/
+kabutack/release/launch/
+qingming_picture/studio/

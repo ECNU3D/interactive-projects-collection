@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "channelCount": 1,
+  "sampleRate": 24000,
+  "model": "Qwen3-TTS VoiceDesign + Base (local)",
+  "clips": {
+    "s01": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "阿昴，快来！绍安回来了。他说，他要接管菊下楼！",
+      "file": "s01.mp3",
+      "duration": 4.72,
+      "sha256": "0bea69c8bcfce8c459fc9f69ee8b1e06d06aae2b40a4b6dade0023e63944dc58",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -3.14
+    },
+    "s02": {
+      "role": "shao",
+      "character": "绍安",
+      "text": "任命书就在这儿。从今天起，这间酒楼，归我绍安了。",
+      "file": "s02.mp3",
+      "duration": 6.16,
+      "sha256": "30e21627a1c3a46dc11e28e77faf52f4564bf931cbbf6670d14359883792eaf8",
+      "integratedLUFS": -18.54,
+      "truePeakDb": -2.35
+    },
+    "s03": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "当年是我娘收你做徒弟的。你还记得她教你的第一道菜吗？",
+      "file": "s03.mp3",
+      "duration": 4.64,
+      "sha256": "188a8b5aaabcc58d0258ab0d77eaf66a298296f2cde6a3953cb7804445fec0d2",
+      "integratedLUFS": -18.54,
+      "truePeakDb": -2.49
+    },
+    "s04": {
+      "role": "shao",
+      "character": "绍安",
+      "text": "哼，阿贝师傅那点手艺，我早就超过了！",
+      "file": "s04.mp3",
+      "duration": 4.64,
+      "sha256": "087a865b0992792651df8642c3b06533547437df319a368f7e7b3c87d7d375d2",
+      "integratedLUFS": -18.55,
+      "truePeakDb": -2.42
+    },
+    "s05": {
+      "role": "li",
+      "character": "李提督",
+      "text": "先别急着换招牌。今天，我想尝尝你们的炒饭。",
+      "file": "s05.mp3",
+      "duration": 4.4,
+      "sha256": "460fb1eac365498c321522ce5b868db629bded96f59e71cda2c3887de696e858",
+      "integratedLUFS": -18.54,
+      "truePeakDb": -2.47
+    },
+    "s06": {
+      "role": "shao",
+      "character": "绍安",
+      "text": "李提督，请看！鲜虾、蟹钳、贝肉，这是我的海鲜炒饭。",
+      "file": "s06.mp3",
+      "duration": 6.8,
+      "sha256": "5c379bc801fd2429ac340d508bb243099577f2fd76f9b8df8abc62e76f7877ca",
+      "integratedLUFS": -18.58,
+      "truePeakDb": -2.42
+    },
+    "s07": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "阿昴，咱们连一只虾都没剩下。你打算拿什么跟他比？",
+      "file": "s07.mp3",
+      "duration": 4.56,
+      "sha256": "0d3e61087edaadcead092b70e5f7efa7c78b3e6bbf04457ca99be7a1240f32e1",
+      "integratedLUFS": -18.44,
+      "truePeakDb": -3.19
+    },
+    "s08": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "姐，你还记得吗？小时候我生了病，什么都吃不下。",
+      "file": "s08.mp3",
+      "duration": 4.64,
+      "sha256": "9b02f76c885e25c53d0de03fe1851ff03508e83d4c6d056cbf1fafff3076a630",
+      "integratedLUFS": -18.57,
+      "truePeakDb": -2.43
+    },
+    "s09": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "记得。娘一端出那盘金灿灿的炒饭，你就捧着碗不肯撒手。",
+      "file": "s09.mp3",
+      "duration": 5.04,
+      "sha256": "37644126b025088eed04bf64e54b9939879cab600a434ea43077c151d0be480b",
+      "integratedLUFS": -18.53,
+      "truePeakDb": -2.48
+    },
+    "s10": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "对！一碗白饭，两个鸡蛋。今天，就做娘的黄金炒饭！",
+      "file": "s10.mp3",
+      "duration": 5.44,
+      "sha256": "04ff10deb1bf80f4486707a72083092fd56caab841335e3212c0732bbfe4721f",
+      "integratedLUFS": -18.53,
+      "truePeakDb": -2.42
+    },
+    "s11": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "我把食材都装进竹篮了。找齐白饭和鸡蛋，灶上交给你！",
+      "file": "s11.mp3",
+      "duration": 4.32,
+      "sha256": "f9d327c20f02c66c2668189244620889bc3f5924567497e0c431da5f07d6a67d",
+      "integratedLUFS": -18.49,
+      "truePeakDb": -2.49
+    },
+    "s12": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "齐了！先把鸡蛋打散。趁蛋液还没凝固，就得下米饭。",
+      "file": "s12.mp3",
+      "duration": 5.04,
+      "sha256": "ee8c3652496ee6e7c94e01948debcb0353c07fa4646c4e351adf95142911f3b6",
+      "integratedLUFS": -18.64,
+      "truePeakDb": -2.36
+    },
+    "s13": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "就是现在，倒米饭！",
+      "file": "s13.mp3",
+      "duration": 2.08,
+      "sha256": "b0263ccc4fb41d19b2223712cc43b0d852672576a6d5647a8c9b62bc0370dfeb",
+      "integratedLUFS": -18.43,
+      "truePeakDb": -2.77
+    },
+    "s14": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "手别停！让每一粒米，都裹上一层金黄的蛋衣。",
+      "file": "s14.mp3",
+      "duration": 4.480042,
+      "sha256": "9317dd88d3bbf278bb25d1730780b3ba53b3c071eed96616f3bd5b0f75d0dee5",
+      "integratedLUFS": -18.5,
+      "truePeakDb": -2.34
+    },
+    "s15": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "李提督，请尝尝我的黄金炒饭！",
+      "file": "s15.mp3",
+      "duration": 2.8,
+      "sha256": "161921ce20ed4f19f09285215914da97c86f29fb62709af44629dbccebd0fd57",
+      "integratedLUFS": -18.63,
+      "truePeakDb": -2.4
+    },
+    "s16": {
+      "role": "shao",
+      "character": "绍安",
+      "text": "连一点肉都没有，光凭鸡蛋和白饭？",
+      "file": "s16.mp3",
+      "duration": 3.52,
+      "sha256": "40def2c7099e9027f9bd2269b494bde17b9779212cf0a591c92c7bebaf99696f",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -2.46
+    },
+    "s17": {
+      "role": "li",
+      "character": "李提督",
+      "text": "奇怪，明明闻得见蛋香，怎么找不到一块鸡蛋？",
+      "file": "s17.mp3",
+      "duration": 4.24,
+      "sha256": "1252ad5bdd88d9cd2228c54e2a40534c6d2d93820c1a484aaff9cfb27838cb04",
+      "integratedLUFS": -18.44,
+      "truePeakDb": -2.67
+    },
+    "s18": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "您仔细看，鸡蛋就在每一粒米上！",
+      "file": "s18.mp3",
+      "duration": 3.36,
+      "sha256": "52dfb21a8bb35c84455dfde9cf2b97f8393b383eaf9bf7b98ae93596591c2147",
+      "integratedLUFS": -18.54,
+      "truePeakDb": -2.45
+    },
+    "s19": {
+      "role": "li",
+      "character": "李提督",
+      "text": "好！米粒分明，松软又有弹性。这股香味，我在菊下楼尝过。",
+      "file": "s19.mp3",
+      "duration": 7.44,
+      "sha256": "6b64ea498e4f650f062b7f0e3ac9fef5b4b2430a7c3c7b5512fe6058f95939dc",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -2.47
+    },
+    "s20": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "阿昴，娘要是能尝一口，该多高兴啊。",
+      "file": "s20.mp3",
+      "duration": 3.520042,
+      "sha256": "c571b3ec9a89b2be9c546146670744f2188c273f87d5e00224a8c5a8db5dd2c0",
+      "integratedLUFS": -18.44,
+      "truePeakDb": -3.61
+    },
+    "s21": {
+      "role": "li",
+      "character": "李提督",
+      "text": "绍安，这份任命书先收起来。菊下楼的新掌厨，要凭真本事来定。",
+      "file": "s21.mp3",
+      "duration": 6.4,
+      "sha256": "88da1b73ee7fe8eae5020785eb2aeb56f0006ac89818244dc84dedbc63e807bb",
+      "integratedLUFS": -18.45,
+      "truePeakDb": -2.43
+    },
+    "s22": {
+      "role": "li",
+      "character": "李提督",
+      "text": "下一场，我要你们重现阿贝师傅当年的那道麻婆豆腐！",
+      "file": "s22.mp3",
+      "duration": 4.801958,
+      "sha256": "d583aeff4f9d7b45509af043e2aa54136418b4c4a562cf9851ed9734bc914353",
+      "integratedLUFS": -18.45,
+      "truePeakDb": -2.87
+    },
+    "s23": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "娘，今天，我也能让人吃得这么开心了。",
+      "file": "s23.mp3",
+      "duration": 3.68,
+      "sha256": "84a30de94ffd5daacad0a718115f3faf843e220d6b26f88d06d9c7806775a83d",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -2.54
+    },
+    "a01": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "绍安！你可以瞧不起我，但我不许你这样说我娘！",
+      "file": "a01.mp3",
+      "duration": 4.72,
+      "sha256": "e0b9cb041ac67e1508af0ccb6aa1207e704b4bddfa10d5deb359553368a30c02",
+      "integratedLUFS": -18.54,
+      "truePeakDb": -2.48
+    },
+    "a02": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "姐，把围裙给我。娘教过我，灶上的事，就在灶上分个高下。",
+      "file": "a02.mp3",
+      "duration": 6.24,
+      "sha256": "b8c3a25f716f663ead1de5297b5fdde88ba9ec21463c6dcf64ca51fd22d863a7",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -2.43
+    },
+    "a03": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "先看看他锅里有什么。再好的海味，也盖不住米饭本来的香气。",
+      "file": "a03.mp3",
+      "duration": 5.68,
+      "sha256": "03329b00cdbcba5aaefa40f1a01341b64f20515c2dfa5843a3353d884c4ea3c8",
+      "integratedLUFS": -18.55,
+      "truePeakDb": -2.42
+    },
+    "t01": {
+      "role": "ling",
+      "character": "阿玲",
+      "text": "这两个篮子装的不一样。记住它们的位置，再试一次。",
+      "file": "t01.mp3",
+      "duration": 4.081958,
+      "sha256": "832509843a6d2891037359c6de9d1efedc8102405546fa6226f8dd082b6c2f9a",
+      "integratedLUFS": -18.46,
+      "truePeakDb": -2.89
+    },
+    "t02": {
+      "role": "mao",
+      "character": "小当家",
+      "text": "差一点！等指针进了金色的地方，再动手。",
+      "file": "t02.mp3",
+      "duration": 4,
+      "sha256": "0d116f237991f4558080a57f6ec7a25ebbdd509b452e6f15caed93fb09e80b88",
+      "integratedLUFS": -18.53,
+      "truePeakDb": -2.44
+    }
+  }
+}

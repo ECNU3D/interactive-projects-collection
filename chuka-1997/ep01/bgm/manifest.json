@@ -1,0 +1,67 @@
+{
+  "disc": "ZACL-1047",
+  "catalog": "https://books.rakuten.co.jp/rb/3941873/",
+  "source": "https://homeless-memory-music.tistory.com/22",
+  "tracks": [
+    {
+      "track": "03",
+      "name": "復讐の誓い",
+      "file": "03-vow.mp3",
+      "duration": 105.89,
+      "integratedLUFS": -17.77,
+      "truePeakDb": -4.65,
+      "sourcePcmMD5": "2516595222f91b92e99c1429e77c9031",
+      "sha256": "72fc87ffd846a18d4cf2d235fe4a689d20dcfe9fc0bf88fc89d7815965e7bc03"
+    },
+    {
+      "track": "04",
+      "name": "万里の長城",
+      "file": "04-great-wall.mp3",
+      "duration": 91.92,
+      "integratedLUFS": -17.76,
+      "truePeakDb": -7.05,
+      "sourcePcmMD5": "bb6c5f8f19a7160b78bd2d05c90460ec",
+      "sha256": "73ce7cb22cbc833a8135d6e69342adf8fe0d2127e5b43ab5889d96300a6b4a71"
+    },
+    {
+      "track": "06",
+      "name": "優しく偉大な母さん",
+      "file": "06-mother.mp3",
+      "duration": 97.17,
+      "integratedLUFS": -17.76,
+      "truePeakDb": -2.78,
+      "sourcePcmMD5": "b95b92f9513ecea374d790cfd37d5753",
+      "sha256": "f09ef030be9dcb37954ec7e560c09f9a018a0b34e22ca945e5afb6db09eab77e"
+    },
+    {
+      "track": "07",
+      "name": "菊下楼",
+      "file": "07-restaurant.mp3",
+      "duration": 98.79,
+      "integratedLUFS": -17.77,
+      "truePeakDb": -6.32,
+      "sourcePcmMD5": "3b6b7fed19401acc33ceeb96be37c9b7",
+      "sha256": "938e49d0ba7b2686440444d16ffc6b820368a5e55e098d633af6413f7bc12add"
+    },
+    {
+      "track": "08",
+      "name": "明日への希望",
+      "file": "08-hope.mp3",
+      "duration": 91.12,
+      "integratedLUFS": -17.76,
+      "truePeakDb": -5.82,
+      "sourcePcmMD5": "d4c198bdcecb7544bea2955141bfc18f",
+      "sha256": "8e67228a9f99ecbcf4ce3e69c7273a01e95eed2473c81bda5a756b742fcd4b19"
+    },
+    {
+      "track": "17",
+      "name": "妖艶",
+      "file": "17-mystery.mp3",
+      "duration": 107.04,
+      "integratedLUFS": -17.76,
+      "truePeakDb": -3.08,
+      "sourcePcmMD5": "3e2a1b5840d26a6e57067780b6d68d1f",
+      "sha256": "a30b8b39d7f73af8de3181f677cd047d22c07363514ef54869bdcc6433e61fc7"
+    }
+  ]
+}

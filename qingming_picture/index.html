@@ -2,70 +2,83 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-<title>清明上河圖 · 入畫遊</title>
-<link rel="stylesheet" href="css/style.css">
-<script type="importmap">
-{ "imports": { "three": "./lib/three.module.js" } }
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#151f1a">
+<title>清明上河图 · 入画游</title>
+<link rel="icon" href="assets/emblem.svg">
+<link rel="preload" href="assets/river-dawn.webp" as="image">
+<link rel="preload" href="assets/brush.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/journal.css">
+<link rel="stylesheet" href="css/marketPuzzles.css">
+<link rel="stylesheet" href="css/wardrobe.css"><link rel="stylesheet" href="css/lanternRun.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/play.css">
+<link rel="stylesheet" href="css/regatta.css">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
 </head>
 <body>
-
-<canvas id="scene"></canvas>
-
-<!-- 绢本纸纹与晕影 -->
-<div id="grain"></div>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="sound" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="waves" d="M15.7 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol><symbol id="muted" viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3zM16 10l5 5m-5 0 5-5"/></symbol>
+  <symbol id="cog" viewBox="0 0 24 24"><path d="m10 2-.7 2.6-2 .9-2.5-1.2-2 3.6L4.7 10v3.7l-2 2.1 2.1 3.7 2.6-1 1.9 1 .8 2.5h4l.8-2.6 1.9-1 2.5 1.1 2.1-3.7-1.9-2V10l1.9-2.1-2.1-3.6-2.5 1.2-2-.9L14 2Z"/><circle cx="12" cy="12" r="3.6"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6C9.5 4.4 6 3.8 2 4.4v14.3c3.8-.9 7.3-.4 10 1.2 2.7-1.6 6.2-2.1 10-1.2V4.4C18 3.8 14.5 4.4 12 6v14"/></symbol>
+  <symbol id="scroll" viewBox="0 0 24 24"><path d="M4 2v20M20 2v20M4 5h16M4 19h16M4 16l6-6 3.5 3.5L16 11l4 4"/><circle cx="14" cy="9" r="1"/></symbol>
+  <symbol id="fly" viewBox="0 0 24 24"><path d="M2 9h12c5 0 3-7-.5-5M5 13h14c4 0 3-6 0-5M2 17h11c4 0 3.5 6-.5 4"/></symbol>
+  <symbol id="icon-x" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  <symbol id="foot" viewBox="0 0 24 24"><path d="M13 8l-2 6 5 2 2 6M4 21l5-5m-5-4 3-4 5-1 4 4h4"/><circle cx="14" cy="3.4" r="1.9"/></symbol>
+  <symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m16.5 7.5-3 6-6 3 3-6z"/></symbol>
+</svg>
+<canvas id="scene" aria-label="汴京三维漫游"></canvas>
 <div id="vignette"></div>
-
-<!-- 标题入画页 -->
-<div id="title-screen">
-  <div class="scroll-band"></div>
-  <div class="band-caption">《清明上河圖》原卷 · 北宋 · 張擇端 · 故宮博物院藏</div>
-  <div class="title-frame">
-    <div class="title-col">
-      <h1 class="title-vertical">清明上河圖</h1>
-      <div class="seal">入畫</div>
+<main id="title-screen">
+  <div class="art"></div><div class="wash"></div>
+  <div class="brand"><img src="assets/emblem.svg" alt="">入画游</div>
+  <div class="intro">
+    <div class="byline"><i></i>北宋<span>·</span>张择端<i></i></div>
+    <h1 aria-label="清明上河图">清明上河圖<span class="seal" aria-hidden="true">汴京</span></h1>
+    <div class="actions">
+      <button class="cta red" id="enter-btn" disabled><span>虹桥灯约</span></button>
+      <button class="cta jade" id="race-btn" disabled><span>汴河竞渡</span></button>
+      <button class="cta" id="roam-btn" disabled><span>自由漫游</span></button>
     </div>
-    <div class="title-side">
-      <p class="title-sub-vertical">北宋 · 張擇端 筆</p>
-      <p class="title-sub-vertical dim">汴京盛景 · 可遊可居</p>
-    </div>
+    <div id="load-status" role="status">展卷中…</div>
+    <div id="story-status"></div>
   </div>
-  <div class="title-bottom">
-    <button id="enter-btn" disabled>入 畫 一 遊</button>
-    <p class="hint-line">滑鼠環顧 · W A S D 行走 · Shift 疾行 · M 憑虛御風 · 行至妙處自有講解</p>
-    <p id="load-status" class="hint-line dim">畫卷徐徐展開⋯⋯</p>
+  <div class="notes">
+    <button data-open="help"><svg><use href="#book"/></svg>游玩指南</button>
+    <b></b>
+    <button data-open="about"><svg><use href="#scroll"/></svg>画卷小记</button>
   </div>
-</div>
-
-<!-- 讲解字幕 -->
-<div id="narration-box" class="hidden">
-  <div id="narration-title"></div>
-  <div id="narration-text"></div>
-  <div id="narration-next"></div>
-</div>
-
-<!-- POI 进入提示（题签） -->
-<div id="poi-plaque" class="hidden"></div>
-
-<!-- 触屏虚拟摇杆（左下，触屏设备自动显示） -->
-<div id="joystick" class="hidden"><div id="joy-knob"></div></div>
-
-<!-- 手卷进度条：原画长卷，行至何处标记即指向原画对应段落（手卷右起左行） -->
-<div id="scroll-bar">
-  <div class="scroll-roller left"></div>
-  <div id="scroll-track">
-    <div id="scroll-marker"></div>
+</main>
+<div id="game" hidden>
+  <button id="mission" data-open="journal"></button>
+  <button id="interact" hidden><span></span></button>
+  <button id="wind" hidden aria-label="踏风疾行"><svg aria-hidden="true"><use href="#fly"/></svg><span>踏风</span></button>
+  <aside id="courier" hidden aria-live="polite"></aside>
+  <div id="subtitle" hidden></div>
+  <button id="ask" hidden></button>
+  <button id="reply" aria-live="polite" hidden><b></b><span></span></button>
+  <button id="skip" hidden>略过观景　›</button>
+  <div id="narration-box" class="hidden">
+    <div id="narration-title"></div><div id="narration-text"></div><div id="narration-next"></div>
   </div>
-  <div class="scroll-roller right"></div>
+  <div id="poi-plaque" class="hidden"></div>
+  <div id="joystick" class="hidden"><div id="joy-knob"></div></div>
+  <button id="scroll-bar" data-open="journal" aria-label="展开手卷，查看足迹与前往地标">
+    <span class="scroll-roller"></span><span id="scroll-track"><span id="scroll-marker"></span></span><span class="scroll-roller"></span>
+  </button>
 </div>
-
-<!-- 右上角状态 -->
-<div id="hud-corner">
-  <button id="mute-btn" title="靜音">樂</button>
-  <button id="view-btn" title="視角">遊</button>
-</div>
-
+<nav id="hud-corner" aria-label="功能">
+  <button id="view-btn" title="鸟瞰 (M)" hidden><svg><use href="#fly"/></svg></button>
+  <button id="mute-btn" title="静音"><svg><use href="#sound"/></svg></button>
+  <button data-open="settings" title="设置"><svg><use href="#cog"/></svg></button>
+  <button id="full" title="全屏"><svg><use href="#expand"/></svg></button>
+</nav>
+<dialog id="sheet">
+  <button id="close" aria-label="关闭"><svg><use href="#icon-x"/></svg></button>
+  <section id="content"></section>
+</dialog>
+<div id="toast" role="status" hidden></div>
 <script type="module" src="js/main.js"></script>
 </body>
 </html>

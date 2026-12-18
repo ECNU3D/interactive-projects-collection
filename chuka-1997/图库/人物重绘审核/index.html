@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>中华小当家 · 人物设定审核</title>
+<link rel="icon" href="../../assets/logo.png">
+<link rel="stylesheet" href="style.css">
+<script src="../../icons.js" defer></script>
+<script src="cast.js" defer></script>
+<script src="story.js" defer></script>
+<script src="review.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="../../assets/logo.png" alt="中华小当家"><span></span>人物设定审核</div>
+ <div class="actions">
+  <div class="progress"><span id="progressText"></span><div class="line"><i></i></div></div>
+  <button id="summary" class="red"><i data-i="audit"></i>审核清单</button>
+ </div>
+</header>
+<div class="layout">
+ <aside aria-label="人物目录" id="side">
+  <div class="tools">
+   <div class="space"><b>人物目录 <small id="total"></small></b><button class="plain mobile" id="hide" aria-label="关闭目录"><i data-i="x"></i></button></div>
+   <label class="storyPicker"><i data-i="book"></i><select id="arc" aria-label="按剧情段落或集数查看人物"></select></label>
+   <label class="search"><i data-i="search"></i><input id="query" type="search" aria-label="搜索人物、剧情或集数" placeholder="姓名、剧情、第 16 集"></label>
+   <button id="batch" aria-pressed="false"></button>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div id="cast"></div>
+  <a class="home" href="../高清人物图库/index.html"><i data-i="grid"></i>设定图总览<i data-i="link"></i></a>
+ </aside>
+ <div class="veil" hidden></div>
+ <main>
+ <div id="empty" hidden><strong>没有符合条件的人物</strong><button id="clear">查看全部</button></div>
+ <div class="wrap" id="card">
+  <div class="titleLine">
+   <div class="identity">
+    <button class="mobile plain" id="menu" aria-label="打开人物目录"><i data-i="list"></i></button>
+    <h1 id="name"></h1><span id="alias"></span><span id="role"></span>
+   </div>
+   <div class="steps"><button id="prev" aria-label="上一位" title="上一位（←）"><i data-i="back"></i></button><strong id="position"></strong><button id="next" aria-label="下一位" title="下一位（→）"><i data-i="next"></i></button></div>
+  </div>
+  <div class="storyLine">
+   <button id="storyJump" title="查看同一段剧情的全部出场人物"><i data-i="book"></i><span id="segment"></span><i data-i="next"></i></button>
+   <div class="screenInfo"><span id="debut"></span><span id="times"></span><span id="appearanceNote"></span></div>
+  </div>
+  <div class="art">
+   <section class="sheet panel">
+    <div class="caption"><b><i class="stamp" data-i="art"></i>写实设定图</b>
+     <div class="modes"><button class="plain" data-mode="full" aria-pressed="true">整张设定</button><button class="plain" data-mode="face" aria-pressed="false">面部特写</button></div>
+    </div>
+    <button class="pic" id="viewHD" aria-label="放大设定图"><img id="hd" draggable="false" alt="写实设定"><span class="expand"><i data-i="zoom"></i></span></button>
+    <div class="credit"><span id="hdsize"></span><a id="previous" hidden target="_blank" rel="noopener">查看旧稿 ↗</a><a id="file" download><i data-i="download"></i>保存设定图</a></div>
+   </section>
+   <div class="refgroup">
+    <section class="panel ref">
+     <div class="caption"><b><i class="stamp" data-i="film"></i>动画原图</b><a id="source" rel="noreferrer" target="_blank">出处<i data-i="link"></i></a></div>
+     <button class="pic" id="viewSrc" aria-label="放大原图"><img id="src" draggable="false" alt="原版动画"><span class="expand"><i data-i="zoom"></i></span></button>
+     <div id="references" aria-label="切换动画原图"></div>
+     <div class="credit"><span id="srcsize"></span><a id="orig" target="_blank" rel="noopener">查看原文件<i data-i="link"></i></a></div>
+    </section>
+    <section class="brief">
+     <b><i data-i="eye"></i>核对要点 <a id="refLink" target="_blank" rel="noopener"></a></b><p id="focus"></p>
+     <small>写实稿由 Image Gen 生成。原图未展示的服装细节、背面和鞋履按造型补全。</small>
+    </section>
+   </div>
+  </div>
+  <section class="decision panel">
+   <div class="line1">
+    <b><i data-i="edit"></i>审核意见</b>
+    <div id="mark"><button data-state="0">待审核</button><button data-state="2"><i data-i="flag"></i>需修改</button><button data-state="1"><i data-i="check"></i>通过</button></div>
+   </div>
+   <textarea id="note" rows="2" placeholder="记录要调整的五官、服装或视图细节…" aria-label="审核意见"></textarea>
+   <div class="line2"><span id="saved"></span><button class="plain" id="pending">下一位待审核<i data-i="right"></i></button></div>
+  </section>
+  <footer><span><kbd>←</kbd> <kbd>→</kbd> 切换人物　点击图片放大，滚轮缩放，拖动查看</span><a href="../高清人物图库/生成提示词.md" target="_blank" rel="noopener">查看生成提示词<i data-i="link"></i></a></footer>
+  <p class="sourceNote">集数依据分集剧情、配音表和剧照整理，包含回忆。未逐帧统计无台词镜头。同集人物按剧情关系排列，原图库编号保持不变。</p>
+ </div>
+ </main>
+</div>
+<dialog id="zoom" aria-label="放大预览">
+ <div class="zbar"><b id="zname"></b><div class="switch"><button data-view="hd">设定图</button><button data-view="src">原图</button></div><button id="closeZ" class="plain" aria-label="关闭大图"><i data-i="x"></i></button></div>
+ <div id="pan"><img id="big" alt="放大预览" draggable="false"></div>
+ <div class="zfoot"><button data-z="-1" aria-label="缩小">−</button><button data-z="0" title="恢复适合窗口大小" id="percent"></button><button data-z="1" aria-label="放大">＋</button><button id="fit">适合窗口</button></div>
+</dialog>
+<dialog id="reports" aria-labelledby="rtitle">
+ <div class="rbar"><div class="space"><h2 id="rtitle">审核清单</h2><button id="closeR" class="plain" aria-label="关闭清单"><i data-i="x"></i></button></div>
+ <div id="counts"></div><p>意见保存在当前浏览器，导出文件包括全部人物和备注。</p></div>
+ <div id="rlist"></div>
+ <div class="rfoot"><button id="upload"><i data-i="up"></i>导入 JSON</button><input id="load" type="file" accept=".json" hidden><button id="csv">导出 CSV</button><button class="red" id="export"><i data-i="download"></i>导出 JSON</button></div>
+</dialog>
+</body></html>

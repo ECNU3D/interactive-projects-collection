@@ -1,0 +1,33 @@
+/* Keep the 3D view full bleed. Reserve the host's insets for interactive surfaces. */
+:root {
+  --toy-height:calc(100vh - var(--in-top) - var(--in-bottom));
+  --toy-width:calc(100vw - var(--in-left) - var(--in-right));
+  --toy-frame:var(--in-top) var(--in-right) var(--in-bottom) var(--in-left);
+}
+@supports (height:100dvh) {
+  :root {--toy-height:calc(100dvh - var(--in-top) - var(--in-bottom))}
+}
+#season {inset:var(--toy-frame);box-shadow:0 0 0 100vmax #102856}
+#veil:not([hidden]) ~ #awardToast,body:has(#veil:not([hidden])) #awardToast {display:none}
+.opticTitle {top:max(var(--in-top),12px)}
+#opticNav,#opticNumbers {top:max(var(--in-top),var(--edge))}
+#opticBottom {bottom:max(var(--in-bottom),12px)}
+@media (max-width:570px) and (min-height:511px) {
+  .opticTitle {top:calc(var(--top) + 52px);display:flex;align-items:center;gap:12px}
+  #opticName {margin:0;font-size:19px;letter-spacing:1px}
+  #opticStages button {min-width:36px;height:30px}
+}
+@media (max-height:510px) {
+  #opticNav,#opticNumbers,.opticTitle {top:max(var(--in-top),8px)}
+  #opticBottom {bottom:max(var(--in-bottom),8px)}
+}
+#seriesPop,#collection,#resetDialog {inset:var(--toy-frame);margin:auto}
+#resetDialog {max-height:calc(var(--toy-height) - 24px);max-width:calc(var(--toy-width) - 22px)}
+#closeUp {inset:var(--toy-frame);width:var(--toy-width);height:var(--toy-height)}
+#dialog:not([data-panel=pause]) .toy-foot {display:none}
+.toy-foot {margin:9px auto 0;color:#59728a;font-size:12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 12px}
+#toy-video {font-size:14px;line-height:40px;color:#096eae;text-decoration:underline;text-underline-offset:3px;font-weight:900}
+@media (pointer:coarse) and (orientation:portrait) {
+  #season {--header:52px}
+  #season[data-view=play] #playField {min-height:0}
+}

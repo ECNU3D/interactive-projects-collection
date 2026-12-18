@@ -1,0 +1,129 @@
+/* 菊下楼和阳泉酒家。Only gesture surfaces block browser panning. */
+.mini-game :is(.ha-mill,.ha-cut,.ha-pan:not(.ha-served)){touch-action:none;cursor:ns-resize}
+.mini-game [data-act].tile.ha-mill{padding:4px 3px;gap:0}
+.mini-game .ha-mill>*{pointer-events:none}
+.mini-game .ha-mill svg{height:59px;filter:drop-shadow(0 3px 4px #10080060)}
+.mini-game .ha-pestle{transform:translateY(var(--depth,0))}
+.mini-game .ha-hit svg{animation:ha-pound .25s ease-out}
+@keyframes ha-pound{
+ 0%{transform:translateY(3px);filter:brightness(1.55)}
+ 35%{transform:translateY(-2px)}
+}
+.mini-game .ha-block{
+ max-width:324px;width:100%;padding:9px 11px 10px;margin:0 auto;
+ border:1px solid #d99855aa;border-radius:12px;
+ background:repeating-linear-gradient(178deg,#ffd68509 1px,#39170310 4px,#2c150502 8px),linear-gradient(105deg,#643821,#955630,#764020,#522f1e);
+ box-shadow:inset 0 2px 5px #ffde9738,inset 0 -6px 9px #260b0678,0 3px 4px #080a0960
+}
+.mini-game .ha-cut{padding-bottom:2px}
+.mini-game .ha-slice{filter:drop-shadow(0 0 4px #ffcd70)}
+.mini-game .ha-ruler{display:grid;gap:2px}
+.mini-game .ha-ruler [data-act]{min-width:0;padding:0;border-radius:5px}
+.mini-game .ha-ruler [data-act].on{color:#22150c;background:#ffda84}
+.mini-game .ha-pan{margin:0 auto;max-width:99px}
+.mini-game .ha-dumpling{transform:translateY(var(--rise,0));filter:drop-shadow(0 3px 2px #22120088)}
+.mini-game .ha-broth{opacity:var(--broth,0);transform-origin:56px 54px;transform:scaleY(var(--broth,0))}
+.mini-game .ha-served{opacity:.42}
+.mini-game .ha-pull{touch-action:none;cursor:ew-resize}
+.mini-game .ha-pull [data-noodle]{filter:drop-shadow(1px 3px 3px #10080688)}
+.mini-game .ha-trace{position:relative}
+.mini-game .ha-trace .mini-grid{margin:0!important}
+.mini-game .ha-trace [data-act]{touch-action:none}
+.mini-game .ha-trace [data-act].hot{cursor:grab}
+.mini-game .ha-trace [data-act].hot:active{cursor:grabbing}
+.mini-game .ha-thread{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mini-game .ha-trace :is(.hot,.done) span{
+ position:relative;z-index:1;min-width:24px;line-height:24px;padding:0 3px;
+ border-radius:14px;background:#073729;color:#fff4d9
+}
+.mini-game .ha-trace [data-act].hot span{background:#8d2614}
+.mini-game .ha-work{position:relative;width:100%;overflow:clip}
+.mini-game .ha-work .ha-ghost{
+ position:absolute;pointer-events:none;left:0;top:0;width:59px;height:59px;z-index:3;
+ object-fit:contain;filter:drop-shadow(0 5px 4px #0c0a0688)
+}
+.mini-game :is(.ha-plums,.ha-fill){touch-action:none;cursor:grab}
+.mini-game :is(.ha-plums,.ha-fill):active{cursor:grabbing}
+.mini-game .ha-plums{display:inline-flex;gap:7px;align-items:center;color:var(--mg-gold)}
+.mini-game .ha-work [data-act].ha-over{border-color:#ffdf80;background:#79542b;box-shadow:inset 0 0 9px #ffd98b57}
+.mini-game .ha-work>svg{touch-action:none}
+.mini-game .ha-shell{cursor:ns-resize}
+.mini-game .ha-shell.ha-over{fill:#f5cb5112;stroke:#ffebac;stroke-width:4}
+.mini-game .ha-fill.tile[data-act]{padding:3px 1px;gap:1px}
+.mini-game .ha-fill .mini-img{width:37px;height:37px}
+.mini-game .ha-fill span{font-size:13px}
+.mini-game .ha-press{opacity:0}
+.mini-game .ha-press:not([transform="translate(0 0)"])[transform]{opacity:1}
+.mini-game .ha-valve{
+ width:100%;max-width:328px;margin:auto;height:44px;position:relative;
+ display:flex;align-items:center;justify-content:center;
+ touch-action:none;cursor:ew-resize
+}
+.mini-game .ha-valve::before{
+ content:"";height:12px;width:85%;border:1px solid #b29059a6;border-radius:6px;
+ background:linear-gradient(#020709,#233739);box-shadow:0 1px 2px #f4d49a33
+}
+.mini-game .ha-valve span{
+ position:absolute;left:calc(50% + var(--offset,0%));top:50%;transform:translate(-50%,-50%);
+ width:41px;height:41px;border-radius:50%;border:1px solid #f5d395;
+ background:radial-gradient(circle,#32190b 14%,#ffd990 19%,#a46430 44%,#4f280f 48%,#ffc269 60%,#75401c 68%);
+ box-shadow:0 2px 6px #090600a8
+}
+.mini-game .ha-valve.ha-ready span{box-shadow:0 0 0 2px #ffe4a6,0 0 13px #ffd175b8}
+.mini-game .ha-steam{filter:blur(3px)}
+.mini-game .piece.ha-leaf{
+ position:relative;overflow:hidden;padding:0;touch-action:none;cursor:move;
+ background:#112a25;border:1px solid #43716b
+}
+.mini-game .ha-leaf img{height:39px;width:45px;object-fit:contain;opacity:.48}
+.mini-game .ha-leaf.ha-gilt{
+ background:radial-gradient(ellipse at 45% 40%,#a27728,#44280e);
+ border-color:#f4bf57;box-shadow:inset 0 0 10px #ffc34138
+}
+.mini-game .ha-gilt img{opacity:1}
+.mini-game .ha-leaf.ha-wet::after{
+ content:"";position:absolute;inset:0;background:
+ radial-gradient(ellipse at 20% 35%,#fffccc 1%,#ffaa1863 6%,transparent 10%),
+ linear-gradient(135deg,transparent 15%,#ffcf43c2 49%,#ffefab 52%,#ffbf3e7d 59%,transparent 95%);
+ opacity:var(--oil)
+}
+.mini-game .ha-cup{touch-action:none;cursor:move;margin:6px auto}
+.mini-game .ha-glass{
+ height:97px;position:relative;margin:auto;border:2px solid #edc999;
+ border-radius:3px 3px 23px 23px;overflow:hidden;transform:rotate(var(--tilt,0));
+ background:linear-gradient(90deg,#ffe4bc38,#c8efdc08,#ffeeba29)
+}
+.mini-game .ha-filling .ha-glass{box-shadow:0 0 12px #e6ab5c83}
+.mini-game .ha-glass::after{
+ content:"";position:absolute;inset:0;
+ background:linear-gradient(90deg,#d58b3e25,#fff2df69 15%,#0000 19%,#0000 80%,#932c061a)
+}
+.mini-game .ha-grad{position:absolute;left:0;height:2px;background:#ffe9bcc7}
+.mini-game .ha-puree{
+ position:absolute;inset:auto 0 0;background:linear-gradient(#ffca65,#e6741a 11%,#942703);
+ height:var(--level);box-shadow:inset 0 3px 0 #ffe79b
+}
+.mini-game .ha-kitchen{
+ display:grid;grid-template-columns:1fr 1.6fr;align-items:end;gap:6px;
+ font-size:14px;color:var(--mg-gold)
+}
+.mini-game .ha-alkali{cursor:grab;touch-action:none}
+.mini-game .ha-alkali .mini-img{width:100%;height:83px}
+.mini-game .ha-knead{touch-action:none;cursor:ns-resize}
+.mini-game .ha-knead.ha-over .ha-dough{stroke:#ffe681;stroke-width:4;filter:drop-shadow(0 0 7px #ffbd5b)}
+.mini-game .ha-pot{
+ display:grid;grid-template-columns:repeat(5,1fr);gap:3px;
+ max-width:300px;margin:auto;padding:6px 12px;background:#151411;
+ border:5px ridge #a28a68;border-radius:31px;box-shadow:0 4px 6px #10080566
+}
+.mini-game .ha-pot.ha-over{border-color:#ffe7ac;box-shadow:0 0 11px #ffd48088}
+.mini-game .ha-pot span{
+ display:grid;place-items:center;border-radius:10px;font-size:12px;height:30px;
+ background-image:radial-gradient(ellipse at 40% 15%,#fdfcd91e,transparent 50%,#591d1048);
+ border:2px solid transparent
+}
+.mini-game .ha-pot .ha-joined{border-color:#fff2b6}
+.mini-game .ha-topping.tile[data-act]{touch-action:none;cursor:grab;padding:3px 1px;gap:0}
+.mini-game .ha-topping.tile[data-act]:disabled{cursor:default;touch-action:manipulation}
+.mini-game .ha-topping .mini-img{height:34px;width:39px}
+.mini-game .ha-topping span{font-size:13px;border-bottom:4px solid;padding:0 3px 2px}

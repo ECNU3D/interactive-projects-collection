@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-Ten standalone browser projects with source code and existing runtime assets: explore literary worlds, play games, and discover history and mechanical principles. Most project interfaces are in Chinese.
+Eighteen standalone browser projects with source code and the runtime assets they need: explore literary worlds, play games, browse research libraries, and discover history and mechanical principles. Most project interfaces are in Chinese.
 
 | Project | Experience | How to run |
 | --- | --- | --- |
@@ -16,6 +16,14 @@ Ten standalone browser projects with source code and existing runtime assets: ex
 | [Pokémon Voxel World](pokemon_minecraft/) | Explore a block-built world with Pokémon-inspired adventures. | Static server → `/pokemon_minecraft/` |
 | [Along the River](qingming_picture/) | Step into a 3D interpretation of Along the River During the Qingming Festival. | Static server → `/qingming_picture/` |
 | [Star Strike](star_fox/) | A Star Fox-inspired 3D rail shooter. | Static server → `/star_fox/` |
+| [Cooking Duel: 52 Episodes](chuka-1997/) | A fan-made cooking game covering all 52 episodes of the 1997 anime, with story mode, arena, daily challenge and two-player mode. The folder also holds an episode and character review page. | Static server → `/chuka-1997/season/` (review page: `/chuka-1997/`) |
+| [Flavors of the Land](flavor-journey/) | An original cooking adventure across six cities, with six mini-games, an art gallery and a review checklist. | Static server → `/flavor-journey/` |
+| [Clow Card Atlas](clow-atlas/) | A 3D gallery of 52 Clow Cards plus the movie-only card, with card archives and episode notes. | Static server → `/clow-atlas/` |
+| [Star Seal: Awakening](clow-siege/) | A two-lane 2D tower-push card battler built on the Clow Card set. | Static server → `/clow-siege/` |
+| [Kabutack: Peace Star](kabutack/) | A 3D robot action game with a 2v2 star-capture cup, local two-player mode and a 52-episode story campaign, plus a robot photo archive. | Open `/kabutack/和平星大作战.html` (dev version: `/kabutack/game/`) |
+| [Spirited Away: Haku's Name](spirited-away/) | A 3D exploration game with a lantern boat race and bathhouse night shift, plus an art and location reference atlas. | Static server → `/spirited-away/prototype/` (atlas: `/spirited-away/research/`) |
+| [Sakura Reference Room](sakura-research/) | A searchable offline library of characters, cards, episodes, manga, music and images for Cardcaptor Sakura. | Open `/sakura-research/index.html` |
+| [Wataru Reference Library](wataru-research/) | A searchable offline library for the 1997 Wataru anime. `seven-realms/` holds the source of an action-puzzle game built on it. | Open `/wataru-research/神龙斗士资料馆.html` |
 
 GBC game entry: `/gb_game/gbc_game/03-zelda-links-awakening-dx.html`.
 
@@ -83,9 +91,33 @@ A Star Fox-inspired 3D rail shooter.
 
 ![Star Strike running in the browser](docs/screenshots/star-fox.png)
 
+### [Cooking Duel: 52 Episodes](chuka-1997/)
+
+The arena mode of the 52-episode cooking game.
+
+![Cooking Duel arena on desktop](chuka-1997/docs/arena-desktop.jpg)
+
+### [Flavors of the Land](flavor-journey/)
+
+Story overview of the original cooking adventure.
+
+![Flavors of the Land story overview](flavor-journey/docs/overview.jpg)
+
+### [Clow Card Atlas](clow-atlas/)
+
+![Clow Card Atlas home page](clow-atlas/preview.jpg)
+
+### [Star Seal: Awakening](clow-siege/)
+
+![Star Seal title screen](clow-siege/previews/title.jpg)
+
+### [Kabutack: Peace Star](kabutack/)
+
+![Kabutack 2v2 star-capture match](kabutack/game/match.jpg)
+
 ## Download
 
-Choose **Code → Download ZIP** on GitHub, or clone this repository. The full collection is approximately 1.6 GB because it includes audio, models, videos, and 3D scenes. GitHub's compressed download size may differ.
+Choose **Code → Download ZIP** on GitHub, or clone this repository. The full collection is approximately 2.5 GB because it includes audio, models, videos, and 3D scenes. GitHub's compressed download size may differ.
 
 ## Run on Windows, macOS, or Linux
 
@@ -134,5 +166,17 @@ Use the same commands inside `3d_structure` for Mechanical Atlas. Mechanical Atl
 - Three Kingdoms loads its required Three.js browser files from `三国/vendor/three`, with the Three.js license included. It does not need a bundled `node_modules` directory.
 
 Audio-generation scripts are optional development tools. To regenerate media, configure your own service credentials. Local key files are excluded by `.gitignore`. Some original project documents refer to local credential paths; those credentials are not supplied.
+
+### Files kept out of the eight newer projects
+
+The eight projects added in December 2026 (`chuka-1997`, `flavor-journey`, `clow-atlas`, `clow-siege`, `kabutack`, `spirited-away`, `sakura-research`, `wataru-research`) are published without large media. The following stay on the author's machine and are listed in `.gitignore`:
+
+- All `.mp4`, `.mov`, `.webm` and `.mkv` videos, including playthrough recordings, launch videos and the short cutscenes in `chuka-1997/season/films`. The cooking game shows the still image for each cutscene instead, and the skip button still works.
+- All `.zip` release packages, such as the offline bundles and the Bilibili Toy packages. Some project READMEs still link to them.
+- Blender `.blend` source files.
+- High-resolution image galleries in `chuka-1997/图库` (game assets, character, dish and utensil galleries) and the recording and promo folders of `chuka-1997`.
+- Model files and render stills under `kabutack/review` (the review pages themselves are kept, so the model viewers there open without models), plus the walkthrough and launch videos in `kabutack/release`.
+- The bundled single-file HTML builds in `clow-atlas/dist` and `clow-siege/dist`. Open each project's `index.html` instead, or run `python tools/standalone.py` (atlas) or `npm run build` (siege) to rebuild them.
+- `spirited-away/output` (built offline HTML and recordings), `wataru-research/本地素材库` (local third-party media and the built Seven Realms game), and `qingming_picture/studio` (a local high-quality edition with large textures).
 
 Original documentation, source records, third-party licenses, and attribution notices remain in the individual project directories.

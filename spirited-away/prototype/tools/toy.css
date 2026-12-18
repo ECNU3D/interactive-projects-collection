@@ -1,0 +1,38 @@
+/* The editor can display a phone-sized preview without native SDK insets. */
+@media (orientation:portrait) and (max-width:700px),(orientation:portrait) and (pointer:coarse){
+ :root{--floor-top:clamp(70px,12vh,96px);--floor-bottom:clamp(58px,10vh,84px)}
+ #waypoint{--waypoint-ceiling:calc(var(--t) + 169px)}
+ #hud #wake{bottom:calc(var(--b) + 134px)}
+ #hud.hasAction #wake{display:none}
+ #hud.ride:not(.skyward) #caption{bottom:calc(var(--b) + 124px)}
+}
+@media (orientation:landscape) and (max-height:510px){
+ :root{--floor-top:clamp(36px,12vh,55px);--floor-bottom:clamp(30px,10vh,45px)}
+ #waypoint{--waypoint-ceiling:calc(var(--t) + 129px)}
+}
+/* The Toy navigation capsule and action strip can have different heights.
+   Center the dialog inside the remaining space. */
+dialog[open]{
+ inset:var(--t) var(--r) var(--b) var(--l);
+ margin:auto;
+ max-height:calc(100vh - var(--t) - var(--b))!important;
+ max-height:calc(100dvh - var(--t) - var(--b))!important;
+ max-width:calc(100vw - var(--l) - var(--r))!important;
+}
+#hud.portrait #express{padding-bottom:var(--b)}
+#express .takes{top:var(--t);right:var(--r)}
+#travelTools #toyFilm{background:#275258;color:#fff7df}
+#travelTools #toyFilm small{color:#fdd38f}
+.toyFilm a{display:inline-block;padding:12px 18px;background:#275258;color:#fff7df;border-radius:6px;text-decoration:none}
+.toyFilm p{user-select:text;-webkit-user-select:text}
+#hud #awardNotice{top:calc(var(--t) + 56px)}
+@media(pointer:fine){
+ #hud.hasAction #act{bottom:var(--b);right:var(--r)}
+}
+@media(max-height:510px){
+ #hud:not(.ride) #caption,#hud.ride #caption{bottom:max(15%,var(--b))}
+}
+@media(max-width:359px){
+ #hud .tools button:is(#audioBtn,#moreTools){min-width:37px;width:37px}
+ #hud .tools button{padding-inline:5px}
+}

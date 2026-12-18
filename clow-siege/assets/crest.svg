@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 110 88">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="0.6" y1="0" y2="1"><stop stop-color="#fff7d8"/><stop offset=".43" stop-color="#ffdd92"/><stop offset="1" stop-color="#e7ab65"/></linearGradient>
+    <linearGradient id="pearl" x1="0" x2=".65" y1="0" y2="1"><stop stop-color="#fffcef"/><stop offset="1" stop-color="#ffcfcd"/></linearGradient>
+    <radialGradient id="ruby" cx=".36" cy=".22" r=".82"><stop stop-color="#ffc6e1"/><stop offset=".56" stop-color="#ed72ac"/><stop offset="1" stop-color="#7c335d"/></radialGradient>
+    <g id="wing" stroke="url(#gold)" fill="url(#pearl)" stroke-width=".9" stroke-linejoin="round">
+      <path d="M37 35C25 26 16 31 2 20Q6 35 31 37Q11 36 8 33Q12 45 30 44Q21 48 15 46Q18 54 32 50Q24 55 22 56Q27 61 37 53Z"/>
+      <path d="M33 37Q21 34 13 29M32 44Q25 44 19 41M31 50L36 46" stroke="#d39686" fill="none" stroke-width="1.4"/>
+    </g>
+  </defs>
+  <use href="#wing"/><use href="#wing" transform="translate(110) scale(-1 1)"/>
+  <g stroke="url(#gold)" stroke-width="2.2" stroke-linejoin="round" fill="#2e1a40">
+    <circle cx="55" cy="43" r="24"/>
+    <circle cx="55" cy="43" r="20.7" fill="#71345f" stroke-width="1"/>
+    <path d="M55 12L59 23H51ZM55 74L60 63H50Z" fill="url(#gold)"/>
+    <path d="M55 20L60.9 35.4L77 35.6L64.3 46.3L68.5 61.5L55 52.4L41.5 61.5L45.7 46.3L33 35.6L49.1 35.4Z" fill="url(#gold)" stroke="#f6c580" stroke-width=".9"/>
+    <circle cx="55" cy="43" r="6.3" fill="url(#ruby)" stroke="#fff0b4" stroke-width="1.6"/>
+  </g>
+  <path fill="url(#gold)" d="M55 0L57 6L62 8L57 10L55 16L53 10L48 8L53 6ZM55 72L57 78L61 80L57 82L55 88L53 82L49 80L53 78Z"/>
+</svg>

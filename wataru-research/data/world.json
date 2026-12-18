@@ -1,0 +1,384 @@
+[
+  {
+    "id": "world-01",
+    "name": "创界山",
+    "jp": "創界山",
+    "area": "神部界",
+    "group": "地点",
+    "episodes": [
+      1,
+      19,
+      48,
+      51
+    ],
+    "summary": "七层世界以彩虹为和平的标志。古代地图与现世不同，终局更要区分地理层数和敌方占据的位置。",
+    "idea": "在地图留出缺口，随剧情逐步重画地形。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/01.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-02",
+    "name": "岩原与游乐城",
+    "jp": "第一界層",
+    "area": "第一界层",
+    "group": "地点",
+    "episodes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "summary": "荒岩之间散布规则各异的小镇。找到光之狮子所在的山，才迎来第一次超力变身。",
+    "idea": "先从每座镇的异常规则推理居民需要的帮助。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/02.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-03",
+    "name": "六朵花与彩虹花蕾",
+    "jp": "第二界層",
+    "area": "第二界层",
+    "group": "地点",
+    "episodes": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "summary": "花木繁茂的世界。花朵、凤凰果和彩虹花蕾构成通往炎之凤凰的线索。",
+    "idea": "把花朵开放做成直接可见的任务进度。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/03.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-04",
+    "name": "唐纳卡米城",
+    "jp": "ドナルカミ城",
+    "area": "唐纳卡米城",
+    "group": "地点",
+    "episodes": [
+      45,
+      46,
+      47
+    ],
+    "summary": "唐纳卡米一家的据点占据了原本第七界层的位置，外有结界。进入城堡和找回第七层是两件事。",
+    "idea": "组织平行的救援和调查路线，在家族冲突时会合。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/04.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-05",
+    "name": "流沙与水晶林",
+    "jp": "第三界層",
+    "area": "第三界层",
+    "group": "地点",
+    "episodes": [
+      16,
+      17,
+      18,
+      23,
+      24,
+      25
+    ],
+    "summary": "沙漠中寻找剑王之剑。断剑留在古代圣林修复，小渡一行回到当代后再去取剑。",
+    "idea": "让同一片地点在两个时代给出不同的答案。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/05.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-06",
+    "name": "古代创界山",
+    "jp": "過去の創界山",
+    "area": "古代创界山",
+    "group": "地点",
+    "episodes": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "summary": "从第三界层进入过去，与炎部渡相遇。地图只显示六层，两位救世主曾同时召唤各自的龙神丸。",
+    "idea": "用地图层数和地标变化提示玩家身处另一个时代。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/06.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-07",
+    "name": "冰雪王国",
+    "jp": "第四界層",
+    "area": "第四界层",
+    "group": "地点",
+    "episodes": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "summary": "严寒中的虎王被植入虚假记忆。月之女神和冰雪女王是姐妹，月的力量与治愈相联。",
+    "idea": "用前后矛盾的证词引导玩家发现记忆被改写。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/07.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-08",
+    "name": "高楼与机械都市",
+    "jp": "第五界層",
+    "area": "第五界层",
+    "group": "地点",
+    "episodes": [
+      33,
+      34,
+      35,
+      36,
+      37,
+      38
+    ],
+    "summary": "都市内有工厂、竞技场与高塔。被封印的白虎以小玉的模样一路同行，冰的力量在这里获得。",
+    "idea": "在前期布置小玉能察觉的细节，身份揭晓后再回收。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/08.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-09",
+    "name": "海上的圣岛",
+    "jp": "第六界層",
+    "area": "第六界层",
+    "group": "地点",
+    "episodes": [
+      39,
+      40,
+      41,
+      42,
+      43,
+      44
+    ],
+    "summary": "两位圣神力竭，交出了勾玉。小队寻找鲸鱼、虹之祠与灵魂之滴，再追索运送善心的列车。",
+    "idea": "把导航和护送作为区域核心，打破每层固定变身节奏。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/09.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-10",
+    "name": "失落的圣龙殿",
+    "jp": "第七界層",
+    "area": "第七界层",
+    "group": "地点",
+    "episodes": [
+      48,
+      49,
+      50,
+      51
+    ],
+    "summary": "真正的第七层被沉在第六层海下。古文书、圣龙妃与龙神丸的起源在此交会，决战要保护被夺走的善心。",
+    "idea": "让玩家主动选择停止攻击，通过一路建立的关系救人。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/10.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-11",
+    "name": "蹦极石",
+    "jp": "バンジーロック",
+    "area": "第一界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      2
+    ],
+    "summary": "让蹦极镇恢复原状的关键物，线索指向谷底。",
+    "idea": "把下落路径做成解谜，返程呈现城镇修复。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/11.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-12",
+    "name": "光之狮子山",
+    "jp": "光の獅子の山",
+    "area": "第一界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      7,
+      8
+    ],
+    "summary": "山体像旋转的陀螺，攀登者需要保持平衡。",
+    "idea": "以队伍站位改变重心，让移动产生代价。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/12.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-13",
+    "name": "悠悠球",
+    "jp": "ヨーヨー",
+    "area": "第一界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      6
+    ],
+    "summary": "赛车村的娜比临别送给小渡的物品。",
+    "idea": "可作为与领航伙伴相识的纪念收藏。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/13.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-14",
+    "name": "PHS 随身电话",
+    "jp": "ＰＨＳ",
+    "area": "随队",
+    "group": "道具与关键地点",
+    "episodes": [
+      1,
+      26
+    ],
+    "summary": "施巴拉古借它联系战神丸。信号范围和进水都可能让召唤受阻。",
+    "idea": "地图展示通信盲区，留出可预测的支援窗口。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/14.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-15",
+    "name": "凤凰果实",
+    "jp": "鳳凰の実",
+    "area": "第二界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      14,
+      15
+    ],
+    "summary": "村外凤凰树所结。果内如有火焰，发出的彩虹能指向花蕾。",
+    "idea": "用彩虹方向替代常驻任务箭头。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/15.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-16",
+    "name": "瓶中小宠物",
+    "jp": "もんペット",
+    "area": "创界山",
+    "group": "道具与关键地点",
+    "episodes": [],
+    "summary": "体型能装进饮料瓶的流行小宠物，火美子也养了几只。",
+    "idea": "为不同城镇设计可选的观察记录。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/16.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-17",
+    "name": "圣林",
+    "jp": "聖なる森",
+    "area": "第三界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      21,
+      23,
+      24,
+      25
+    ],
+    "summary": "水晶构成的森林有守护兽。圣地的力量能修复剑王之剑。",
+    "idea": "以晶体间的反射路径提示内外两条路线。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/17.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "world-18",
+    "name": "虹之祠",
+    "jp": "虹の祠",
+    "area": "第六界层",
+    "group": "道具与关键地点",
+    "episodes": [
+      41,
+      42,
+      43
+    ],
+    "summary": "海中的祠堂由隐形道路连接。通行依赖蓝星的方位与不回头的约束。",
+    "idea": "把视角、星光与脚步声结合成导航线索。",
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/world/img/18.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  }
+]

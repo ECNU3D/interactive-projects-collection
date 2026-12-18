@@ -52,15 +52,22 @@
 
   const film = document.getElementById('toy-film');
   if (!film) return;
-  async function openFilm(e) {
-    const api = window.toy;
-    if (!api?.navigate) return;
-    e.preventDefault();
-    try {
-      await api.navigate({ type: 'video', id: film.dataset.bvid });
-    } catch {
-      window.location.assign(film.href);
+  const help = document.createElement('dialog');
+  help.id = 'toy-video-help';
+  help.setAttribute('aria-label', '观看介绍视频');
+  help.innerHTML = '<p>在 B 站搜索以下视频编号</p><strong></strong><button type="button">关闭</button>';
+  help.querySelector('strong').textContent = film.dataset.bvid;
+  help.querySelector('button').onclick = () => help.close();
+  help.addEventListener('keydown', e => e.stopPropagation());
+  document.body.append(help);
+  async function openFilm() {
+    if (window.toy?.navigate) {
+      try {
+        await window.toy.navigate({ type: 'video', id: film.dataset.bvid });
+        return;
+      } catch { /* Some hosts have the SDK but do not implement navigation. */ }
     }
+    if (!help.open) help.showModal();
   }
   film.addEventListener('click', openFilm);
   // Settings are re-created each time the panel opens. Leave the flight controls unobstructed.
@@ -70,7 +77,7 @@
     const addLink = () => {
       panel.querySelector('a[href="#toy-credits"]')?.removeAttribute('target');
       const title = panel.querySelector('h3');
-      if (!title || title.querySelector('a')) return;
+      if (!title || title.querySelector('#toy-film-settings')) return;
       const link = film.cloneNode(true);
       link.id = 'toy-film-settings';
       link.addEventListener('click', openFilm);

@@ -1,0 +1,452 @@
+[
+  {
+    "id": "ref-01",
+    "name": "作品与播出信息",
+    "jp": "超魔神英雄伝ワタル",
+    "group": "本篇一手资料",
+    "summary": "日本电视东京系播出，1997 年 10 月 2 日至 1998 年 9 月 24 日，共 51 集。查作品年表、制作团队与各话标题。",
+    "sources": [
+      "https://www.sunrise-inc.co.jp/work/detail.php?cid=113",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/",
+      "https://www.bnfw.co.jp/eye/works/113/"
+    ]
+  },
+  {
+    "id": "ref-02",
+    "name": "角色与结局图解",
+    "jp": "SUNRISE WORLD · CHO MASHIN HERO WATARU",
+    "group": "本篇一手资料",
+    "summary": "角色、关键剧照、四层环境和片头片尾的换曲分界。含最终话结局。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php"
+    ]
+  },
+  {
+    "id": "ref-03",
+    "name": "制作班底与配音",
+    "jp": "スタッフ＆キャスト",
+    "group": "本篇一手资料",
+    "summary": "总监督井内秀治，角色设计芦田豊雄，机械与概念设计中沢数宣，美术监督佐藤勝，音乐朝川朋之、佐橋俊彦。此处还有主题曲词曲与编曲资料。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/staffcast/"
+    ]
+  },
+  {
+    "id": "ref-04",
+    "name": "世界与关键物品",
+    "jp": "世界観",
+    "group": "本篇一手资料",
+    "summary": "10 项地区图解和 8 项道具或特殊地点，适合先核对层次、城堡位置和圣神条件。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/world/item.php"
+    ]
+  },
+  {
+    "id": "ref-05",
+    "name": "全篇故事",
+    "jp": "ストーリー",
+    "group": "本篇一手资料",
+    "summary": "每页约十集，末页含第 41 至 51 集。官网通常只写到悬念处，查结局时配合情节特写。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php"
+    ]
+  },
+  {
+    "id": "ref-06",
+    "name": "人物图鉴",
+    "jp": "キャラクター",
+    "group": "本篇一手资料",
+    "summary": "用各条资料中的直达链接定位对应的图鉴页。先查看原日文名，再对照地区译名。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/character/"
+    ]
+  },
+  {
+    "id": "ref-07",
+    "name": "魔神图鉴",
+    "jp": "魔神",
+    "group": "本篇一手资料",
+    "summary": "用各条资料中的直达链接定位对应的图鉴页。先查看原日文名，再对照地区译名。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/mashin/"
+    ]
+  },
+  {
+    "id": "ref-08",
+    "name": "中文与日文剧集入口",
+    "jp": "バンダイチャンネル",
+    "group": "本篇一手资料",
+    "summary": "爱奇艺条目列出全 51 集，简介用武一郎、多纳卡米。万代频道另有各集资料。播放权限因地区、账号而异，未确认国语音轨。",
+    "sources": [
+      "https://www.iqiyi.com/a_2ba7kn79x0p.html",
+      "https://www.b-ch.com/titles/2000/"
+    ]
+  },
+  {
+    "id": "ref-09",
+    "name": "蓝光收藏盒与特典",
+    "jp": "Blu-ray BOX",
+    "group": "图像与制作",
+    "summary": "51 集高清修复版，画幅 4∶3，附 48 页册子、无字幕片头片尾、主机游戏片头等特典。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/",
+      "https://www.youtube.com/watch?v=0hS6nC32CKM"
+    ]
+  },
+  {
+    "id": "ref-10",
+    "name": "色指定和角色设定数量",
+    "jp": "設定の山をまとめた本が欲しい。",
+    "group": "图像与制作",
+    "summary": "官方制作档案提到角色设定近 900 张，尚不包括魔神。此文展示存档规模，网页图鉴仅为公开选编。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4937"
+    ]
+  },
+  {
+    "id": "ref-11",
+    "name": "画质、色彩与构图比较",
+    "jp": "HDリマスター",
+    "group": "图像与制作",
+    "summary": "有 SD 和 HD 的同场对照、调色工作照和预告制作说明。颜色判断要同时记录媒介和版本。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=5198",
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4840",
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4906"
+    ]
+  },
+  {
+    "id": "ref-12",
+    "name": "动画师访谈",
+    "jp": "牧内ももこさんインタビュー",
+    "group": "图像与制作",
+    "summary": "从第 36 集动画制作谈到后来的纪念插画，查参与人员和制作背景。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4373"
+    ]
+  },
+  {
+    "id": "ref-13",
+    "name": "七款立体模型",
+    "jp": "NXEDGE STYLE [MASHIN UNIT]",
+    "group": "图像与制作",
+    "summary": "基础、狮子、凤凰、剑王、月光、白虎、超魔神。查看商品照片，留意模型接缝、支架与动画造型的区别。",
+    "sources": [
+      "https://tamashiiweb.com/item/13917/",
+      "https://tamashiiweb.com/item/14015/",
+      "https://tamashiiweb.com/item/14091/",
+      "https://tamashiiweb.com/item/13848/",
+      "https://tamashiiweb.com/item/14266/",
+      "https://tamashiiweb.com/item/13974/",
+      "https://tamashiiweb.com/item/14180/"
+    ]
+  },
+  {
+    "id": "ref-14",
+    "name": "个人使用的系列纪念图",
+    "jp": "壁紙・Twitterアイコン",
+    "group": "图像与制作",
+    "summary": "三种尺寸的周年壁纸和十张角色头像。系列共用特典，官方说明只供个人使用，禁止再分发。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/wallpaper.php",
+      "https://www.mashin-eiyuuden-wataru.net/special/twittericon.php"
+    ]
+  },
+  {
+    "id": "ref-15",
+    "name": "配乐全辑",
+    "jp": "Music Collection · SRM0150001",
+    "group": "音乐与唱片",
+    "summary": "2022 年 3 月 25 日配信，52 轨。链接依次为发行聚合页、OTOTOY 曲表、Apple Music、Spotify、YouTube Music、Amazon Music 和 KKBOX。",
+    "sources": [
+      "https://lnk.to/tajdf3Om",
+      "https://ototoy.jp/_/default/p/1183961",
+      "https://music.apple.com/jp/album/1614709332",
+      "https://open.spotify.com/album/631BZHNgg7TXBWdQWtDsQZ",
+      "https://music.youtube.com/playlist?list=OLAK5uy_kXrWM7kunS__tsihpjNEVCRdV2aSpLlnQ",
+      "https://music.amazon.co.jp/albums/B09VWXH7ZC",
+      "https://www.kkbox.com/jp/ja/album/Y2YJOYm-q.otA0F9gxH7009H-index.html"
+    ]
+  },
+  {
+    "id": "ref-16",
+    "name": "人声合辑",
+    "jp": "Song Collection",
+    "group": "音乐与唱片",
+    "summary": "19 首。前十四首可与七款 RAINBOW 单曲配对，末五首也见于《音楽篇》三张原声 CD。",
+    "sources": [
+      "https://music.amazon.co.jp/albums/B09YRLZQSP",
+      "https://music.apple.com/jp/album/1620847504",
+      "https://s.awa.fm/track/824cad469f66ca156115"
+    ]
+  },
+  {
+    "id": "ref-17",
+    "name": "三重野瞳与四首主题曲",
+    "jp": "三重野 瞳 · 『20歳』",
+    "group": "音乐与唱片",
+    "summary": "第 33 集起同时更换片头与片尾。四首演唱版在歌手精选集也可查到，网络音轨时长按精选集记录。",
+    "sources": [
+      "https://www.sunrise-world.net/titles/pickup_113.php",
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/staffcast/",
+      "https://music.amazon.co.jp/tracks/B00MIH7DJO",
+      "https://music.apple.com/jp/album/907315946",
+      "https://music.apple.com/jp/playlist/pl.24ef85a0e5524cedabb6c03cc6066d4c"
+    ]
+  },
+  {
+    "id": "ref-18",
+    "name": "原声 CD I",
+    "jp": "音楽篇 I · VICL-60134",
+    "group": "音乐与唱片",
+    "summary": "1998-03-21 发行，共 19 轨。可按唱片编号在音乐栏搜索，对照原始曲序。",
+    "sources": [
+      "https://www.kinokuniya.co.jp/f/dsg-10-4988002365241"
+    ]
+  },
+  {
+    "id": "ref-19",
+    "name": "原声 CD II",
+    "jp": "音楽篇 II · VICL-60135",
+    "group": "音乐与唱片",
+    "summary": "1998-08-21 发行，共 20 轨。可按唱片编号在音乐栏搜索，对照原始曲序。",
+    "sources": [
+      "https://www.kinokuniya.co.jp/f/dsg-10-4988002373277"
+    ]
+  },
+  {
+    "id": "ref-20",
+    "name": "原声 CD III",
+    "jp": "音楽篇 III · VICL-60136",
+    "group": "音乐与唱片",
+    "summary": "1998-11-21 发行，共 22 轨。可按唱片编号在音乐栏搜索，对照原始曲序。",
+    "sources": [
+      "https://www.kinokuniya.co.jp/f/dsg-10-4988002377688"
+    ]
+  },
+  {
+    "id": "ref-21",
+    "name": "彩虹 1 · 战部渡",
+    "jp": "RAINBOW 1 · VICL-35011",
+    "group": "角色单曲",
+    "summary": "1997-11-21 发行。演唱曲为《Don't worry》《Heartbeat》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35011"
+    ]
+  },
+  {
+    "id": "ref-22",
+    "name": "彩虹 2 · 战部渡、施巴拉古、龙神丸",
+    "jp": "RAINBOW 2 · VICL-35012",
+    "group": "角色单曲",
+    "summary": "1997-12-17 发行。演唱曲为《Let's Try!》《光眸》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35012"
+    ]
+  },
+  {
+    "id": "ref-23",
+    "name": "彩虹 3 · 麻雀",
+    "jp": "RAINBOW 3 · VICL-35013",
+    "group": "角色单曲",
+    "summary": "1998-02-21 发行。演唱曲为《蜜の光》《ワイルド・ワイルド・エンジェル》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35013"
+    ]
+  },
+  {
+    "id": "ref-24",
+    "name": "彩虹 4 · 多多、多朗",
+    "jp": "RAINBOW 4 · VICL-35014",
+    "group": "角色单曲",
+    "summary": "1998-03-21 发行。演唱曲为《Fighter》《Bad Dreamer》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35014"
+    ]
+  },
+  {
+    "id": "ref-25",
+    "name": "彩虹 5 · 火美子、虎王",
+    "jp": "RAINBOW 5 · VICL-35015",
+    "group": "角色单曲",
+    "summary": "1998-05-21 发行。演唱曲为《それはトモダチ》《超ド級》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35015"
+    ]
+  },
+  {
+    "id": "ref-26",
+    "name": "彩虹 6 · 多尔克、圣树",
+    "jp": "RAINBOW 6 · VICL-35016",
+    "group": "角色单曲",
+    "summary": "1998-06-24 发行。演唱曲为《Rambling The War!》《オレンジ》，伴奏另计。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-35016"
+    ]
+  },
+  {
+    "id": "ref-27",
+    "name": "彩虹 7 · 群唱、翔龙子",
+    "jp": "RAINBOW 7 · VICL-35017",
+    "group": "角色单曲",
+    "summary": "1998-08-05 发行。演唱曲为《七味トンがらし》《虹の朝》，伴奏另计。",
+    "sources": [
+      "https://www.suruga-ya.jp/product/detail/120008464"
+    ]
+  },
+  {
+    "id": "ref-28",
+    "name": "翼剑物语 第 1 卷",
+    "jp": "ドラマアルバム 1 · VICL-60131",
+    "group": "广播剧",
+    "summary": "1998-09-23 发行。篇名检索词「天羽の郷」。含独立故事与短篇，和电视版分开检索。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-60131"
+    ]
+  },
+  {
+    "id": "ref-29",
+    "name": "翼剑物语 第 2 卷",
+    "jp": "ドラマアルバム 2 · VICL-60132",
+    "group": "广播剧",
+    "summary": "1998-10-21 发行。篇名检索词「御巫の剣」。含独立故事与短篇，和电视版分开检索。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-60132"
+    ]
+  },
+  {
+    "id": "ref-30",
+    "name": "翼剑物语 第 3 卷",
+    "jp": "ドラマアルバム 3 · VICL-60254",
+    "group": "广播剧",
+    "summary": "1998-12-19 发行。篇名检索词「カザリ」。含独立故事与短篇，和电视版分开检索。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-60254"
+    ]
+  },
+  {
+    "id": "ref-31",
+    "name": "翼剑物语 第 4 卷",
+    "jp": "ドラマアルバム 4 · VICL-60255",
+    "group": "广播剧",
+    "summary": "1999-01-21 发行。篇名检索词「光る翼」。含独立故事与短篇，和电视版分开检索。",
+    "sources": [
+      "https://www.neowing.co.jp/product/VICL-60255"
+    ]
+  },
+  {
+    "id": "ref-32",
+    "name": "电视动画同期读物",
+    "jp": "超魔神英雄伝ワタル · アニメ超文庫",
+    "group": "书籍与衍生作",
+    "summary": "ティーツー出版，1998 年 6 月，143 页。日本国立国会图书馆书目号 000002661876。仅核实书目。",
+    "sources": [
+      "https://ndlsearch.ndl.go.jp/books/R100000002-I000002661876"
+    ]
+  },
+  {
+    "id": "ref-33",
+    "name": "展览图录",
+    "jp": "魔神英雄伝ワタル＆魔動王グランゾート メモリアルアーカイブ",
+    "group": "书籍与衍生作",
+    "summary": "玄光社，2022 年，ISBN 9784768316009。含本作专章、其他版本和玩具资料。按目录推荐，未查阅全书。",
+    "sources": [
+      "https://books.rakuten.co.jp/rb/17072213/",
+      "https://www.hanmoto.com/bd/isbn/9784768316009"
+    ]
+  },
+  {
+    "id": "ref-34",
+    "name": "系列纪念册",
+    "jp": "魔神英雄伝ワタル メモリアルブック",
+    "group": "书籍与衍生作",
+    "summary": "新纪元社的跨作品资料书，可用馆藏清单定位。官网说明本篇制作设定远多于纪念册篇幅。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/special/detail.php?id=4937",
+      "https://sam.or.jp/library/1_2025.pdf#page=93"
+    ]
+  },
+  {
+    "id": "ref-35",
+    "name": "角川漫画两卷",
+    "jp": "超魔神英雄伝ワタル · すずきほづみ",
+    "group": "书籍与衍生作",
+    "summary": "角川 Asuka Comics 漫画版，两个链接分别为第 1、2 卷。剧情以电视版为准。",
+    "sources": [
+      "https://www.kadokawa.co.jp/product/199999924721/",
+      "https://www.kadokawa.co.jp/product/199999924738/"
+    ]
+  },
+  {
+    "id": "ref-36",
+    "name": "两代掌机作品",
+    "jp": "まぜっこモンスター / まぜっこモンスター2",
+    "group": "书籍与衍生作",
+    "summary": "Game Boy 两部作品分列 1997 与 1998 年。另附初代口袋指南书目，未将游戏独有设定加入电视图鉴。",
+    "sources": [
+      "https://game.asobi.info/publisher/banpresto/",
+      "https://ndlsearch.ndl.go.jp/books/R100000002-I000002636049"
+    ]
+  },
+  {
+    "id": "ref-37",
+    "name": "主机角色扮演游戏",
+    "jp": "ANOTHER STEP",
+    "group": "书籍与衍生作",
+    "summary": "1998 年 PlayStation 关联作品。动画蓝光盒收录其开场影片。注意田中真弓亦有同名歌曲。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/bluray/",
+      "https://game.asobi.info/publisher/banpresto/"
+    ]
+  },
+  {
+    "id": "ref-38",
+    "name": "大陆中文名对照",
+    "jp": "神竜闘士",
+    "group": "版本辨识",
+    "summary": "JETRO 中国播映调查 PDF 第 33 页条目 57，将上海炫动卡通播出的中文片名对应到本篇。该记录为节目表，不能据此确定首次引进日期。",
+    "sources": [
+      "https://www.jetro.go.jp/ext_images/_Reports/02/cbf40a198d1800d1/report_china_japancontents20143-4r.pdf#page=33"
+    ]
+  },
+  {
+    "id": "ref-39",
+    "name": "中文译名与译配线索",
+    "jp": "神龙斗士 / 超魔神英雄传",
+    "group": "版本辨识",
+    "summary": "中文资料常用小渡、火美子、麻雀。龙神号等跨地区或早期用名也可检索。别名未限定为同一版的正式译名。",
+    "sources": [
+      "https://baike.baidu.com/item/超魔神英雄传/218227",
+      "https://zh.wikipedia.org/wiki/魔神英雄傳系列"
+    ]
+  },
+  {
+    "id": "ref-40",
+    "name": "早期电视版与 OVA",
+    "jp": "魔神英雄伝ワタル / ワタル２",
+    "group": "版本辨识",
+    "summary": "初代的创界山与第二作的星界山可作背景比对。本篇重新踏上创界山，各层规则与魔神需要重新核对。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/wataru1/",
+      "https://www.mashin-eiyuuden-wataru.net/wataru2/",
+      "https://www.mashin-eiyuuden-wataru.net/ova1/",
+      "https://www.mashin-eiyuuden-wataru.net/ova2/"
+    ]
+  },
+  {
+    "id": "ref-41",
+    "name": "后续企划",
+    "jp": "七魂の龍神丸 / 魔神創造伝ワタル",
+    "group": "版本辨识",
+    "summary": "《七魂》围绕分散的龙神丸与倒置的世界展开。《魔神创造传》的主角为星部ワタル。检索时须排除两者的造型和技能。",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/shichikon/",
+      "https://www.wataru-anime.net/character/"
+    ]
+  }
+]

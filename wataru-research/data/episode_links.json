@@ -1,0 +1,2072 @@
+[
+  {
+    "number": 1,
+    "name": "忘了自己是救世主",
+    "area": "第一界层",
+    "location": "现世、神部界的村庄",
+    "focus": "善心与记忆",
+    "characters": [
+      "战部渡",
+      "火美子",
+      "施巴拉古",
+      "唐纳卡米大王",
+      "暗黑达",
+      "龙神丸"
+    ],
+    "mecha": [
+      "龙神丸",
+      "战神丸",
+      "巨钢怪"
+    ],
+    "world": [
+      "创界山",
+      "岩原与游乐城",
+      "PHS 随身电话"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-02",
+      "char-01-03",
+      "char-02-01",
+      "char-10-01",
+      "char-ex-01"
+    ],
+    "mechaIds": [
+      "mech-01-01",
+      "mech-01-04",
+      "mech-03-02"
+    ],
+    "worldIds": [
+      "world-01",
+      "world-02",
+      "world-14"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/01.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/001"
+    ]
+  },
+  {
+    "number": 2,
+    "name": "谷底的蹦极石",
+    "area": "第一界层",
+    "location": "蹦极镇",
+    "focus": "山谷取石",
+    "characters": [
+      "麻雀",
+      "圣树",
+      "唐纳卡米女王",
+      "多多",
+      "蹦蹦极",
+      "埴轮人组合"
+    ],
+    "mecha": [
+      "蹦极王"
+    ],
+    "world": [
+      "岩原与游乐城",
+      "蹦极石"
+    ],
+    "characterIds": [
+      "char-01-04",
+      "char-01-05",
+      "char-02-02",
+      "char-02-03",
+      "char-03-02",
+      "char-ex-06"
+    ],
+    "mechaIds": [
+      "mech-03-03"
+    ],
+    "worldIds": [
+      "world-02",
+      "world-11"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/02.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/002"
+    ]
+  },
+  {
+    "number": 3,
+    "name": "球场里的房子",
+    "area": "第一界层",
+    "location": "棒球镇",
+    "focus": "龙之手套",
+    "characters": [
+      "三冠王",
+      "阿塔尔"
+    ],
+    "mecha": [
+      "触杀出局"
+    ],
+    "world": [
+      "岩原与游乐城"
+    ],
+    "characterIds": [
+      "char-03-03",
+      "char-ex-08"
+    ],
+    "mechaIds": [
+      "mech-03-04"
+    ],
+    "worldIds": [
+      "world-02"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/03.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/003"
+    ]
+  },
+  {
+    "number": 4,
+    "name": "谁能吓倒鬼怪迷",
+    "area": "第一界层",
+    "location": "幽灵镇",
+    "focus": "恐惧幻术",
+    "characters": [
+      "乌拉梅西",
+      "小渡的母亲"
+    ],
+    "mecha": [
+      "妖怪屋"
+    ],
+    "world": [
+      "岩原与游乐城"
+    ],
+    "characterIds": [
+      "char-03-04",
+      "char-ex-07"
+    ],
+    "mechaIds": [
+      "mech-03-05"
+    ],
+    "worldIds": [
+      "world-02"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/04.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/004"
+    ]
+  },
+  {
+    "number": 5,
+    "name": "第二颗纽扣",
+    "area": "第一界层",
+    "location": "时装镇",
+    "focus": "校服纽扣与挂饰",
+    "characters": [
+      "小B",
+      "小A",
+      "小C",
+      "阿岳"
+    ],
+    "mecha": [
+      "喧哗女王"
+    ],
+    "world": [
+      "岩原与游乐城"
+    ],
+    "characterIds": [
+      "char-03-05",
+      "char-03-06",
+      "char-03-07",
+      "char-ex-09"
+    ],
+    "mechaIds": [
+      "mech-03-06"
+    ],
+    "worldIds": [
+      "world-02"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/05.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/005"
+    ]
+  },
+  {
+    "number": 6,
+    "name": "房屋也来赛跑",
+    "area": "第一界层",
+    "location": "赛车场村",
+    "focus": "赛车与领航",
+    "characters": [
+      "龟械",
+      "娜比"
+    ],
+    "mecha": [
+      "龟壳甲"
+    ],
+    "world": [
+      "岩原与游乐城",
+      "悠悠球"
+    ],
+    "characterIds": [
+      "char-03-08",
+      "char-ex-10"
+    ],
+    "mechaIds": [
+      "mech-03-07"
+    ],
+    "worldIds": [
+      "world-02",
+      "world-13"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/06.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/006"
+    ]
+  },
+  {
+    "number": 7,
+    "name": "借游乐场上山",
+    "area": "第一界层",
+    "location": "山脚游乐镇",
+    "focus": "魔神结界与反向蹦极",
+    "characters": [
+      "火美子",
+      "麻雀",
+      "多多",
+      "最高螺旋"
+    ],
+    "mecha": [
+      "鸟神丸",
+      "多瓦尔特",
+      "恶魔过山车"
+    ],
+    "world": [
+      "岩原与游乐城",
+      "光之狮子山"
+    ],
+    "characterIds": [
+      "char-01-02",
+      "char-01-04",
+      "char-02-03",
+      "char-03-09"
+    ],
+    "mechaIds": [
+      "mech-01-05",
+      "mech-02-01",
+      "mech-03-08"
+    ],
+    "worldIds": [
+      "world-02",
+      "world-12"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/07.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/007"
+    ]
+  },
+  {
+    "number": 8,
+    "name": "山顶老人的试炼",
+    "area": "第一界层",
+    "location": "光之狮子山",
+    "focus": "狮子龙神丸",
+    "characters": [
+      "战部渡",
+      "多多",
+      "出其不意",
+      "光之狮子",
+      "龙神丸"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "多瓦尔特",
+      "出其不意"
+    ],
+    "world": [
+      "岩原与游乐城",
+      "光之狮子山"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-02-03",
+      "char-03-01",
+      "char-03-10",
+      "char-ex-01"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-02-01",
+      "mech-03-01"
+    ],
+    "worldIds": [
+      "world-02",
+      "world-12"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/08.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/008"
+    ]
+  },
+  {
+    "number": 9,
+    "name": "萤火虫的水源",
+    "area": "第二界层",
+    "location": "树上村落与湖泊",
+    "focus": "六朵花与八音盒",
+    "characters": [
+      "露明",
+      "露丝可"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "电视遥控",
+      "超级电视遥控"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾"
+    ],
+    "characterIds": [
+      "char-04-02",
+      "char-ex-11"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-04-02",
+      "mech-aux-04"
+    ],
+    "worldIds": [
+      "world-03"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/09.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/009"
+    ]
+  },
+  {
+    "number": 10,
+    "name": "香水镇最后的玫瑰",
+    "area": "第二界层",
+    "location": "香水镇",
+    "focus": "玫瑰制香",
+    "characters": [
+      "多朗",
+      "非常臭",
+      "卡莲"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "马口铁"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾"
+    ],
+    "characterIds": [
+      "char-02-04",
+      "char-04-03",
+      "char-ex-12"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-04-03"
+    ],
+    "worldIds": [
+      "world-03"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/10.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/01.php",
+      "https://www.b-ch.com/titles/2000/010"
+    ]
+  },
+  {
+    "number": 11,
+    "name": "冰封温泉",
+    "area": "第二界层",
+    "location": "浴衣村",
+    "focus": "温泉源头",
+    "characters": [
+      "卡朋",
+      "奇尔德"
+    ],
+    "mecha": [
+      "螺旋桨"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾"
+    ],
+    "characterIds": [
+      "char-04-04",
+      "char-ex-13"
+    ],
+    "mechaIds": [
+      "mech-04-04"
+    ],
+    "worldIds": [
+      "world-03"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/11.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/011"
+    ]
+  },
+  {
+    "number": 12,
+    "name": "星星从哪儿来",
+    "area": "第二界层",
+    "location": "森林村落",
+    "focus": "许愿星与母树",
+    "characters": [
+      "塔克洛斯"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "链锯"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾"
+    ],
+    "characterIds": [
+      "char-04-05"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-04-05"
+    ],
+    "worldIds": [
+      "world-03"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/12.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/012"
+    ]
+  },
+  {
+    "number": 13,
+    "name": "不能入口的水果",
+    "area": "第二界层",
+    "location": "水果村",
+    "focus": "水果赛跑",
+    "characters": [
+      "火美子",
+      "多利安",
+      "荔枝"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "热带炸弹"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾"
+    ],
+    "characterIds": [
+      "char-01-02",
+      "char-04-06",
+      "char-ex-14"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-04-06"
+    ],
+    "worldIds": [
+      "world-03"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/13.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/013"
+    ]
+  },
+  {
+    "number": 14,
+    "name": "凤凰树前的烈火",
+    "area": "第二界层",
+    "location": "热血村",
+    "focus": "村民的火焰与凤凰树",
+    "characters": [
+      "多朗",
+      "奇娃杰",
+      "希特"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "加鲁贝兰",
+      "火焰喷射"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾",
+      "凤凰果实"
+    ],
+    "characterIds": [
+      "char-02-04",
+      "char-04-07",
+      "char-ex-15"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-02-02",
+      "mech-04-07"
+    ],
+    "worldIds": [
+      "world-03",
+      "world-15"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/14.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/014"
+    ]
+  },
+  {
+    "number": 15,
+    "name": "火山上的彩虹花蕾",
+    "area": "第二界层",
+    "location": "火山与虹之蕾",
+    "focus": "凤凰龙神丸",
+    "characters": [
+      "圣树",
+      "多朗",
+      "岩浆大地",
+      "炎之凤凰",
+      "龙神丸",
+      "巴古罗"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "战神丸",
+      "鸟神丸",
+      "加鲁贝兰",
+      "邪恶岩浆"
+    ],
+    "world": [
+      "六朵花与彩虹花蕾",
+      "凤凰果实"
+    ],
+    "characterIds": [
+      "char-01-05",
+      "char-02-04",
+      "char-04-01",
+      "char-04-08",
+      "char-ex-01",
+      "char-ex-16"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-01-04",
+      "mech-01-05",
+      "mech-02-02",
+      "mech-04-01"
+    ],
+    "worldIds": [
+      "world-03",
+      "world-15"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/15.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/015"
+    ]
+  },
+  {
+    "number": 16,
+    "name": "流沙里的城镇",
+    "area": "第三界层",
+    "location": "酷热镇",
+    "focus": "圣树保护小渡",
+    "characters": [
+      "圣树",
+      "多尔克",
+      "卡纳奇",
+      "达摩兵",
+      "芬"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "战斗泳将"
+    ],
+    "world": [
+      "流沙与水晶林"
+    ],
+    "characterIds": [
+      "char-01-05",
+      "char-02-05",
+      "char-05-02",
+      "char-ex-05",
+      "char-ex-17"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-05-02"
+    ],
+    "worldIds": [
+      "world-05"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/16.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/016"
+    ]
+  },
+  {
+    "number": 17,
+    "name": "保龄球场的黑市",
+    "area": "第三界层",
+    "location": "保龄球镇",
+    "focus": "剑王之剑的线索",
+    "characters": [
+      "波拉波拉",
+      "阿拉丁加",
+      "波利",
+      "帕尔"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "星际保龄球"
+    ],
+    "world": [
+      "流沙与水晶林"
+    ],
+    "characterIds": [
+      "char-05-03",
+      "char-ex-18",
+      "char-ex-35",
+      "char-ex-36"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-05-03"
+    ],
+    "worldIds": [
+      "world-05"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/17.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/017"
+    ]
+  },
+  {
+    "number": 18,
+    "name": "赌上善心的相扑",
+    "area": "第三界层",
+    "location": "沙漠相扑镇",
+    "focus": "断剑与时空危机",
+    "characters": [
+      "唐纳卡米大王",
+      "利米特",
+      "沙之海"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "路西昂",
+      "时间冲击",
+      "相扑大师"
+    ],
+    "world": [
+      "流沙与水晶林"
+    ],
+    "characterIds": [
+      "char-02-01",
+      "char-05-01",
+      "char-05-04"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-02-03",
+      "mech-05-01",
+      "mech-05-04"
+    ],
+    "worldIds": [
+      "world-05"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/18.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/018"
+    ]
+  },
+  {
+    "number": 19,
+    "name": "地图少了一层",
+    "area": "古代创界山",
+    "location": "古代的不夜城",
+    "focus": "六层地图与炎部渡",
+    "characters": [
+      "战部渡",
+      "施巴拉古",
+      "利米特",
+      "炎部渡",
+      "忍部咲夜",
+      "剑部荒事",
+      "瓦特",
+      "古代魔王瓦鲁蒙达",
+      "富敏"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "探照灯"
+    ],
+    "world": [
+      "创界山",
+      "古代创界山"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-03",
+      "char-05-01",
+      "char-06-02",
+      "char-06-03",
+      "char-06-04",
+      "char-06-05",
+      "char-ex-22",
+      "char-ex-23"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-06-02"
+    ],
+    "worldIds": [
+      "world-01",
+      "world-06"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/19.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/019"
+    ]
+  },
+  {
+    "number": 20,
+    "name": "两个救世主争正统",
+    "area": "古代创界山",
+    "location": "静电镇",
+    "focus": "身份竞争",
+    "characters": [
+      "炎部渡",
+      "忍部咲夜",
+      "剑部荒事",
+      "雷电"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "雷电猛兽"
+    ],
+    "world": [
+      "古代创界山"
+    ],
+    "characterIds": [
+      "char-06-02",
+      "char-06-03",
+      "char-06-04",
+      "char-06-06"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-06-03"
+    ],
+    "worldIds": [
+      "world-06"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/20.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/02.php",
+      "https://www.b-ch.com/titles/2000/020"
+    ]
+  },
+  {
+    "number": 21,
+    "name": "只载救世主的列车",
+    "area": "古代创界山",
+    "location": "洞窟铁路",
+    "focus": "圣林与天之龙马",
+    "characters": [
+      "炎部渡",
+      "忍部咲夜",
+      "剑部荒事",
+      "列车长",
+      "古代魔王瓦鲁蒙达",
+      "天之龙马"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "凤凰龙神丸",
+      "战神丸",
+      "地狱列车",
+      "龙神丸（炎部型）"
+    ],
+    "world": [
+      "古代创界山",
+      "圣林"
+    ],
+    "characterIds": [
+      "char-06-02",
+      "char-06-03",
+      "char-06-04",
+      "char-06-07",
+      "char-ex-22",
+      "char-ex-24"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-03",
+      "mech-01-04",
+      "mech-06-04",
+      "mech-aux-01"
+    ],
+    "worldIds": [
+      "world-06",
+      "world-17"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/21.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/021"
+    ]
+  },
+  {
+    "number": 22,
+    "name": "跨越时代的双龙神丸",
+    "area": "古代创界山",
+    "location": "霹雳大王的城堡",
+    "focus": "两位救世主联手",
+    "characters": [
+      "战部渡",
+      "黑钢剑王",
+      "霹雳大王",
+      "炎部渡",
+      "忍部咲夜",
+      "剑部荒事",
+      "龙神丸"
+    ],
+    "mecha": [
+      "龙神丸",
+      "凤凰龙神丸",
+      "电子魔神",
+      "龙神丸（炎部型）"
+    ],
+    "world": [
+      "古代创界山"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-05-07",
+      "char-06-01",
+      "char-06-02",
+      "char-06-03",
+      "char-06-04",
+      "char-ex-01"
+    ],
+    "mechaIds": [
+      "mech-01-01",
+      "mech-01-03",
+      "mech-06-01",
+      "mech-aux-01"
+    ],
+    "worldIds": [
+      "world-06"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/22.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/022"
+    ]
+  },
+  {
+    "number": 23,
+    "name": "回到运动会现场",
+    "area": "第三界层",
+    "location": "运动村",
+    "focus": "天之龙马与队友重聚",
+    "characters": [
+      "麻雀",
+      "哈奇玛奇",
+      "莉莉",
+      "天之龙马"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "红白裁判"
+    ],
+    "world": [
+      "流沙与水晶林",
+      "圣林"
+    ],
+    "characterIds": [
+      "char-01-04",
+      "char-05-05",
+      "char-ex-19",
+      "char-ex-24"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-05-05"
+    ],
+    "worldIds": [
+      "world-05",
+      "world-17"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/23.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/023"
+    ]
+  },
+  {
+    "number": 24,
+    "name": "沙下的圣泉",
+    "area": "第三界层",
+    "location": "沙丘村",
+    "focus": "圣杯的指引",
+    "characters": [
+      "冲沙阿卡",
+      "芬"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "沙地冲浪手"
+    ],
+    "world": [
+      "流沙与水晶林",
+      "圣林"
+    ],
+    "characterIds": [
+      "char-05-06",
+      "char-ex-17"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-05-06"
+    ],
+    "worldIds": [
+      "world-05",
+      "world-17"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/24.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/024"
+    ]
+  },
+  {
+    "number": 25,
+    "name": "水晶林中的剑",
+    "area": "第三界层",
+    "location": "圣林",
+    "focus": "剑王龙神丸",
+    "characters": [
+      "战部渡",
+      "施巴拉古",
+      "利米特",
+      "黑钢剑王",
+      "龙神丸",
+      "小健",
+      "水晶奇美拉"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "路西昂",
+      "时间冲击"
+    ],
+    "world": [
+      "流沙与水晶林",
+      "圣林"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-03",
+      "char-05-01",
+      "char-05-07",
+      "char-ex-01",
+      "char-ex-20",
+      "char-ex-21"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-02-03",
+      "mech-05-01"
+    ],
+    "worldIds": [
+      "world-05",
+      "world-17"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/25.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/025"
+    ]
+  },
+  {
+    "number": 26,
+    "name": "面对面也得打电话",
+    "area": "第四界层",
+    "location": "黄页镇",
+    "focus": "通话限制",
+    "characters": [
+      "提篮麻薯",
+      "提篮儿麻薯"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "死亡拨号"
+    ],
+    "world": [
+      "冰雪王国",
+      "PHS 随身电话"
+    ],
+    "characterIds": [
+      "char-07-02a",
+      "char-07-02b"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-07-02"
+    ],
+    "worldIds": [
+      "world-07",
+      "world-14"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/26.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/026"
+    ]
+  },
+  {
+    "number": 27,
+    "name": "收银台上的小渡",
+    "area": "第四界层",
+    "location": "雪原便利店",
+    "focus": "条码变身",
+    "characters": [
+      "火美子",
+      "施巴拉古",
+      "店长"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "剑王龙神丸",
+      "收银机"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-01-02",
+      "char-01-03",
+      "char-07-03"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-06",
+      "mech-07-03"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/27.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/027"
+    ]
+  },
+  {
+    "number": 28,
+    "name": "一个人的噩梦",
+    "area": "第四界层",
+    "location": "红雾小镇与梦中沙漠",
+    "focus": "主动入梦",
+    "characters": [
+      "棉被冬",
+      "斯莉琵"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "噩梦"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-07-04",
+      "char-ex-25"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-07-04"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/28.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/028"
+    ]
+  },
+  {
+    "number": 29,
+    "name": "被拍走的街道",
+    "area": "第四界层",
+    "location": "摄影镇",
+    "focus": "魔法相纸",
+    "characters": [
+      "帕特拉奇",
+      "莫诺克罗"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "凤凰龙神丸",
+      "多瓦尔特",
+      "恶魔相机"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-07-05",
+      "char-ex-26"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-03",
+      "mech-02-01",
+      "mech-07-05"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/29.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/029"
+    ]
+  },
+  {
+    "number": 30,
+    "name": "醒来成了火美子",
+    "area": "第四界层",
+    "location": "冰之森林",
+    "focus": "人格互换",
+    "characters": [
+      "火美子",
+      "施巴拉古",
+      "虎王",
+      "冰冷莎白",
+      "假面",
+      "翔龙子"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "假面大师"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-01-02",
+      "char-01-03",
+      "char-01-06",
+      "char-07-01",
+      "char-07-06",
+      "char-ex-03"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-07-06"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/30.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/03.php",
+      "https://www.b-ch.com/titles/2000/030"
+    ]
+  },
+  {
+    "number": 31,
+    "name": "整座城都是人偶",
+    "area": "第四界层",
+    "location": "玩具镇与人偶馆",
+    "focus": "圣树的记忆",
+    "characters": [
+      "圣树",
+      "多利",
+      "玛利奥"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "多瓦尔特",
+      "木偶傀儡师"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-01-05",
+      "char-07-07a",
+      "char-07-07b"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-02-01",
+      "mech-07-07"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/31.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/031"
+    ]
+  },
+  {
+    "number": 32,
+    "name": "冰雪女王的假记忆",
+    "area": "第四界层",
+    "location": "冰冷莎白城",
+    "focus": "月光龙神丸",
+    "characters": [
+      "战部渡",
+      "虎王",
+      "冰冷莎白",
+      "露露娜",
+      "龙神丸"
+    ],
+    "mecha": [
+      "月光龙神丸",
+      "冰霜女神"
+    ],
+    "world": [
+      "冰雪王国"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-06",
+      "char-07-01",
+      "char-07-08",
+      "char-ex-01"
+    ],
+    "mechaIds": [
+      "mech-01-07",
+      "mech-07-01"
+    ],
+    "worldIds": [
+      "world-07"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/32.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/032"
+    ]
+  },
+  {
+    "number": 33,
+    "name": "恐龙城的玩具梦",
+    "area": "第五界层",
+    "location": "恐龙上班族的都市",
+    "focus": "小玉与恐龙大将军",
+    "characters": [
+      "经济恐龙",
+      "秘书鸟",
+      "冰牙白虎",
+      "托伊诺顿"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "恐龙会长"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-08-02",
+      "char-08-03",
+      "char-08-08",
+      "char-ex-27"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-08-02"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/33.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/033"
+    ]
+  },
+  {
+    "number": 34,
+    "name": "大楼间的泉水",
+    "area": "第五界层",
+    "location": "休憩之泉",
+    "focus": "被误解的离别",
+    "characters": [
+      "鸭葱",
+      "芬佐"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "鸭子射手"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-08-04",
+      "char-ex-28"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-08-03"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/34.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/034"
+    ]
+  },
+  {
+    "number": 35,
+    "name": "擂台外的机器人",
+    "area": "第五界层",
+    "location": "楼顶电脑镇",
+    "focus": "格斗机器人 Dream",
+    "characters": [
+      "一击必杀",
+      "梦"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "月光龙神丸",
+      "战斗帝王",
+      "格斗机器人 Dream"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-08-05",
+      "char-ex-29"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-07",
+      "mech-08-04",
+      "mech-aux-07"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/35.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/035"
+    ]
+  },
+  {
+    "number": 36,
+    "name": "有人钓走了汽车",
+    "area": "第五界层",
+    "location": "白虎线索所在的湖畔",
+    "focus": "巨鲨战舰",
+    "characters": [
+      "达也",
+      "浩也",
+      "冰牙白虎"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "邪虎丸",
+      "多瓦尔特",
+      "拖钓巨鲨"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-08-06a",
+      "char-08-06b",
+      "char-08-08"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-01-08",
+      "mech-02-01",
+      "mech-08-05"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/36.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/036"
+    ]
+  },
+  {
+    "number": 37,
+    "name": "工厂中的星形印记",
+    "area": "第五界层",
+    "location": "工厂镇",
+    "focus": "麻雀与心星人",
+    "characters": [
+      "麻雀",
+      "圣树",
+      "多尔克",
+      "工头大叔",
+      "达摩兵",
+      "斯特拉"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "剑王龙神丸",
+      "巨魔怪"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-01-04",
+      "char-01-05",
+      "char-02-05",
+      "char-08-07",
+      "char-ex-05",
+      "char-ex-30"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-01-06",
+      "mech-08-06"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/37.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/037"
+    ]
+  },
+  {
+    "number": 38,
+    "name": "高塔只给两个答案",
+    "area": "第五界层",
+    "location": "死亡之塔",
+    "focus": "白虎龙神丸",
+    "characters": [
+      "虎王",
+      "零一",
+      "冰牙白虎",
+      "龙神丸"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "白虎龙神丸",
+      "杀手幻影"
+    ],
+    "world": [
+      "高楼与机械都市"
+    ],
+    "characterIds": [
+      "char-01-06",
+      "char-08-01",
+      "char-08-08",
+      "char-ex-01"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-09",
+      "mech-08-01"
+    ],
+    "worldIds": [
+      "world-08"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/38.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/038"
+    ]
+  },
+  {
+    "number": 39,
+    "name": "圣岛上的两位伤员",
+    "area": "第六界层",
+    "location": "海螺岛与圣岛",
+    "focus": "雷之银狼与勾玉",
+    "characters": [
+      "烧酒螺",
+      "玛琳",
+      "阿库娅",
+      "莉普尔"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "邪虎丸",
+      "多瓦尔特",
+      "巨龙怪"
+    ],
+    "world": [
+      "海上的圣岛"
+    ],
+    "characterIds": [
+      "char-09-02",
+      "char-09-05a",
+      "char-09-05b",
+      "char-ex-31"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-01-08",
+      "mech-02-01",
+      "mech-09-02"
+    ],
+    "worldIds": [
+      "world-09"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/39.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/039"
+    ]
+  },
+  {
+    "number": 40,
+    "name": "海上城镇的抓物机",
+    "area": "第六界层",
+    "location": "水上乐园",
+    "focus": "暗黑列车的去向",
+    "characters": [
+      "施巴拉古",
+      "多多",
+      "多尔克",
+      "章鱼冈太",
+      "何塞"
+    ],
+    "mecha": [
+      "白虎龙神丸",
+      "飞碟捕手",
+      "暗黑列车"
+    ],
+    "world": [
+      "海上的圣岛"
+    ],
+    "characterIds": [
+      "char-01-03",
+      "char-02-03",
+      "char-02-05",
+      "char-09-03",
+      "char-ex-32"
+    ],
+    "mechaIds": [
+      "mech-01-09",
+      "mech-09-03",
+      "mech-10-02"
+    ],
+    "worldIds": [
+      "world-09"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/40.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/04.php",
+      "https://www.b-ch.com/titles/2000/040"
+    ]
+  },
+  {
+    "number": 41,
+    "name": "救回黄色鲸鱼",
+    "area": "第六界层",
+    "location": "渔获消失的小岛",
+    "focus": "鲸鱼马雷斯",
+    "characters": [
+      "钓竿王",
+      "米凯尔",
+      "马雷斯"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "邪虎丸",
+      "钓鱼家"
+    ],
+    "world": [
+      "海上的圣岛",
+      "虹之祠"
+    ],
+    "characterIds": [
+      "char-09-04",
+      "char-ex-33",
+      "char-ex-34"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-01-08",
+      "mech-09-04"
+    ],
+    "worldIds": [
+      "world-09",
+      "world-18"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/41.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/041"
+    ]
+  },
+  {
+    "number": 42,
+    "name": "跟着蓝星，别回头",
+    "area": "第六界层",
+    "location": "海中光门与黑暗荒野",
+    "focus": "看不见的道路",
+    "characters": [
+      "火美子",
+      "守门",
+      "玛琳",
+      "阿库娅",
+      "马雷斯"
+    ],
+    "mecha": [
+      "月光龙神丸",
+      "星尘"
+    ],
+    "world": [
+      "海上的圣岛",
+      "虹之祠"
+    ],
+    "characterIds": [
+      "char-01-02",
+      "char-09-01",
+      "char-09-05a",
+      "char-09-05b",
+      "char-ex-34"
+    ],
+    "mechaIds": [
+      "mech-01-07",
+      "mech-09-01"
+    ],
+    "worldIds": [
+      "world-09",
+      "world-18"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/42.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/042"
+    ]
+  },
+  {
+    "number": 43,
+    "name": "多多的孤注一掷",
+    "area": "第六界层",
+    "location": "虹之祠与海底宫殿",
+    "focus": "勾玉与灵魂之滴",
+    "characters": [
+      "战部渡",
+      "多多",
+      "玛琳",
+      "阿库娅"
+    ],
+    "mecha": [
+      "凤凰龙神丸",
+      "剑王龙神丸",
+      "白虎龙神丸",
+      "多瓦尔特",
+      "白虎龙神丸（雷神之兜）"
+    ],
+    "world": [
+      "海上的圣岛",
+      "虹之祠"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-02-03",
+      "char-09-05a",
+      "char-09-05b"
+    ],
+    "mechaIds": [
+      "mech-01-03",
+      "mech-01-06",
+      "mech-01-09",
+      "mech-02-01",
+      "mech-aux-02"
+    ],
+    "worldIds": [
+      "world-09",
+      "world-18"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/43.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/043"
+    ]
+  },
+  {
+    "number": 44,
+    "name": "熔炉前的告白",
+    "area": "第六界层",
+    "location": "暗黑列车补给站",
+    "focus": "圣树与多尔克",
+    "characters": [
+      "圣树",
+      "虎王",
+      "多尔克",
+      "马雷斯"
+    ],
+    "mecha": [
+      "龙神丸",
+      "剑王龙神丸",
+      "白虎龙神丸",
+      "路西昂",
+      "暗黑列车"
+    ],
+    "world": [
+      "海上的圣岛"
+    ],
+    "characterIds": [
+      "char-01-05",
+      "char-01-06",
+      "char-02-05",
+      "char-ex-34"
+    ],
+    "mechaIds": [
+      "mech-01-01",
+      "mech-01-06",
+      "mech-01-09",
+      "mech-02-03",
+      "mech-10-02"
+    ],
+    "worldIds": [
+      "world-09"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/44.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/044"
+    ]
+  },
+  {
+    "number": 45,
+    "name": "潜入唐纳卡米城",
+    "area": "唐纳卡米城",
+    "location": "城内通道与刑场",
+    "focus": "分头行动",
+    "characters": [
+      "虎王",
+      "多多",
+      "多朗",
+      "多尔克"
+    ],
+    "mecha": [
+      "邪虎丸",
+      "多瓦尔特",
+      "暗黑列车",
+      "加鲁贝兰RX"
+    ],
+    "world": [
+      "唐纳卡米城"
+    ],
+    "characterIds": [
+      "char-01-06",
+      "char-02-03",
+      "char-02-04",
+      "char-02-05"
+    ],
+    "mechaIds": [
+      "mech-01-08",
+      "mech-02-01",
+      "mech-10-02",
+      "mech-aux-03"
+    ],
+    "worldIds": [
+      "world-04"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/45.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/045"
+    ]
+  },
+  {
+    "number": 46,
+    "name": "虎王的两个朋友",
+    "area": "唐纳卡米城",
+    "location": "刑场与结界装置",
+    "focus": "友情与救援",
+    "characters": [
+      "麻雀",
+      "圣树",
+      "虎王",
+      "唐纳卡米女王",
+      "多多",
+      "多朗",
+      "多尔克"
+    ],
+    "mecha": [
+      "狮子龙神丸",
+      "鸟神丸",
+      "邪虎丸",
+      "多瓦尔特",
+      "加鲁贝兰RX"
+    ],
+    "world": [
+      "唐纳卡米城"
+    ],
+    "characterIds": [
+      "char-01-04",
+      "char-01-05",
+      "char-01-06",
+      "char-02-02",
+      "char-02-03",
+      "char-02-04",
+      "char-02-05"
+    ],
+    "mechaIds": [
+      "mech-01-02",
+      "mech-01-05",
+      "mech-01-08",
+      "mech-02-01",
+      "mech-aux-03"
+    ],
+    "worldIds": [
+      "world-04"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/46.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/046"
+    ]
+  },
+  {
+    "number": 47,
+    "name": "城底的父王",
+    "area": "唐纳卡米城",
+    "location": "城底空间",
+    "focus": "唐纳卡米一家的分裂",
+    "characters": [
+      "唐纳卡米大王",
+      "唐纳卡米女王",
+      "多朗",
+      "多尔克"
+    ],
+    "mecha": [
+      "剑王龙神丸",
+      "白虎龙神丸",
+      "白虎龙神丸（雷神之兜）"
+    ],
+    "world": [
+      "唐纳卡米城"
+    ],
+    "characterIds": [
+      "char-02-01",
+      "char-02-02",
+      "char-02-04",
+      "char-02-05"
+    ],
+    "mechaIds": [
+      "mech-01-06",
+      "mech-01-09",
+      "mech-aux-02"
+    ],
+    "worldIds": [
+      "world-04"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/47.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/047"
+    ]
+  },
+  {
+    "number": 48,
+    "name": "从海底升起的第七层",
+    "area": "第七界层",
+    "location": "城堡废墟、圣龙殿宝库",
+    "focus": "龙神丸的来历",
+    "characters": [
+      "唐纳卡米大王",
+      "唐纳卡米女王",
+      "多朗",
+      "古代龙神丸",
+      "唐·戈罗"
+    ],
+    "mecha": [
+      "古代龙神丸"
+    ],
+    "world": [
+      "创界山",
+      "失落的圣龙殿"
+    ],
+    "characterIds": [
+      "char-02-01",
+      "char-02-02",
+      "char-02-04",
+      "char-10-02",
+      "char-ex-04"
+    ],
+    "mechaIds": [
+      "mech-aux-05"
+    ],
+    "worldIds": [
+      "world-01",
+      "world-10"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/48.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/048"
+    ]
+  },
+  {
+    "number": 49,
+    "name": "沙漏中的伙伴",
+    "area": "第七界层",
+    "location": "圣龙殿深处",
+    "focus": "善心之珠",
+    "characters": [
+      "战部渡",
+      "暗黑达"
+    ],
+    "mecha": [
+      "龙神丸",
+      "凤凰龙神丸",
+      "剑王龙神丸",
+      "白虎龙神丸",
+      "魔导剑王"
+    ],
+    "world": [
+      "失落的圣龙殿"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-10-01"
+    ],
+    "mechaIds": [
+      "mech-01-01",
+      "mech-01-03",
+      "mech-01-06",
+      "mech-01-09",
+      "mech-10-01"
+    ],
+    "worldIds": [
+      "world-10"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/49.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/049"
+    ]
+  },
+  {
+    "number": 50,
+    "name": "最后一枚勾玉",
+    "area": "第七界层",
+    "location": "第七界层的决战场",
+    "focus": "超魔神龙神丸",
+    "characters": [
+      "战部渡",
+      "虎王",
+      "暗黑达",
+      "龙神丸",
+      "圣龙妃",
+      "翔龙子"
+    ],
+    "mecha": [
+      "超魔神龙神丸"
+    ],
+    "world": [
+      "失落的圣龙殿"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-06",
+      "char-10-01",
+      "char-ex-01",
+      "char-ex-02",
+      "char-ex-03"
+    ],
+    "mechaIds": [
+      "mech-01-10"
+    ],
+    "worldIds": [
+      "world-10"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/50.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/050"
+    ]
+  },
+  {
+    "number": 51,
+    "name": "放下剑的救世主",
+    "area": "第七界层",
+    "location": "圣龙殿外的祠堂与现世",
+    "focus": "古代的约定与回家",
+    "characters": [
+      "战部渡",
+      "麻雀",
+      "圣树",
+      "虎王",
+      "多多",
+      "多朗",
+      "多尔克",
+      "炎部渡",
+      "暗黑达",
+      "古代龙神丸",
+      "龙神丸",
+      "圣龙妃",
+      "翔龙子",
+      "古代魔王瓦鲁蒙达"
+    ],
+    "mecha": [
+      "龙神丸",
+      "超魔神龙神丸",
+      "古代龙神丸"
+    ],
+    "world": [
+      "创界山",
+      "失落的圣龙殿"
+    ],
+    "characterIds": [
+      "char-01-01",
+      "char-01-04",
+      "char-01-05",
+      "char-01-06",
+      "char-02-03",
+      "char-02-04",
+      "char-02-05",
+      "char-06-02",
+      "char-10-01",
+      "char-10-02",
+      "char-ex-01",
+      "char-ex-02",
+      "char-ex-03",
+      "char-ex-22"
+    ],
+    "mechaIds": [
+      "mech-01-01",
+      "mech-01-10",
+      "mech-aux-05"
+    ],
+    "worldIds": [
+      "world-01",
+      "world-10"
+    ],
+    "image": "https://www.mashin-eiyuuden-wataru.net/chowataru/story/img/51.jpg",
+    "sources": [
+      "https://www.mashin-eiyuuden-wataru.net/chowataru/story/05.php",
+      "https://www.b-ch.com/titles/2000/051"
+    ]
+  }
+]

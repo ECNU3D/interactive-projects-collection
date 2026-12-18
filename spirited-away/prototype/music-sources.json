@@ -1,0 +1,44 @@
+[
+  {
+    "id": "summer",
+    "title": "那个夏天",
+    "url": "https://joe-hisaishi.mp3.cc/t/08107526810433338593-Joe_Hisaishi_-_Spirited_Away_-_One_Summer_s_Day/",
+    "download_sha256": "64ab6f56bc5a4b2b7acfa7b5ac47460585d605a7eb198126a4d1c6b8e9fe447f"
+  },
+  {
+    "id": "path",
+    "title": "通道",
+    "url": "https://joe-hisaishi.mp3.cc/t/12775013931882083002-Joe_Hisaishi_-_A_Road_To_Somewhere_Spirited_Away_Ost/",
+    "download_sha256": "6d2af201352215a5ab142a40b07796578f4729b517ddcd42520f031a487eb996"
+  },
+  {
+    "id": "boy",
+    "title": "白龙少年",
+    "url": "https://joe-hisaishi.mp3.cc/t/20974740991707502365-Joe_Hisaishi_-_Dragon_Boy_Ost._Spirited_Away/",
+    "download_sha256": "000b88324af31931c3b1a4cce0bea55e3310d6204e51fe8f077df49e8db6e75c"
+  },
+  {
+    "id": "abyss",
+    "title": "无底洞",
+    "url": "https://joe-hisaishi.mp3.cc/t/12775013931217178371-Joe_Hisaishi_-_The_Bottomless_Pit_Spirited_Away_Ost/",
+    "download_sha256": "2377aa53cca87e4d67d453c26fb3d107c20bc43eea8e8cf0b13b4bbd869f773c"
+  },
+  {
+    "id": "rail",
+    "title": "第六站",
+    "url": "https://joe-hisaishi.mp3.cc/t/16044098480941848330-Joe_Hisaishi_-_Spirited_Away_-_The_Sixth_Station/",
+    "download_sha256": "7844918805704b074ec4e4be125b51f9b97b4f66c80fab32e7ddbabc60303d68"
+  },
+  {
+    "id": "river",
+    "title": "那一天的河川",
+    "url": "https://joe-hisaishi.mp3.cc/t/18983466230203958239-Joe_Hisaishi_-_Ano_Hi_No_Kawa_10_Ost_unesyonnye_Prizrakami_Spirited_Away/",
+    "download_sha256": "30de4848e1f1a06e149bdf09ffa7cf2512547fc8ab832cabee89016f537612e7"
+  },
+  {
+    "id": "waltz",
+    "title": "千寻的圆舞曲",
+    "url": "https://joe-hisaishi.mp3.cc/t/07307807540483294746-Joe_Hisaishi_-_Waltz_Of_Chihiro_Spirited_Away_Ost/",
+    "download_sha256": "c16313edd6ff53860cefe8e4eba89c96b1f68c3b34391c5537a2080af1a46b37"
+  }
+]

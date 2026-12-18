@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>铁甲小宝 · 机器人影像档案</title>
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="photos.js"></script>
+  <script defer src="review/characters.js"></script>
+  <script defer src="archive.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-compare" viewBox="0 0 24 24"><path d="M3 5h6v14H3zM15 5h6v14h-6zM12 2v20"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.6"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><use href="#i-search"/><path d="M7 10h6m-3-3v6"/></symbol>
+    <symbol id="i-rows" viewBox="0 0 24 24"><path d="M3 5h18M3 12h18M3 19h18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 13 5 5L21 6"/></symbol>
+  </svg>
+  <header>
+    <button id="menu" class="icon-btn" aria-label="选择角色" aria-expanded="false"><svg><use href="#i-rows"/></svg></button>
+    <a class="brand" href="#B01" aria-label="铁甲小宝影像档案首页">
+      <svg width="37" height="37" viewBox="0 0 38 38" fill="none" aria-hidden="true">
+        <rect width="38" height="38" rx="9" fill="currentColor"/>
+        <path fill="#fff" d="M8 8h9l-5 9H4zm13 0h9l4 9h-9zM4 21h8l5 9H8zm22 0h8l-4 9h-9z"/>
+        <circle cx="19" cy="19" r="4.4" fill="white"/>
+      </svg>
+      <strong>铁甲小宝</strong>
+      <span>机器人影像档案</span>
+    </a>
+    <div class="tools">
+      <a class="game-link" href="game/index.html" title="玩和平星大作战" aria-label="玩和平星大作战"><svg viewBox="0 0 24 24"><path d="M7 5h10c2 0 3 2 4 7l1 5q-1 4-5 0l-2-2H9l-2 2q-4 4-5 0l1-5q1-7 4-7Z"/><path d="M6 10h5m-2.5-2.5v5M15 11h.1M18 9h.1"/></svg><span>和平星大作战</span></a>
+      <a class="model-link" href="review/index.html" title="卡布达双形态模型审核" aria-label="卡布达双形态模型审核"><svg viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg><span>模型审核</span></a>
+      <button id="about"><svg><use href="#i-info"/></svg><span>档案说明</span></button>
+      <button id="compare" class="primary"><svg><use href="#i-compare"/></svg>对比台 <b id="total">0</b></button>
+    </div>
+  </header>
+  <div id="scrim" hidden></div>
+  <aside>
+    <label class="search"><svg><use href="#i-search"/></svg><input id="search" type="search" autocomplete="off" placeholder="搜索角色或编号" aria-label="搜索角色或编号"></label>
+    <nav aria-label="机器人目录"></nav>
+  </aside>
+  <main>
+    <section id="overview" aria-label="角色概览"></section>
+    <section id="gallery" aria-label="图片列表">
+      <div id="filters">
+        <div id="tabs"></div>
+        <div class="fields">
+          <select id="angle" aria-label="选择角度"></select>
+          <select id="kind" aria-label="选择图源"></select>
+        </div>
+      </div>
+      <div id="grid"></div>
+      <footer></footer>
+    </section>
+  </main>
+  <dialog id="popup" aria-label="查看图片"></dialog>
+  <div id="notice" role="status" hidden></div>
+</body>
+</html>

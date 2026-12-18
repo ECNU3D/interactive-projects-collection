@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神龙斗士 · 创界山资料馆</title>
+<link rel="stylesheet" href="archive.css">
+<script defer src="catalog.js"></script>
+<script defer src="guide.js"></script>
+<script defer src="archive.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a href="./index.html" class="brand"><svg width="36" height="36" viewBox="0 0 44 44" aria-hidden="true"><path d="M21 0 43 18 21 43 0 18Z" fill="#1b3550"/><path d="M21 5 36 18 21 37 6 18Z" fill="#ef573b"/><path d="M21 6 24 17 35 19 24 22 21 34 18 22 7 19 18 17Z" fill="#ffe593"/></svg>创界山资料馆</a>
+ <div class="meta">TV ANIMATION <span>◆</span> 1997 – 1998</div>
+ <button id="guide">导读与考据</button>
+ <button id="help" aria-label="查阅说明"><b>?</b></button>
+</div></header>
+<main class="wrap">
+<section class="cover">
+ <div class="art"></div>
+ <div class="coverText">
+ <div class="eyebrow"><span>TV</span> 超魔神英雄伝ワタル</div>
+ <h1>神龙斗士</h1>
+ <p>跟着小渡走过七个界层，查阅一路遇见的<br class="wide">人物、魔神和城镇，找回被夺走的善心。</p>
+ <div class="shortcuts"><button data-go="ep-01">从第 1 集看起 <b>→</b></button><button data-go="world-01">创界山总览</button></div>
+ </div>
+</section>
+<nav id="tabs" aria-label="资料分类"></nav>
+<section class="tools">
+ <label class="search"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+ <input type="search" id="search" placeholder="搜中文、日文、别名或集号" aria-label="搜索资料"><kbd>/</kbd></label>
+ <select id="sub" aria-label="细分类型"></select>
+ <select id="area" aria-label="界层"></select>
+ <button id="reset">重置</button>
+</section>
+<div id="message"></div>
+<section id="results" aria-label="结果"></section>
+<button id="more" hidden>展开更多</button>
+<footer>1997 TV · 中文研究索引　<span>含完整剧情剧透　/　图片与音乐在来源网站打开　/　封面为原创示意画</span></footer>
+</main>
+<dialog id="detail" aria-label="资料详情">
+ <div class="toolbar"><button id="back">← 返回</button><span id="position"></span><button id="close" aria-label="关闭">×</button></div>
+ <article id="detailBody"></article>
+</dialog>
+</body></html>

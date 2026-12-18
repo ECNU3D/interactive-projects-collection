@@ -1,0 +1,14 @@
+{
+  "name": "star-seal",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.cjs && python tools/pack.py",
+    "test": "node tools/balance.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1",
+    "meshoptimizer": "^1.1.1",
+    "playwright": "^1.55.0"
+  }
+}

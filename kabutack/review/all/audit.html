@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>逐项审核 · 铁甲小宝</title>
+  <link rel="stylesheet" href="audit.css">
+  <script defer src="checks.js"></script>
+  <script defer src="audit.js"></script>
+</head>
+<body>
+<header>
+  <nav>
+    <a href="index.html" id="back">← 模型总览</a>
+    <a href="collection.mp4" id="reel">播放本批合集</a>
+  </nav>
+</header>
+<main>
+  <h1>逐项审核</h1>
+  <p class="overview">每个条目均对照了本地档案和各姿态的七个视角。成片按顺序铺开查看全部帧，对手指朝向、关节衔接、落地和明暗变化等疑点再放大复核。</p>
+  <div id="stats"></div>
+  <details>
+    <summary>如何检查画面和骨架</summary>
+    <p>点击「逐帧看」可以播放原片，用左右方向键一次前进或后退一帧。每张连图由左至右、由上至下排列，每行 15 帧，正好半秒。视图数量包含每个姿态的正面、斜前、右侧、背面、斜后、左侧和展示角度，双姿态合照另计。</p>
+    <p>视频每段 10 秒，检查 300 帧的时间戳、连续画面和双声道音轨。每个 Blender 动画工程的 301 个骨架关键姿态均与网页模型核对，含第 10 秒的收势。网页模型另检查 300 个相邻帧中点。档案数按原文件夹统计，合照只计一次。</p>
+    <p>照片未露出的内部结构、转轴和动作时间按外形推定，部分机关用缩放表现收纳。原声曲目重新选段配合动作，机械声单独制作。逐帧审核以成片画面为准，网页三维预览的材质和光照会有差别。</p>
+  </details>
+  <div class="picker">
+    <label for="jump">快速定位</label>
+    <select id="jump"><option value="">选择角色或编号</option></select>
+    <a href="#top">回到顶部 ↑</a>
+  </div>
+  <section id="records" aria-label="角色审核记录"></section>
+</main>
+<dialog id="player">
+  <form method="dialog"><strong id="title"></strong><button aria-label="关闭" value="close">关闭 ×</button></form>
+  <video id="shot" playsinline preload="none"></video>
+  <div class="keys">
+    <button type="button" id="play">播放</button>
+    <button type="button" id="prev">上一帧</button>
+    <output id="position"></output>
+    <button type="button" id="next">下一帧</button>
+  </div>
+  <input id="seek" type="range" min="1" max="300" value="1" step="1" aria-label="帧序号">
+  <p>按 ← → 逐帧查看，按住 Shift 每次跳转半秒。</p>
+</dialog>
+</body>
+</html>

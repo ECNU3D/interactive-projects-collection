@@ -1,0 +1,68 @@
+import * as T from 'three'
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js'
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js'
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js'
+import {ShaderPass} from 'three/addons/postprocessing/ShaderPass.js'
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
+
+// 画面后期：柔和泛光、分区调色、太阳眩光、暗角和远景空气感。
+// 室内、地下与首领战场使用同一条管线，只调整强度。
+const Grade={
+ uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0}},
+ vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sun;uniform float sunVis,aspect,vignette,sat,warmth,dusk,heat,time,flash;varying vec2 vUv;
+ void main(){
+  vec2 uv=vUv;
+  if(heat>.001){float hk=heat*smoothstep(.75,.15,vUv.y)*(1.-smoothstep(.25,.5,abs(vUv.x-.5)));uv.x+=hk*.0022*sin(uv.y*64.+time*9.);uv.y+=hk*.0014*cos(uv.x*51.+time*7.);}
+  vec4 src=texture2D(tDiffuse,uv);vec3 c=src.rgb;
+  float l=dot(c,vec3(.2126,.7152,.0722));
+  c=mix(vec3(l),c,sat);
+  vec3 cool=vec3(.93,.97,1.07),warm=vec3(1.05,1.0,.92);
+  c*=mix(vec3(1.),mix(cool,warm,smoothstep(.04,.62,l)),warmth);
+  c=mix(c,c*vec3(1.08,.9,.8),dusk*.35);
+  c=c*(1.+c*.06)/(1.+c*.13);
+  vec2 d=(vUv-sun)*vec2(aspect,1.);float r=dot(d,d);
+  vec3 glare=vec3(1.,.88,.66)*(.18*exp(-r*9.)+.055*exp(-r*1.1));
+  vec2 ghost=(vec2(.5)-sun)*vec2(aspect,1.);
+  for(int i=1;i<4;i++){vec2 g=(vUv-(sun+(vec2(.5)-sun)*(.55*float(i))))*vec2(aspect,1.);glare+=vec3(.55,.75,1.)*.018*exp(-dot(g,g)*float(120+i*90));}
+  c+=glare*sunVis;
+  vec2 v=vUv-.5;c*=1.-vignette*smoothstep(.12,.62,dot(v,v)*1.9);
+  c+=vec3(1.,.95,.8)*flash;
+  gl_FragColor=vec4(c,src.a);
+ }`
+}
+export function postfx(renderer){
+ const size=new T.Vector2();renderer.getSize(size)
+ const target=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:4})
+ const composer=new EffectComposer(renderer,target)
+ const pass=new RenderPass(new T.Scene(),new T.PerspectiveCamera())
+ const bloom=new UnrealBloomPass(new T.Vector2(size.x/2,size.y/2),.32,.55,.86)
+ const grade=new ShaderPass(Grade),out=new OutputPass()
+ composer.addPass(pass);composer.addPass(bloom);composer.addPass(grade);composer.addPass(out)
+ const u=grade.uniforms,sunPos=new T.Vector3(),toSun=new T.Vector3()
+ let enabled=true,t=0
+ function setSize(w,h,ratio){composer.setPixelRatio(ratio);composer.setSize(w,h);bloom.resolution.set(w*ratio/2,h*ratio/2);u.aspect.value=w/h}
+ // look 决定这一帧的风格：户外按太阳高度调整，室内更暖，地下更冷。
+ function render(scene,camera,look={}){
+  if(!enabled)return renderer.render(scene,camera)
+  pass.scene=scene;pass.camera=camera;t+=1/60
+  const {sun,day=1,mode='field',heat=0,flash=0}=look
+  u.sunVis.value=0
+  if(sun&&mode==='field'){
+   toSun.copy(sun).normalize();sunPos.copy(camera.position).addScaledVector(toSun,1000).project(camera)
+   const facing=camera.getWorldDirection(new T.Vector3()).dot(toSun)
+   if(sunPos.z<1&&facing>0){u.sun.value.set(sunPos.x*.5+.5,sunPos.y*.5+.5);u.sunVis.value=Math.min(1,facing*1.6)*Math.max(0,Math.min(1,day*1.4-.2))}
+  }
+  u.dusk.value=mode==='field'?Math.max(0,1-Math.abs(day-.55)*3)*.8:0
+  u.warmth.value=mode==='indoor'?1.25:mode==='depths'?.55:1
+  u.sat.value=mode==='depths'?.98:mode==='arena'?1.12:1.08
+  u.vignette.value=mode==='depths'?.5:mode==='arena'?.38:.3
+  bloom.strength=mode==='field'?.28+.22*(1-day):mode==='depths'?.48:.34
+  bloom.threshold=mode==='field'?.82+.1*day:.72
+  u.heat.value=heat;u.time.value=t;u.flash.value=flash
+  composer.render()
+ }
+ function toggle(on){enabled=on}
+ function dispose(){composer.dispose();target.dispose()}
+ return {render,setSize,toggle,dispose,get enabled(){return enabled}}
+}

@@ -1,4 +1,5 @@
 import * as T from 'three'
+import {bindScorch,scorchGLSL} from './scorch.js'
 // A ring of reusable 9 m patches follows the player. Walking across a patch
 // boundary refreshes just one row. Position seeds use world cells, so the
 // same flower grows in the same spot when a route is retraced.
@@ -17,13 +18,21 @@ export function meadow({L,root,objs,land,breeze,PRNG}){
  const flora=(L===4?['#eefeff','#68dfff','#c3c9ff']:['#fff5d6','#ffb820','#ff8383']).map(h=>new T.Color(h))
  const material=new T.MeshBasicMaterial({side:T.DoubleSide,vertexColors:true})
  material.onBeforeCompile=sh=>{
-    sh.uniforms.meadowTime=breeze
-    sh.vertexShader='uniform float meadowTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-       vec3 center=instanceMatrix[3].xyz;
+    sh.uniforms.meadowTime=breeze;bindScorch(sh)
+    sh.vertexShader=scorchGLSL+'uniform float meadowTime;varying vec2 meadowXZ;varying float meadowGlow;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+       vec3 center=instanceMatrix[3].xyz;meadowXZ=center.xz;
        float amount=1.0-smoothstep(23.,35.,length(cameraPosition.xz-center.xz));
+       vec2 burn=texture2D(scorchMap,scorchUv(center.xz)).rg;meadowGlow=burn.g;
+       amount*=1.-smoothstep(.35,.7,burn.r);
        float sway=sin(meadowTime*2.13+dot(center.xz,vec2(.81,.5)))+.4*cos(meadowTime*2.61+center.z);
-       transformed.x+=.37*position.y*sway;
-       transformed.y=position.y*amount-.132*(1.-amount);`)
+       transformed.x+=.37*position.y*sway*(1.+burn.g*2.);
+       vec2 away=center.xz-scorchPlayer.xz;float near=length(away);
+       float press=(1.-smoothstep(.35,1.55,near))*step(abs(scorchPlayer.y-center.y),1.2);
+       transformed.xz+=normalize(away+vec2(.001))*position.y*press*1.1;
+       transformed.y=position.y*amount*(1.-press*.55)-.132*(1.-amount);`)
+    sh.fragmentShader=scorchGLSL+'varying vec2 meadowXZ;varying float meadowGlow;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+       diffuseColor.rgb*=1.-.17*cloudShade(meadowXZ);
+       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.2,.42,.08),meadowGlow*.55);`)
  }
  const m=new T.Matrix4(),q=new T.Quaternion(),scale=new T.Vector3(),xyz=new T.Vector3(),up=new T.Vector3(0,1,0)
  function patch(bud,cap){

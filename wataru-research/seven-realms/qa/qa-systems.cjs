@@ -1,0 +1,151 @@
+// 第二、三轮新增系统的自动测试：七层逐层检查
+// 火焰谜题（火盆阵、荆棘封印、暖流石柱）、石球机关、野外敌营（偷袭、盾牌、投石、清营奖励）、
+// 锁定、输入缓冲、极限闪避、落雷和雪原寒冷。全部通过游戏自己的移动、出剑和交互逻辑完成，
+// 只用测试接口定位和推进时间。
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,require('path').resolve(__dirname,'../../../tiangong')]})),path=require('path'),{pathToFileURL}=require('url')
+const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.html')).href;
+(async()=>{
+ const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
+ const p=await b.newPage({viewport:{width:1280,height:720}})
+ p.on('pageerror',e=>{console.log('ERROR',e.message,e.stack?.slice(0,300));process.exitCode=1})
+ p.setDefaultTimeout(40000)
+ const snap=n=>p.screenshot({path:path.resolve(__dirname,'../验收/测试截图/qa-'+n+'.jpg'),quality:90})
+ try{
+  await p.goto(url);await p.waitForSelector('#title:visible')
+  await p.evaluate(()=>localStorage.clear())
+  await p.click('#start')
+  for(let l=1;l<=7;l++){
+   await p.waitForSelector('#talk:visible');await p.click('#advance');await p.waitForSelector('#hud:visible')
+   const r=await p.evaluate(l=>{
+    const a=lab,R=a.raw,pl=R.player,F=R.fire,B=R.boulders,D=a.snapshot.data,D0=D,out={level:l}
+    const fail=m=>{throw Error('L'+l+' '+m)},worldClock=()=>a.raw.clock?.()??0
+    const step=n=>{for(let i=0;i<n;i++){if(pl.hp<pl.cap*.6)pl.hp=pl.cap;if(a.snapshot.view!=='game')a.keyOn('escape');a.tick(1/60)}}
+    const swing=()=>{a.keyOn('j');step(1);a.up('j');step(34)}
+    const faceTo=(x,z)=>{pl.face=Math.atan2(x-pl.pos.x,z-pl.pos.z)}
+    const standBy=(q,off,toward=q)=>{a.set(q.x+off[0],q.z+off[1]);step(2);faceTo(toward.x,toward.z)}
+    // 选一个不下雨的时段，免得火被雨浇灭
+    let best=9,low=9;for(let h=8;h<17;h+=.1){const v=Math.sin(h*1.22+l*1.95);if(v<low){low=v;best=h}}
+    D.hour=best
+    if(F.sites.length!==3)fail('fire sites '+F.sites.length)
+    if(R.bands.bands.length!==3)fail('bands '+R.bands.bands.length)
+    if(B.plates.length!==1)fail('plates '+B.plates.length)
+    const light=t=>{standBy(t.pos,[1.5,0]);swing();if(!(pl.flame>0))fail('sword not lit')}
+    // 火盆阵
+    const s0=F.sites[0];light(s0.torch)
+    for(const br of s0.braziers){standBy(br.pos,[1.6,0]);swing()}
+    if(!s0.done)fail('braziers '+s0.braziers.map(b=>b.lit.toFixed(1)))
+    standBy(s0.pos,[1.9,0]);step(2);if(a.nearest()?.text!=='打开火纹宝箱')fail('brazier chest prompt '+a.nearest()?.text);a.interact();step(5)
+    // 荆棘封印
+    const s1=F.sites[1];light(s1.torch)
+    for(const th of s1.thorns){if(th.gone||th.burn)continue;const dx=th.pos.x-s1.pos.x,dz=th.pos.z-s1.pos.z,L=Math.hypot(dx,dz);standBy(th.pos,[dx/L*1.8,dz/L*1.8]);swing();if(!(pl.flame>0))light(s1.torch)}
+    step(300);if(!s1.thorns.every(t=>t.gone))fail('thorns')
+    standBy(s1.pos,[1.5,0]);step(2);a.interact();step(5)
+    // 暖流石柱：点草垛，乘热气流上升，转向石柱，收翼落到柱顶
+    const s2=F.sites[2],h=s2.hay[0];light(s2.torch)
+    const ax=s2.pos.x-h.pos.x,az=s2.pos.z-h.pos.z,L=Math.hypot(ax,az)
+    standBy(h.pos,[-ax/L*1.7,-az/L*1.7]);swing()
+    if(!(h.burn>0))fail('hay not burning')
+    a.set(h.pos.x+ax/L*1.4,h.pos.z+az/L*1.4);step(2)
+    const look=()=>a.view(Math.atan2(s2.pos.x-pl.pos.x,s2.pos.z-pl.pos.z)-Math.PI,.3)
+    look();a.keyOn('r');step(2);a.up('r');let n=0;while(n++<400&&F.draft(pl.pos))step(1)
+    if(pl.pos.y<s2.top)fail('updraft peak '+pl.pos.y.toFixed(1))
+    a.keyOn('w');n=0;while(n++<150&&Math.hypot(pl.pos.x-s2.pos.x,pl.pos.z-s2.pos.z)>.8){look();step(1)}a.up('w')
+    a.keyOn('r');step(1);a.up('r');step(150)
+    if(Math.abs(pl.pos.y-s2.top)>.2)fail('pillar landing '+pl.pos.y.toFixed(1)+' / '+s2.top.toFixed(1))
+    a.interact();step(5)
+    out.fire=F.sites.map(s=>s.chestOpen)
+    if(!out.fire.every(Boolean))fail('fire chests '+out.fire)
+    // 石球机关：站到巨石背后出剑，最多试五次
+    const pt=B.plates[0],ball=pt.ball
+    for(let t=0;t<5&&!pt.pressed;t++){const ex=pt.pos.x-ball.pos.x,ez=pt.pos.z-ball.pos.z,q=Math.hypot(ex,ez);a.set(ball.pos.x-ex/q*2.3,ball.pos.z-ez/q*2.3);step(2);faceTo(pt.pos.x,pt.pos.z);swing();step(330)}
+    if(!pt.pressed)fail('plate not pressed '+Math.hypot(pt.pos.x-ball.pos.x,pt.pos.z-ball.pos.z).toFixed(1))
+    step(80);const cp=pt.chestPos(),ex=cp.x-pt.pos.x,ez=cp.z-pt.pos.z,q=Math.hypot(ex,ez)
+    a.set(cp.x-ex/q*1.6,cp.z-ez/q*1.6);step(2);if(a.nearest()?.text!=='打开石纹宝箱')fail('plate chest '+a.nearest()?.text);a.interact();step(5)
+    out.cap=pl.cap
+    // 敌营：先偷袭普通兵，再从正面破盾，最后清空营地
+    const band=R.bands.bands[1],meal=R.field.bag.meal
+    D.hour=best
+    for(const f of band.members){f.alert=false;f.sus=0}
+    const gr=band.members.find(f=>f.kind==='grunt'),sh=band.members.find(f=>f.kind==='shield'),th=band.members.find(f=>f.kind==='thrower')
+    a.set(gr.pos.x-Math.sin(gr.angle)*2.2,gr.pos.z-Math.cos(gr.angle)*2.2);step(1);pl.face=gr.angle;const g0=gr.hp;swing()
+    out.sneak=[g0,gr.hp];if(!(g0-gr.hp>=60||gr.hp<=0))fail('sneak damage '+out.sneak)
+    if(!th.alert&&th.sus<.5)fail('mates not alerted')
+    a.set(sh.pos.x+Math.sin(sh.angle)*2.3,sh.pos.z+Math.cos(sh.angle)*2.3);step(1)
+    const sh0=sh.shield;sh.angle=Math.atan2(pl.pos.x-sh.pos.x,pl.pos.z-sh.pos.z);faceTo(sh.pos.x,sh.pos.z);a.keyOn('j');step(1);a.up('j');step(20)
+    if(!(sh.shield<sh0))fail('shield did not block')
+    // 锁定
+    a.keyOn('tab');if(!R.lock&&!lab.raw.lock)fail('lock');a.keyOn('tab')
+    for(const f of band.members){let k=0;while(f.hp>0&&k++<40){a.set(f.pos.x-Math.sin(f.angle)*2,f.pos.z-Math.cos(f.angle)*2);step(1);faceTo(f.pos.x,f.pos.z);f.stun=.3;swing()}}
+    step(10);if(!band.members.every(f=>f.hp<=0))fail('band alive '+band.members.map(f=>f.hp))
+    if(!(R.field.bag.meal>meal))fail('band reward')
+    // 极限闪避：在敌人攻击落下前 0.2 秒翻滚
+    const g2=R.bands.bands[0].members[0];g2.alert=true;g2.stun=0;g2.action=null;g2.timer=0
+    a.set(g2.pos.x+2.2,g2.pos.z);step(1)
+    let k=0;while(k++<240&&!(g2.action))step(1)
+    k=0;while(k++<240&&g2.action&&g2.action.remaining>g2.action.t/2+.18)step(1)
+    a.keyOn('space');step(1);a.up('space');step(40)
+    out.flurry=+a.raw.flurry.toFixed(2);if(!(a.raw.flurry>0))fail('flurry')
+    // 落雷
+    const target=R.bands.bands[2].members[0],t0=target.hp;R.weather.strike(target.pos.x,target.pos.z);step(5)
+    if(!(target.hp<t0))fail('lightning')
+    // 输入缓冲：攻击中按下的斩击会在上一招结束后接上
+    a.set(0,30);step(3);a.keyOn('j');step(1);a.up('j');step(10);a.keyOn('j');step(1);a.up('j');let chained=false
+    for(let i=0;i<40;i++){step(1);if(pl.combo===1)chained=true}
+    if(!chained)fail('input buffer')
+    // 雪原寒冷
+    if(l===4){
+     D.hour=23.5;pl.flame=0;pl.warm=0;a.set(300,300);pl.hp=pl.cap;const h0=pl.hp
+     for(let i=0;i<720;i++)a.tick(1/60)
+     out.cold=[R.weather.cold,h0,pl.hp];if(!R.weather.cold||!(pl.hp<h0))fail('cold '+out.cold)
+     pl.flame=20;step(2);if(R.weather.cold)fail('flame should warm')
+    }
+    // 试炼之间：进门、转镜面、按解法推石块、取得试炼之证、回到门外
+    const e=R.trial.entry;a.set(e.x,e.z);step(2);if(a.nearest()?.text!=='进入 · 试炼之间')fail('trial door '+a.nearest()?.text);a.interact();step(2)
+    const room=a.raw.room;if(!room?.state)fail('trial room')
+    for(const m of room.state.mirrors){if(!m.goal||m.t===m.goal)continue;a.set(-6+3*m.c+1.3,-4-3*m.r);step(2);if(a.nearest()?.text!=='转动镜面')fail('mirror '+a.nearest()?.text);a.interact();step(2)}
+    step(150);if(!room.state.lit)fail('beam')
+    const st=room.state
+    if(st.kind==='slide'){
+     const DIR={E:[1,0],W:[-1,0],N:[0,1],S:[0,-1]}
+     for(const [i,d] of room.state.moves){const k=room.state.blocks[i],bx=-5+2*(k%6),bz=-19-2*Math.floor(k/6),[dc,dr]=DIR[d];a.set(bx-dc*1.95,bz+dr*1.95);step(2);faceTo(bx,bz);a.keyOn('j');step(1);a.up('j');step(70)}
+    }else if(st.kind==='torch'){
+     // 先故意点错一次，确认全部熄灭，再按石碑顺序点
+     a.set(1,-18.4);step(2);if(a.nearest()?.text!=='取火种')fail('torch source '+a.nearest()?.text);a.interact()
+     const at=sym=>room.state.braziers.find(b=>b.sym===sym)
+     const wrong=at(st.order[1]);a.set(wrong.x,wrong.z+1.9);step(2);a.interact();if(room.state.braziers.some(b=>b.lit))fail('wrong order kept fire')
+     for(const sym of st.order){const b=at(sym);a.set(b.x,b.z+1.9);step(2);if(!/点燃火盆/.test(a.nearest()?.text||''))fail('brazier prompt '+a.nearest()?.text);a.interact()}
+     out.order=st.order.join('')
+    }else{
+     // 限时之门：踩开关后冲刺折返，地刺升起时停下等待
+     const way=[[4.5,-22.2],[4.5,-24.2],[-4.5,-25.8],[-4.5,-28.2],[0,-29.9],[0,-31.8]]
+     let ok=false
+     for(let tryN=0;tryN<4&&!ok;tryN++){
+      a.set(-4.5,-19.4);step(30);pl.st=100
+      for(const [wx,wz] of way){
+       let k=0
+       while(k++<400&&Math.hypot(pl.pos.x-wx,pl.pos.z-wz)>.5){
+        const dx=wx-pl.pos.x,dz=wz-pl.pos.z,L=Math.hypot(dx,dz),ax=pl.pos.x+dx/L*1.6,az=pl.pos.z+dz/L*1.6
+        const danger=room.state.spikes.some(s=>Math.abs(ax-s.x)<1.7&&Math.abs(az-s.z)<1.2&&(s.up||((worldClock()+s.off)%2.2)>2.0))&&!room.state.spikes.some(s=>Math.abs(pl.pos.x-s.x)<1.5&&Math.abs(pl.pos.z-s.z)<.95)
+        a.view(Math.atan2(dx,dz)-Math.PI,.6)
+        if(danger){a.up('w');a.up('shift')}else{a.keyOn('w');a.keyOn('shift')}
+        step(1)
+       }
+      }
+      a.up('w');a.up('shift');step(10);ok=room.state.solved2
+     }
+     out.timed=ok
+    }
+    step(200);if(!room.state.solved2)fail('stage2 '+st.kind+' '+JSON.stringify(room.state).slice(0,200))
+    a.set(0,-32.2);step(3);if(a.nearest()?.text!=='取得试炼之证')fail('orb '+a.nearest()?.text);a.interact();step(5)
+    if(!D0.trials?.[l])fail('trial reward')
+    for(let i=0;i<200&&a.snapshot.view!=='panel';i++)a.tick(1/60)
+    a.exit();step(3);out.trial=st.kind+(st.moves?':'+st.moves.length:'')
+    return out
+   },l)
+   console.log(JSON.stringify(r))
+   if(l===1)await snap('systems')
+   if(l<7)await p.evaluate(l=>lab.prepare(l),l+1)
+  }
+  console.log('PASS systems')
+ }catch(e){console.log(String(e).slice(0,600));await snap('systems-error');process.exitCode=1}finally{await b.close()}
+})()

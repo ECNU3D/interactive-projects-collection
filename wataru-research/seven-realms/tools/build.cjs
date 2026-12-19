@@ -13,7 +13,7 @@ for(let id of new Set([...ids,...townIds])){
  fs.writeFileSync(dst,'globalThis.realmPayload("'+id+'","'+body+'");')
  }
 }
-for(let id of ['01','24','25','26','35','29','45','33','30','51','39','02'])copy(find('音乐/01 配乐试听',id),id+'.mp3')
+for(let id of ['01','24','25','26','35','29','45','33','30','51','39','02','12','47','48','07'])copy(find('音乐/01 配乐试听',id),id+'.mp3')
 for(let [i,k] of ['01','02','03','05','07','08','09','10'].entries())copy(find('图片/03 场景/01 地理与地标',k),'land'+i+'.jpg')
 for(let [id,p] of Object.entries({C00:'01-01',C01:'01-02',C02:'01-03',C03:'01-04',C04:'01-05',C05:'01-06',C37:'06-02'}))copy(find('图片/01 人物/01 动画设定',p),id+'.png')
 for(let [id,p] of Object.entries({M00:'01-01',M01:'01-02',M02:'01-03',M05:'01-06',M06:'01-07',M08:'01-09',M09:'01-10'}))copy(find('图片/02 机甲/01 动画设定',p),id+'.png')
@@ -33,7 +33,10 @@ const esbuild=require(resolve('esbuild','../../../tiangong'))
 let lib=path.resolve(path.dirname(resolve('three','../../../daguanyuan')),'..')
 const result=esbuild.buildSync({entryPoints:[path.join(src,'main.js')],format:'iife',define:{__WALLART__:JSON.stringify(Array.from({length:51},(_,i)=>fs.readFileSync(path.join(assets,'story'+(i+1)+'.jpg')).toString('base64'))),__EPISODES__:JSON.stringify(require('../../data/episodes.json').map(({number,name,summary,location})=>({number,name,summary,location}))),__TEST__:String(process.argv.includes('--test')),__STORY__:JSON.stringify(memories.map(n=>{const {number,name,summary}=require('../../data/episodes.json')[n-1];return {number,name,summary}}))},bundle:true,minify:true,legalComments:'eof',target:'chrome104',write:false,alias:{'three/addons':path.join(lib,'examples/jsm'),'three':path.join(lib,'build/three.module.js')}})
 put('game.js',result.outputFiles[0].contents)
-for(const n of ['index.html','game.css','atlas.css'])fs.copyFileSync(path.join(src,n),path.join(out,n))
+for(const n of ['game.css','atlas.css'])fs.copyFileSync(path.join(src,n),path.join(out,n))
+// 给样式和脚本加构建版本号，避免浏览器沿用旧缓存
+const stamp=Date.now().toString(36)
+put('index.html',fs.readFileSync(path.join(src,'index.html'),'utf8').replace(/(href|src)="(game\.css|atlas\.css|game\.js)"/g,(m,a,f)=>a+'="'+f+'?v='+stamp+'"'))
 fs.copyFileSync(path.join(game,'游玩说明.txt'),path.join(out,'游玩说明.txt'))
 fs.copyFileSync(path.join(lib,'LICENSE'),path.join(out,'three-LICENSE.txt'))
 if(process.argv.includes('--zip'))require('child_process').execFileSync('python',['-X','utf8','-c',`import zipfile,pathlib,sys

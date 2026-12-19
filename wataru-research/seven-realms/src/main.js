@@ -2,8 +2,8 @@ import {indexObstacles,pushOut,wallHit} from './spatial.js'
 import {roomHUD} from './indoor-map.js'
 import {createDepths} from './depths.js'
 import {createHouse} from './house.js'
-let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1
-const floorAt=(x,z)=>room?(room.ground?.(x,z)??0):(world?.ground(x,z)??0)
+let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1,fire=null,bands=null,boulders=null,weather=null,trial=null,rocks=[]
+const floorAt=(x,z,y)=>room?(room.ground?.(x,z)??0):Math.max(world?.ground(x,z)??0,fire?fire.floor(x,z,y):-1e9)
 import {sunShadows} from './sunshadows.js'
 let shade
 import {sites as towns} from './sites.js'
@@ -15,7 +15,15 @@ import {buildWorld} from './world.js'
 import {createPuzzle} from './puzzles.js'
 import {loadActor,preload} from './actors.js'
 import {chapters,nums} from './chapters.js'
-import {fx,createSound} from './effects.js'
+import {fx} from './effects.js'
+import {createSound} from './audio.js'
+import {postfx} from './postfx.js'
+import {createFire} from './fire.js'
+import {scorch} from './scorch.js'
+import {createBands} from './bands.js'
+import {createBoulders} from './boulders.js'
+import {createWeather} from './weather.js'
+import {createTrial,trialGate,MURALS} from './trials.js'
 
 const $=s=>document.getElementById(s), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,clamp=(n,l=0,h=1)=>Math.max(l,Math.min(h,n))
 const mix=(a,b,k)=>a+(b-a)*k,turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
@@ -35,11 +43,13 @@ let renderer
 try{renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
 catch{$('loadingText').textContent='无法开启 3D 画面。请使用开启硬件加速的 Chrome 或 Edge。';throw Error('WebGL unavailable')}
 renderer.outputColorSpace=T.SRGBColorSpace
+const post=postfx(renderer)
 const camera=new T.PerspectiveCamera(58,1,.088,2500),clock=new T.Clock()
 const skills=['','震退敌机，打断蓄力','火焰回旋，回复生命','近身断空，强力破甲','月影封招，迟滞敌人','冰牙突进，贯穿护甲','落雷破防，短暂眩晕','虹光护体，暂免伤害']
 let ratio=Math.min(devicePixelRatio,1.5),frames=0,tally=0
 function resize(){
  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio(Math.min(ratio,1900/innerWidth));renderer.setSize(innerWidth,innerHeight,false)
+ post.setSize(innerWidth,innerHeight,renderer.getPixelRatio())
 }
 addEventListener('resize',resize);resize()
 const downloads={}
@@ -61,6 +71,7 @@ globalThis.realmBytes=id=>{
 }
 let scene,world,puzzle,actors=[],effects,level=1,c=chapters[0],view='loading',state='title',ticks=0,hero,npc,mech,baseMech,boss,foes=[],orbs=[],shots=[],traps=[],chests=[],current,focus,labels=[],worldTime=0
 let yaw=0,tilt=.34,zoom=1,lastDrag=-10,shake=0,slow=0,immune=0,ending=false,protect=0,formCd=0
+let punch=0,slowmo=0,flurry=0,lock=null,buffer=null,lockMark=null,endure=()=>1+.15*Object.keys(data.trials||{}).length,fireCount=()=>Object.keys(data.fire||{}).filter(k=>/^\d-(\d|p)$/.test(k)).length
 let toastT=0,bannerT=0,flashT=0,hitStop=0,hot=new Set(),pressed=new Set(),stick={x:0,y:0},nextTalk,pending,wonTime=0,serial=0
 const player={body:null,pos:V(),hp:100,cap:100,st:100,en:40,face:PI,motion:'idle',duration:0,remaining:0,combo:0,chain:0,guard:0,walk:0}
 const P=()=>player.pos
@@ -91,13 +102,13 @@ function talk(name,id,line,action='继续',after=resume){
 }
 function guide(back){
  modal('<small>旅人手册</small><h2>操作指南</h2><div class="how">'+[
- ['W A S D','移动 · Shift 奔跑'],['方向键 / 拖动','转动视角 · 滚轮缩放'],['E','调查、交谈、拾取'],['J / 左键','斩击 · 长按连招'],['空格','翻滚 · 短暂无敌'],['K / 右键','格挡 · 及时按下可弹反'],['Q','消耗满格金条发动绝技'],['F','切换龙神丸形态'],['R','跳跃 · 空中再按开合风翼'],['L / T','委托背包 · 吃饭团'],['H','解谜提示'],['M','地图、街区、洞口与传送'],['Esc','暂停与存档']].map(([k,v])=>'<div><b>'+k+'</b>'+v+'</div>').join('')+'</div><p>走上陡坡会自动攀爬。白色气流里跳起就能乘风。击碎红色风罐能震退敌人，形成上升气流。滑翔时按 J 使出下劈，方向键或拖动调整视角。靠近房门、洞口按 E 进入。屋内按 M 查看平面图，书信中有秘境线索。地牢里的裂墙可以出剑击破。解开中央机关，击破两名守卫，穿过北方虹桥。触屏可用左侧摇杆，右侧空白处拖动视角。</p>',[['知道了',back,true]],back,true)
+ ['W A S D','移动 · Shift 奔跑'],['方向键 / 拖动','转动视角 · 滚轮缩放'],['E','调查、交谈、拾取'],['J / 左键','斩击 · 长按连招'],['空格','翻滚 · 短暂无敌'],['K / 右键','格挡 · 及时按下可弹反'],['Tab / 中键','锁定最近的敌人'],['Q','消耗满格金条发动绝技'],['F','切换龙神丸形态'],['R','跳跃 · 空中再按开合风翼'],['L / T','委托背包 · 吃饭团'],['H','解谜提示'],['M','地图、街区、洞口与传送'],['Esc','暂停与存档']].map(([k,v])=>'<div><b>'+k+'</b>'+v+'</div>').join('')+'</div><p>走上陡坡会自动攀爬。白色气流里跳起就能乘风。在营火或火把旁挥剑能让剑身着火，燃剑可以点燃草地、火盆和荆棘，燃烧的草地会形成热气流。敌人攻击落下前翻滚会触发极限闪避。击碎红色风罐能震退敌人，形成上升气流。滑翔时按 J 使出下劈，方向键或拖动调整视角。靠近房门、洞口按 E 进入。屋内按 M 查看平面图，书信中有秘境线索。地牢里的裂墙可以出剑击破。解开中央机关，击破两名守卫，穿过北方虹桥。触屏可用左侧摇杆，右侧空白处拖动视角。</p>',[['知道了',back,true]],back,true)
 }
 function pause(){
  if(!playing()||ending)return
  save()
  modal('<small>'+fmt(level)+'　/　'+c.land+'</small><h2>旅途小憩</h2><p>'+goal()+'</p><p>虹晶 '+jewels()+' / 21　·　'+(writing?'进度已保存':'浏览器未开放存档')+'</p><p>读档从村镇、所在房间入口或首领战前恢复。未完成的机关会重置。</p>',[
- ['继续冒险',resume,true],['操作指南',()=>guide(()=>{resume();pause()})],...(room?[['回到门外',()=>closeRoom()]]:[['界层地图',showMap]]),['动态投影 · '+(data.shadows?'开':'关'),()=>{shade.toggle(data.shadows=!data.shadows);resume();pause()}],['旅途难度 · '+(data.explorer?'轻松':'标准'),()=>{data.explorer=!data.explorer;resume();pause()}],...(isMech()?[['回到村镇',backToField]]:[]),['重试当前区域',()=>load(level)],['返回标题',title]],resume)
+ ['继续冒险',resume,true],['操作指南',()=>guide(()=>{resume();pause()})],...(room?[['回到门外',()=>closeRoom()]]:[['界层地图',showMap]]),['动态投影 · '+(data.shadows?'开':'关'),()=>{shade.toggle(data.shadows=!data.shadows);resume();pause()}],['画面增强 · '+(post.enabled?'开':'关'),()=>{data.post=!post.enabled;post.toggle(data.post);resume();pause()}],['旅途难度 · '+(data.explorer?'轻松':'标准'),()=>{data.explorer=!data.explorer;resume();pause()}],...(isMech()?[['回到村镇',backToField]]:[]),['重试当前区域',()=>load(level)],['返回标题',title]],resume)
 }
 function stories(no,from=level){
  const eps=field.episodes,ep=eps[no-1]
@@ -113,8 +124,18 @@ function album(num=level){
  const entries=memories.slice(num*3-3,num*3)
  modal('<small>创界山 · 回忆画卷　 '+jewels()+'/21</small><h2>'+fmt(num)+'　'+chapters[num-1].land+'</h2><div class="album">'+entries.map((ep,i)=>data.jewels[num+'-'+i]?'<article><img src="assets/story'+ep.number+'.jpg"><small>第 '+ep.number+' 话</small><h3>'+ep.name+'</h3><p>'+ep.summary+'</p></article>':'<article><div class="unseen">✦</div><h3>未找到的回忆</h3><p>寻找小地图上的蓝色虹晶，靠近后按 E 拾取。</p></article>').join('')+'</div>',[['上一层',()=>album(num===1?7:num-1)],['返回地图',showMap,true],['下一层',()=>album(num===7?1:num+1)],['51 话纪行 · 含剧透',()=>stories([1,9,16,26,33,39,45][num-1],num)]],showMap,true)
 }
+// 旅途记事：七层的主线进度、每层的开场和结局，以及试炼之间壁画的内容
+function journey(){
+ const rows=chapters.map((s,i)=>{
+  const n=i+1,seen=n<=data.unlocked,won=n<=data.won,m=data.murals?.[n]||0,mu=MURALS[i],tr=data.trials?.[n]
+  if(!seen)return '<article class="journey dim"><small>'+fmt(n)+'</small><h3>尚未抵达</h3></article>'
+  return '<article class="journey"><small>'+fmt(n)+'　'+s.land+'　·　'+(won?'虹光已复苏':'旅途中')+(tr?'　·　试炼完成':'')+'</small><h3>'+s.title+'</h3><p>'+s.intro+'</p>'+(won?'<p class="out">'+s.out+'</p>':'')+
+   (m?'<p class="mural"><b>壁画 · '+mu[0]+'</b>'+mu[1]+(m>1?'<br>'+mu[2]:'<br><i>后半段刻在试炼之间深处的祭坛上。</i>')+'</p>':'<p class="mural dim">这一层的试炼之间里还有一幅壁画。</p>')+'</article>'
+ }).join('')
+ modal('<small>创界山　/　七层的故事</small><h2>旅途记事</h2><div class="journeys">'+rows+'</div>',[['返回地图',showMap,true]],showMap,true)
+}
 function showMap(){
- modal('<small>创界山　/　'+jewels()+' 枚虹晶</small><h2>七境行旅图</h2><div class="landlist">'+chapters.map((s,i)=>'<button data-layer="'+(i+1)+'" class="'+(level===i+1?'here':'')+'" '+(i>=data.unlocked?'disabled':'')+'><img src="assets/land'+(i+1)+'.jpg"><small>'+fmt(i+1)+'　'+(i<data.won?'已点亮':i>=data.unlocked?'未抵达':'旅途中')+'</small>'+s.land+'</button>').join('')+'<button disabled><img src="assets/land0.jpg"><small>神部界</small>创界山</button></div><p>选择已抵达的界层，可从上次到访的村镇继续探索。已击败的守卫、已解开的机关和委托进度都会保留，首领可在虹桥再战。</p>',[[ending?'返回标题':'继续冒险',ending?title:resume,true],['回忆画卷 · '+jewels()+'/21',()=>album()]],ending?title:resume,true)
+ modal('<small>创界山　/　'+jewels()+' 枚虹晶</small><h2>七境行旅图</h2><div class="landlist">'+chapters.map((s,i)=>'<button data-layer="'+(i+1)+'" class="'+(level===i+1?'here':'')+'" '+(i>=data.unlocked?'disabled':'')+'><img src="assets/land'+(i+1)+'.jpg"><small>'+fmt(i+1)+'　'+(i<data.won?'已点亮':i>=data.unlocked?'未抵达':'旅途中')+'</small>'+s.land+'</button>').join('')+'<button disabled><img src="assets/land0.jpg"><small>神部界</small>创界山</button></div><p>选择已抵达的界层，可从上次到访的村镇继续探索。已击败的守卫、已解开的机关和委托进度都会保留，首领可在虹桥再战。</p>',[[ending?'返回标题':'继续冒险',ending?title:resume,true],['回忆画卷 · '+jewels()+'/21',()=>album()],['旅途记事',()=>journey()]],ending?title:resume,true)
  for(let b of document.querySelectorAll('[data-layer]'))b.onclick=()=>+b.dataset.layer===level&&!ending?resume():prepare(+b.dataset.layer)
 }
 function titleUI(){
@@ -144,6 +165,9 @@ function crash(err){
 function clearScene(){
  if(room)closeRoom(false)
  cutaway=[];camFit=1;nearObstacles=()=>[]
+ fire?.dispose();fire=null;lock=null;buffer=null;lockMark=null
+ bands?.dispose();boulders?.dispose();weather?.dispose();trial?.dispose();bands=boulders=weather=trial=null
+ for(const r of rocks)r.mesh.removeFromParent();rocks=[]
  if(scene){
   shade?.dispose();shade=null;field?.dispose();sky?.dispose();field=sky=null;camLift=0
   for(let a of actors)a.dispose()
@@ -169,9 +193,16 @@ async function title(){
 function label(html,style=''){
  let div=document.createElement('div');div.className='label '+style;div.innerHTML=html;$('labels').append(div);return div
 }
-function entity(body,cap,index,big){
+function flashable(body,tint=0){
+ const mats=[],base=new T.Color(tint)
+ body.root.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.emissive){
+   const src=o.material,m=src.clone();m.onBeforeCompile=src.onBeforeCompile;m.customProgramCacheKey=src.customProgramCacheKey;o.material=m;mats.push(m)}})
+ const set=v=>{for(const m of mats)m.emissive.setRGB(base.r*.22+v,base.g*.22+v*.96,base.b*.22+v*.88)}
+ set(0);return set
+}
+function entity(body,cap,index,big,kind='grunt',tint=0){
  let m=big?null:label('<i></i>','enemy')
- return {body,index,big,pos:body.root.position,home:body.root.position.clone(),angle:0,hp:cap,cap,timer:.85+index*.45,walk:0,dead:0,cd:0,m,skill:0,stun:0,action:null,enraged:false}
+ return {body,index,big,pos:body.root.position,home:body.root.position.clone(),angle:0,hp:cap,cap,timer:.85+index*.45,walk:0,dead:0,cd:0,m,skill:0,stun:0,action:null,enraged:false,flash:0,glow:flashable(body,tint),kb:0,kbA:0,kind,alert:false,sus:0,sleep:false,shout:0}
 }
 async function load(l){
  try{
@@ -184,12 +215,25 @@ async function load(l){
  if(req!==serial)return
  for(let a of [baseMech,mech,boss])a.root.visible=false
  boss=entity(boss,366+l*47,0,true)
- Object.assign(player,{cap:110+jewels()*4,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
+ Object.assign(player,{flame:0,cap:110+jewels()*4+fireCount()*3,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
  player.hp=player.cap;puppet(hero);immune=slow=formCd=wonTime=protect=0;ending=false
  yaw=0;tilt=.286;zoom=1;lastDrag=-10
- async function spawn(pos,i,side=false){
-    const a=await actor(c.foe,side?2.64:2.48,pos.x,pos.z)
-    const f=entity(a,side?68+level*8:55+level*5,i,false)
+ async function spawn(pos,i,side=false,kind='grunt'){
+    const h=kind==='thrower'?2.3:kind==='shield'?2.85:side?2.64:2.48
+    // 投石手用本层魔兵加石袋；盾牌兵从第二层起用上一层出现过的魔兵
+    const a=await actor(kind==='shield'&&level>1?chapters[level-2].foe:c.foe,h,pos.x,pos.z)
+    const cap=kind==='thrower'?44+level*5:kind==='shield'?76+level*9:side?68+level*8:55+level*5
+    const f=entity(a,cap,i,false,kind,kind==='thrower'?0x6dff8a:kind==='shield'?0x6aa8ff:0)
+    if(kind==='thrower'){
+      const sack=new T.Mesh(new T.SphereGeometry(.42,8,6),new T.MeshStandardMaterial({color:0x7a5a3a,flatShading:true}))
+      sack.scale.set(1,1.15,.8);sack.position.set(0,1.35,-.5);a.root.add(sack)
+      const rock=new T.Mesh(new T.DodecahedronGeometry(.22),new T.MeshStandardMaterial({color:0x8a7a68,flatShading:true}));rock.position.set(.55,1.25,.25);a.root.add(rock);f.rock=rock
+    }
+    if(kind==='shield'){
+      const sh=new T.Mesh(new T.CylinderGeometry(.66,.66,.13,10),new T.MeshStandardMaterial({color:0xa8b4c8,metalness:.6,roughness:.4,flatShading:true}))
+      sh.rotation.x=PI/2;sh.position.set(.15,1.15,.62);a.root.add(sh);f.shieldMesh=sh;f.shield=3
+      const boss=new T.Mesh(new T.ConeGeometry(.18,.25,6),new T.MeshStandardMaterial({color:0xffcf52,flatShading:true}));boss.rotation.x=PI/2;boss.position.y=.12;sh.add(boss)
+    }
     f.timer=1.1;f.side=side;foes.push(f)
     if(f.m)f.m.hidden=true
     return f
@@ -219,8 +263,21 @@ async function load(l){
  data.hour??=8.4
  field=await expedition(scene,level,world,data,api)
  nearObstacles=indexObstacles(world.obstacles)
+ fire=createFire(scene,{world,field,level,data,P,player,sound,say,announce,save,effects,foes:()=>foes,hit,harm,talk:(title,line)=>talk(c.friend,c.npc,title+'。'+line,'明白了')})
+ api.fire=fire
+ bands=await createBands(scene,{world,field,level,data,spawn,fire,avoid:fire.sites.map(s=>s.pos),reward(b){
+    const bag=field.bag;bag.meal+=1;bag.fruit=(bag.fruit||0)+2;bag.herb=(bag.herb||0)+1;save()
+    sound.sfx('treasure');announce('敌营已清空','饭团 +1　·　野果 +2　·　药草 +1',2.6)}})
+ if(req!==serial)return
+ boulders=createBoulders(scene,{world,level,data,P,player,sound,say,announce,save,effects,near:p=>nearObstacles(p),foes:()=>foes,hit,harm,bag:()=>field.bag,
+    camps:bands.bands.map(b=>b.pos),avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos)],talk:(title,line)=>talk(c.friend,c.npc,title+'。'+line,'明白了')})
+ trial=trialGate(scene,{world,level,data,field,say,avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos),...boulders.plates.map(p=>p.pos)]})
+ nearObstacles=indexObstacles(world.obstacles)
+ weather=createWeather(scene,{world,level,data,P,player,sound,say,effects,fire,flare,foes:()=>foes,hit,harm,isMech,indoors:()=>!!room})
+ api.weather=weather;api.boulders=boulders
  sky=outdoors(scene,world,field,api)
  data.shadows??=matchMedia('(pointer:fine)').matches
+ post.toggle(data.post??true)
  shade=sunShadows(scene,renderer,data.shadows)
  land(field.spawn);field.update(0,0);world.update(0,0,P());sky.update(0,0)
  shade.update(P(),data.hour);gate();save();effects.update(0,project)
@@ -229,7 +286,7 @@ async function load(l){
  if(prev){resume();openRoom(prev);return}
  cameraStep(1);refresh()
  const start=()=>{data.story=true;save();resume();announce(fmt(l)+' · '+c.land,c.title);say('M 查街区和洞口　·　E 进屋　·　右侧风旗处按 R 起飞',4)}
- if(!data.story)talk(c.friend,c.npc,c.intro,'出发',start)
+ if(!data.story)flyover(()=>talk(c.friend,c.npc,c.intro,'出发',start))
  else{resume();announce(fmt(l)+' · '+c.land,c.title)}
  }catch(e){crash(e)}
 }
@@ -260,7 +317,7 @@ function clearNotices(){
 }
 function openRoom(entry){
  if(room||isMech()||field.trial?.active||ending)return
- resetKeys();clearNotices();clearAttack()
+ resetKeys();clearNotices();clearAttack();fire?.extinguish();fire?.pause();lock=null
  field.hide();sky.hide()
  for(let f of foes)if(f.m)f.m.hidden=true
  for(let q of labels)q.el.hidden=true
@@ -273,8 +330,8 @@ function openRoom(entry){
  effects=fx(scene,floorAt)
  const {bag,rec}=field
  const api={P,player,say,sound,save,modal,resume,talk,announce,project,label,bag,field,
-   exit:()=>closeRoom(),damage:(a,pos)=>harm(a,pos),clock:()=>data.hour,yaw:()=>yaw,fx:effects}
- const maker=entry.kind==='cave'||entry.kind==='dungeon'?createDepths:createHouse
+   exit:()=>closeRoom(),damage:(a,pos)=>harm(a,pos),onTrial:()=>trial?.done(),inRoom:()=>!!room&&playing(),clock:()=>data.hour,yaw:()=>yaw,fx:effects}
+ const maker=entry.kind==='trial'?createTrial:entry.kind==='cave'||entry.kind==='dungeon'?createDepths:createHouse
  room=maker(scene,level,entry,rec,api)
  room.entry=entry;room.hud=roomHUD(room,api)
  scene.add(hero.root);effects.shadow(hero.root,.86)
@@ -319,7 +376,7 @@ function goal(){
  if(!isMech()&&field?.trial?.active)return '穿越发光圆环 · 转动镜头调整航向'
  if(state==='heart')return '收剑，靠近善心并持续防御'
  if(state==='arena')return c.tip
- if(field?.draft(P())&&!player.glide)return '按 R 跳起，乘风上升'
+ if((field?.draft(P())||fire?.draft(P()))&&!player.glide)return '按 R 跳起，乘风上升'
  if(field?.nearbyDevice())return field.nearbyDevice().group.objective()
  if(field?.rec.track)return '追踪 · '+field.taskTarget().text
  if(!data.solved&&puzzle&&Math.hypot(P().x,P().z)<23)return puzzle.objective()
@@ -328,25 +385,70 @@ function goal(){
 }
 function hint(){
  if(room&&playing())return modal('<small>'+room.entry.name+'</small><h2>'+room.goal()+'</h2><p>'+room.hint()+'</p>',[['继续探索',resume,true],['查看平面图',room.hud.open]],resume)
- if(!playing()||!isMech()&&field?.hint())return
+ if(!playing()||!isMech()&&(fire?.hint()||boulders?.hint()||field?.hint()))return
  talk(c.friend,c.npc,state==='field'&&!data.solved?puzzle.hint():state==='bridge'?'顺着金色路标向北穿过结界。到对岸后按 F 可以切换龙神丸形态。':state==='heart'?'不要再出剑。靠到它身旁，按住 K 或防御键，直到善心全部释放。':isMech()?c.tip:'红点就是守卫。靠近按住 J 连击，看到预警就按空格翻滚！','明白了')
 }
 function nearest(){
  if(isMech()||player.jump>2.5)return null
  let opts=[]
- const add=(pos,text,fn,r)=>{let d=dist(P(),pos);if(d<r)opts.push({text,fn,d})}
+ const add=(pos,text,fn,r,bias=0)=>{let d=dist(P(),pos);if(d<r)opts.push({text,fn,d:d+bias})}
  if(room){room.near(add);return opts.sort((a,b)=>a.d-b.d)[0]}
  add(npc.root.position,'与'+c.friend+'交谈',()=>talk(c.friend,c.npc,c.talk,'听取线索',()=>{resume();hint()}),3.2)
  for(const [i,q]of (puzzle?.points||[]).entries())if(q.active!==false)add(q,q.label,()=>puzzle.interact(i),2.75)
  for(const q of chests)if(q.obj.visible)add(q.pos,'拾取虹晶',()=>{
     q.obj.visible=false;data.jewels[level+'-'+q.i]=1;save();player.cap+=4;player.hp=Math.min(player.cap,player.hp+35);player.en=clamp(player.en+24,0,100)
-    effects.burst(q.pos,0x59edff,22);sound.sfx('ok');say('生命上限 +4　·　回忆画卷「'+memories[(level-1)*3+q.i].name+'」已解锁，按 M 查看',4)
+    effects.burst(q.pos,0x59edff,22);sound.sfx('discover');recall(memories[(level-1)*3+q.i],()=>{resume();say('生命上限 +4　·　回忆收进了画卷，按 M 可以重看',3.2)})
  },2.4)
- field?.near(add)
+ field?.near(add);fire?.near(add);boulders?.near(add)
  return opts.sort((a,b)=>a.d-b.d)[0]
 }
 function interact(){if(!playing())return;const q=nearest();if(q){q.fn();if(playing())refresh()}else if(!isMech())say(room?'靠近发光物件或出入口调查':'靠近房门、同伴、虹晶或发光机关再调查',1.5)}
 
+// 开场航拍：第一次到达某层时，镜头从高空掠过整片界层，再落到小渡身后。
+let fly=null
+function flyover(after){
+ setView('fly');fly={t:0,after,from:Math.random()*PI*2}
+ $('cinema').hidden=false;$('cinemaName').textContent=fmt(level)+'　'+c.land;sound.sfx('discover')
+}
+function endFly(){
+ if(view!=='fly')return
+ const after=fly.after;fly=null;$('cinema').hidden=true;cameraStep(1);after()
+}
+function flyStep(dt){
+ fly.t+=dt;worldTime+=dt;world.update(dt,worldTime,P());sky.update(0,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);effects.update(dt,project)
+ const T0=7,u=clamp(fly.t/T0),e=u*u*(3-2*u),p=P()
+ if(fly.t>T0)return endFly()
+ const a=fly.from+1.9*e,r=mix(210,7,e),h=mix(120,3.4,Math.pow(e,.8))
+ camera.position.set(p.x+Math.sin(a)*r,world.ground(p.x,p.z)+h,p.z+Math.cos(a)*r)
+ const tgt=V(mix(0,p.x,e),mix(18,p.y+1.2,e),mix(-120,p.z,e))
+ camera.fov=mix(50,58,e);camera.lookAt(tgt);camera.updateProjectionMatrix();camera.updateMatrixWorld()
+ hero.update(dt,'idle',0,worldTime);npc.update(dt,'idle',0,worldTime)
+ if(e>.98)yaw=a
+}
+// 回忆演出：拾取虹晶后用分集剧照和剧情摘要讲一段往事，逐句显示。
+let memo=null
+function recall(ep,after){
+ setView('memory');sound.sfx('memory')
+ const lines=(ep.summary||'').split(/(?<=。)/).filter(Boolean)
+ $('memory').hidden=false;$('memImg').src='assets/story'+ep.number+'.jpg'
+ $('memEp').textContent='虹晶里的回忆　·　第 '+ep.number+' 话';$('memTitle').textContent=ep.name;$('memLine').replaceChildren()
+ $('memImg').style.animation='none';void $('memImg').offsetWidth;$('memImg').style.animation=''
+ memo={lines,shown:0,after,timer:setInterval(()=>more(),2300)}
+ more()
+}
+function more(){
+ if(!memo)return
+ if(memo.shown>=memo.lines.length){clearInterval(memo.timer);$('memNext').textContent='收起回忆  ▸';return}
+ const sp=document.createElement('span');sp.textContent=memo.lines[memo.shown++];$('memLine').append(sp)
+ $('memNext').textContent=memo.shown>=memo.lines.length?'收起回忆  ▸':'继续  ▸'
+}
+function closeMemory(){
+ if(!memo)return
+ if(memo.shown<memo.lines.length){while(memo.shown<memo.lines.length)more();return}
+ clearInterval(memo.timer);const after=memo.after;memo=null;$('memory').hidden=true;after()
+}
+$('memNext').onclick=e=>{e.stopPropagation();closeMemory()}
+$('memory').onclick=()=>closeMemory()
 // Fight timing is in seconds. The rig's contact pose is at half of an attack.
 let reel=0,revealPhase=0
 function summon(){
@@ -363,7 +465,7 @@ function finishSummon(){
  $('cinema').hidden=true;resume();flare('#fff6cb',.39);sound.sfx('skill');effects.wave(P(),c.color,6)
  announce(c.form,'对决 · '+c.boss,1.45);cameraStep(1)
 }
-$('skip').onclick=finishSummon
+$('skip').onclick=()=>view==='fly'?endFly():finishSummon()
 function cinematic(dt){
  reel+=dt;worldTime+=dt;world.update(dt,worldTime,P())
  if(reel>2.86)return finishSummon()
@@ -401,7 +503,7 @@ function arena(){
  player.hp=player.cap;player.en=Math.max(player.en,65);player.st=100
  Object.assign(player,{remaining:0,face:PI,guard:0,combo:0,jump:0,vy:0,motion:'idle'})
  for(const f of foes){f.body.root.visible=false;f.m.hidden=true}
- field.hide();sky.hide();npc.root.visible=false
+ field.hide();sky.hide();fire?.hide(true);fire?.extinguish();lock=null;npc.root.visible=false
  for(const post of field.posts)post.body.root.visible=false
  player.glide=player.climb=player.plunge=false
  foes=[boss];shade.update(P(),data.hour);immune=1;shake=.2;sound.music(level===7?'51':'30')
@@ -435,21 +537,32 @@ function harm(amount,from,source){
  if(p.guard>0&&p.st>=5){
    const parry=p.guard<.32
    p.en=Math.min(100,p.en+(parry?30:7));p.st-=parry?0:p.body===baseMech?5:12
-   p.st=Math.max(0,p.st);sound.sfx('block');immune=.37
+   p.st=Math.max(0,p.st);if(!parry)sound.sfx('block');immune=.37
    effects.burst(P().clone().add(V(0,1.1,0)),0x92fff9)
    effects.number(P().clone().add(V(0,isMech()?3:1.5,0)),parry?'弹反':'格挡','#c3fbff')
-   if(parry){if(source){source.stun=1.42;source.action=null}hitStop=.065;effects.wave(P(),0x89ffff,4.1)}
+   if(parry){if(source){source.stun=1.42;source.action=null;source.flash=.2}hitStop=.15;punch=1.1;slowmo=Math.max(slowmo,.35);sound.sfx('parry');effects.wave(P(),0x89ffff,4.1)}
    return
  }
  amount=Math.ceil(amount*(data.explorer?.35:1))
- p.hp=Math.max(0,p.hp-amount);immune=.89;shake=.3;flare('#e23123',.23)
+ p.hp=Math.max(0,p.hp-amount);immune=.89;shake=.34;hitStop=Math.max(hitStop,.07);punch=Math.max(punch,.8);flare('#e23123',.23)
  if(level===6)slow=1.25
  p.chain=0;p.en=Math.min(100,p.en+12);if(p.motion!=='skill'||!p.remaining)setMove('hit',.26)
  effects.number(P().clone().add(V(0,isMech()?3:1.6,0)),'−'+amount,'#ff896f');sound.sfx('hit')
  move(P(),angle(from,P()),.57);if(!p.hp)dead()
 }
-function hit(f,damage,finisher){
+function hit(f,damage,finisher,quiet){
  if(f.hp<=0||state==='heart'||f.shift>0)return
+ if(quiet){if(!f.big)alertFoe(f);f.hp=Math.max(0,f.hp-damage);f.flash=Math.max(f.flash,.06);effects.number(f.pos.clone().add(V(0,f.big?2.5:1.35,0)),String(damage),'#ffae5c');sound.sfx('burnHit');if(f.hp>0)return}else{
+ if(!f.big&&f.kind==='shield'&&f.shield>0&&f.alert&&!(flurry>0)&&!(f.stun>0)&&Math.cos(angle(f.pos,P())-f.angle)>.3){
+   // 盾牌兵正面挡刀：重击扣两格，三格扣完盾牌碎裂、短暂失衡
+   f.shield-=finisher?2:1;f.flash=.08;hitStop=Math.max(hitStop,.05);punch=Math.max(punch,.4)
+   const at=f.pos.clone().add(V(0,1.5,0))
+   if(f.shield<=0){f.shieldMesh.visible=false;f.stun=1.8;effects.number(at,'破盾','#9fd8ff');sound.sfx('shieldBreak');effects.burst(at,0xc8dcff,26,1.4);hitStop=.12}
+   else{effects.number(at,'盾挡','#c3e2ff');sound.sfx('block');move(P(),angle(f.pos,P()),.8);effects.burst(at,0xc8dcff,8,.8)}
+   return
+ }
+ if(!f.big&&!f.alert){damage=Math.round(damage*3);finisher=true;effects.number(f.pos.clone().add(V(0,2.3,0)),'偷袭','#ffd36b')}
+ if(!f.big)alertFoe(f)
  if(f.big&&level===7&&f.hp>1&&f.hp-damage<=f.cap*.15){
    state='heart';f.hp=1;clearAttack();player.remaining=0;player.motion='idle';player.guard=0
    sound.music('39');sound.sfx('ok');flare();resetKeys();announce('铠甲裂开了','停下攻击 · 靠近善心，长按防御',3.2)
@@ -457,10 +570,13 @@ function hit(f,damage,finisher){
  }
  f.hp=Math.max(0,f.hp-damage);let pos=f.pos.clone().add(V(0,f.big?2.5:1.35,0))
  effects.number(pos,String(damage),finisher?'#ffdd51':'#fffdeb');effects.burst(pos,finisher?0xffc64c:0xffe595,finisher?24:10,f.big?1.3:.86)
- sound.sfx('hit');shake=finisher?.21:.12;hitStop=finisher?.064:.032
+ sound.sfx(finisher?'hitHeavy':'hit');shake=finisher?.26:.13;hitStop=Math.max(hitStop,finisher?.11:.055);punch=Math.max(punch,finisher?1:.55)
+ f.flash=finisher?.16:.11
+ if(!f.big||finisher){f.kb=f.big?3.5:finisher?13:7;f.kbA=angle(P(),f.pos)}
  player.en=Math.min(100,player.en+(finisher?14:11))
+ }
  if(f.hp>0){
-  if(!f.big&&!f.action){f.stun=.18;move(f.pos,angle(P(),f.pos),.5)}
+  if(!f.big&&!f.action)f.stun=finisher?.42:.24
   if(f.big&&f.hp<=.5*f.cap&&!f.enraged){
     clearAttack();f.stun=0;f.shift=.68;f.skill=0
     const d=dist(P(),f.pos)
@@ -474,6 +590,8 @@ function hit(f,damage,finisher){
   return
  }
  f.action=null
+ if(lock===f)lock=null
+ sound.sfx('kill');hitStop=Math.max(hitStop,f.big?.2:.13);slowmo=Math.max(slowmo,f.big?.9:.32);punch=1.2;f.kb=f.big?0:15;f.kbA=angle(P(),f.pos)
  if(!f.big){
    f.m.hidden=true;if(f.side){player.en=Math.min(100,player.en+12);return}data.defeated.push(f.index);player.hp=Math.min(player.cap,player.hp+20);gate();save()
    if(state==='bridge'){announce('结界解除','沿北侧虹桥前往决战');sound.sfx('win')}
@@ -500,6 +618,7 @@ function confine(p,isPlayer=true){
    if(Math.abs(o.x-p.x)>2||Math.abs(o.z-p.z)>2)continue
    const d=dist(p,o);if(d<o.r+.49)move(p,angle(o,p),o.r+.49-d)
  }
+ fire?.confine(p);boulders?.confine(p,isPlayer)
  for(const q of puzzle?.points||[]){
     const r=level===5?1.56:1.14,d=dist(p,q)
     if(d<r&&p.y<1.32)move(p,angle(q,p),r-d)
@@ -530,19 +649,30 @@ function strike(ult){
  }
  if(room){room.strike?.(P(),p.face,reach,ult);return}
  if(!b)field.gust(P(),reach)
+ const burn=!b&&fire?fire.strike(P(),p.face,reach):0
+ boulders?.strike(P(),p.face,reach,b)
+ if(flurry>0)dmg=Math.round(dmg*1.6)
  for(let q of foes){
   if(q.dormant||q.hp<=0||Math.abs(P().y-q.pos.y)>3.9||dist(P(),q.pos)>reach)continue
   if(!ult&&Math.cos(angle(P(),q.pos)-p.face)<.04)continue
-  hit(q,Math.round(dmg*(data.explorer?1.55:1)),ult||p.combo===2)
+  hit(q,Math.round((dmg+burn)*(data.explorer?1.55:1)),ult||p.combo===2||flurry>0)
+  if(burn&&!q.big)q.burn=3
  }
 }
 function updatePlayer(dt){
  let p=player,b=isMech(),pos=P(),fast=hot.has('shift')||Math.hypot(stick.x,stick.y)>.925
+ // 输入缓冲：出招中按下的斩击、闪避、绝技保留 0.35 秒，动作一结束立即接上
+ for(const k of ['j','space','q'])if(pressed.has(k))buffer={k,t:.35}
+ if(buffer){buffer.t-=dt;if(buffer.t<=0)buffer=null}
+ const want=k=>pressed.has(k)||buffer?.k===k
+ const take=k=>{if(buffer?.k===k)buffer=null}
+ flurry=reduce(flurry,dt);p.noise=p.remaining&&p.motion==='attack'?1:0
+ if(lock&&(lock.hp<=0||lock.dormant||dist(lock.pos,pos)>26||room||b))lock=null
  immune=reduce(immune,dt);formCd=reduce(formCd,dt);p.chain=reduce(p.chain,dt);slow=reduce(slow,dt)
  let x=Number(hot.has('d'))-Number(hot.has('a'))+stick.x,z=Number(hot.has('s'))-Number(hot.has('w'))+stick.y
- let go=Math.hypot(x,z),aim=Math.atan2(x,z)+(b&&ticks-lastDrag>1.25?angle(boss.pos,pos):yaw)
+ let go=Math.hypot(x,z),aim=Math.atan2(x,z)+(b&&ticks-lastDrag>1.25?angle(boss.pos,pos):lock?angle(lock.pos,pos):yaw)
  let live=room?[]:foes.filter(f=>f.hp>0&&!f.dormant).sort((a,b)=>dist(a.pos,pos)-dist(b.pos,pos))
- focus=live[0];const d=focus?dist(pos,focus.pos):1000
+ focus=lock||live[0];const d=focus?dist(pos,focus.pos):1000
  if(b&&pressed.has('f')&&state!=='heart'&&!p.remaining){
    if(formCd)say('变身冷却 '+Math.ceil(formCd)+' 秒',1)
    else{
@@ -550,34 +680,35 @@ function updatePlayer(dt){
     effects.wave(pos,0xffd875,5);sound.sfx('skill');flare();announce(p.body===baseMech?'龙神丸':c.form,'超力变身',1.25)
    }
  }
- const oldGround=floorAt(pos.x,pos.z),draft=!b&&!room&&field.draft(pos)
+ const y0=pos.y,oldGround=floorAt(pos.x,pos.z,y0),draft=!b&&!room&&(field.draft(pos)||fire?.draft(pos))
  const airborne=p.jump>.02
  if(pressed.has('r')&&!p.remaining&&!p.plunge){
-    if(!airborne&&p.st>=8){p.autoWing=true;p.vy=8.1;p.st-=8;p.jump=.025;p.glide=draft;p.climb=false}
-    else if(!b&&!room&&airborne&&p.st>3){p.autoWing=false;p.glide=!p.glide;p.vy=Math.max(p.vy,-2.1);sound.sfx('roll')}
+    if(!airborne&&p.st>=8){p.autoWing=true;p.vy=8.1;p.st-=8;p.jump=.025;p.glide=draft;p.climb=false;sound.sfx('jump')}
+    else if(!b&&!room&&airborne&&p.st>3){p.autoWing=false;p.glide=!p.glide;p.vy=Math.max(p.vy,-2.1);sound.sfx('wing')}
  }
  if(!b&&!room&&!p.plunge&&p.autoWing&&!field.trial?.active&&hot.has('r')&&p.jump>.25&&p.vy<=0&&p.st>4&&!p.remaining)p.glide=true
  if(!b&&p.glide&&pressed.has('j')&&!field.trial?.active&&p.jump>1.56){
-   p.glide=false;p.plunge=true;p.vy=-18;p.motion='jump';sound.sfx('swing')
+   p.glide=false;p.plunge=true;p.vy=-18;p.motion='jump';sound.sfx('swingHeavy')
  }
  if(p.glide){
    p.vy=draft?Math.min(11,p.vy+dt*36):Math.max(-2.05,p.vy-dt*11)
-   p.st=Math.max(0,p.st-dt*(draft?2:7.25)/(1+.08*field.bag.wind))
+   p.st=Math.max(0,p.st-dt*(draft?2:7.25)/(1+.08*field.bag.wind)/endure())
    if(!p.st){p.glide=false;say('气力耗尽 · 落地休息',1.4)}
  }else p.vy=Math.max(-23,p.vy-dt*20)
  pos.y+=p.vy*dt
  p.climb=false
- if(pressed.has('space')&&p.st>=23&&(!p.remaining||(p.motion!=='roll'&&p.motion!=='skill'))&&p.jump===0){
-   p.roll=go>.1?aim:p.face;p.st-=23;immune=.51;sound.sfx('roll');setMove('roll',.41)
+ if(want('space')&&p.st>=23&&(!p.remaining||(p.motion!=='roll'&&p.motion!=='skill'))&&p.jump===0){
+   take('space');p.roll=go>.1?aim:p.face;p.st-=23;immune=.51;p.rollAt=ticks;p.rollFrom=pos.clone();sound.sfx('roll');setMove('roll',.41)
  }
  const guard=!p.glide&&hot.has('k')&&p.st>0&&!p.remaining
  p.guard=guard?p.guard+dt:0
  if(pressed.has('q')&&p.en<100)say('斩击和格挡可积蓄金色气槽',1.5)
- if(!p.glide&&!p.plunge&&!p.remaining&&!guard&&state!=='heart'&&(hot.has('j')||pressed.has('j')||pressed.has('q')&&p.en>=100)){
-   let ult=pressed.has('q')&&p.en>=100
+ const cancel=p.motion==='attack'&&p.remaining>0&&p.remaining<p.duration*.3
+ if(!p.glide&&!p.plunge&&!guard&&state!=='heart'&&(!p.remaining&&(hot.has('j')||want('j')||want('q')&&p.en>=100)||cancel&&(want('j')||want('q')&&p.en>=100))){
+   let ult=want('q')&&p.en>=100;take('j');take('q')
    p.combo=p.chain?(p.combo+1)%3:0;p.chain=1.18
    if(ult){p.en=0;immune=1.03;announce(p.body===mech?c.skill:b?'登龙剑 · 破天':'登龙剑 · 旋风斩','',1);sound.sfx('skill')}
-   else sound.sfx('swing')
+   else sound.sfx(p.combo===2?'swingHeavy':'swing',b?.7:1+p.combo*.12)
    if(d<(b?10:5.7))p.face=angle(pos,focus.pos)
    setMove(ult?'skill':'attack',ult?.92:(b?.59:.453)+(p.combo===2?.11:0))
  }
@@ -599,6 +730,7 @@ function updatePlayer(dt){
  }else{
    if(go>.08){
      let sprint=!guard&&fast&&p.st>3&&!p.jump
+     p.noise=sprint?2:1
      const cruising=sprint&&!b&&!room&&d>16&&!field.area
      let speed=(b?7.65:room?5.3:cruising?9.6:6.3)*(sprint?1.48:1)*(guard?.47:1)*(slow?.54:1)
      if(!b&&!room&&!p.jump&&!guard){
@@ -607,32 +739,39 @@ function updatePlayer(dt){
        if(slope>.66){
          p.climb=true
          speed=(fast?5:3.6)/Math.sqrt(1+slope*slope)
-         p.st=Math.max(0,p.st-dt*(fast?13:8))
+         p.st=Math.max(0,p.st-dt*(fast?13:8)/endure())
          if(!p.st){speed=0;if(!p.windless)say('气力耗尽 · 停下休息，或绕到缓坡',2);p.windless=true}
        }else if(oldGround<-.19)speed*=.79
      }
-     move(pos,aim,speed*dt*Math.min(1,go));running=true;p.walk+=dt*speed
-     if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)
+     move(pos,aim,speed*dt*Math.min(1,go));running=true
+     const stride=b?2.8:1.55,before=Math.floor(p.walk/stride);p.walk+=dt*speed
+     if(Math.floor(p.walk/stride)!==before&&!p.jump){
+       if(b)sound.sfx('land',.45)
+       else sound.sfx('step',room?2:level===4?3:world.land?.road(pos.x,pos.z).d<0?2:1)
+     }
+     if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)/endure()
      if(!guard&&!b)p.face=turn(p.face,aim,Math.min(1,dt*20))
    }
-   if((b||guard)&&focus)p.face=turn(p.face,angle(pos,focus.pos),Math.min(1,dt*18))
+   if((b||guard||lock)&&focus)p.face=turn(p.face,angle(pos,focus.pos),Math.min(1,dt*18))
    p.motion=guard?'guard':p.jump?'jump':running?'run':'idle'
  }
  if(p.st>25)p.windless=false
- if(!p.glide&&!p.climb&&!p.jump&&!p.remaining&&!guard&&!(running&&fast&&p.st>3))p.st=Math.min(100,p.st+dt*27)
+ if(!p.glide&&!p.climb&&!p.jump&&!p.remaining&&!guard&&!(running&&fast&&p.st>3))p.st=Math.min(100,p.st+dt*27*(weather?.cold?.4:1))
  if(!p.remaining&&p.motion==='roll')p.motion='idle'
  for(let f of live){
+   if(f.kb>0)continue
    let len=dist(pos,f.pos),r=b?3.28:1.55
    if(len<r&&pos.y-f.pos.y<2.6)move(pos,angle(f.pos,pos),r-len)
  }
  confine(pos)
- const floor=floorAt(pos.x,pos.z)
+ const floor=floorAt(pos.x,pos.z,y0)
  if(pos.y<=floor||(!p.jump&&floor>=oldGround-.49)){
     if((p.vy< -10||p.glide)&&!b)effects.wave(V(pos.x,floor,pos.z),0xf5e3a4,1.35,.29)
+    if(p.jump>.4&&!p.plunge)sound.sfx('land',clamp(-p.vy/16,.25,1))
     pos.y=floor;p.jump=p.vy=0;p.glide=p.autoWing=false
     if(p.plunge){
        p.plunge=false;shake=.28;immune=.56
-       sound.sfx('skill');effects.wave(pos,0xffdb7e,6.1,.46)
+       sound.sfx('plunge');hitStop=.09;punch=1.3;effects.wave(pos,0xffdb7e,6.1,.46);if(player.flame>0)for(let a=0;a<8;a++)fire?.ignite(pos.x+Math.sin(a*.785)*3,pos.z+Math.cos(a*.785)*3)
        effects.burst(pos,0xfff1ad,40,2.4)
        for(const f of live)if(dist(pos,f.pos)<6.1&&Math.abs(pos.y-f.pos.y)<4)hit(f,47,true)
        field.gust(pos,6.1);setMove('idle',.24)
@@ -669,7 +808,7 @@ function enemyMove(f){
  const a=angle(f.pos,P()),d=dist(f.pos,P()),angry=f.enraged
  const time=f.big?(angry?.81:1.02):.76,hit=f.big?17+level:10+Math.round(level*.65)
  let special=f.big&&(f.skill%2===0||d>7.3)
- f.angle=a;f.skill++
+ f.angle=a;f.skill++;sound.sfx('telegraph')
  const act=f.action={t:time*2,remaining:time*2,title:special?c.power:f.big?'重击':'突击'}
  f.timer=f.big?(angry?.48:.81):1.08
  if(!special){
@@ -698,9 +837,54 @@ function enemyMove(f){
     act.pull=true;danger(f,{r:7},time,hit+5,'rock');disk(target,3.1,time+.56,'ice')
  }
 }
+// 敌人的视野与听觉：前方扇形看得见，跑动和出剑的声音背后也听得见。
+// 警觉值满了就进入战斗，并叫醒同一营地或附近的同伴。夜里在营地睡觉的敌人只靠听。
+function senses(f,d,dt){
+ if(f.alert)return
+ const night=data.hour<5.5||data.hour>20
+ let gain=0
+ if(!f.sleep){
+  const range=night?9:16,off=Math.abs(Math.atan2(Math.sin(angle(f.pos,P())-f.angle),Math.cos(angle(f.pos,P())-f.angle)))
+  if(d<range&&off<1.05&&player.jump<6)gain=1.1+3*(1-d/range)
+ }
+ const hear=[1.7,3.4,7.5][player.noise|0]*(f.sleep?.55:1)
+ if(d<hear)gain=Math.max(gain,2.6)
+ if(gain){f.sus+=gain*dt;if(!f.sleep&&f.sus>.3)f.angle=turn(f.angle,angle(f.pos,P()),Math.min(1,dt*3))}
+ else f.sus=Math.max(0,f.sus-dt*.22)
+ if(f.sus>=1)alertFoe(f)
+}
+function alertFoe(f,chain=true){
+ if(f.alert||f.hp<=0)return
+ f.alert=true;f.sleep=false;f.sus=1;f.shout=1.3;f.timer=Math.max(f.timer,.55)
+ if(chain){sound.sfx('alert');for(const q of foes)if(q!==f&&!q.big&&!q.dormant&&q.hp>0&&!q.alert&&(q.band&&q.band===f.band||dist(q.pos,f.pos)<14))q.sus=Math.max(q.sus,.9)}
+}
+function throwRock(f){
+ f.timer=2.3+Math.random()*.9;f.action={t:.6,remaining:.6,title:'投石'};f.angle=angle(f.pos,P())
+ const p=P(),tx=p.x+(Math.random()-.5)*1.6,tz=p.z+(Math.random()-.5)*1.6,T0=1.15
+ danger(f,{x:tx,z:tz,r:1.65},T0,8+level,'throw')
+ const mesh=new T.Mesh(rockBall,rockMat);scene.add(mesh)
+ const from=f.pos.clone();from.y+=2.1;const to=V(tx,world.ground(tx,tz)+.3,tz)
+ rocks.push({mesh,from,to,t:0,T:T0,arc:3+dist(from,to)*.25});sound.sfx('throw')
+}
+const rockBall=new T.DodecahedronGeometry(.32),rockMat=new T.MeshStandardMaterial({color:0x8a7a68,flatShading:true})
 function updateFoes(dt){
+ // 成群作战：最近的一名近战敌人上前出手，其他近战敌人在四五米外绕圈等待，投石手不受限制
+ // 上前的敌人出手约 4 秒后退回圈外，换等得最久的那个上来
+ const melee=foes.filter(f=>!f.big&&f.hp>0&&!f.dormant&&f.alert&&f.kind!=='thrower'&&dist(f.pos,P())<11)
+ let holder=melee.find(f=>f.engaged)
+ for(const f of melee)if(f!==holder)f.wait=(f.wait||0)+dt
+ if(holder){holder.hold=(holder.hold||0)+dt;if(holder.hold>4&&!holder.action&&melee.length>1){holder.engaged=false;holder.wait=0;holder.hold=0;holder=null}}
+ if(!holder&&melee.length){holder=melee.sort((a,b)=>(b.wait||0)-(a.wait||0)||dist(a.pos,P())-dist(b.pos,P()))[0];holder.engaged=true;holder.hold=0;holder.wait=0}
+ for(const f of foes)if(f!==holder)f.engaged=false
  for(let f of foes){
     if(f.dormant)continue
+    f.shout=reduce(f.shout||0,dt)
+    if(f.flash>0){f.flash=reduce(f.flash,dt);f.glow?.(f.flash>0?.9*clamp(f.flash/.08):0)}
+    if(f.kb>0){
+      const k=f.kb*dt;move(f.pos,f.kbA,k);if(f.hp<=0)confine(f.pos,false);f.kb=Math.max(0,f.kb-dt*(f.big?18:34))
+      if(!f.big){f.body.root.rotation.x=-.25*clamp(f.kb/8)}
+    }else if(f.body.root.rotation.x)f.body.root.rotation.x=0
+    f.body.root.rotation.z=mix(f.body.root.rotation.z,f.sleep&&f.hp>0?.2:0,Math.min(1,dt*3))
     if(f.hp<=0){
       if(f.dead<1){
        f.dead+=dt;f.body.update(dt,'dead',clamp(f.dead*1.4),worldTime)
@@ -718,6 +902,8 @@ function updateFoes(dt){
        f.pos.lerpVectors(f.from,f.to,u*u*(3-2*u));f.pos.y=Math.sin(u*PI)*2.9
        f.angle=angle(f.pos,P());anim='jump';phase=u
        if(!f.shift){f.pos.y=0;f.timer=.1;effects.wave(f.pos,0xff773b,4);shake=.2}
+    }else if(f.sleep&&!f.alert){
+       anim='guard';phase=.5
     }else if(state==='heart'){
        anim='guard';if(Math.floor(worldTime*2)!==Math.floor((worldTime-dt)*2))effects.wave(f.pos,0x8afffa,6.4,.7)
     }else if(f.stun>0){
@@ -732,9 +918,24 @@ function updateFoes(dt){
        if(q.remaining<=0)f.action=null
     }else{
        f.timer=reduce(f.timer,dt)
-       let hostile=f.big||((d<10||f.hp<f.cap)&&dist(f.home,P())<24&&player.jump<4.5)
-       const target=hostile?P():V(f.home.x+Math.sin(worldTime*.59)*2,0,f.home.z+Math.cos(worldTime*.8)*2)
-       if(hostile&&f.timer===0&&d<(f.big?23:3.84)){
+       if(!f.big)senses(f,d,dt)
+       if(!f.big&&f.alert&&dist(f.home,P())>38){f.alert=false;f.sus=.5}
+       let hostile=f.big||f.alert&&player.jump<6
+       const target=hostile?P():f.sleep?f.pos:V(f.home.x+Math.sin(worldTime*.59+f.index)*2,0,f.home.z+Math.cos(worldTime*.8+f.index)*2)
+       if(hostile&&f.kind==='thrower'){
+          // 投石手：保持七到十五米，转身扔石头
+          f.angle=turn(f.angle,angle(f.pos,P()),Math.min(1,dt*7))
+          if(f.timer===0&&d<26)throwRock(f)
+          else if(d<7||d>15){
+            const a=angle(f.pos,P())+(d<7?PI:0),speed=2.6+level*.12
+            move(f.pos,a,speed*dt);f.walk+=speed*dt;anim='run';phase=f.walk/3%1
+          }
+       }else if(hostile&&!f.big&&!f.engaged&&d<11){
+          // 等待的敌人绕着小渡转，保持四到五米
+          const a=angle(P(),f.pos)+.4*Math.sin(worldTime*.5+f.index*1.7),ring=V(P().x+Math.sin(a)*4.7,0,P().z+Math.cos(a)*4.7),gap=dist(ring,f.pos)
+          if(gap>.4){const speed=2.2;move(f.pos,angle(f.pos,ring),Math.min(gap,speed*dt));f.walk+=speed*dt;anim='run';phase=f.walk/3%1}
+          f.angle=turn(f.angle,angle(f.pos,P()),Math.min(1,dt*8));f.timer=Math.max(f.timer,.35)
+       }else if(hostile&&f.timer===0&&d<(f.big?23:3.84)){
           enemyMove(f)
        }else if(dist(target,f.pos)>(hostile?(f.big?4.15:2.5):.3)){
           let speed=hostile?(f.big?3.9:2.5+level*.17):1.32
@@ -750,9 +951,15 @@ function updateFoes(dt){
     if(t.remaining<=0||t.f.hp<=0||t.f.stun>0){
       t.decal.dispose();traps.splice(i,1)
       if(t.f.hp<=0||t.f.stun>0||!t.damage)continue
-      const p=V(s.x,world.ground(s.x,s.z),s.z),d=dist(p,P()),a=angle(p,P())-s.a
-      const overlap=s.len?(Math.abs(Math.sin(a)*d)<s.width/2+.23&&Math.cos(a)*d>-.26&&Math.cos(a)*d<s.len+.23):d<=s.r+.18&&d>=(s.inner||0)
-      if(overlap&&player.jump<1.32)harm(t.damage,t.f.pos,t.f)
+      const p=V(s.x,world.ground(s.x,s.z),s.z)
+      const inside=q=>{const d=dist(p,q),a=angle(p,q)-(s.a||0);return s.len?(Math.abs(Math.sin(a)*d)<s.width/2+.23&&Math.cos(a)*d>-.26&&Math.cos(a)*d<s.len+.23):d<=s.r+.18&&d>=(s.inner||0)}
+      const overlap=inside(P())
+      // 极限闪避：攻击落下前 0.34 秒内起滚，且起滚时人在攻击范围里
+      if(!isMech()&&player.motion==='roll'&&ticks-(player.rollAt||-9)<.34&&player.rollFrom&&inside(player.rollFrom)&&!overlap&&player.jump<1.32&&t.damage){flurry=2.6;slowmo=Math.max(slowmo,1.1);punch=.8;sound.sfx('parry');announce('极限闪避','趁机反击',1);effects.wave(P(),0xb9fff6,5)}
+      if(overlap&&player.jump<1.32){
+        if(player.motion==='roll'&&ticks-(player.rollAt||-9)<.34&&!isMech()){flurry=2.6;slowmo=Math.max(slowmo,1.1);punch=.8;sound.sfx('parry');announce('极限闪避','趁机反击',1);effects.wave(P(),0xb9fff6,5)}
+        else harm(t.damage,t.f.pos,t.f)
+      }
       if(s.len){effects.beam(p,s.a,s.len,s.width,level===5?0xffbb50:0xff5d48)}
       if(!s.len)effects.wave(p,t.style==='ice'?0x96edff:0xff784f,s.r,.37)
       const color=t.style==='ice'?0x80ecff:t.style==='rock'?0xf3a049:0xff6433
@@ -768,6 +975,11 @@ function updateFoes(dt){
      if(dist(P(),p)<1.34)harm(15+level,q.f.pos,q.f)
      effects.burst(p,0xff9254,7);removeShot(q);shots.splice(i,1)
    }
+ }
+ for(let i=rocks.length-1;i>=0;i--){
+   const r=rocks[i];r.t+=dt;const u=Math.min(1,r.t/r.T)
+   r.mesh.position.lerpVectors(r.from,r.to,u);r.mesh.position.y+=Math.sin(u*PI)*r.arc;r.mesh.rotation.x+=dt*9
+   if(u>=1){r.mesh.removeFromParent();rocks.splice(i,1)}
  }
  for(let i=orbs.length-1;i>=0;i--){
    const q=orbs[i];q.t+=dt;q.o.position.y=-2.7+Math.sin(q.t*PI/.68)*3.25
@@ -789,6 +1001,10 @@ function cameraStep(dt){
     camera.lookAt(portrait?.38:0,portrait?2.05:2.33,17.6)
  }else{
    const b=isMech(),pos=P()
+   if(lock&&!b&&ticks-lastDrag>.8){
+     yaw=turn(yaw,angle(lock.pos,pos),1-Math.exp(-dt*5))
+     tilt=mix(tilt,.3,1-Math.exp(-dt*3))
+   }
    if(b&&boss.hp>0&&ticks-lastDrag>1.25){
      const distance=dist(pos,boss.pos)
      yaw=turn(yaw,angle(boss.pos,pos)+(portrait?.43:.91)*clamp((14-distance)/9),1-Math.exp(-dt*4.1))
@@ -828,8 +1044,10 @@ function cameraStep(dt){
      camLift=mix(camLift,lift,1-Math.exp(-dt*(lift>camLift?12:6)))
      dest.y=Math.max(world.ground(dest.x,dest.z)+.89,dest.y+camLift)
    }
-   camera.fov=b?61:room?63:player.glide?65:58;camera.position.copy(dest);camera.lookAt(look)
-   if(shake>0){camera.position.x+=(Math.random()-.5)*shake;camera.position.y+=(Math.random()-.5)*shake}
+   camera.fov=(b?61:room?63:player.glide?65:58)-punch*2.4;camera.position.copy(dest)
+   if(punch>0)camera.position.lerp(look,.045*punch)
+   camera.lookAt(look)
+   if(shake>0){const k=shake*.8;camera.position.x+=(Math.random()-.5)*k;camera.position.y+=(Math.random()-.5)*k;camera.position.z+=(Math.random()-.5)*k*.5}
  }
  camera.updateProjectionMatrix();camera.updateMatrixWorld()
 }
@@ -843,7 +1061,7 @@ function refresh(){
  let b=isMech()
  $('boss').hidden=!b;$('radar').hidden=b;$('formKey').hidden=!b;document.querySelector('[data-key=f]').hidden=!b
  $('where').textContent=room?room.entry.name:fmt(level)+' · '+(!b&&field.area?field.area.place:c.land);$('jewels').textContent='✦ '+jewels()+'/21'
- $('task').textContent=goal();$('task2').textContent=room?'E 调查　·　M 平面图':b?(state==='heart'?'按住 K　'+Math.round(clamp(protect/2)*100)+'%':'F 变身　'+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
+ $('task').textContent=goal()+(player.flame>0&&!room&&!b?'　·　剑火 '+Math.ceil(player.flame)+' 秒':'');$('task2').textContent=room?'E 调查　·　M 平面图':b?(state==='heart'?'按住 K　'+Math.round(clamp(protect/2)*100)+'%':'F 变身　'+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
  $('health').textContent=Math.ceil(player.hp)+' / '+player.cap
  $('hp').style.width=100*player.hp/player.cap+'%';$('stam').style.width=player.st+'%';$('ult').firstChild.style.width=player.en+'%'
  $('skill').textContent=player.en>=100?'绝技就绪':'绝技';$('skill').classList.toggle('ready',player.en>=100)
@@ -859,6 +1077,14 @@ function refresh(){
  if(opt&&opt.text!==current)$('prompt').innerHTML='<kbd>E</kbd>'+opt.text
  current=opt?.text
  for(let q of labels)if(!b&&!room)project(q.el,q.at,q.h,q.near);else q.el.hidden=true
+ if(!lockMark)lockMark=label('<b>◈</b>','lock')
+ if(lock&&!room&&!b)project(lockMark,lock.pos,3.3,30);else lockMark.hidden=true
+ if(!room)for(let f of foes){
+   if(f.big)continue
+   const txt=f.hp<=0||f.dormant?'':f.shout>0?'!':f.sleep?'Zz':!f.alert&&f.sus>.2?'?':''
+   if(txt&&!f.mark)f.mark=label('<b></b>','foe-mark')
+   if(f.mark){if(!txt||b)f.mark.hidden=true;else{if(f.mark.textContent!==txt)f.mark.firstChild.textContent=txt;f.mark.className='label foe-mark'+(txt==='!'?' hot':'');project(f.mark,f.pos,3.4,32)}}
+ }
  if(!room)for(let f of foes)if(f.m&&f.hp>0&&!f.dormant){project(f.m,f.pos,2.89,17);f.m.firstChild.style.width=f.hp/f.cap*100+'%'}
 }
 
@@ -866,13 +1092,15 @@ function tick(dt){
  ticks+=dt
  if(view==='loading'||!world)return
  if(view==='reveal')return cinematic(dt)
+ if(view==='fly')return flyStep(dt)
  if(state==='title'){
    worldTime+=dt;world.update(dt,worldTime);hero.update(dt,'idle',0,worldTime);mech.update(dt,'idle',0,worldTime);effects.update(dt,project);cameraStep(dt);return
  }
  if(!playing())return
  if(hot.has('arrowleft')||hot.has('arrowright')){yaw+=dt*(hot.has('arrowleft')?1:-1)*2.3;lastDrag=ticks}
  if(hot.has('arrowup')||hot.has('arrowdown')){tilt=clamp(tilt+dt*(hot.has('arrowdown')?1:-1),-.04,.93);lastDrag=ticks}
- if(hitStop>0){hitStop-=dt;return}
+ punch=reduce(punch,dt*4.5)
+ if(hitStop>0){hitStop-=dt;shake=reduce(shake,dt*.8);cameraStep(0);return}
  shake=reduce(shake,dt*1.5);flashT=reduce(flashT,dt*1.42);$('flash').style.opacity=flashT
  if(room){
    worldTime+=dt;updatePlayer(dt)
@@ -883,7 +1111,8 @@ function tick(dt){
    if((bannerT-=dt)<=0)$('announce').hidden=true
    refresh();pressed.clear();return
  }
- worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime)}puzzle?.update(dt,worldTime)
+ worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);bands?.update(dt);boulders?.update(dt);weather?.update(dt);trial?.update(dt,P())}puzzle?.update(dt,worldTime)
+ scorch.time.value=worldTime;scorch.cloud.value=clamp((world.sun?.().day??1)*1.4-.3)
  if(!playing())return
  if(!isMech())npc.update(dt,'idle',0,worldTime)
  for(let q of chests){q.pos.y=1+.22*Math.sin(worldTime*2+q.i);q.obj.rotation.y=worldTime*1.6}
@@ -896,23 +1125,47 @@ function tick(dt){
  if((bannerT-=dt)<=0)$('announce').hidden=true
  refresh();pressed.clear()
 }
+function look(){
+ const sun=world?.sun?.()
+ return {sun:sun?.dir,day:sun?.day??1,mode:room?(['cave','dungeon','trial'].includes(room.entry.kind)?'depths':'indoor'):isMech()?'arena':'field',heat:(fire?.heat||0)*.8}
+}
+function mood(){
+ if(state==='title'||!world)return {mode:'title'}
+ const p=P(),sun=world.sun?.()
+ if(room)return {mode:['cave','dungeon','trial'].includes(room.entry.kind)?'depths':'indoor',dungeon:room.entry.kind==='dungeon'}
+ if(isMech())return {mode:'arena'}
+ const combat=foes.some(f=>f.hp>0&&!f.dormant&&!f.big&&f.alert&&dist(f.pos,p)<20)
+ const h=data.hour??12
+ return {mode:'field',combat,town:!!field?.area,night:h<5.6||h>19.4,glide:player.glide,alt:player.jump||0,speed:player.glide?16:0,wet:sun?.wet||0,fire:fire?.heat||0}
+}
 function frame(){
  requestAnimationFrame(frame)
  const d=clock.getDelta()
  if(view==='loading'||document.hidden){frame.rest=null;return}
- if(!playing()&&state!=='title'&&view!=='talk'&&view!=='panel'&&view!=='reveal')return
- if(frame.rest&&frame.rest===view&&view!=='reveal'&&state!=='title'&&!playing())return
+ sound.update(Math.min(.1,d),mood())
+ if(!playing()&&state!=='title'&&view!=='talk'&&view!=='panel'&&view!=='reveal'&&view!=='fly'&&view!=='memory')return
+ if(frame.rest&&frame.rest===view&&view!=='reveal'&&view!=='fly'&&state!=='title'&&!playing())return
  frame.rest=view
- tick(Math.min(.058,d))
- renderer.render(scene,camera)
+ slowmo=reduce(slowmo,d)
+ tick(Math.min(.058,d)*(slowmo>0?.32:1))
+ post.render(scene,camera,look())
  if((view==='title'||playing())&&d<.3){frames++;tally+=d;if(tally>2){
   if(frames/tally<33&&ratio>.69){ratio=Math.max(.67,ratio*.84);resize()}
   else if(frames/tally>56&&ratio<Math.min(devicePixelRatio,1.4)){ratio=Math.min(ratio+.09,devicePixelRatio);resize()}
   tally=frames=0
  }}
 }
+function toggleLock(){
+ if(lock){lock=null;return}
+ if(room||isMech())return
+ const live=foes.filter(f=>f.hp>0&&!f.dormant&&dist(f.pos,P())<20).sort((a,b)=>dist(a.pos,P())-dist(b.pos,P()))
+ lock=live[0]||null
+ if(lock){sound.sfx('switch');lastDrag=-10}else say('附近没有可以锁定的敌人',1.2)
+}
 function keyOn(k){
  if(view==='reveal'){if(['space','enter','e','escape'].includes(k))finishSummon();return}
+ if(view==='fly'){if(['space','enter','e','escape'].includes(k))endFly();return}
+ if(view==='memory'){if(['space','enter','e','escape'].includes(k))closeMemory();return}
  if(view==='panel'&&room&&['m','l'].includes(k)&&$('panel').classList.contains('blueprint'))return pending?.()
  if(view==='panel'&&$('panel').classList.contains('atlas')&&['m','l'].includes(k)){
     const tab=k==='l'?'journal':'map'
@@ -929,15 +1182,16 @@ function keyOn(k){
  if(room&&['m','l'].includes(k))return room.hud.open()
  if(k==='m')return isMech()?showMap():field.atlas.map()
  if(k==='l'&&!isMech())return field.atlas.journal()
- if(k==='t')return field.useFood()
+ if(k==='t'){const m=field.bag.meal;field.useFood();if(field.bag.meal<m)player.warm=180;return}
  if(k==='h')return hint()
+ if(k==='tab'){toggleLock();return}
  if(k==='e')return interact()
  hot.add(k);pressed.add(k)
 }
 const code=e=>e.code.toLowerCase().replace('key','').replace(/^shift(left|right)$/,'shift')
 addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey||e.code.startsWith('F')&&e.code!=='KeyF')return
- if(['Enter','Space','Tab'].includes(e.code)&&e.code!=='Tab')e.preventDefault()
+ if(['Enter','Space','Tab'].includes(e.code))e.preventDefault()
  if(!e.repeat){sound.unlock();keyOn(code(e))}
 })
 addEventListener('keyup',e=>hot.delete(code(e)))
@@ -950,6 +1204,7 @@ canvas.onpointerdown=e=>{
  if(!playing())return
  canvas.setPointerCapture(e.pointerId)
  if(e.button===2){keyOn('k');return}
+ if(e.button===1){toggleLock();return}
  drag={id:e.pointerId,x:e.clientX,y:e.clientY,total:0}
 }
 canvas.onpointermove=e=>{
@@ -980,7 +1235,7 @@ pad.onpointermove=e=>{
  stick.x=dx/v;stick.y=dy/v;pad.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.y*32+'px)'
 }
 pad.onpointercancel=pad.onpointerup=()=>{padId=null;stick.x=stick.y=0;pad.firstElementChild.style.transform=''}
-if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
+if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
 title();frame()
 
 

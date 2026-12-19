@@ -245,7 +245,7 @@ export async function expedition(scene,level,world,data,api){
     trial?.near(add);paths.near(add)
     for(const s of posts)if(dist(p,s)<17){
        add(s.pos,'与'+s.name+'交谈',()=>chat(s),3.15)
-       add(s.guest.position,'打听附近的宝物',()=>hostTalk(s),2.45)
+       add(s.guest.position,'打听附近的宝物',()=>hostTalk(s),2.45,1.5)
        add(s.camp,'生火做饭 · 休息',()=>camp(s),2.42)
     }
     for(const b of bushes)if(b.model.visible)add(b.pos,b.herb?'采集药草':'采摘野果',()=>{

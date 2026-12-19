@@ -842,7 +842,9 @@ export function buildWorld(scene,level=1,sites=null){
    if(!scenic.has(m)){m.userData.day=m.color.clone();scenic.add(m)}
  }
  const clear=new C(top),haze=new C(horizon),dusk=new C('#ffbc94'),overcast=new C('#8399b6'),tone=new C();
+ let dayK=1,wetK=0;
  function daylight(k=1,angle=PI/2,rain=0){
+  dayK=k;wetK=rain;
   if(!expanded)return;
   const d=1-k,lit=k*(1-rain*.49),twilight=4*k*d*(1-rain),u=sky.material.uniforms;
   duskGlow.value=d*d;
@@ -872,7 +874,7 @@ export function buildWorld(scene,level=1,sites=null){
  }
  update(0,0);
  let disposed=false;
- return {doors:travel?.doors||[],townPlans:travel?.townPlans||[],obstacles,ground:land?.ground||(()=>0),roads:land?.roads,peaks:land?.peaks,daylight,update,bridge(open){gate.visible=!open},dispose(){
+ return {land,sun:()=>({dir:sky.material.uniforms.sunDir.value,day:dayK,wet:wetK}),cloudTime:breeze,doors:travel?.doors||[],townPlans:travel?.townPlans||[],obstacles,ground:land?.ground||(()=>0),roads:land?.roads,peaks:land?.peaks,daylight,update,bridge(open){gate.visible=!open},dispose(){
    if(disposed)return;disposed=true;root.removeFromParent();
    if(scene.fog===fog){scene.fog=oldFog;scene.background=oldBG}
    for(let o of objs)if(o.isInstancedMesh)o.dispose();

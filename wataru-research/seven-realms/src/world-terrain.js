@@ -1,3 +1,4 @@
+import {bindScorch,scorchGLSL} from './scorch.js'
 import * as T from 'three';
 
 // Height and road planning are independent of the mesh LOD. The same field
@@ -246,7 +247,8 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
  mat.onBeforeCompile=sh=>{
   sh.uniforms.clay={value:stone};sh.uniforms.chalk={value:chalk};sh.uniforms.brush={value:detail};sh.uniforms.stones={value:stones};
   sh.vertexShader='attribute float laneSdf; attribute float grade; varying vec4 strata; varying float measure;\n'+sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n measure=laneSdf; strata=vec4(position,grade);');
-  sh.fragmentShader='uniform vec3 chalk,clay; varying vec4 strata; uniform sampler2D brush; uniform sampler2D stones; varying float measure;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  bindScorch(sh);
+  sh.fragmentShader=scorchGLSL+'uniform vec3 chalk,clay; varying vec4 strata; uniform sampler2D brush; uniform sampler2D stones; varying float measure;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
     float t=texture2D(brush,vMapUv*177.).r;
     vec3 coord=strata.xyz;
     float bend=sin(dot(coord.xz,vec2(.24,.16)))+sin(dot(coord.xz,vec2(-.48,.21)))*.69;
@@ -258,7 +260,12 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
     float roadFactor=1.-smoothstep(-.84,.12,measure);
     vec2 pavement=vMapUv*118.56;
     float stone=texture2D(stones,pavement).r;
-    diffuseColor.rgb*=mix(1.,.61+.52*stone,roadFactor);`)
+    diffuseColor.rgb*=mix(1.,.61+.52*stone,roadFactor);
+    vec2 burn=texture2D(scorchMap,scorchUv(coord.xz)).rg;
+    float char=burn.r*(1.-roadFactor)*(1.-reveal*.6);
+    diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.3,.25,.22),char*.85);
+    diffuseColor.rgb+=vec3(.55,.18,.03)*burn.g*(.75+.25*sin(scorchTime*13.+coord.x*2.1+coord.z*1.7));
+    diffuseColor.rgb*=1.-.17*cloudShade(coord.xz);`)
  };
  // Terrain tiles are frustum-culled independently; normals share the same
  // neighbouring height samples on either side of a tile boundary.

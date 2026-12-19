@@ -139,7 +139,7 @@ export function hinterland({land,L,pal,obstacles,PRNG,batch,tri,box,cone,beam,ba
    thickets.push({x,z})
    const c=rng(),dry=L===3&&c<.66
    const r=L===4?.63:dry?.42:.38
-   protect(x,z,r*k,k*(L===5?4.22:L===6?4.2:5.2));shadow(x,z,k*(dry?1.42:2.64))
+   const trunk=protect(x,z,r*k,k*(L===5?4.22:L===6?4.2:5.2));trunk.tree=k;shadow(x,z,k*(dry?1.42:2.64))
    chunk(x,z,()=>at(x,y,z,k,()=>{
      if(L===6||L===3&&!dry)palm(0,0,1.21)
      else if(dry){

@@ -265,7 +265,11 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
     float char=burn.r*(1.-roadFactor)*(1.-reveal*.6);
     diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.3,.25,.22),char*.85);
     diffuseColor.rgb+=vec3(.55,.18,.03)*burn.g*(.75+.25*sin(scorchTime*13.+coord.x*2.1+coord.z*1.7));
-    diffuseColor.rgb*=1.-.17*cloudShade(coord.xz);`)
+    diffuseColor.rgb*=1.-.17*cloudShade(coord.xz);
+    // 按太阳方向给地形加明暗：向阳坡亮、背阴坡暗，夜里差别变小
+    vec3 fn=normalize(cross(dFdx(coord),dFdy(coord)));if(fn.y<0.)fn=-fn;
+    float lam=dot(fn,normalize(scorchSun.xyz));
+    diffuseColor.rgb*=mix(1.,mix(.8,1.12,smoothstep(-.15,.75,lam)),.75*scorchSun.w*(1.-roadFactor*.5));`)
  };
  // Terrain tiles are frustum-culled independently; normals share the same
  // neighbouring height samples on either side of a tile boundary.

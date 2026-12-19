@@ -2,7 +2,7 @@ import {indexObstacles,pushOut,wallHit} from './spatial.js'
 import {roomHUD} from './indoor-map.js'
 import {createDepths} from './depths.js'
 import {createHouse} from './house.js'
-let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1,fire=null,bands=null,boulders=null,weather=null,trial=null,rocks=[]
+let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1,fire=null,bands=null,boulders=null,weather=null,trial=null,env=null,rocks=[]
 const floorAt=(x,z,y)=>room?(room.ground?.(x,z)??0):Math.max(world?.ground(x,z)??0,fire?fire.floor(x,z,y):-1e9)
 import {sunShadows} from './sunshadows.js'
 let shade
@@ -24,6 +24,7 @@ import {createBands} from './bands.js'
 import {createBoulders} from './boulders.js'
 import {createWeather} from './weather.js'
 import {createTrial,trialGate,MURALS} from './trials.js'
+import {createInteract} from './interact.js'
 
 const $=s=>document.getElementById(s), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,clamp=(n,l=0,h=1)=>Math.max(l,Math.min(h,n))
 const mix=(a,b,k)=>a+(b-a)*k,turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
@@ -166,7 +167,7 @@ function clearScene(){
  if(room)closeRoom(false)
  cutaway=[];camFit=1;nearObstacles=()=>[]
  fire?.dispose();fire=null;lock=null;buffer=null;lockMark=null
- bands?.dispose();boulders?.dispose();weather?.dispose();trial?.dispose();bands=boulders=weather=trial=null
+ bands?.dispose();boulders?.dispose();weather?.dispose();trial?.dispose();env?.dispose();bands=boulders=weather=trial=env=null
  for(const r of rocks)r.mesh.removeFromParent();rocks=[]
  if(scene){
   shade?.dispose();shade=null;field?.dispose();sky?.dispose();field=sky=null;camLift=0
@@ -208,7 +209,7 @@ async function load(l){
  try{
  setView('loading');$('loadingText').textContent=fmt(l)+'　·　'+chapters[l-1].land;const req=++serial
  level=l;c=chapters[l-1];state='field';clearScene();sound.music(c.bgm)
- beginRecords(data,l);world=buildWorld(scene,level,towns[l]);world.bridge(false)
+ beginRecords(data,l);globalThis.__realmWideGrass=data.post??true;world=buildWorld(scene,level,towns[l]);world.bridge(false)
  ;[hero,npc,baseMech,mech,boss]=await Promise.all([
  actor('C00',2,0,18,PI),actor(c.npc,level===1?1.48:2,-4,12,.5),actor('M00',3.9,0,-637,PI),
  actor(c.hero,4,0,-637,PI),actor(c.enemy,5.2,0,-652,0)])
@@ -273,6 +274,7 @@ async function load(l){
     camps:bands.bands.map(b=>b.pos),avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos)],talk:(title,line)=>talk(c.friend,c.npc,title+'。'+line,'明白了')})
  trial=trialGate(scene,{world,level,data,field,say,avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos),...boulders.plates.map(p=>p.pos)]})
  nearObstacles=indexObstacles(world.obstacles)
+ env=createInteract(scene,{world,level,P,player,sound,say,effects,fire,save,near:p=>nearObstacles(p),camps:bands.bands.map(b=>b.pos),bag:()=>field.bag,boulders:()=>boulders.list})
  weather=createWeather(scene,{world,level,data,P,player,sound,say,effects,fire,flare,foes:()=>foes,hit,harm,isMech,indoors:()=>!!room})
  api.weather=weather;api.boulders=boulders
  sky=outdoors(scene,world,field,api)
@@ -618,7 +620,7 @@ function confine(p,isPlayer=true){
    if(Math.abs(o.x-p.x)>2||Math.abs(o.z-p.z)>2)continue
    const d=dist(p,o);if(d<o.r+.49)move(p,angle(o,p),o.r+.49-d)
  }
- fire?.confine(p);boulders?.confine(p,isPlayer)
+ fire?.confine(p);boulders?.confine(p,isPlayer);env?.confine(p)
  for(const q of puzzle?.points||[]){
     const r=level===5?1.56:1.14,d=dist(p,q)
     if(d<r&&p.y<1.32)move(p,angle(q,p),r-d)
@@ -651,6 +653,7 @@ function strike(ult){
  if(!b)field.gust(P(),reach)
  const burn=!b&&fire?fire.strike(P(),p.face,reach):0
  boulders?.strike(P(),p.face,reach,b)
+ if(!b)env?.strike(P(),p.face,reach)
  if(flurry>0)dmg=Math.round(dmg*1.6)
  for(let q of foes){
   if(q.dormant||q.hp<=0||Math.abs(P().y-q.pos.y)>3.9||dist(P(),q.pos)>reach)continue
@@ -1111,8 +1114,9 @@ function tick(dt){
    if((bannerT-=dt)<=0)$('announce').hidden=true
    refresh();pressed.clear();return
  }
- worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);bands?.update(dt);boulders?.update(dt);weather?.update(dt);trial?.update(dt,P())}puzzle?.update(dt,worldTime)
+ worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);bands?.update(dt);boulders?.update(dt);weather?.update(dt);trial?.update(dt,P());env?.update(dt)}puzzle?.update(dt,worldTime)
  scorch.time.value=worldTime;scorch.cloud.value=clamp((world.sun?.().day??1)*1.4-.3)
+ {const sn=world.sun?.();if(sn)scorch.sun.value.set(sn.dir.x,sn.dir.y,sn.dir.z,clamp(sn.day*1.3))}
  if(!playing())return
  if(!isMech())npc.update(dt,'idle',0,worldTime)
  for(let q of chests){q.pos.y=1+.22*Math.sin(worldTime*2+q.i);q.obj.rotation.y=worldTime*1.6}
@@ -1235,7 +1239,7 @@ pad.onpointermove=e=>{
  stick.x=dx/v;stick.y=dy/v;pad.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.y*32+'px)'
 }
 pad.onpointercancel=pad.onpointerup=()=>{padId=null;stick.x=stick.y=0;pad.firstElementChild.style.transform=''}
-if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
+if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {env,clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
 title();frame()
 
 

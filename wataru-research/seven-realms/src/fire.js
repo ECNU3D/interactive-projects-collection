@@ -383,7 +383,7 @@ export function createFire(scene,o){
   for(const s of sources())if(dist(s.pos,p)<r)return true
   return !!nearBurning(p.x,p.z,r)
  }
- return {update,strike,ignite,touch,draft,floor,confine,near,hint,pause,dispose,sites,addTorch,warmAt,
+ return {update,strike,ignite,touch,draft,floor,confine,near,hint,pause,dispose,sites,addTorch,warmAt,burningAt:(x,z,r)=>!!nearBurning(x,z,r),
   get heat(){return heatNear},get burning(){return burning.size},
   extinguish(){player.flame=0},
   hide(v){root.visible=!v}}

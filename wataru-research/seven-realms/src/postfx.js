@@ -7,6 +7,19 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js'
 
 // 画面后期：柔和泛光、分区调色、太阳眩光、暗角和远景空气感。
 // 室内、地下与首领战场使用同一条管线，只调整强度。
+// 远景空气感：把线性雾改成前缓后急的曲线，远处先褪色变灰，再融进地平线的天色。
+// 所有用雾的材质都会经过这段，所以在模块载入时改写一次。
+T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
+ #ifdef FOG_EXP2
+  float fogFactor=1.0-exp(-fogDensity*fogDensity*vFogDepth*vFogDepth);
+ #else
+  float fogT=clamp((vFogDepth-fogNear)/(fogFar-fogNear),0.,1.);
+  float fogFactor=min(.97,1.0-exp(-1.7*fogT*fogT-.95*fogT));
+  float fogLum=dot(gl_FragColor.rgb,vec3(.299,.587,.114));
+  gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(fogLum)*.85+fogColor*.15,smoothstep(.04,.55,fogT)*.32);
+ #endif
+ gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
+#endif`
 const Grade={
  uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',

@@ -32,11 +32,11 @@ function actorSurface(){
       shader.vertexShader.replace('#include <color_vertex>',
         '#include <color_vertex>\n vPaintGlow=paintGlow; vPaintFinish=paintFinish;');
     shader.fragmentShader=io+shader.fragmentShader
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vPaintGlow;')
+      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vPaintGlow;\n float rimV=1.-max(dot(normal,normalize(vViewPosition)),0.);\n totalEmissiveRadiance += vec3(1.,.93,.8)*pow(rimV,3.2)*.32*(.4+.6*diffuseColor.rgb);')
       .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n metalnessFactor *= vPaintFinish.x;')
       .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor *= vPaintFinish.y;');
   };
-  material.customProgramCacheKey=()=> 'realm-paint-160';
+  material.customProgramCacheKey=()=> 'realm-paint-161-rim';
   return material;
 }
 function batch(scene,id){

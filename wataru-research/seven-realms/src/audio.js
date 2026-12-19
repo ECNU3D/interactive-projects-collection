@@ -134,6 +134,12 @@ export function createSound(){
    case 'alert':tone(N(79),t,{type:'square',d:.08,peak:.05});tone(N(84),t+.07,{type:'square',d:.12,peak:.05});break
    case 'throw':hiss(t,{f:600,to:1400,a:.02,d:.2,peak:.1});break
    case 'shieldBreak':tone(300,t,{type:'square',d:.25,to:90,peak:.15});hiss(t,{type:'highpass',f:2000,a:.001,d:.3,peak:.3});for(const f of [700,1100,1650])tone(f,t,{a:.001,d:.4,peak:.06,send:.4});break
+   case 'cut':hiss(t,{type:'highpass',f:2600,to:5200,a:.005,d:.09,peak:.07});break
+   case 'rustle':for(let i=0;i<4;i++)hiss(t+i*.06,{f:1800+Math.random()*1500,q:.7,a:.02,d:.18,peak:.05});break
+   case 'smash':tone(110,t,{type:'triangle',d:.18,to:50,peak:.25});for(let i=0;i<5;i++)hiss(t+i*.025,{f:900+i*300,q:1.5,a:.002,d:.08,peak:.12});break
+   case 'pot':for(const f of [1400,2100,2900])tone(f,t,{a:.001,d:.18,peak:.05});hiss(t,{type:'highpass',f:2500,a:.001,d:.2,peak:.2});break
+   case 'splash':hiss(t,{type:'lowpass',f:1800,to:500,a:.005,d:.22,peak:.09});break
+   case 'pickup':pluck(N(84),t,.05);pluck(N(91),t+.06,.04);break
    default:pluck(540,t,.05)
   }
  }

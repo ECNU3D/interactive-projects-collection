@@ -27,6 +27,18 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
     let best=9,low=9;for(let h=8;h<17;h+=.1){const v=Math.sin(h*1.22+l*1.95);if(v<low){low=v;best=h}}
     D.hour=best
     if(F.sites.length!==3)fail('fire sites '+F.sites.length)
+    // 环境互动：割草、砍树、打碎箱罐、拾取掉落物
+    const E=a.raw.env;if(!E.props.length)fail('no props')
+    {const q=E.props.find(p=>!p.broken&&a.raw.foes.every(f=>f.hp<=0||Math.hypot(f.pos.x-p.pos.x,f.pos.z-p.pos.z)>10)),fr=R.field.bag.fruit+R.field.bag.herb+R.field.bag.meal
+     a.set(q.pos.x+1.4,q.pos.z);step(2);faceTo(q.pos.x,q.pos.z);swing();step(30)
+     if(!q.broken)fail('prop not broken')
+     E.drop(pl.pos.x+2,pl.pos.y+1,pl.pos.z,'fruit');step(60)
+     for(const it of [...E.items]){a.set(it.m.position.x,it.m.position.z);step(40)}
+     if(E.items.length)fail('items not picked '+E.items.length)
+     if(!(R.field.bag.fruit+R.field.bag.herb+R.field.bag.meal>fr))fail('pickup')
+     const tr=a.raw.world.obstacles.find(o=>o.tree&&!E.shaken.has(o)&&Math.hypot(o.x,o.z)>80)
+     if(tr){a.set(tr.x+tr.r+1.2,tr.z);step(2);faceTo(tr.x,tr.z);swing();if(!E.shaken.has(tr))fail('tree shake')}
+     out.env=[E.props.length,E.cutCount]}
     if(R.bands.bands.length!==3)fail('bands '+R.bands.bands.length)
     if(B.plates.length!==1)fail('plates '+B.plates.length)
     const light=t=>{standBy(t.pos,[1.5,0]);swing();if(!(pl.flame>0))fail('sword not lit')}

@@ -1,0 +1,10 @@
+/* Drop-point aiming: the held card floats above the pointer so the target stays visible. */
+.held>canvas,.held>img,.held>div{transition:transform .14s ease-out}
+.held.aiming>canvas,.held.aiming>img,.held.aiming>div{transform:translateY(-98px) scale(.56)}
+.held b{transition:opacity .12s}
+.held.aiming b{opacity:0}
+.held:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:46px;transform:translate(-50%,-100%) scaleY(0);transform-origin:bottom;background:linear-gradient(transparent,var(--tint));transition:transform .14s ease-out;pointer-events:none}
+.held.aiming:after{transform:translate(-50%,-100%) scaleY(1)}
+.held.blocked.aiming{opacity:.85}
+/* Targeting tag in the card notes */
+.notes .aimTag{display:inline-block;font-style:normal;font-weight:700;font-size:calc(var(--sub) - 3px - var(--shrink));line-height:1.5;padding:0 10px;margin:0 9px 0 0;border-radius:12px;vertical-align:1px;color:#1d1230;background:var(--tint);box-shadow:0 0 0 1px #fff4d080,0 0 12px #0008;letter-spacing:1px}

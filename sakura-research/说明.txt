@@ -1,0 +1,36 @@
+百变小樱魔法卡　｜　本地图片与音乐
+2026 年 12 月 17 日
+
+打开方式
+若使用压缩包，请先完整解压。双击「本地媒体库.html」即可离线浏览，无需启动服务器。请保留子文件夹相对位置。「出处」和外部试听页需联网。
+可搜索角色、牌名、剧集编号或曲名。点击缩略图后可用键盘左右键翻页，按 Esc 关闭。在「本地音乐」中能播放音频和试听 MIDI，也可以打开原文件。浏览器的 MIDI 音色为简化合成，具体音色、控制效果以音乐软件演奏为准。
+
+已保存的 747 个媒体文件
+• images　原图片索引全部 417 张，包括人物介绍、剧照、书封和设定资料。
+• cards　146 张卡牌图片，包括 52 张库洛牌单图、52 张库洛牌与小樱牌对照图、3 张特殊牌、36 张透明牌和 3 张牌背。部分图片和配色来自爱好者。
+• extra　74 张补充图片，包括原资料库的 37 张唱片封面、1 张翻唱单曲封面、18 张角色图、8 张访谈题图、8 张声优肖像与 2 张主视觉图。
+• guides　12 份连载 25 周年官方专题 PDF。
+• arrangements　8 份音频、73 份 MIDI 与 17 份配套乐谱 PDF。按编号检索即可打开各版本。
+
+本地音乐
+V01　《夜の歌》　Iñaki Barrocal 清唱翻唱
+V02　《Catch You Catch Me》　Xonic 合成歌声翻唱
+V03　《Catch You Catch Me》　Night Tempo 编辑版
+V04　《CLEAR》　アルタエースエンタテインメント 全曲重编伴奏
+V05　《プラチナ》　荷物餅 全曲重编伴奏 ver.3
+V06　《プラチナ》　荷物餅 电视长度重编伴奏
+V07　《Groovy!》　Marianne Topacio feat. CollaboDaisakusen 翻唱
+V08　《遠いこの街で》　皆谷尚美署名，SHINAMO MOKI 合辑收录，未核实是否与原碟相同
+F01–F17　Ichigo’s 站点的 17 份非商业参考记谱，均附配套乐谱
+B01–B56　补充 MIDI，来自 Little Miss Kinomoto、Animezen、Sala de Música、Josh 及 Jill-Jênn Vie 的乐谱网站。已按音符及时间去重，保留不同编配。
+
+原曲与来源
+原音乐索引的 240 个曲目版本中，本次没有取得可确认为原版的录音，未进行付费购买。39 个曲号已关联到补充音频或 MIDI。曲号关联仅供检索。audio/manifest.csv 最后两列给出对应文件编号，其他列保留了试听或发行入口，详情见 audio/音频获取说明.md。
+arrangements/vocal.csv 是音频清单，arrangements/manifest.csv 是乐谱清单，arrangements/midi.csv 是补充 MIDI 清单。其他各目录的 manifest.csv 保留了来源或署名说明。根目录 files.csv 列出所有媒体文件的相对路径、字节数及 SHA-256。各子目录清单里的路径从对应子目录起算。
+
+官方动画资料　https://ccsakura-official.com/anime/
+官方专题　https://ccsakura-official.com/25th/
+官方唱片资料　https://ccsakura-official.com/anime/music/
+记谱资料使用说明　https://ichigos.com/legal
+
+本资料供个人查阅和非商业研究。整理包不含游戏嵌入、再分发或商用授权。《CLEAR》伴奏作者要求使用前联系并署名，请查阅原发布页。

@@ -1,0 +1,95 @@
+{
+  "status": "success",
+  "subjective_review": "pending_user_review",
+  "identity": "44cf2c9ed20d9ffeba3bbad075a81342db9b2a7ffef3ea08b8aafd72045b69b4",
+  "inputs": {
+    "stage": "design",
+    "config": {
+      "text": "大家好，这里是星之封印的更新介绍。下面带你看看这次加入的新玩法，我们一起来看吧。",
+      "jobs": [
+        {
+          "id": "narrator",
+          "seed": 5101,
+          "instruct": "年轻女性，普通话标准，声音清亮温暖，像游戏介绍视频的解说员，语速中等偏快，吐字清楚，语气轻快自然。"
+        }
+      ],
+      "model": "C:\\Users\\shang\\zheyu\\minimax h3\\audio\\models\\qwen-design"
+    },
+    "job": {
+      "id": "narrator",
+      "seed": 5101,
+      "instruct": "年轻女性，普通话标准，声音清亮温暖，像游戏介绍视频的解说员，语速中等偏快，吐字清楚，语气轻快自然。"
+    },
+    "snapshots": [
+      {
+        "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign",
+        "revision": "5ecdb67327fd37bb2e042aab12ff7391903235d3",
+        "files": [
+          [
+            ".gitattributes",
+            "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+          ],
+          [
+            "README.md",
+            "acfaf6c0d433866cb5e2bb73e7915ea3767f5a2e3abca413b485635a2c72b5e6"
+          ],
+          [
+            "config.json",
+            "aecd2cc4c1fe9edef1cb7ca7c401685a43879ad43f3f9e883f1c6760b61731e0"
+          ],
+          [
+            "generation_config.json",
+            "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+          ],
+          [
+            "merges.txt",
+            "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+          ],
+          [
+            "model.safetensors",
+            "391e8db219f292c515297cdceeb43e4eae67cdde35fa57e79a6a8a532fca0522"
+          ],
+          [
+            "preprocessor_config.json",
+            "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+          ],
+          [
+            "speech_tokenizer/config.json",
+            "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+          ],
+          [
+            "speech_tokenizer/configuration.json",
+            "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+          ],
+          [
+            "speech_tokenizer/model.safetensors",
+            "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          ],
+          [
+            "speech_tokenizer/preprocessor_config.json",
+            "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+          ],
+          [
+            "tokenizer_config.json",
+            "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+          ],
+          [
+            "vocab.json",
+            "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          ]
+        ]
+      }
+    ]
+  },
+  "output": "C:\\Users\\shang\\Desktop\\百变小樱魔法卡\\介绍视频制作\\配音\\run-01\\design\\narrator.wav",
+  "sha256": "34755aff9b222797cd7357e203c6f7bc7ce4a29543a323389c031781cef97afb",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration": 6.32,
+  "generation_seconds": 10.284096299961675,
+  "peak": 0.416015625,
+  "rms": 0.07449337521955957,
+  "samples_over_full_scale": 0,
+  "cuda_peak_allocated_bytes": 4383922688,
+  "cuda_peak_reserved_bytes": 4460642304
+}

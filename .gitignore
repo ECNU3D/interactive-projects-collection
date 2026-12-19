@@ -78,3 +78,15 @@ kabutack/review/**/*.glb
 kabutack/release/walkthrough/
 kabutack/release/launch/
 qingming_picture/studio/
+sakura-research/images/
+sakura-research/cards/
+sakura-research/extra/
+sakura-research/guides/
+sakura-research/arrangements/*
+!sakura-research/arrangements/*.csv
+sakura-research/库洛牌3D模型/
+sakura-research/旧版备份/
+sakura-research/介绍视频制作/配音/**/*.wav
+sakura-research/*.html
+!sakura-research/index.html
+!sakura-research/本地媒体库.html

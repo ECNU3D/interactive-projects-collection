@@ -177,6 +177,7 @@ The eight projects added in December 2026 (`chuka-1997`, `flavor-journey`, `clow
 - High-resolution image galleries in `chuka-1997/图库` (game assets, character, dish and utensil galleries) and the recording and promo folders of `chuka-1997`.
 - Model files and render stills under `kabutack/review` (the review pages themselves are kept, so the model viewers there open without models), plus the walkthrough and launch videos in `kabutack/release`.
 - The bundled single-file HTML builds in `clow-atlas/dist` and `clow-siege/dist`. Open each project's `index.html` instead, or run `python tools/standalone.py` (atlas) or `npm run build` (siege) to rebuild them.
+- In `sakura-research`: the locally saved images, card art, scores, audio, 3D models, the single-file builds of the Star Seal card game and the Clow Card 3D atlas, old backups and the intro video voice-over.
 - `spirited-away/output` (built offline HTML and recordings), `wataru-research/本地素材库` (local third-party media), `wataru-research/seven-realms/dist` and `wataru-research/seven-realms/验收` (the built Seven Realms game, its test build and review screenshots), and `qingming_picture/studio` (a local high-quality edition with large textures).
 
 Original documentation, source records, third-party licenses, and attribution notices remain in the individual project directories.

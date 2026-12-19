@@ -1,0 +1,142 @@
+{
+  "status": "success",
+  "subjective_review": "pending_user_review",
+  "identity": "4a6eccff2fbe8dfd40b9d69f14f42091048f10a7b744960b2daccd605c1a2442",
+  "inputs": {
+    "stage": "clone",
+    "config": {
+      "reference_id": "narrator",
+      "jobs": [
+        {
+          "id": "l01",
+          "seed": 5201,
+          "text": "这是《星之封印》的新版本。这次改了出牌方式，卡牌会在你松手的位置生效。"
+        },
+        {
+          "id": "l02",
+          "seed": 5202,
+          "text": "拖着卡牌经过战场时，地上会画出这张牌的范围，还会标出能打到几个敌人。"
+        },
+        {
+          "id": "l03",
+          "seed": 5203,
+          "text": "火牌拖到敌人扎堆的地方松手，就在那里爆炸。塔在范围里也会一起受伤，余火还会再烧三秒。"
+        },
+        {
+          "id": "l04",
+          "seed": 5204,
+          "text": "冰牌只冻住落点周围的敌人，范围外的敌人照常往前走。"
+        },
+        {
+          "id": "l05",
+          "seed": 5205,
+          "text": "剑牌的剑气从落点出发，一直斩到敌方的塔，路上最先碰到的两个敌人会受伤。"
+        },
+        {
+          "id": "l06",
+          "seed": 5206,
+          "text": "坚守援军也能拖到指定位置部署，最远到这条虚线。打掉这一路的前塔，就能部署得更靠前。"
+        },
+        {
+          "id": "l07",
+          "seed": 5207,
+          "text": "流沙和毒雾会在地上停留几秒，敌人走进去就会减速、掉血。"
+        },
+        {
+          "id": "l08",
+          "seed": 5208,
+          "text": "风雪以落点为中心，上下两路一起覆盖。"
+        },
+        {
+          "id": "l09",
+          "seed": 5209,
+          "text": "用键盘的话，先按数字键选牌，再用鼠标点战场，就能在那个位置施放。"
+        },
+        {
+          "id": "l10",
+          "seed": 5210,
+          "text": "星能攒满以后按空格，封印解除会同时攻击两路。"
+        }
+      ],
+      "model": "C:\\Users\\shang\\zheyu\\minimax h3\\audio\\models\\qwen-base"
+    },
+    "job": {
+      "id": "l10",
+      "seed": 5210,
+      "text": "星能攒满以后按空格，封印解除会同时攻击两路。"
+    },
+    "snapshots": [
+      {
+        "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "files": [
+          [
+            ".gitattributes",
+            "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+          ],
+          [
+            "README.md",
+            "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b"
+          ],
+          [
+            "config.json",
+            "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+          ],
+          [
+            "generation_config.json",
+            "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+          ],
+          [
+            "merges.txt",
+            "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+          ],
+          [
+            "model.safetensors",
+            "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+          ],
+          [
+            "preprocessor_config.json",
+            "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+          ],
+          [
+            "speech_tokenizer/config.json",
+            "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+          ],
+          [
+            "speech_tokenizer/configuration.json",
+            "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+          ],
+          [
+            "speech_tokenizer/model.safetensors",
+            "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          ],
+          [
+            "speech_tokenizer/preprocessor_config.json",
+            "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+          ],
+          [
+            "tokenizer_config.json",
+            "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+          ],
+          [
+            "vocab.json",
+            "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          ]
+        ]
+      }
+    ],
+    "reference_sha256": "34755aff9b222797cd7357e203c6f7bc7ce4a29543a323389c031781cef97afb",
+    "reference_text": "大家好，这里是星之封印的更新介绍。下面带你看看这次加入的新玩法，我们一起来看吧。"
+  },
+  "output": "C:\\Users\\shang\\Desktop\\百变小樱魔法卡\\介绍视频制作\\配音\\run-01\\clone\\l10.wav",
+  "sha256": "4376304988f328502d05c8ff692b2bddb11ceb59cded27b819358b840b21c101",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration": 4.72,
+  "generation_seconds": 8.926370300003327,
+  "peak": 0.39453125,
+  "rms": 0.06576770568908401,
+  "samples_over_full_scale": 0,
+  "cuda_peak_allocated_bytes": 4585295872,
+  "cuda_peak_reserved_bytes": 4978638848
+}

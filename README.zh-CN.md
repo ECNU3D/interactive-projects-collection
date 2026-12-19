@@ -177,6 +177,7 @@ npm run dev
 - `chuka-1997/图库` 里的游戏素材、高清人物图库、高清料理图库、高清厨具图库，以及通关实录、上线实录、宣传片这几个目录。
 - `kabutack/review` 里的模型文件和渲染图（审核页面本身保留，但打开后没有模型可看），以及 `kabutack/release` 里的通关视频和上线视频。
 - `clow-atlas/dist` 和 `clow-siege/dist` 里打包好的单文件 HTML。可以直接打开项目目录下的 `index.html`，或者在图鉴目录运行 `python tools/standalone.py`、在推塔游戏目录运行 `npm run build` 重新生成。
+- `sakura-research` 里本机保存的图片、卡牌、乐谱、音频、3D 模型、星之封印游戏单文件、库洛牌 3D 图鉴单文件、旧版备份和介绍视频配音。
 - `spirited-away/output`（打包好的离线游戏和录屏）、`wataru-research/本地素材库`（本地第三方素材）、`wataru-research/seven-realms/dist` 和 `wataru-research/seven-realms/验收`（已构建的《创界山七境》、测试版和验收截图）、`qingming_picture/studio`（贴图很大的本地典藏版）。
 
 各项目原有说明、来源记录、第三方许可与归属信息保留在对应目录中。

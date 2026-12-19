@@ -1,0 +1,162 @@
+{
+  "status": "success",
+  "subjective_review": "pending_user_review",
+  "identity": "4a63c290feb594505aef1469ab3127329281b6e469fd6680d8ec6a5d483bece5",
+  "inputs": {
+    "stage": "clone",
+    "config": {
+      "reference_id": "narrator",
+      "jobs": [
+        {
+          "id": "n01",
+          "seed": 6201,
+          "text": "《星之封印》是一款改编自《百变小樱魔法卡》的卡牌对战游戏。卡面用的是原著里的库洛牌，牌的效果和玩法是自创的。"
+        },
+        {
+          "id": "n02",
+          "seed": 6202,
+          "text": "库洛牌散落在友枝町的夜空，你要用七个夜晚把它们收服回来，最后迎战「无」。开局有三套牌组，分别擅长快攻、控场和召唤。"
+        },
+        {
+          "id": "n03",
+          "seed": 6203,
+          "text": "每一夜在地图上选一场战斗，有普通战、精英战和首领战。"
+        },
+        {
+          "id": "n04",
+          "seed": 6204,
+          "text": "战场有上下两座星桥，双方伙伴自动前进、交战。打掉一路的前塔，就能从这一路攻打对方核心，击破核心就赢了。"
+        },
+        {
+          "id": "n05",
+          "seed": 6205,
+          "text": "手牌排成扇形，左右滑动能逐张查看。魔力随时间恢复，牌上的宝石是这张牌的魔力消耗。"
+        },
+        {
+          "id": "n06",
+          "seed": 6206,
+          "text": "出牌就是把牌拖到战场上，魔法会在你松手的位置生效。"
+        },
+        {
+          "id": "n07",
+          "seed": 6207,
+          "text": "援军不花魔力，有坚守、突击、控场三种编队，共用冷却时间。"
+        },
+        {
+          "id": "n08",
+          "seed": 6208,
+          "text": "六秒内接连打出相配的两张牌会触发连携，风接火就是燎原，两路一起燃烧。"
+        },
+        {
+          "id": "n09",
+          "seed": 6209,
+          "text": "空手点另一路，星使澪会飞过去支援。每场还能请伙伴帮一次忙，比如小可会补充魔力。"
+        },
+        {
+          "id": "n10",
+          "seed": 6210,
+          "text": "首领蓄力施咒时，在预警的那一路打出两张牌或者触发一次连携，就能打断它。"
+        },
+        {
+          "id": "n11",
+          "seed": 6211,
+          "text": "打赢以后挑一张库洛牌加入牌组，每收服一张新牌，援军就升一阶。"
+        },
+        {
+          "id": "n12",
+          "seed": 6212,
+          "text": "星砂可以在星之工坊里修复核心、购买魔法道具，或者把库洛牌转化成少花魔力的小樱牌。"
+        },
+        {
+          "id": "n13",
+          "seed": 6213,
+          "text": "图鉴里能读到每张库洛牌的原著介绍，看魔法演示，也能看星灵的形态和动作。"
+        },
+        {
+          "id": "n15",
+          "seed": 6215,
+          "text": "第一次玩建议先进新手教学，五步就能学会基本操作。"
+        }
+      ],
+      "model": "C:\\Users\\shang\\zheyu\\minimax h3\\audio\\models\\qwen-base"
+    },
+    "job": {
+      "id": "n11",
+      "seed": 6211,
+      "text": "打赢以后挑一张库洛牌加入牌组，每收服一张新牌，援军就升一阶。"
+    },
+    "snapshots": [
+      {
+        "repo": "Qwen/Qwen3-TTS-12Hz-1.7B-Base",
+        "revision": "fd4b254389122332181a7c3db7f27e918eec64e3",
+        "files": [
+          [
+            ".gitattributes",
+            "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361"
+          ],
+          [
+            "README.md",
+            "621b7e88f1867bc03d817176fc1f7f55f4b5a70654b2a07fdcda1e169efb024b"
+          ],
+          [
+            "config.json",
+            "b4f01752d15a488abde3e1ab44723ae4f4b9e68a4037257b098b3737893cc1f9"
+          ],
+          [
+            "generation_config.json",
+            "f1b90b4513f3b34c62851049e2492d7b4c5940daf1276f89c82b8ef04127f3aa"
+          ],
+          [
+            "merges.txt",
+            "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+          ],
+          [
+            "model.safetensors",
+            "38fc7fc51c5e776e840414b6fd443962e9411b9654888fd7913e4da643cb857c"
+          ],
+          [
+            "preprocessor_config.json",
+            "efdde1022ea9d76928bf7a9cd53139138f5ba2e466e837f08f6105ab1af1c119"
+          ],
+          [
+            "speech_tokenizer/config.json",
+            "ee65bb901c876664ab8707c487157aa1a6ee57c65969b28fb5ec9dc211e68167"
+          ],
+          [
+            "speech_tokenizer/configuration.json",
+            "6bc26d64eb5024b4d1dab5a52371958b429256d6c9d59787f1f5294a54e0cebd"
+          ],
+          [
+            "speech_tokenizer/model.safetensors",
+            "836b7b357f5ea43e889936a3709af68dfe3751881acefe4ecf0dbd30ba571258"
+          ],
+          [
+            "speech_tokenizer/preprocessor_config.json",
+            "fcb3805e597e786d4067706e602f6688524640f8d3396790e2e09b5942fcbdfb"
+          ],
+          [
+            "tokenizer_config.json",
+            "dc3c31c3bdaedd5016382bb3cbe07323026775ad51f5a4fb564505992ae4a670"
+          ],
+          [
+            "vocab.json",
+            "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+          ]
+        ]
+      }
+    ],
+    "reference_sha256": "34755aff9b222797cd7357e203c6f7bc7ce4a29543a323389c031781cef97afb",
+    "reference_text": "大家好，这里是星之封印的更新介绍。下面带你看看这次加入的新玩法，我们一起来看吧。"
+  },
+  "output": "C:\\Users\\shang\\Desktop\\百变小樱魔法卡\\介绍视频制作\\配音\\run-02\\clone\\n11.wav",
+  "sha256": "ea69e483947bb026b95543f8f9e6bd44a2620ea8e4096e214570907c27fd9bc2",
+  "sample_rate": 24000,
+  "channels": 1,
+  "duration": 5.76,
+  "generation_seconds": 10.071569799969438,
+  "peak": 0.36328125,
+  "rms": 0.05587774694935359,
+  "samples_over_full_scale": 0,
+  "cuda_peak_allocated_bytes": 4617410560,
+  "cuda_peak_reserved_bytes": 5469372416
+}

@@ -1,0 +1,31 @@
+﻿[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,Microsoft YaHei,46,&H00F4FBFF,&H00FFFFFF,&H00301428,&H96000000,-1,0,0,0,100,100,1,0,1,3.2,1.2,2,80,80,34,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.77,0:00:02.77,Sub,,0,0,0,,这是《星之封印》的新版本
+Dialogue: 0,0:00:02.92,0:00:06.78,Sub,,0,0,0,,这次改了出牌方式，卡牌会在你松手的位置生效
+Dialogue: 0,0:00:07.92,0:00:11.89,Sub,,0,0,0,,拖着卡牌经过战场时，地上会画出这张牌的范围
+Dialogue: 0,0:00:11.92,0:00:13.94,Sub,,0,0,0,,还会标出能打到几个敌人
+Dialogue: 0,0:00:14.37,0:00:17.99,Sub,,0,0,0,,火牌拖到敌人扎堆的地方松手，就在那里爆炸
+Dialogue: 0,0:00:18.02,0:00:21.82,Sub,,0,0,0,,塔在范围里也会一起受伤，余火还会再烧三秒
+Dialogue: 0,0:00:23.15,0:00:25.47,Sub,,0,0,0,,冰牌只冻住落点周围的敌人
+Dialogue: 0,0:00:25.50,0:00:27.77,Sub,,0,0,0,,范围外的敌人照常往前走
+Dialogue: 0,0:00:29.72,0:00:33.72,Sub,,0,0,0,,剑牌的剑气从落点出发，一直斩到敌方的塔
+Dialogue: 0,0:00:33.77,0:00:36.26,Sub,,0,0,0,,路上最先碰到的两个敌人会受伤
+Dialogue: 0,0:00:37.39,0:00:41.66,Sub,,0,0,0,,坚守援军也能拖到指定位置部署，最远到这条虚线
+Dialogue: 0,0:00:41.69,0:00:44.89,Sub,,0,0,0,,打掉这一路的前塔，就能部署得更靠前
+Dialogue: 0,0:00:46.35,0:00:49.02,Sub,,0,0,0,,流沙和毒雾会在地上停留几秒
+Dialogue: 0,0:00:49.05,0:00:51.73,Sub,,0,0,0,,敌人走进去就会减速、掉血
+Dialogue: 0,0:00:53.02,0:00:56.96,Sub,,0,0,0,,风雪以落点为中心，上下两路一起覆盖
+Dialogue: 0,0:00:58.30,0:01:01.12,Sub,,0,0,0,,用键盘的话，先按数字键选牌
+Dialogue: 0,0:01:01.15,0:01:04.45,Sub,,0,0,0,,再用鼠标点战场，就能在那个位置施放
+Dialogue: 0,0:01:05.58,0:01:07.55,Sub,,0,0,0,,星能攒满以后按空格
+Dialogue: 0,0:01:07.58,0:01:10.00,Sub,,0,0,0,,封印解除会同时攻击两路

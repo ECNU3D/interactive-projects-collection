@@ -1,19 +1,19 @@
 import {registerHooks}from 'node:module';
 import {readFile,readdir}from 'node:fs/promises';
-const vend=new URL('../../daguanyuan/node_modules/three/',import.meta.url);
+const vend=new URL('../../../daguanyuan/node_modules/three/',import.meta.url);
 registerHooks({resolve(id,ctx,next){
   if(id==='three')return {shortCircuit:true,url:new URL('build/three.module.js',vend).href};
   if(id.startsWith('three/addons/'))return {shortCircuit:true,url:new URL(id.replace('three/addons/','examples/jsm/'),vend).href};
   return next(id,ctx)
 }});
 const T=await import('three');
-const path=new URL('../本地素材库/Blender/全员精修/GLB/',import.meta.url);
+const path=new URL('../../本地素材库/Blender/全员精修/GLB/',import.meta.url);
 const fs=await readdir(path);
 globalThis.realmBytes=async id=>readFile(new URL(fs.find(f=>f.startsWith(id+'_')),path));
 // Standalone CPU-side regression checks. Run with Node 24 from seven-realms.
 import assert from 'node:assert/strict';
-const {loadActor,preload}=await import('./actors.js');
-const ids=(await readFile(new URL('build.cjs',import.meta.url),'utf8')).match(/const ids='([^']+)'/)[1].split(' ');
+const {loadActor,preload}=await import('../src/actors.js');
+const ids=(await readFile(new URL('../tools/build.cjs',import.meta.url),'utf8')).match(/const ids='([^']+)'/)[1].split(' ');
 const motions=['idle','run','guard','attack','jump','hit','roll','dead'];
 const count=new Map(),source=globalThis.realmBytes;
 globalThis.realmBytes=async id=>{

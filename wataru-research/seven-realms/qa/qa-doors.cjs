@@ -1,9 +1,9 @@
 // Fresh, offline house and underground entrance sweep. Move to the nominal
 // door point, let actual collisions settle, then use the normal E interaction.
 // The test-only coordinate setter skips travel between individual buildings.
-const {chromium}=require(require.resolve('playwright',{paths:[__dirname,require('path').resolve(__dirname,'../../tiangong')]}))
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,require('path').resolve(__dirname,'../../../tiangong')]}))
 const path=require('node:path'),{pathToFileURL}=require('node:url')
-const url=pathToFileURL(path.resolve(__dirname,'../本地素材库/游戏验收/旷野测试/index.html')).href
+const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.html')).href
 
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})

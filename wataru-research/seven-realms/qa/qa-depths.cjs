@@ -2,13 +2,13 @@
 // Within the depths only W, changing camera heading, E/J/K/T and game ticks are used.
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
-const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../tiangong')]}))
-const es=require(require.resolve('esbuild',{paths:[__dirname,path.resolve(__dirname,'../../tiangong')]}))
-const base=path.dirname(require.resolve('three',{paths:[__dirname,path.resolve(__dirname,'../../daguanyuan')]}))
-const url=pathToFileURL(path.resolve(__dirname,'../本地素材库/游戏验收/旷野测试/index.html')).href
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../../tiangong')]}))
+const es=require(require.resolve('esbuild',{paths:[__dirname,path.resolve(__dirname,'../../../tiangong')]}))
+const base=path.dirname(require.resolve('three',{paths:[__dirname,path.resolve(__dirname,'../../../daguanyuan')]}))
+const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.html')).href
 const spec=es.buildSync({stdin:{resolveDir:__dirname,contents:`
  import {walkthrough,makeWalker} from './depths-test.js'
- import {makePlan} from './depths-plan.js'
+ import {makePlan} from '../src/depths-plan.js'
  window.depthQA={walkthrough,makeWalker,makePlan}
 `},platform:'browser',format:'iife',bundle:true,write:false,alias:{three:path.join(base,'three.module.js')}}).outputFiles[0].text
 async function run(){

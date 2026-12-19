@@ -1,11 +1,11 @@
-const {chromium}=require('playwright'),path=require('path'),{pathToFileURL}=require('url'),fs=require('fs');
-const url=pathToFileURL(path.resolve('../本地素材库/游戏验收/旷野测试/index.html')).href;
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,require('path').resolve(__dirname,'../../../tiangong')]})),path=require('path'),{pathToFileURL}=require('url'),fs=require('fs');
+const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.html')).href;
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
  const p=await b.newPage({viewport:{width:1280,height:720}})
  p.on('pageerror',e=>console.log('ERROR',e.message,e.stack?.slice(0,270)));p.on('console',e=>{if(e.type()==='error'||e.type()==='warning')console.log(e.text().slice(0,265))})
  p.setDefaultTimeout(13000)
- const snap=n=>p.screenshot({path:'qa-'+n+'.jpg',quality:92})
+ const snap=n=>p.screenshot({path:path.resolve(__dirname,'../验收/测试截图/qa-'+n+'.jpg'),quality:92})
  try{
  await p.goto(url);await p.waitForSelector('#title:visible')
 

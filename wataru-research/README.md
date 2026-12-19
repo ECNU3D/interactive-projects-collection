@@ -2,6 +2,8 @@
 
 **打开 [神龙斗士资料馆.html](神龙斗士资料馆.html) 即可检索。** 这个文件可以单独复制，使用现代浏览器双击打开，不需要安装或启动服务器。文字、插图与检索逻辑均在本地，原图、视频和音乐在外部网站打开。资料包含全剧结局。
 
+本目录还有根据这份资料制作的动作解谜游戏《创界山七境》，源码、构建方法和目录说明在 [seven-realms](seven-realms/README.md)。在本机构建后，游戏入口是 `seven-realms/dist/创界山七境/index.html`。游戏用到的第三方图片、音乐和模型放在 `本地素材库`，构建好的游戏、素材库都不随仓库提交。
+
 本册以《超魔神英雄伝ワタル》为范围。日本播出期为 1997 年 10 月 2 日至 1998 年 9 月 24 日，共 51 集。[JETRO 播映调查第 33 页第 57 项](https://www.jetro.go.jp/ext_images/_Reports/02/cbf40a198d1800d1/report_china_japancontents20143-4r.pdf#page=33)将《神竜闘士》与这部动画对应。[SUNRISE 作品页](https://www.sunrise-inc.co.jp/work/detail.php?cid=113)和[爱奇艺中文节目页](https://www.iqiyi.com/a_2ba7kn79x0p.html)可用来比较片名与剧情。1988 年初代、第二部、OVA、《七魂》和《魔神创造传》作为版本对照，不并入本篇故事。
 
 ## 先试三次检索

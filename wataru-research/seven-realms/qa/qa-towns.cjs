@@ -1,8 +1,8 @@
 // Compose from the live WebGL surface in an isolated offline profile.
 // Without --publish the preview stays in memory. --row=4 previews a single realm.
 const fs=require('node:fs'),path=require('node:path'),{pathToFileURL}=require('node:url')
-const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../tiangong')]}))
-const dir=path.resolve(__dirname,'../本地素材库/游戏验收')
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../../tiangong')]}))
+const dir=path.resolve(__dirname,'../验收')
 const url=pathToFileURL(path.join(dir,'旷野测试/index.html')).href
 const publish=process.argv.includes('--publish')
 const row=Number(process.argv.find(x=>x.startsWith('--row='))?.slice(6))||0
@@ -103,7 +103,7 @@ async function run(){
     return c.toDataURL('image/jpeg',publish?.962:.91).split(',')[1]
   },{publish,row})
   if(publish){
-    const file=path.join(dir,'新镇街区图鉴.jpg')
+    const file=path.join(dir,'实机截图与视频','新镇街区图鉴.jpg')
     fs.writeFileSync(file,Buffer.from(bytes,'base64'));console.log(file,fs.statSync(file).size)
   }else console.log('PREVIEW '+bytes)
  }finally{await browser.close()}

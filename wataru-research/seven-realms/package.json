@@ -2,7 +2,7 @@
   "name": "seven-realms",
   "private": true,
   "type":"module",
-  "scripts": {"build":"node build.cjs","package":"node build.cjs --zip"},
+  "scripts": {"build":"node tools/build.cjs","package":"node tools/build.cjs --zip","build:test":"node tools/build.cjs --test","qa":"node qa/qa-all.cjs"},
   "dependencies": {"three":"0.160.0"},
   "devDependencies":{"esbuild":"0.28.1"}
 }

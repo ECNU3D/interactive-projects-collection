@@ -23,7 +23,7 @@ Eighteen standalone browser projects with source code and the runtime assets the
 | [Kabutack: Peace Star](kabutack/) | A 3D robot action game with a 2v2 star-capture cup, local two-player mode and a 52-episode story campaign, plus a robot photo archive. | Open `/kabutack/和平星大作战.html` (dev version: `/kabutack/game/`) |
 | [Spirited Away: Haku's Name](spirited-away/) | A 3D exploration game with a lantern boat race and bathhouse night shift, plus an art and location reference atlas. | Static server → `/spirited-away/prototype/` (atlas: `/spirited-away/research/`) |
 | [Sakura Reference Room](sakura-research/) | A searchable offline library of characters, cards, episodes, manga, music and images for Cardcaptor Sakura. | Open `/sakura-research/index.html` |
-| [Wataru Reference Library](wataru-research/) | A searchable offline library for the 1997 Wataru anime. `seven-realms/` holds the source of an action-puzzle game built on it. | Open `/wataru-research/神龙斗士资料馆.html` |
+| [Wataru Reference Library](wataru-research/) | A searchable offline library for the 1997 Wataru anime. `seven-realms/` holds the source of an action-puzzle game built on it. | Open `/wataru-research/神龙斗士资料馆.html`; after a local build, the game is at `/wataru-research/seven-realms/dist/创界山七境/index.html` |
 
 GBC game entry: `/gb_game/gbc_game/03-zelda-links-awakening-dx.html`.
 
@@ -177,6 +177,6 @@ The eight projects added in December 2026 (`chuka-1997`, `flavor-journey`, `clow
 - High-resolution image galleries in `chuka-1997/图库` (game assets, character, dish and utensil galleries) and the recording and promo folders of `chuka-1997`.
 - Model files and render stills under `kabutack/review` (the review pages themselves are kept, so the model viewers there open without models), plus the walkthrough and launch videos in `kabutack/release`.
 - The bundled single-file HTML builds in `clow-atlas/dist` and `clow-siege/dist`. Open each project's `index.html` instead, or run `python tools/standalone.py` (atlas) or `npm run build` (siege) to rebuild them.
-- `spirited-away/output` (built offline HTML and recordings), `wataru-research/本地素材库` (local third-party media and the built Seven Realms game), and `qingming_picture/studio` (a local high-quality edition with large textures).
+- `spirited-away/output` (built offline HTML and recordings), `wataru-research/本地素材库` (local third-party media), `wataru-research/seven-realms/dist` and `wataru-research/seven-realms/验收` (the built Seven Realms game, its test build and review screenshots), and `qingming_picture/studio` (a local high-quality edition with large textures).
 
 Original documentation, source records, third-party licenses, and attribution notices remain in the individual project directories.

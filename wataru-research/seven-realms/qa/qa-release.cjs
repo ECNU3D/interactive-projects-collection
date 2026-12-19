@@ -1,11 +1,11 @@
-const {chromium}=require('playwright'),path=require('path'),{pathToFileURL}=require('url'),fs=require('fs');
-const url=pathToFileURL(path.resolve('../本地素材库/游戏验收/山海探境解压/创界山七境/index.html')).href;
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,require('path').resolve(__dirname,'../../../tiangong')]})),path=require('path'),{pathToFileURL}=require('url'),fs=require('fs');
+const url=pathToFileURL(path.resolve(__dirname,'../验收/发行版解压/创界山七境/index.html')).href;
 (async()=>{
  const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})
  const p=await b.newPage({viewport:{width:1280,height:720}})
  p.on('pageerror',e=>console.log('ERROR',e.message,e.stack?.slice(0,270)));p.on('console',e=>{if(e.type()==='error'||e.type()==='warning')console.log(e.text().slice(0,265))})
  p.setDefaultTimeout(30000)
- const snap=n=>p.screenshot({path:'qa-'+n+'.jpg',quality:92})
+ const snap=n=>p.screenshot({path:path.resolve(__dirname,'../验收/测试截图/qa-'+n+'.jpg'),quality:92})
  try{
  const requests=[],errors=[];
  p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',r=>{if(r.failure()?.errorText!=='net::ERR_ABORTED')errors.push(r.url())})
@@ -13,7 +13,7 @@ const url=pathToFileURL(path.resolve('../本地素材库/游戏验收/山海探�
  await p.goto(url);await p.waitForSelector('#title:visible')
 
  await p.waitForTimeout(940)
- const shot=name=>p.screenshot({path:'../本地素材库/游戏验收/'+name+'.jpg',quality:95})
+ const shot=name=>p.screenshot({path:path.resolve(__dirname,'../验收/实机截图与视频/'+name+'.jpg'),quality:95})
  if(!await p.evaluate(()=>!window.lab))throw Error('test hook in release')
  console.log('Production hook check passed')
  await shot('标题');await p.click('#start');await p.waitForSelector('#talk:visible');await shot('剧情')

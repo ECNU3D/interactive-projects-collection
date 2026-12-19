@@ -23,7 +23,7 @@
 | [kabutack](kabutack/) | 铁甲小宝 · 和平星大作战，有 2V2 抢星杯赛、同屏双人和 52 集剧情冒险，另附机器人影像档案 | 打开 `/kabutack/和平星大作战.html`，开发版在 `/kabutack/game/` |
 | [spirited-away](spirited-away/) | 千与千寻 · 琥珀川的名字，三维漫游游戏，含海原灯赛和油屋夜班，另附美术与场景资料集 | 静态服务后打开 `/spirited-away/prototype/`，资料集在 `/spirited-away/research/` |
 | [sakura-research](sakura-research/) | 百变小樱魔法卡资料室，可离线检索人物、卡牌、分集、漫画、音乐和图片 | 打开 `/sakura-research/index.html` |
-| [wataru-research](wataru-research/) | 神龙斗士资料馆，可离线检索。`seven-realms/` 是动作解谜游戏《创界山七境》的源码 | 打开 `/wataru-research/神龙斗士资料馆.html` |
+| [wataru-research](wataru-research/) | 神龙斗士资料馆，可离线检索。`seven-realms/` 是动作解谜游戏《创界山七境》的源码 | 打开 `/wataru-research/神龙斗士资料馆.html`，游戏在本机构建后打开 `/wataru-research/seven-realms/dist/创界山七境/index.html` |
 
 GBC 游戏入口：`/gb_game/gbc_game/03-zelda-links-awakening-dx.html`。
 
@@ -177,6 +177,6 @@ npm run dev
 - `chuka-1997/图库` 里的游戏素材、高清人物图库、高清料理图库、高清厨具图库，以及通关实录、上线实录、宣传片这几个目录。
 - `kabutack/review` 里的模型文件和渲染图（审核页面本身保留，但打开后没有模型可看），以及 `kabutack/release` 里的通关视频和上线视频。
 - `clow-atlas/dist` 和 `clow-siege/dist` 里打包好的单文件 HTML。可以直接打开项目目录下的 `index.html`，或者在图鉴目录运行 `python tools/standalone.py`、在推塔游戏目录运行 `npm run build` 重新生成。
-- `spirited-away/output`（打包好的离线游戏和录屏）、`wataru-research/本地素材库`（本地第三方素材和已构建的《创界山七境》）、`qingming_picture/studio`（贴图很大的本地典藏版）。
+- `spirited-away/output`（打包好的离线游戏和录屏）、`wataru-research/本地素材库`（本地第三方素材）、`wataru-research/seven-realms/dist` 和 `wataru-research/seven-realms/验收`（已构建的《创界山七境》、测试版和验收截图）、`qingming_picture/studio`（贴图很大的本地典藏版）。
 
 各项目原有说明、来源记录、第三方许可与归属信息保留在对应目录中。

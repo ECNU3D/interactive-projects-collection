@@ -2,8 +2,8 @@
 // Input is limited to forward movement, turning the view, interaction and sword attacks.
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
-const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../tiangong')]}))
-const url=pathToFileURL(path.resolve(__dirname,'../本地素材库/游戏验收/旷野测试/index.html')).href
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../../tiangong')]}))
+const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.html')).href
 
 async function run(){
  const browser=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader']})

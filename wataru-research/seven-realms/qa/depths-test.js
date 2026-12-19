@@ -1,8 +1,8 @@
 // Standalone test logic for every cavern. It never writes positions in a running game.
 // Bundle in memory for Node or the browser with the same Three alias as build.cjs.
 import * as T from 'three'
-import {createDepths,depthNames} from './depths.js'
-import {makePlan} from './depths-plan.js'
+import {createDepths,depthNames} from '../src/depths.js'
+import {makePlan} from '../src/depths-plan.js'
 const routes=[
  ['AB','BC'],['BA','CAB'],['ABB','BCCC'],['AB','ABC'],['AAB','ABBCC'],['AB','CBA'],['AB','BAC']
 ]

@@ -4,7 +4,20 @@
 
 ## 游玩
 
-构建后打开 [本地游戏入口](../本地素材库/创界山七境/index.html)。可将 [离线游戏包](../本地素材库/创界山七境.zip) 完整解压到其他电脑运行。浏览器需要支持 WebGL 2 和 DecompressionStream。详见 [操作与存档](游玩说明.txt)。
+游戏入口是 [dist/创界山七境/index.html](dist/创界山七境/index.html)，用浏览器直接双击打开。[dist/创界山七境.zip](dist/创界山七境.zip) 是离线游戏包，完整解压后可以在其他电脑上运行。这两项需要先在本机构建，不随源码提交。浏览器需要支持 WebGL 2 和 DecompressionStream。操作和存档方法见 [游玩说明](游玩说明.txt)。
+
+## 目录
+
+| 位置 | 内容 | 是否提交 |
+| --- | --- | --- |
+| src/ | 游戏源码：页面、样式和全部游戏逻辑 | 提交 |
+| tools/ | build.cjs 构建脚本；actor-preview.cjs 生成人物动作预览图 | 提交 |
+| qa/ | 自动测试脚本和测试用的关卡数据 | 提交 |
+| 游玩说明.txt | 玩家看的操作与存档说明，构建时复制进游戏 | 提交 |
+| dist/ | 构建好的游戏和离线游戏包 | 只在本机 |
+| 验收/ | 测试版（旷野测试）、测试截图、实机截图与视频 | 只在本机 |
+
+游戏用到的图片、音乐和模型来自 `../本地素材库`，剧集资料来自 `../data/episodes.json`。
 
 ## 内容
 
@@ -27,9 +40,17 @@
 
 ## 构建
 
-在本目录使用 Node.js 24、Three.js r160、esbuild 与 Python 3，运行 `npm install` 后执行 `npm run build` 或 `npm run package`。构建从同级本地素材库与 ../data/episodes.json 读取资料。资源分包压缩，浏览器从文件系统按界层载入，不需要 HTTP 服务。发布 ZIP 会逐项检查 CRC。生成的本地素材与归档不随源码提交。
+需要 Node.js 24、Three.js r160、esbuild 与 Python 3。本目录没有安装依赖时，脚本会使用同一仓库里 tiangong 的 esbuild、Playwright 和 daguanyuan 的 Three.js。
 
-## 工程
+- `npm run build` 生成 dist/创界山七境。
+- `npm run package` 生成 dist/创界山七境 并打包 dist/创界山七境.zip，打包后逐项检查 CRC。
+- `npm run build:test` 生成带测试接口的 验收/旷野测试。
+
+脚本按自身位置找文件，可以在任意目录运行。资源分包压缩，浏览器从文件系统按界层载入，不需要 HTTP 服务。
+
+## 源码说明
+
+以下文件都在 src/ 里。
 
 - main.js 控制场景切换、移动、碰撞、战斗、演出与存档。actors.js 控制骨骼、攻击片段、攀爬和滑翔翼。
 - world.js、world-terrain.js、paving.js、world-villages.js 构建地形、道路和街景。outdoors.js 负责小地图、天气和昼夜。wildlife.js 与 sunshadows.js 补充动物与动态投影。
@@ -41,7 +62,7 @@
 
 ## 验证
 
-准备好桌面 Chrome 和 Playwright 后执行 `node qa-all.cjs`。测试构建输出在本地素材库的“游戏验收/旷野测试”，不会替换发行目录。发行版构建时会移除定位和时间步进接口。
+准备好桌面 Chrome 和 Playwright 后执行 `npm run qa`，它会先生成测试版，再依次运行 qa/ 里的主要测试。测试版在 验收/旷野测试，不会替换 dist 里的发行版。发行版构建时会移除定位和时间步进接口。测试截图写到 验收/测试截图，实机截图和视频写到 验收/实机截图与视频。运行 qa-release 前，先把离线游戏包解压到 验收/发行版解压。qa/actor-test.mjs 不需要浏览器，用来检查人物模型和动作。
 
 - qa-walk 用方向输入从第一层出生点走到两个主线村镇、过桥、变身并打赢首领。qa-roads 从广场步行到每处镇子并触发指定 NPC 对话。qa-guard 按关定位，用实际战斗和交互逻辑跑七层主线，含最终善心阶段。
 - qa-field 逐点访问委托、采集点、料理和宝箱，检查传送、刷新与跨层。qa-trial 用键盘转向跑穿环，并验证风罐、气流与下劈。

@@ -2,10 +2,10 @@
 // Only cuts and aerial cameras are staged. Controls, doors and combat run in-game.
 const path=require('node:path'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const {spawn}=require('node:child_process'),{once}=require('node:events')
-const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../tiangong')]}))
-const root=path.resolve(__dirname,'../本地素材库/游戏验收')
+const {chromium}=require(require.resolve('playwright',{paths:[__dirname,path.resolve(__dirname,'../../../tiangong')]}))
+const root=path.resolve(__dirname,'../验收')
 const url=pathToFileURL(path.join(root,'旷野测试/index.html')).href
-const target=path.join(root,'山海探境实机.mp4'),scout=process.argv.includes('--scout')
+const target=path.join(root,'实机截图与视频','山海探境实机.mp4'),scout=process.argv.includes('--scout')
 const fps=24,W=1280,H=720
 async function run(){
  const b=await chromium.launch({channel:'chrome',headless:true,args:['--enable-unsafe-swiftshader','--disable-background-timer-throttling']})

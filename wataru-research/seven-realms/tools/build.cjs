@@ -1,11 +1,11 @@
 const fs=require('fs'),path=require('path'),zlib=require('zlib')
-const root=path.resolve(__dirname,'../本地素材库'), out=path.join(root,process.argv.includes('--test')?'游戏验收/旷野测试':'创界山七境'), assets=path.join(out,'assets')
+const game=path.resolve(__dirname,'..'), src=path.join(game,'src'), root=path.resolve(game,'../本地素材库'), out=path.join(game,process.argv.includes('--test')?'验收/旷野测试':'dist/创界山七境'), assets=path.join(out,'assets')
 fs.mkdirSync(assets,{recursive:true})
 const put=(n,t)=>fs.writeFileSync(path.join(out,n),t)
 const find=(where,prefix)=>{let d=path.join(root,where);let n=fs.readdirSync(d).find(q=>q.startsWith(prefix+'_'));if(!n)throw Error(prefix);return path.join(d,n)}
 const copy=(src,dst)=>{const to=path.join(assets,dst);if(!fs.existsSync(to)||fs.statSync(to).mtimeMs<fs.statSync(src).mtimeMs)fs.copyFileSync(src,to)}
 const ids='C00 C01 C02 C03 C04 C05 C37 M00 M01 M02 M05 M06 M08 M58 M09 M13 M21 M28 M38 M45 M51 M55 M14 M24 M33 M43 M48 M52 M12'.split(' ')
-const townIds=require('./villagers.js').villagers.slice(1).flat().map(q=>q.id)
+const townIds=require('../src/villagers.js').villagers.slice(1).flat().map(q=>q.id)
 for(let id of new Set([...ids,...townIds])){
  const f=find('Blender/全员精修/GLB',id),dst=path.join(assets,id+'.js')
  if(!fs.existsSync(dst)||fs.statSync(dst).mtimeMs<fs.statSync(f).mtimeMs){
@@ -29,11 +29,12 @@ for(let id of townIds.filter(x=>!ids.includes(x))){
 for(let n=1;n<=51;n++)copy(find('图片/05 剧情/01 分集剧照','EP'+String(n).padStart(2,'0')),'story'+n+'.jpg')
 if(process.argv.includes('--assets'))process.exit(0)
 const resolve=(name,dir)=>{try{return require.resolve(name)}catch{return require.resolve(dir+'/node_modules/'+name)}}
-const esbuild=require(resolve('esbuild','../../tiangong'))
-let lib=path.resolve(path.dirname(resolve('three','../../daguanyuan')),'..')
-const result=esbuild.buildSync({entryPoints:['main.js'],format:'iife',define:{__WALLART__:JSON.stringify(Array.from({length:51},(_,i)=>fs.readFileSync(path.join(assets,'story'+(i+1)+'.jpg')).toString('base64'))),__EPISODES__:JSON.stringify(require('../data/episodes.json').map(({number,name,summary,location})=>({number,name,summary,location}))),__TEST__:String(process.argv.includes('--test')),__STORY__:JSON.stringify(memories.map(n=>{const {number,name,summary}=require('../data/episodes.json')[n-1];return {number,name,summary}}))},bundle:true,minify:true,legalComments:'eof',target:'chrome104',write:false,alias:{'three/addons':path.join(lib,'examples/jsm'),'three':path.join(lib,'build/three.module.js')}})
+const esbuild=require(resolve('esbuild','../../../tiangong'))
+let lib=path.resolve(path.dirname(resolve('three','../../../daguanyuan')),'..')
+const result=esbuild.buildSync({entryPoints:[path.join(src,'main.js')],format:'iife',define:{__WALLART__:JSON.stringify(Array.from({length:51},(_,i)=>fs.readFileSync(path.join(assets,'story'+(i+1)+'.jpg')).toString('base64'))),__EPISODES__:JSON.stringify(require('../../data/episodes.json').map(({number,name,summary,location})=>({number,name,summary,location}))),__TEST__:String(process.argv.includes('--test')),__STORY__:JSON.stringify(memories.map(n=>{const {number,name,summary}=require('../../data/episodes.json')[n-1];return {number,name,summary}}))},bundle:true,minify:true,legalComments:'eof',target:'chrome104',write:false,alias:{'three/addons':path.join(lib,'examples/jsm'),'three':path.join(lib,'build/three.module.js')}})
 put('game.js',result.outputFiles[0].contents)
-for(const n of ['index.html','game.css','atlas.css','游玩说明.txt'])if(fs.existsSync(n))fs.copyFileSync(n,path.join(out,n))
+for(const n of ['index.html','game.css','atlas.css'])fs.copyFileSync(path.join(src,n),path.join(out,n))
+fs.copyFileSync(path.join(game,'游玩说明.txt'),path.join(out,'游玩说明.txt'))
 fs.copyFileSync(path.join(lib,'LICENSE'),path.join(out,'three-LICENSE.txt'))
 if(process.argv.includes('--zip'))require('child_process').execFileSync('python',['-X','utf8','-c',`import zipfile,pathlib,sys
 p=pathlib.Path(sys.argv[1])

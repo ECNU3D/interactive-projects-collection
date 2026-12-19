@@ -1,7 +1,7 @@
-const {chromium}=require('../../tiangong/node_modules/playwright')
-const {buildSync}=require('../../tiangong/node_modules/esbuild')
+const {chromium}=require('../../../tiangong/node_modules/playwright')
+const {buildSync}=require('../../../tiangong/node_modules/esbuild')
 const path=require('path'),fs=require('fs')
-const lib=path.resolve('../../daguanyuan/node_modules/three')
+const lib=path.resolve(__dirname,'../../../daguanyuan/node_modules/three')
 const data=buildSync({stdin:{contents:`
 import * as T from 'three'
 import {loadActor}from './actors.js'
@@ -35,8 +35,8 @@ window.show=async function(ids){
  window.paint=draw
  draw('idle',1)
  return rnd.info.render
-}`,resolveDir:process.cwd()},bundle:true,format:'iife',write:false,alias:{'three/addons':path.join(lib,'examples/jsm'),'three':path.join(lib,'build/three.module.js')}}).outputFiles[0].text
-const dir='../本地素材库/Blender/全员精修/GLB'
+}`,resolveDir:path.resolve(__dirname,'../src')},bundle:true,format:'iife',write:false,alias:{'three/addons':path.join(lib,'examples/jsm'),'three':path.join(lib,'build/three.module.js')}}).outputFiles[0].text
+const dir=path.resolve(__dirname,'../../本地素材库/Blender/全员精修/GLB')
 ;(async()=>{
  const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',args:['--enable-unsafe-swiftshader','--use-angle=swiftshader']})
  try{
@@ -49,7 +49,7 @@ const dir='../本地素材库/Blender/全员精修/GLB'
  console.log(await p.evaluate(ids=>window.show(ids),process.argv.slice(2)))
  for(const [m,f]of [['idle',1],['run',14],['attack',30],['guard',25],['roll',30],['dead',60]]){
   await p.evaluate(([m,f])=>window.paint(m,f),[m,f])
-  await p.screenshot({path:'actor-'+m+'.png'})
+  await p.screenshot({path:path.resolve(__dirname,'../验收/测试截图/actor-'+m+'.png')})
  }
  }finally{await b.close()}
 })().catch(e=>{console.error(e);process.exit(1)})

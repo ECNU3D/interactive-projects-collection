@@ -1,5 +1,6 @@
 node_modules/
-qa-*.jpg
-actor-*.png
-world-*.jpg
+# 构建好的游戏和离线包含有第三方图片、音乐和模型，只留在本机
+/dist/
+# 测试版、测试截图和实机录像，只留在本机
+/验收/
 *.log

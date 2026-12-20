@@ -1,11 +1,11 @@
 // node tools/package-toy.cjs [--refresh] [--check] [--webkit]
-// Only this distribution swaps in the in-game photo album and original score.
+// Only this distribution swaps in the in-game photo album.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto')
 const {execFileSync}=require('node:child_process'),esbuild=require('esbuild')
 process.chdir(path.resolve(__dirname,'..'))
 const run=(exe,...args)=>execFileSync(exe,args,{stdio:'inherit'})
 const py=(...args)=>run('python','-X','utf8',...args)
-const cache='../.cache',photos=cache+'/toy-frames',music=cache+'/toy-score'
+const cache='../.cache',photos=cache+'/toy-frames'
 const release='../output/B站Toy',zip=release+'/kohaku-journey.zip'
 const video='BV1Z6CRz1EQc'
 const sdk='https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js'
@@ -31,7 +31,7 @@ const edits={
  'main.js':[
   ['图片取自所附剧照。','缩略图来自游戏实机。'],
   ['参考自 research / stills　© 2001 Hayao Miyazaki / Studio Ghibli, NDDTM','旅途相册 · 游戏画面与手绘线索　｜　非官方同人作品'],
-  ['场景依据所附剧照建模。','非官方同人作品，原作及角色归原权利人所有。游戏制作与配乐使用 AI 辅助，对白与旁白为合成音。'],
+  ['场景依据所附剧照建模。','非官方同人作品，原作及角色归原权利人所有。游戏制作使用 AI 辅助，对白与旁白为合成音。'],
   ['原片机位','旅行机位'],['原片对照','旅途相册'],['原片','相册'],['动画剧照','旅途留影'],['饮食街剧照','饮食街留影'],
   ['aligned=!!available(i)&&(aligned||selected!==undefined)','aligned=!!available(i)&&aligned'],
   ['tag.style.top=(lift?', "tag.style.top='max(var(--waypoint-ceiling,0px),'+(lift?"],["1.85)):top)+'%'","1.85)):top)+'%)'"]
@@ -50,8 +50,6 @@ const edits={
   ['从车里到小摊，谁拿着什么？先选手里的物品，再点拿着它的人。','想想一路上，谁拿过哪件物品？先选物品，再选主人。']
  ],
  'sound.js':[
-  ['那个夏天','林隙风铃'],["path:'通道'","path:'锅炉房的猫步'"],['白龙少年','桥上流云'],['那一天的河川','水庭微光'],
-  ['无底洞','纸影夜行'],["rail:'第六站'","rail:'潮汐车票'"],['千寻的圆舞曲','天亮前的圆舞'],
   ['new Audio(source(','clip(source('],
   ['function startMusic(){',"function clip(url){const a=new Audio();a.crossOrigin='anonymous';a.src=url;return a}\n function startMusic(){"]
  ]
@@ -59,7 +57,6 @@ const edits={
 const refresh=process.argv.includes('--refresh')
 async function build(){
  fs.mkdirSync(release,{recursive:true})
- if(refresh||!fs.existsSync(music+'/bg_waltz.mp3'))py('tools/toy-score.py')
  if(refresh||!fs.existsSync(photos+'/chihiro050.jpg'))run('node','tools/toy-frames.cjs')
  if(refresh||!fs.existsSync(photos+'/chihiro004.jpg'))run('node','tools/toy-memo.cjs')
  const stills={},audio={}
@@ -78,7 +75,7 @@ async function build(){
  }
  for(const track of ['summer','path','boy','river','abyss','rail','waltz']){
   const key='bg_'+track
-  audio[key]=include('audio/'+key+'.mp3',fs.readFileSync(music+'/'+key+'.mp3'))
+  audio[key]=include('audio/'+key+'.mp3',fs.readFileSync('audio/'+key+'.mp3'))
  }
  const tex=name=>'data:image/jpeg;base64,'+fs.readFileSync(photos+'/'+name+'.jpg').toString('base64')
  const files=new Set()

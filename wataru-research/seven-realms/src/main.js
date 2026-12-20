@@ -2,7 +2,7 @@ import {indexObstacles,pushOut,wallHit} from './spatial.js'
 import {roomHUD} from './indoor-map.js'
 import {createDepths} from './depths.js'
 import {createHouse} from './house.js'
-let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1,fire=null,bands=null,boulders=null,weather=null,trial=null,env=null,rocks=[]
+let room=null,backup=null,nearObstacles=()=>[],cutaway=[],camFit=1,fire=null,bands=null,boulders=null,weather=null,trial=null,env=null,spirits=null,lair=null,rocks=[]
 const floorAt=(x,z,y)=>room?(room.ground?.(x,z)??0):Math.max(world?.ground(x,z)??0,fire?fire.floor(x,z,y):-1e9)
 import {sunShadows} from './sunshadows.js'
 let shade
@@ -25,6 +25,9 @@ import {createBoulders} from './boulders.js'
 import {createWeather} from './weather.js'
 import {createTrial,trialGate,MURALS} from './trials.js'
 import {createInteract} from './interact.js'
+import {createSpirits,spiritCount,SPIRITS_PER_LEVEL} from './spirits.js'
+import {chiefLair,CHIEF_NAMES,chiefOpened} from './chief.js'
+import {cookMenu,buffText} from './cooking.js'
 
 const $=s=>document.getElementById(s), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,clamp=(n,l=0,h=1)=>Math.max(l,Math.min(h,n))
 const mix=(a,b,k)=>a+(b-a)*k,turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
@@ -72,8 +75,9 @@ globalThis.realmBytes=id=>{
 }
 let scene,world,puzzle,actors=[],effects,level=1,c=chapters[0],view='loading',state='title',ticks=0,hero,npc,mech,baseMech,boss,foes=[],orbs=[],shots=[],traps=[],chests=[],current,focus,labels=[],worldTime=0
 let yaw=0,tilt=.34,zoom=1,lastDrag=-10,shake=0,slow=0,immune=0,ending=false,protect=0,formCd=0
-let punch=0,slowmo=0,flurry=0,lock=null,buffer=null,lockMark=null,endure=()=>1+.15*Object.keys(data.trials||{}).length,fireCount=()=>Object.keys(data.fire||{}).filter(k=>/^\d-(\d|p)$/.test(k)).length
+let punch=0,slowmo=0,flurry=0,lock=null,buffer=null,lockMark=null,endure=()=>(1+.15*Object.keys(data.trials||{}).length)*(player.swift>0?1.5:1),fireCount=()=>Object.keys(data.fire||{}).filter(k=>/^\d-(\d|p)$/.test(k)).length
 let toastT=0,bannerT=0,flashT=0,hitStop=0,hot=new Set(),pressed=new Set(),stick={x:0,y:0},nextTalk,pending,wonTime=0,serial=0
+const poseOpt={carry:false}
 const player={body:null,pos:V(),hp:100,cap:100,st:100,en:40,face:PI,motion:'idle',duration:0,remaining:0,combo:0,chain:0,guard:0,walk:0}
 const P=()=>player.pos
 const playing=()=>view==='game',isMech=()=>state==='arena'||state==='heart'
@@ -130,7 +134,7 @@ function journey(){
  const rows=chapters.map((s,i)=>{
   const n=i+1,seen=n<=data.unlocked,won=n<=data.won,m=data.murals?.[n]||0,mu=MURALS[i],tr=data.trials?.[n]
   if(!seen)return '<article class="journey dim"><small>'+fmt(n)+'</small><h3>尚未抵达</h3></article>'
-  return '<article class="journey"><small>'+fmt(n)+'　'+s.land+'　·　'+(won?'虹光已复苏':'旅途中')+(tr?'　·　试炼完成':'')+'</small><h3>'+s.title+'</h3><p>'+s.intro+'</p>'+(won?'<p class="out">'+s.out+'</p>':'')+
+  return '<article class="journey"><small>'+fmt(n)+'　'+s.land+'　·　'+(won?'虹光已复苏':'旅途中')+(tr?'　·　试炼完成':'')+'　·　山灵 '+(data.spirits?.[n]?.length||0)+' / '+SPIRITS_PER_LEVEL+'</small><h3>'+s.title+'</h3><p>'+s.intro+'</p>'+(won?'<p class="out">'+s.out+'</p>':'')+
    (m?'<p class="mural"><b>壁画 · '+mu[0]+'</b>'+mu[1]+(m>1?'<br>'+mu[2]:'<br><i>后半段刻在试炼之间深处的祭坛上。</i>')+'</p>':'<p class="mural dim">这一层的试炼之间里还有一幅壁画。</p>')+'</article>'
  }).join('')
  modal('<small>创界山　/　七层的故事</small><h2>旅途记事</h2><div class="journeys">'+rows+'</div>',[['返回地图',showMap,true]],showMap,true)
@@ -167,7 +171,7 @@ function clearScene(){
  if(room)closeRoom(false)
  cutaway=[];camFit=1;nearObstacles=()=>[]
  fire?.dispose();fire=null;lock=null;buffer=null;lockMark=null
- bands?.dispose();boulders?.dispose();weather?.dispose();trial?.dispose();env?.dispose();bands=boulders=weather=trial=env=null
+ bands?.dispose();boulders?.dispose();weather?.dispose();trial?.dispose();spirits?.dispose();lair?.dispose();env?.dispose();bands=boulders=weather=trial=env=spirits=lair=null
  for(const r of rocks)r.mesh.removeFromParent();rocks=[]
  if(scene){
   shade?.dispose();shade=null;field?.dispose();sky?.dispose();field=sky=null;camLift=0
@@ -216,15 +220,22 @@ async function load(l){
  if(req!==serial)return
  for(let a of [baseMech,mech,boss])a.root.visible=false
  boss=entity(boss,366+l*47,0,true)
- Object.assign(player,{flame:0,cap:110+jewels()*4+fireCount()*3,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
+ Object.assign(player,{flame:0,cap:110+jewels()*4+fireCount()*3+spiritCount(data)+chiefOpened(data)*5,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
  player.hp=player.cap;puppet(hero);immune=slow=formCd=wonTime=protect=0;ending=false
  yaw=0;tilt=.286;zoom=1;lastDrag=-10
  async function spawn(pos,i,side=false,kind='grunt'){
-    const h=kind==='thrower'?2.3:kind==='shield'?2.85:side?2.64:2.48
+    const h=kind==='chief'?5.6:kind==='thrower'?2.3:kind==='shield'?2.85:side?2.64:2.48
     // 投石手用本层魔兵加石袋；盾牌兵从第二层起用上一层出现过的魔兵
     const a=await actor(kind==='shield'&&level>1?chapters[level-2].foe:c.foe,h,pos.x,pos.z)
-    const cap=kind==='thrower'?44+level*5:kind==='shield'?76+level*9:side?68+level*8:55+level*5
-    const f=entity(a,cap,i,false,kind,kind==='thrower'?0x6dff8a:kind==='shield'?0x6aa8ff:0)
+    const cap=kind==='chief'?620+level*90:kind==='thrower'?44+level*5:kind==='shield'?76+level*9:side?68+level*8:55+level*5
+    const f=entity(a,cap,i,false,kind,kind==='thrower'?0x6dff8a:kind==='shield'?0x6aa8ff:kind==='chief'?0xff7a3a:0)
+    if(kind==='chief'){
+      // 巨魔兵：头上一圈金冠和两只角，平时在巢穴里睡觉
+      const gold=new T.MeshStandardMaterial({color:0xffc84a,metalness:.5,roughness:.4,flatShading:true}),horn=new T.MeshStandardMaterial({color:0xf0e6d0,flatShading:true})
+      const crown=new T.Mesh(new T.CylinderGeometry(.75,.85,.35,8,1,true),gold);crown.position.y=h*.97;a.root.add(crown)
+      for(const sx of [-1,1]){const hn=new T.Mesh(new T.ConeGeometry(.2,1,6),horn);hn.position.set(sx*.7,h*.98+.3,0);hn.rotation.z=-sx*.5;a.root.add(hn)}
+      f.sleep=true;f.title=CHIEF_NAMES[level];f.timer=1.6
+    }
     if(kind==='thrower'){
       const sack=new T.Mesh(new T.SphereGeometry(.42,8,6),new T.MeshStandardMaterial({color:0x7a5a3a,flatShading:true}))
       sack.scale.set(1,1.15,.8);sack.position.set(0,1.35,-.5);a.root.add(sack)
@@ -267,16 +278,20 @@ async function load(l){
  fire=createFire(scene,{world,field,level,data,P,player,sound,say,announce,save,effects,foes:()=>foes,hit,harm,talk:(title,line)=>talk(c.friend,c.npc,title+'。'+line,'明白了')})
  api.fire=fire
  bands=await createBands(scene,{world,field,level,data,spawn,fire,avoid:fire.sites.map(s=>s.pos),reward(b){
-    const bag=field.bag;bag.meal+=1;bag.fruit=(bag.fruit||0)+2;bag.herb=(bag.herb||0)+1;save()
-    sound.sfx('treasure');announce('敌营已清空','饭团 +1　·　野果 +2　·　药草 +1',2.6)}})
+    const bag=field.bag;bag.meal+=1;bag.fruit=(bag.fruit||0)+2;bag.herb=(bag.herb||0)+1;bag.pepper=(bag.pepper||0)+1;bag.shroom=(bag.shroom||0)+1;save()
+    sound.sfx('treasure');announce('敌营已清空','饭团 +1　·　野果 +2　·　药草 +1　·　火椒 +1　·　力菇 +1',2.6)}})
  if(req!==serial)return
  boulders=createBoulders(scene,{world,level,data,P,player,sound,say,announce,save,effects,near:p=>nearObstacles(p),foes:()=>foes,hit,harm,bag:()=>field.bag,
     camps:bands.bands.map(b=>b.pos),avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos)],talk:(title,line)=>talk(c.friend,c.npc,title+'。'+line,'明白了')})
  trial=trialGate(scene,{world,level,data,field,say,avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos),...boulders.plates.map(p=>p.pos)]})
+ lair=chiefLair(scene,{world,level,data,avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos),...boulders.plates.map(p=>p.pos),trial.pos],chief:()=>foes.find(f=>f.kind==='chief'),announce,sound,effects,save,bag:field.bag,player})
+ api.lair=lair
  nearObstacles=indexObstacles(world.obstacles)
- env=createInteract(scene,{world,level,P,player,sound,say,effects,fire,save,near:p=>nearObstacles(p),camps:bands.bands.map(b=>b.pos),bag:()=>field.bag,boulders:()=>boulders.list})
+ env=createInteract(scene,{world,level,data,P,player,sound,say,effects,fire,save,night:()=>data.hour<5.6||data.hour>19.4,foes:()=>foes,hit,isMech,shake:v=>{shake=Math.max(shake,v)},near:p=>nearObstacles(p),camps:bands.bands.map(b=>b.pos),bag:()=>field.bag,boulders:()=>boulders.list})
+ spirits=createSpirits(scene,{world,level,env,P,player,sound,say,announce,effects,data,save,near:p=>nearObstacles(p),avoid:[...fire.sites.map(s=>s.pos),...bands.bands.map(b=>b.pos),...boulders.plates.map(p=>p.pos),trial.pos]})
  weather=createWeather(scene,{world,level,data,P,player,sound,say,effects,fire,flare,foes:()=>foes,hit,harm,isMech,indoors:()=>!!room})
  api.weather=weather;api.boulders=boulders
+ if(!lair.state){const ch=await spawn(lair.pos.clone(),9,false,'chief');if(req!==serial)return;ch.home.copy(lair.pos);ch.angle=Math.random()*PI*2}
  sky=outdoors(scene,world,field,api)
  data.shadows??=matchMedia('(pointer:fine)').matches
  post.toggle(data.post??true)
@@ -319,7 +334,7 @@ function clearNotices(){
 }
 function openRoom(entry){
  if(room||isMech()||field.trial?.active||ending)return
- resetKeys();clearNotices();clearAttack();fire?.extinguish();fire?.pause();lock=null
+ resetKeys();clearNotices();clearAttack();fire?.extinguish();fire?.pause();env?.dropCarry();lock=null
  field.hide();sky.hide()
  for(let f of foes)if(f.m)f.m.hidden=true
  for(let q of labels)q.el.hidden=true
@@ -369,7 +384,7 @@ function land(pos){
 }
 function mainTarget(){
  if(state==='bridge')return {pos:V(0,0,-618),text:'虹桥 · 北门'}
- const f=foes.filter(f=>!f.side&&!f.big&&f.hp>0).sort((a,b)=>dist(a.pos,P())-dist(b.pos,P()))[0]
+ const f=foes.filter(f=>f.town&&!f.big&&f.hp>0).sort((a,b)=>dist(a.pos,P())-dist(b.pos,P()))[0]
  if(f)return {pos:f.pos,text:f.town+' · 守卫'}
  return {pos:V(),text:'中央广场 · 解开机关'}
 }
@@ -395,16 +410,20 @@ function nearest(){
  let opts=[]
  const add=(pos,text,fn,r,bias=0)=>{let d=dist(P(),pos);if(d<r)opts.push({text,fn,d:d+bias})}
  if(room){room.near(add);return opts.sort((a,b)=>a.d-b.d)[0]}
+ // 举着东西时，E 在石圈空位旁是放下石块，其他地方是扔出去
+ if(env?.carrying){const gap=spirits?.placeSpot();return gap?{text:'把石块放进石圈',fn:()=>env.placeAt(gap),d:0}:{text:'扔出去',fn:()=>env.throwIt(),d:0}}
  add(npc.root.position,'与'+c.friend+'交谈',()=>talk(c.friend,c.npc,c.talk,'听取线索',()=>{resume();hint()}),3.2)
  for(const [i,q]of (puzzle?.points||[]).entries())if(q.active!==false)add(q,q.label,()=>puzzle.interact(i),2.75)
  for(const q of chests)if(q.obj.visible)add(q.pos,'拾取虹晶',()=>{
     q.obj.visible=false;data.jewels[level+'-'+q.i]=1;save();player.cap+=4;player.hp=Math.min(player.cap,player.hp+35);player.en=clamp(player.en+24,0,100)
     effects.burst(q.pos,0x59edff,22);sound.sfx('discover');recall(memories[(level-1)*3+q.i],()=>{resume();say('生命上限 +4　·　回忆收进了画卷，按 M 可以重看',3.2)})
  },2.4)
- field?.near(add);fire?.near(add);boulders?.near(add)
+ field?.near(add);fire?.near(add);boulders?.near(add);env?.near(add);lair?.near(add)
+ // 营火、篝火、火把和燃烧的树干旁都能做饭，附近有发现你的敌人时不行
+ if(!isMech()&&fire?.warmAt(P(),3.4)&&!foes.some(f=>f.hp>0&&!f.dormant&&f.alert&&dist(f.pos,P())<20))add(P(),'在火边做饭',()=>cookMenu('野外',{bag:field.bag,modal,sound,save,resume}),1,2.5)
  return opts.sort((a,b)=>a.d-b.d)[0]
 }
-function interact(){if(!playing())return;const q=nearest();if(q){q.fn();if(playing())refresh()}else if(!isMech())say(room?'靠近发光物件或出入口调查':'靠近房门、同伴、虹晶或发光机关再调查',1.5)}
+function interact(){if(!playing())return;if(env?.carrying&&!room){(nearest()?.fn||env.throwIt)();return}const q=nearest();if(q){q.fn();if(playing())refresh()}else if(!isMech())say(room?'靠近发光物件或出入口调查':'靠近房门、同伴、虹晶或发光机关再调查',1.5)}
 
 // 开场航拍：第一次到达某层时，镜头从高空掠过整片界层，再落到小渡身后。
 let fly=null
@@ -505,7 +524,7 @@ function arena(){
  player.hp=player.cap;player.en=Math.max(player.en,65);player.st=100
  Object.assign(player,{remaining:0,face:PI,guard:0,combo:0,jump:0,vy:0,motion:'idle'})
  for(const f of foes){f.body.root.visible=false;f.m.hidden=true}
- field.hide();sky.hide();fire?.hide(true);fire?.extinguish();lock=null;npc.root.visible=false
+ field.hide();sky.hide();fire?.hide(true);fire?.extinguish();env?.dropCarry();lock=null;npc.root.visible=false
  for(const post of field.posts)post.body.root.visible=false
  player.glide=player.climb=player.plunge=false
  foes=[boss];shade.update(P(),data.hour);immune=1;shake=.2;sound.music(level===7?'51':'30')
@@ -563,7 +582,8 @@ function hit(f,damage,finisher,quiet){
    else{effects.number(at,'盾挡','#c3e2ff');sound.sfx('block');move(P(),angle(f.pos,P()),.8);effects.burst(at,0xc8dcff,8,.8)}
    return
  }
- if(!f.big&&!f.alert){damage=Math.round(damage*3);finisher=true;effects.number(f.pos.clone().add(V(0,2.3,0)),'偷袭','#ffd36b')}
+ if(!f.big&&!f.alert){damage=Math.round(damage*3);finisher=true;effects.number(f.pos.clone().add(V(0,f.kind==='chief'?5.6:2.3,0)),'偷袭','#ffd36b')}
+ if(f.kind==='chief'&&f.stun>0)damage=Math.round(damage*1.5)
  if(!f.big)alertFoe(f)
  if(f.big&&level===7&&f.hp>1&&f.hp-damage<=f.cap*.15){
    state='heart';f.hp=1;clearAttack();player.remaining=0;player.motion='idle';player.guard=0
@@ -574,11 +594,16 @@ function hit(f,damage,finisher,quiet){
  effects.number(pos,String(damage),finisher?'#ffdd51':'#fffdeb');effects.burst(pos,finisher?0xffc64c:0xffe595,finisher?24:10,f.big?1.3:.86)
  sound.sfx(finisher?'hitHeavy':'hit');shake=finisher?.26:.13;hitStop=Math.max(hitStop,finisher?.11:.055);punch=Math.max(punch,finisher?1:.55)
  f.flash=finisher?.16:.11
- if(!f.big||finisher){f.kb=f.big?3.5:finisher?13:7;f.kbA=angle(P(),f.pos)}
+ if(f.kind==='chief'){if(finisher){f.kb=2.2;f.kbA=angle(P(),f.pos)}}
+ else if(!f.big||finisher){f.kb=f.big?3.5:finisher?13:7;f.kbA=angle(P(),f.pos)}
  player.en=Math.min(100,player.en+(finisher?14:11))
  }
  if(f.hp>0){
-  if(!f.big&&!f.action)f.stun=finisher?.42:.24
+  if(f.kind==='chief'){
+    // 巨魔兵不会被普通斩击打断；连续砍中约七下（重击算两下）会失衡倒地两秒多
+    f.poise=(f.poise||0)+(finisher?2:1)
+    if(f.poise>=7&&!(f.stun>0)){f.poise=0;f.stun=2.4;f.action=null;sound.sfx('shieldBreak');effects.number(f.pos.clone().add(V(0,5.6,0)),'失衡','#9fd8ff');hitStop=.12;shake=.3}
+  }else if(!f.big&&!f.action)f.stun=finisher?.42:.24
   if(f.big&&f.hp<=.5*f.cap&&!f.enraged){
     clearAttack();f.stun=0;f.shift=.68;f.skill=0
     const d=dist(P(),f.pos)
@@ -595,7 +620,7 @@ function hit(f,damage,finisher,quiet){
  if(lock===f)lock=null
  sound.sfx('kill');hitStop=Math.max(hitStop,f.big?.2:.13);slowmo=Math.max(slowmo,f.big?.9:.32);punch=1.2;f.kb=f.big?0:15;f.kbA=angle(P(),f.pos)
  if(!f.big){
-   f.m.hidden=true;if(f.side){player.en=Math.min(100,player.en+12);return}data.defeated.push(f.index);player.hp=Math.min(player.cap,player.hp+20);gate();save()
+   f.m.hidden=true;if(f.side||!f.town){player.en=Math.min(100,player.en+12);return}data.defeated.push(f.index);player.hp=Math.min(player.cap,player.hp+20);gate();save()
    if(state==='bridge'){announce('结界解除','沿北侧虹桥前往决战');sound.sfx('win')}
    else say('守卫已击破 '+data.defeated.length+' / 2　·　生命 +20')
  }else{
@@ -655,11 +680,20 @@ function strike(ult){
  boulders?.strike(P(),p.face,reach,b)
  if(!b)env?.strike(P(),p.face,reach)
  if(flurry>0)dmg=Math.round(dmg*1.6)
+ if(!b&&player.mighty>0)dmg=Math.round(dmg*1.3)
  for(let q of foes){
-  if(q.dormant||q.hp<=0||Math.abs(P().y-q.pos.y)>3.9||dist(P(),q.pos)>reach)continue
+  if(q.dormant||q.hp<=0||Math.abs(P().y-q.pos.y)>3.9||dist(P(),q.pos)>reach+(q.kind==='chief'?1.4:0))continue
   if(!ult&&Math.cos(angle(P(),q.pos)-p.face)<.04)continue
   hit(q,Math.round((dmg+burn)*(data.explorer?1.55:1)),ult||p.combo===2||flurry>0)
   if(burn&&!q.big)q.burn=3
+ }
+}
+// 游泳时体力耗尽：扣一点生命，被水冲到最近的岸边
+function washAshore(){
+ const o=P()
+ for(let r=3;r<80;r+=3)for(let a=0;a<16;a++){
+  const x=o.x+Math.sin(a*PI/8)*r,z=o.z+Math.cos(a*PI/8)*r
+  if(world.ground(x,z)>-.1){player.hp=Math.max(1,player.hp-10);land(V(x,world.ground(x,z),z));say('体力耗尽，被水冲回了岸边',2.2);flare('#bfe8ff',.4);sound.sfx('splash');return}
  }
 }
 function updatePlayer(dt){
@@ -684,12 +718,14 @@ function updatePlayer(dt){
    }
  }
  const y0=pos.y,oldGround=floorAt(pos.x,pos.z,y0),draft=!b&&!room&&(field.draft(pos)||fire?.draft(pos))
+ // 游泳：水深超过约 1 米时浮在水面，头露出水面
+ const waterY=world?.land?.waterY??-.407,swimY=waterY-1.02
  const airborne=p.jump>.02
  if(pressed.has('r')&&!p.remaining&&!p.plunge){
-    if(!airborne&&p.st>=8){p.autoWing=true;p.vy=8.1;p.st-=8;p.jump=.025;p.glide=draft;p.climb=false;sound.sfx('jump')}
-    else if(!b&&!room&&airborne&&p.st>3){p.autoWing=false;p.glide=!p.glide;p.vy=Math.max(p.vy,-2.1);sound.sfx('wing')}
+    if(!airborne&&p.st>=8){p.autoWing=true;p.vy=8.1;p.st-=8;p.jump=.025;p.glide=draft&&!env?.carrying;p.climb=false;sound.sfx('jump')}
+    else if(!b&&!room&&airborne&&p.st>3&&!env?.carrying){p.autoWing=false;p.glide=!p.glide;p.vy=Math.max(p.vy,-2.1);sound.sfx('wing')}
  }
- if(!b&&!room&&!p.plunge&&p.autoWing&&!field.trial?.active&&hot.has('r')&&p.jump>.25&&p.vy<=0&&p.st>4&&!p.remaining)p.glide=true
+ if(!b&&!room&&!p.plunge&&p.autoWing&&!env?.carrying&&!field.trial?.active&&hot.has('r')&&p.jump>.25&&p.vy<=0&&p.st>4&&!p.remaining)p.glide=true
  if(!b&&p.glide&&pressed.has('j')&&!field.trial?.active&&p.jump>1.56){
    p.glide=false;p.plunge=true;p.vy=-18;p.motion='jump';sound.sfx('swingHeavy')
  }
@@ -700,14 +736,15 @@ function updatePlayer(dt){
  }else p.vy=Math.max(-23,p.vy-dt*20)
  pos.y+=p.vy*dt
  p.climb=false
- if(want('space')&&p.st>=23&&(!p.remaining||(p.motion!=='roll'&&p.motion!=='skill'))&&p.jump===0){
+ if(want('space')&&!p.swim&&p.st>=23&&(!p.remaining||(p.motion!=='roll'&&p.motion!=='skill'))&&p.jump===0){
    take('space');p.roll=go>.1?aim:p.face;p.st-=23;immune=.51;p.rollAt=ticks;p.rollFrom=pos.clone();sound.sfx('roll');setMove('roll',.41)
  }
  const guard=!p.glide&&hot.has('k')&&p.st>0&&!p.remaining
  p.guard=guard?p.guard+dt:0
  if(pressed.has('q')&&p.en<100)say('斩击和格挡可积蓄金色气槽',1.5)
  const cancel=p.motion==='attack'&&p.remaining>0&&p.remaining<p.duration*.3
- if(!p.glide&&!p.plunge&&!guard&&state!=='heart'&&(!p.remaining&&(hot.has('j')||want('j')||want('q')&&p.en>=100)||cancel&&(want('j')||want('q')&&p.en>=100))){
+ if(env?.carrying&&want('j')){take('j');env.throwIt();pressed.delete('j')}
+ if(!p.glide&&!p.plunge&&!p.swim&&!env?.carrying&&!guard&&state!=='heart'&&(!p.remaining&&(hot.has('j')||want('j')||want('q')&&p.en>=100)||cancel&&(want('j')||want('q')&&p.en>=100))){
    let ult=want('q')&&p.en>=100;take('j');take('q')
    p.combo=p.chain?(p.combo+1)%3:0;p.chain=1.18
    if(ult){p.en=0;immune=1.03;announce(p.body===mech?c.skill:b?'登龙剑 · 破天':'登龙剑 · 旋风斩','',1);sound.sfx('skill')}
@@ -746,28 +783,32 @@ function updatePlayer(dt){
          if(!p.st){speed=0;if(!p.windless)say('气力耗尽 · 停下休息，或绕到缓坡',2);p.windless=true}
        }else if(oldGround<-.19)speed*=.79
      }
+     if(p.swim){speed=(sprint?4.8:3.1)*(slow?.54:1);p.climb=false}
+     if(env?.carrying)speed*=.8
      move(pos,aim,speed*dt*Math.min(1,go));running=true
      const stride=b?2.8:1.55,before=Math.floor(p.walk/stride);p.walk+=dt*speed
      if(Math.floor(p.walk/stride)!==before&&!p.jump){
        if(b)sound.sfx('land',.45)
        else sound.sfx('step',room?2:level===4?3:world.land?.road(pos.x,pos.z).d<0?2:1)
      }
-     if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)/endure()
+     if(p.swim)p.st-=dt*(sprint?16:3)/endure()
+     else if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)/endure()
      if(!guard&&!b)p.face=turn(p.face,aim,Math.min(1,dt*20))
    }
    if((b||guard||lock)&&focus)p.face=turn(p.face,angle(pos,focus.pos),Math.min(1,dt*18))
    p.motion=guard?'guard':p.jump?'jump':running?'run':'idle'
  }
  if(p.st>25)p.windless=false
- if(!p.glide&&!p.climb&&!p.jump&&!p.remaining&&!guard&&!(running&&fast&&p.st>3))p.st=Math.min(100,p.st+dt*27*(weather?.cold?.4:1))
+ if(!p.glide&&!p.climb&&!p.jump&&!p.remaining&&!guard&&!(running&&fast&&p.st>3))p.st=Math.min(100,p.st+dt*27*(weather?.cold?.4:1)*(p.swim?0:1))
  if(!p.remaining&&p.motion==='roll')p.motion='idle'
  for(let f of live){
    if(f.kb>0)continue
-   let len=dist(pos,f.pos),r=b?3.28:1.55
+   let len=dist(pos,f.pos),r=b?3.28:f.kind==='chief'?2.5:1.55
    if(len<r&&pos.y-f.pos.y<2.6)move(pos,angle(f.pos,pos),r-len)
  }
  confine(pos)
- const floor=floorAt(pos.x,pos.z,y0)
+ let floor=floorAt(pos.x,pos.z,y0),swimming=false
+ if(!b&&!room&&!p.glide&&waterY-floor>1.05){floor=Math.max(floor,swimY);swimming=true}
  if(pos.y<=floor||(!p.jump&&floor>=oldGround-.49)){
     if((p.vy< -10||p.glide)&&!b)effects.wave(V(pos.x,floor,pos.z),0xf5e3a4,1.35,.29)
     if(p.jump>.4&&!p.plunge)sound.sfx('land',clamp(-p.vy/16,.25,1))
@@ -781,6 +822,8 @@ function updatePlayer(dt){
     }
     if(!p.remaining&&['jump','glide'].includes(p.motion))p.motion=running?'run':'idle'
  }else p.jump=pos.y-floor
+ p.swim=swimming&&!p.jump
+ if(p.swim){if(p.st<=0)washAshore();else if(p.st<25&&!p.swimWarn){p.swimWarn=true;say('体力快用完了，赶紧游到岸边',1.8)}}else p.swimWarn=false
  if(p.climb&&!p.jump)p.motion='climb'
  if(!room&&state==='bridge'&&pos.z< -633.1){arena();return}
  if(state==='heart'){
@@ -790,8 +833,10 @@ function updatePlayer(dt){
    if(protect>=2){state='arena';hit(boss,10,true)}
  }
  p.body.root.rotation.y=p.face
- const phase=p.remaining?1-p.remaining/p.duration:p.glide?worldTime%1:p.climb?(p.walk/1.38)%1:p.jump?clamp((7.8-p.vy)/15.6):running?(p.walk/(b?5.6:3.1))%1:1
- p.body.update(dt,p.motion==='skill'?'attack':p.motion,phase,worldTime)
+ const swimPose=p.swim&&!b&&!p.remaining&&!p.jump
+ const phase=swimPose?(running?(p.walk/2.6)%1:(worldTime*.42)%1):p.remaining?1-p.remaining/p.duration:p.glide?worldTime%1:p.climb?(p.walk/1.38)%1:p.jump?clamp((7.8-p.vy)/15.6):running?(p.walk/(b?5.6:3.1))%1:1
+ poseOpt.carry=!b&&!!env?.carrying
+ p.body.update(dt,swimPose?'swim':p.motion==='skill'?'attack':p.motion,phase,worldTime,poseOpt)
 }
 
 // Attacks share their telegraph geometry with the damage query.
@@ -840,6 +885,17 @@ function enemyMove(f){
     act.pull=true;danger(f,{r:7},time,hit+5,'rock');disk(target,3.1,time+.56,'ice')
  }
 }
+// 巨魔兵的招式：远处扔大石块；近身横扫一圈；中距离砸地，砸完拳头卡住一会儿；
+// 生命过半后加上震地，先是外圈冲击波，再是脚下一圈。
+function chiefMove(f,d){
+ const a=angle(f.pos,P()),angry=f.hp<f.cap*.5,dmg=16+level*2,time=angry?.85:1.05
+ f.angle=a;f.skill=(f.skill||0)+1;f.timer=angry?1:1.35
+ if(d>10){throwRock(f,2.5,12+level);f.timer=angry?1.6:2.3;return}
+ sound.sfx('telegraph')
+ if(angry&&f.skill%3===0){f.action={t:time*2,remaining:time*2,title:'震地'};sound.sfx('boss');danger(f,{r:11,inner:3.4},time,dmg-2);danger(f,{r:4},time+.55,dmg);return}
+ if(d<5.2&&f.skill%2){f.action={t:time*2,remaining:time*2,title:'横扫'};danger(f,{r:5.8},time,dmg);return}
+ f.action={t:time*2,remaining:time*2,title:'砸地',stuck:1.8};danger(f,{len:9,width:3.4,a},time,dmg+4,'rock')
+}
 // 敌人的视野与听觉：前方扇形看得见，跑动和出剑的声音背后也听得见。
 // 警觉值满了就进入战斗，并叫醒同一营地或附近的同伴。夜里在营地睡觉的敌人只靠听。
 function senses(f,d,dt){
@@ -859,21 +915,22 @@ function senses(f,d,dt){
 function alertFoe(f,chain=true){
  if(f.alert||f.hp<=0)return
  f.alert=true;f.sleep=false;f.sus=1;f.shout=1.3;f.timer=Math.max(f.timer,.55)
+ if(f.kind==='chief'){sound.sfx('boss');shake=Math.max(shake,.35);f.timer=Math.max(f.timer,1.4);announce(f.title,'野外头目　·　连续砍中会让它失衡，砸地后拳头会卡住',2.6)}
  if(chain){sound.sfx('alert');for(const q of foes)if(q!==f&&!q.big&&!q.dormant&&q.hp>0&&!q.alert&&(q.band&&q.band===f.band||dist(q.pos,f.pos)<14))q.sus=Math.max(q.sus,.9)}
 }
-function throwRock(f){
+function throwRock(f,r=1.65,dmg=8+level){
  f.timer=2.3+Math.random()*.9;f.action={t:.6,remaining:.6,title:'投石'};f.angle=angle(f.pos,P())
  const p=P(),tx=p.x+(Math.random()-.5)*1.6,tz=p.z+(Math.random()-.5)*1.6,T0=1.15
- danger(f,{x:tx,z:tz,r:1.65},T0,8+level,'throw')
- const mesh=new T.Mesh(rockBall,rockMat);scene.add(mesh)
- const from=f.pos.clone();from.y+=2.1;const to=V(tx,world.ground(tx,tz)+.3,tz)
+ danger(f,{x:tx,z:tz,r},T0,dmg,'throw')
+ const mesh=new T.Mesh(rockBall,rockMat);mesh.scale.setScalar(r/1.65);scene.add(mesh)
+ const from=f.pos.clone();from.y+=f.kind==='chief'?5:2.1;const to=V(tx,world.ground(tx,tz)+.3,tz)
  rocks.push({mesh,from,to,t:0,T:T0,arc:3+dist(from,to)*.25});sound.sfx('throw')
 }
 const rockBall=new T.DodecahedronGeometry(.32),rockMat=new T.MeshStandardMaterial({color:0x8a7a68,flatShading:true})
 function updateFoes(dt){
  // 成群作战：最近的一名近战敌人上前出手，其他近战敌人在四五米外绕圈等待，投石手不受限制
  // 上前的敌人出手约 4 秒后退回圈外，换等得最久的那个上来
- const melee=foes.filter(f=>!f.big&&f.hp>0&&!f.dormant&&f.alert&&f.kind!=='thrower'&&dist(f.pos,P())<11)
+ const melee=foes.filter(f=>!f.big&&f.hp>0&&!f.dormant&&f.alert&&f.kind!=='thrower'&&f.kind!=='chief'&&dist(f.pos,P())<11)
  let holder=melee.find(f=>f.engaged)
  for(const f of melee)if(f!==holder)f.wait=(f.wait||0)+dt
  if(holder){holder.hold=(holder.hold||0)+dt;if(holder.hold>4&&!holder.action&&melee.length>1){holder.engaged=false;holder.wait=0;holder.hold=0;holder=null}}
@@ -896,7 +953,7 @@ function updateFoes(dt){
     }
     let d=dist(f.pos,P()),anim='idle',phase=0
     if(!f.big){
-      if(d>52&&!f.action){f.body.root.visible=false;continue}
+      if(d>(f.kind==='chief'?150:52)&&!f.action){f.body.root.visible=false;continue}
       f.body.root.visible=true
     }
     if(f.shift>0){
@@ -918,11 +975,13 @@ function updateFoes(dt){
            for(let i=-2;i<=2;i++)shoot(f,q.aim+i*.3,10+level*.5)
            if(f.enraged)shoot(f,q.aim+.16,8.8)
        }
-       if(q.remaining<=0)f.action=null
+       if(q.remaining<=0){f.action=null;if(q.stuck&&f.hp>0){f.stun=q.stuck;effects.number(f.pos.clone().add(V(0,5.4,0)),'拳头卡住了','#ffd36b')}}
     }else{
        f.timer=reduce(f.timer,dt)
        if(!f.big)senses(f,d,dt)
-       if(!f.big&&f.alert&&dist(f.home,P())>38){f.alert=false;f.sus=.5}
+       const leash=f.kind==='chief'?60:38
+       if(!f.big&&f.alert&&dist(f.home,P())>leash){f.alert=false;f.sus=.5;if(f.kind==='chief'){f.hp=f.cap;f.poise=0}}
+       if(f.kind==='chief'&&!f.alert&&!f.sleep&&dist(f.pos,f.home)<2.5)f.sleep=true
        let hostile=f.big||f.alert&&player.jump<6
        const target=hostile?P():f.sleep?f.pos:V(f.home.x+Math.sin(worldTime*.59+f.index)*2,0,f.home.z+Math.cos(worldTime*.8+f.index)*2)
        if(hostile&&f.kind==='thrower'){
@@ -933,15 +992,15 @@ function updateFoes(dt){
             const a=angle(f.pos,P())+(d<7?PI:0),speed=2.6+level*.12
             move(f.pos,a,speed*dt);f.walk+=speed*dt;anim='run';phase=f.walk/3%1
           }
-       }else if(hostile&&!f.big&&!f.engaged&&d<11){
+       }else if(hostile&&!f.big&&!f.engaged&&f.kind!=='chief'&&d<11){
           // 等待的敌人绕着小渡转，保持四到五米
           const a=angle(P(),f.pos)+.4*Math.sin(worldTime*.5+f.index*1.7),ring=V(P().x+Math.sin(a)*4.7,0,P().z+Math.cos(a)*4.7),gap=dist(ring,f.pos)
           if(gap>.4){const speed=2.2;move(f.pos,angle(f.pos,ring),Math.min(gap,speed*dt));f.walk+=speed*dt;anim='run';phase=f.walk/3%1}
           f.angle=turn(f.angle,angle(f.pos,P()),Math.min(1,dt*8));f.timer=Math.max(f.timer,.35)
-       }else if(hostile&&f.timer===0&&d<(f.big?23:3.84)){
-          enemyMove(f)
-       }else if(dist(target,f.pos)>(hostile?(f.big?4.15:2.5):.3)){
-          let speed=hostile?(f.big?3.9:2.5+level*.17):1.32
+       }else if(hostile&&f.timer===0&&d<(f.big?23:f.kind==='chief'?26:3.84)){
+          if(f.kind==='chief')chiefMove(f,d);else enemyMove(f)
+       }else if(dist(target,f.pos)>(hostile?(f.big?4.15:f.kind==='chief'?4.2:2.5):.3)){
+          let speed=hostile?(f.big?3.9:f.kind==='chief'?2.9:2.5+level*.17):1.32
           f.angle=turn(f.angle,angle(f.pos,target),Math.min(1,dt*8))
           move(f.pos,f.angle,speed*dt);f.walk+=speed*dt;anim='run';phase=f.walk/3%1
        }else f.angle=turn(f.angle,angle(f.pos,target),Math.min(1,dt*9))
@@ -1062,9 +1121,10 @@ function project(el,p,h,max=60){
 }
 function refresh(){
  let b=isMech()
- $('boss').hidden=!b;$('radar').hidden=b;$('formKey').hidden=!b;document.querySelector('[data-key=f]').hidden=!b
+ const ch=!b&&!room?foes.find(f=>f.kind==='chief'&&f.hp>0&&f.alert&&dist(f.pos,P())<45):null
+ $('boss').hidden=!b&&!ch;$('boss').classList.toggle('field',!b&&!!ch);$('radar').hidden=b;$('formKey').hidden=!b;document.querySelector('[data-key=f]').hidden=!b
  $('where').textContent=room?room.entry.name:fmt(level)+' · '+(!b&&field.area?field.area.place:c.land);$('jewels').textContent='✦ '+jewels()+'/21'
- $('task').textContent=goal()+(player.flame>0&&!room&&!b?'　·　剑火 '+Math.ceil(player.flame)+' 秒':'');$('task2').textContent=room?'E 调查　·　M 平面图':b?(state==='heart'?'按住 K　'+Math.round(clamp(protect/2)*100)+'%':'F 变身　'+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
+ $('task').textContent=goal()+(player.flame>0&&!room&&!b?'　·　剑火 '+Math.ceil(player.flame)+' 秒':'')+(!room&&!b&&buffText(player)?'　·　'+buffText(player):'');$('task2').textContent=room?'E 调查　·　M 平面图':b?(state==='heart'?'按住 K　'+Math.round(clamp(protect/2)*100)+'%':'F 变身　'+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
  $('health').textContent=Math.ceil(player.hp)+' / '+player.cap
  $('hp').style.width=100*player.hp/player.cap+'%';$('stam').style.width=player.st+'%';$('ult').firstChild.style.width=player.en+'%'
  $('skill').textContent=player.en>=100?'绝技就绪':'绝技';$('skill').classList.toggle('ready',player.en>=100)
@@ -1076,6 +1136,7 @@ function refresh(){
    $('bhp').style.width=(state==='heart'?clamp(protect/2):boss.hp/boss.cap)*100+'%'
    $('warning').textContent=state==='heart'?dist(P(),boss.pos)<6.4?'持续防御，守护善心':'靠近善心，停止攻击':boss.stun?'破绽！':boss.action?.title||''
  }else if(room){room.hud.paint();room.paint?.()}else {field.paint();sky.hud(worldTime)}
+ if(ch){$('bossname').textContent=ch.title;$('bhp').style.width=ch.hp/ch.cap*100+'%';$('warning').textContent=ch.stun>0?'破绽！':ch.action?.title||''}
  const opt=nearest();$('prompt').hidden=!opt
  if(opt&&opt.text!==current)$('prompt').innerHTML='<kbd>E</kbd>'+opt.text
  current=opt?.text
@@ -1114,7 +1175,8 @@ function tick(dt){
    if((bannerT-=dt)<=0)$('announce').hidden=true
    refresh();pressed.clear();return
  }
- worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);bands?.update(dt);boulders?.update(dt);weather?.update(dt);trial?.update(dt,P());env?.update(dt)}puzzle?.update(dt,worldTime)
+ worldTime+=dt;world.update(dt,worldTime,P());if(!isMech()){sky.update(dt,worldTime);field.update(dt,worldTime);fire?.update(dt,worldTime);bands?.update(dt);boulders?.update(dt);weather?.update(dt);trial?.update(dt,P());env?.update(dt);spirits?.update(dt,worldTime);lair?.update(dt)
+  for(const k of ['mighty','swift'])if(player[k]>0)player[k]=Math.max(0,player[k]-dt)}puzzle?.update(dt,worldTime)
  scorch.time.value=worldTime;scorch.cloud.value=clamp((world.sun?.().day??1)*1.4-.3)
  {const sn=world.sun?.();if(sn)scorch.sun.value.set(sn.dir.x,sn.dir.y,sn.dir.z,clamp(sn.day*1.3))}
  if(!playing())return
@@ -1186,7 +1248,7 @@ function keyOn(k){
  if(room&&['m','l'].includes(k))return room.hud.open()
  if(k==='m')return isMech()?showMap():field.atlas.map()
  if(k==='l'&&!isMech())return field.atlas.journal()
- if(k==='t'){const m=field.bag.meal;field.useFood();if(field.bag.meal<m)player.warm=180;return}
+ if(k==='t'){field.useFood();return}
  if(k==='h')return hint()
  if(k==='tab'){toggleLock();return}
  if(k==='e')return interact()
@@ -1239,7 +1301,7 @@ pad.onpointermove=e=>{
  stick.x=dx/v;stick.y=dy/v;pad.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.y*32+'px)'
 }
 pad.onpointercancel=pad.onpointerup=()=>{padId=null;stick.x=stick.y=0;pad.firstElementChild.style.transform=''}
-if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {env,clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
+if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {lair,spirits,env,clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
 title();frame()
 
 

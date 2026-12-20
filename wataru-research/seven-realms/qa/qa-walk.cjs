@@ -164,7 +164,7 @@ async function run(){
       check(f.hp<=0,'Guard still alive')
       for(let k=0;k<24;k++)tick()
     }
-    for(const guard of foes.filter(f=>!f.side&&!f.big)){
+    for(const guard of foes.filter(f=>f.town&&!f.big)){
       const town=field.posts.find(s=>s.place===guard.town)
       walk(guard.home,2.1,guard)
       check(field.rec.visited.includes(town.i),'Missed '+town.place)

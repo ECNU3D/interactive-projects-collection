@@ -22,7 +22,7 @@ export function sunShadows(scene,renderer,enabled){
      clone.position.y+=.043;clone.receiveShadow=true;clone.renderOrder=-5
      const center=o.geometry.boundingSphere?.center||clone.position
      tiles.push({clone,center});shadows.add(clone)
-   }else if(o.isSkinnedMesh||/^(Roofs|Monument|Orchards|Windmill sails|Skywheel|Gondola|Cliffs · settlements|Market|Houses|Stalls)/.test(o.name)||o.material?.isMeshLambertMaterial){
+   }else if(o.isSkinnedMesh||/^(Roofs|Monument|Orchards|Windmill sails|Skywheel|Gondola|Cliffs · settlements|Market|Houses|Stalls|Forest)/.test(o.name)||o.material?.isMeshLambertMaterial){
       o.castShadow=true
    }
  })

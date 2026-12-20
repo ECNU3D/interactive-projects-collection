@@ -64,6 +64,7 @@ export function outdoors(scene,world,field,api){
    for(const q of api.puzzle()?.points||[])if(q.active!==false)dot(q,gold,'◇',25)
    for(const q of api.crystals())if(q.obj.visible)dot(q,ice,'♦',26)
    for(const q of api.fire?.sites||[])if(!q.chestOpen&&dist(p,q.pos)<70)dot(q.pos,'#ff9a4a','✹',26)
+   if(api.lair&&api.lair.state!==2&&dist(p,api.lair.pos)<160)dot(api.lair.pos,api.lair.state===1?'#ffd76a':'#ff6553','♛',28)
    for(const q of field.loot)if(!rec.opened.includes(q.i)&&dist(p,q.pos)<9)dot(q.pos,'#ffc874','▣',23)
    for(const q of field.bushes)if(q.model.visible&&dist(p,q.pos)<11)dot(q.pos,'#d0ff85','+',18)
    for(const q of api.foes())if(q.hp>0&&!q.dormant)dot(q.pos,'#ff6553','●',26)
@@ -105,7 +106,7 @@ export function outdoors(scene,world,field,api){
     $('north').style.transform='rotate('+ang+'rad)'
     $('direction').textContent=q.text+'　'+Math.round(d)+' m'
     $('route').hidden=$('climate').hidden=false
-    $('climate').textContent=fmt(data.hour)+':'+fmt(data.hour%1*60)+'　'+(api.weather?.storm?'雷雨':sky)+(api.weather?.cold?'　寒冷':'')+'　'+(player.glide?'滑翔 ':player.climb?'攀爬 ':'海拔 ')+Math.max(0,Math.round(p.y))+' m'
+    $('climate').textContent=fmt(data.hour)+':'+fmt(data.hour%1*60)+'　'+(api.weather?.storm?'雷雨':sky)+(api.weather?.cold?'　寒冷':'')+'　'+(player.glide?'滑翔 ':player.swim?'游泳 ':player.climb?'攀爬 ':'海拔 ')+Math.max(0,Math.round(p.y))+' m'
     $('mealCount').textContent=bag.meal
     $('rkey').textContent=player.glide?'收翼':player.jump?'开翼':'跳跃'
     radar(q)

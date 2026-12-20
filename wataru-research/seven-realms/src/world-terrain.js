@@ -295,15 +295,19 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
  const waves={value:0};
  const wm=new T.MeshBasicMaterial({color:seaColor});
  wm.onBeforeCompile=sh=>{
-  sh.uniforms.phase=waves;
+  sh.uniforms.phase=waves;bindScorch(sh);
   sh.vertexShader='varying vec2 riverPoint;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nriverPoint=position.xy;');
-  sh.fragmentShader='varying vec2 riverPoint; uniform float phase;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  sh.fragmentShader=scorchGLSL+'varying vec2 riverPoint; uniform float phase;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     vec2 p=riverPoint;float t=phase;
     float slow=.56*sin(p.x*.19+p.y*.28+.27*t)+sin(p.y*.4+p.x*.042-.22*t);
     float slope=sin(p.x*.54+p.y*.048+t);
     float w=sin(p.y*2.726+.84*slope+slow+t)+sin(p.y*3.61+.413*p.x+.84*slow-1.42*t)+.53*sin(p.x*1.17+p.y*6.31+.44*t);
     diffuseColor.rgb*=.956+.088*w+.097*slow;
-    diffuseColor.rgb+=vec3(.49,.54,.6)*smoothstep(1.868,2.28,w);`);
+    diffuseColor.rgb+=vec3(.49,.54,.6)*smoothstep(1.868,2.28,w);
+    // 阳光在水面上的闪光，白天才有
+    float glint=pow(max(0.,sin(p.x*3.7+t*2.3+slow*2.)*sin(-p.y*3.1+t*1.7)*sin(p.x*.9-p.y*1.3+t*.6)),70.)+pow(max(0.,sin(p.x*5.3-t*2.9)*sin(-p.y*4.9+t*2.1+slope)*sin(p.y*.7+t)),90.);
+    diffuseColor.rgb+=vec3(1.,.97,.88)*min(glint,1.)*.75*scorchSun.w;
+    diffuseColor.rgb*=1.-.12*cloudShade(vec2(p.x,-p.y));`);
  };
  // Draw only wetted triangles. A single full-world plane bleeds through
  // hilltops at oblique viewpoints when the far clip is two kilometres away.

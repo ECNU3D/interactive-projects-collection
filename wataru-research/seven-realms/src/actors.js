@@ -214,6 +214,7 @@ function rigControls(scene,clip,id){
     dq.setFromEuler(e.set(x,y,z,'YXZ')).premultiply(p.invQ).multiply(p.parentQ);
     o.quaternion.premultiply(dq);
   }
+  function rest(...names){for(const n of names){const o=B(n),p=pivots.get(o);if(p)o.quaternion.copy(p.rot)}}
   function blink(time){
     const t=(time+id.charCodeAt(id.length-1)*.052)%4.6;
     const amount=Math.max(0,1-Math.abs(t-.9)/.074,1-Math.abs(t-3.71)/.092);
@@ -222,7 +223,7 @@ function rigControls(scene,clip,id){
       if(j!==undefined)o.morphTargetInfluences[j]=amount;
     }
   }
-  return {skin,B,sample,home,turn,save,mix,blink};
+  return {skin,B,sample,home,turn,save,mix,blink,rest};
 }
 
 function bounds(skin){
@@ -463,7 +464,7 @@ export async function loadActor(id,height){
   const scene=cloneRig(resource.scene);
   const root=new T.Group(),pivot=new T.Group(),base=new T.Group();
   root.name=id;root.add(pivot);pivot.add(base);base.add(scene);
-  const {skin,B,sample,home,turn,save,mix,blink}=rigControls(scene,resource.clip,id);
+  const {skin,B,sample,home,turn,save,mix,blink,rest}=rigControls(scene,resource.clip,id);
   const box=resource.box??(resource.box=bounds(skin));
   const natural=box.max.y-box.min.y;
   if(!Number.isFinite(natural)||natural<.00001)throw new Error('Invalid actor bounds '+id);
@@ -482,7 +483,7 @@ export async function loadActor(id,height){
   const travel=id==='C00'?skyRig(root,base,B,h):null;
   let last='',clock=0,fade=1,oldTilt=new Q(),disposed=false;
   const shift=new V(),lastShift=new V();
-  function update(dt,motion='idle',phase=0,time=0){
+  function update(dt,motion='idle',phase=0,time=0,opt=null){
     if(disposed)return;
     dt=clamp(dt,0,.1);phase=clamp(phase);
     const transition=last!==motion;
@@ -592,6 +593,19 @@ export async function loadActor(id,height){
         turn('shin.'+s,knee);
         turn('foot.'+s,-hip-knee+.165-.165*fold);
       }
+    }else if(motion==='swim'){
+      // 蛙泳：身体前倾贴着水面，双臂向前伸出再向两侧划开，双腿蹬水与手臂错开半拍。
+      const k=Math.pow(Math.sin(Math.PI*phase),.8),kick=Math.pow(Math.sin(Math.PI*((phase+.5)%1)),.8);
+      nod=.72+.05*k;dy=-.04*h*k;dz=.05*h*kick;
+      turn('spine',-.08);turn('head',-.62+.08*k);
+      turn('ponytail',-.5+.12*Math.sin(phase*tau));turn('back.trim',-.36);
+      for(const [s,dir]of [['R',-1],['L',1]]){
+        turn('upper_arm.'+s,-2.25+1.15*k,0,dir*(.12+.95*k));
+        turn('forearm.'+s,-.2-.75*k);
+        turn('thigh.'+s,.42-.95*kick,0,dir*.28*kick);
+        turn('shin.'+s,.15+1.35*kick);
+        turn('foot.'+s,.5-.3*kick);
+      }
     }else if(motion==='jump'){
       const tuck=.24+.76*impact,ext=.4-phase;
       turn('spine',.103*tuck);
@@ -628,6 +642,16 @@ export async function loadActor(id,height){
       turn('hand.R',-.029*pulse,0,.013*pulse);
       turn('ponytail',.041*pulse,.063*sineSlow(time));
       turn('back.trim',-.032+.025*pulse);
+    }
+    if(opt?.carry&&!mech&&!wings&&motion!=='dead'){
+      // 举物：人物头大手短，双手够不过头顶，所以把箱罐顶在头上，双手抬到头两侧扶住，走路时手臂轻微晃动。
+      const bob=motion==='run'?.05*Math.sin(clock*tau*2):.02*pulse;
+      rest('upper_arm.L','upper_arm.R','forearm.L','forearm.R','hand.L','hand.R');
+      for(const [s,dir]of [['R',-1],['L',1]]){
+        turn('upper_arm.'+s,-2.6+bob,0,dir*.2);
+        turn('forearm.'+s,.6-bob);
+        turn('hand.'+s,-.2);
+      }
     }
     if(wings&&motion!=='dead'){
       dy+=h*(.042+.026*pulse);bank+=.024*sineSlow(time);

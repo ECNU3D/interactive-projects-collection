@@ -21,9 +21,9 @@ T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
  gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
 #endif`
 const Grade={
- uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0}},
+ uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0},rays:{value:1}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sun;uniform float sunVis,aspect,vignette,sat,warmth,dusk,heat,time,flash;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sun;uniform float sunVis,aspect,vignette,sat,warmth,dusk,heat,time,flash,rays;varying vec2 vUv;
  void main(){
   vec2 uv=vUv;
   if(heat>.001){float hk=heat*smoothstep(.75,.15,vUv.y)*(1.-smoothstep(.25,.5,abs(vUv.x-.5)));uv.x+=hk*.0022*sin(uv.y*64.+time*9.);uv.y+=hk*.0014*cos(uv.x*51.+time*7.);}
@@ -39,6 +39,12 @@ const Grade={
   vec2 ghost=(vec2(.5)-sun)*vec2(aspect,1.);
   for(int i=1;i<4;i++){vec2 g=(vUv-(sun+(vec2(.5)-sun)*(.55*float(i))))*vec2(aspect,1.);glare+=vec3(.55,.75,1.)*.018*exp(-dot(g,g)*float(120+i*90));}
   c+=glare*sunVis;
+  // 光柱：从画面朝太阳方向采样亮的天空，树冠和山体挡住的地方会留下暗缝
+  if(sunVis>.01){
+   vec2 st=(sun-vUv)/28.;vec2 q=vUv;float decay=1.;vec3 shaft=vec3(0.);
+   for(int i=0;i<28;i++){q+=st;vec3 sc=texture2D(tDiffuse,clamp(q,0.,1.)).rgb;float b=max(0.,dot(sc,vec3(.3,.59,.11))-.78);shaft+=sc*b*decay;decay*=.94;}
+   c+=shaft*.09*sunVis*rays;
+  }
   vec2 v=vUv-.5;c*=1.-vignette*smoothstep(.12,.62,dot(v,v)*1.9);
   c+=vec3(1.,.95,.8)*flash;
   gl_FragColor=vec4(c,src.a);
@@ -72,7 +78,7 @@ export function postfx(renderer){
   u.vignette.value=mode==='depths'?.5:mode==='arena'?.38:.3
   bloom.strength=mode==='field'?.28+.22*(1-day):mode==='depths'?.48:.34
   bloom.threshold=mode==='field'?.82+.1*day:.72
-  u.heat.value=heat;u.time.value=t;u.flash.value=flash
+  u.heat.value=heat;u.time.value=t;u.flash.value=flash;u.rays.value=mode==='field'?1:0
   composer.render()
  }
  function toggle(on){enabled=on}

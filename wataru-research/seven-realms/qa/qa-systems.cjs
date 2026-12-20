@@ -29,16 +29,50 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
     if(F.sites.length!==3)fail('fire sites '+F.sites.length)
     // 环境互动：割草、砍树、打碎箱罐、拾取掉落物
     const E=a.raw.env;if(!E.props.length)fail('no props')
-    {const q=E.props.find(p=>!p.broken&&a.raw.foes.every(f=>f.hp<=0||Math.hypot(f.pos.x-p.pos.x,f.pos.z-p.pos.z)>10)),fr=R.field.bag.fruit+R.field.bag.herb+R.field.bag.meal
+    {const q=E.props.find(p=>!p.broken&&!p.sturdy&&a.raw.foes.every(f=>f.hp<=0||Math.hypot(f.pos.x-p.pos.x,f.pos.z-p.pos.z)>10)),fr=R.field.bag.fruit+R.field.bag.herb+R.field.bag.meal
      a.set(q.pos.x+1.4,q.pos.z);step(2);faceTo(q.pos.x,q.pos.z);swing();step(30)
      if(!q.broken)fail('prop not broken')
      E.drop(pl.pos.x+2,pl.pos.y+1,pl.pos.z,'fruit');step(60)
-     for(const it of [...E.items]){a.set(it.m.position.x,it.m.position.z);step(40)}
-     if(E.items.length)fail('items not picked '+E.items.length)
+     for(const it of E.items.filter(x=>!x.stay)){a.set(it.m.position.x,it.m.position.z);step(40)}
+     if(E.items.some(x=>!x.stay))fail('items not picked '+E.items.filter(x=>!x.stay).length)
      if(!(R.field.bag.fruit+R.field.bag.herb+R.field.bag.meal>fr))fail('pickup')
      const tr=a.raw.world.obstacles.find(o=>o.tree&&!E.shaken.has(o)&&Math.hypot(o.x,o.z)>80)
      if(tr){a.set(tr.x+tr.r+1.2,tr.z);step(2);faceTo(tr.x,tr.z);swing();if(!E.shaken.has(tr))fail('tree shake')}
-     out.env=[E.props.length,E.cutCount]}
+     // 砍三下把树砍倒，用燃剑点着倒下的树干，确认能取暖、有热气流
+     const t2=a.raw.world.obstacles.find(o=>o.tree&&!o.felled&&Math.hypot(o.x,o.z)>80&&a.raw.foes.every(f=>f.hp<=0||Math.hypot(f.pos.x-o.x,f.pos.z-o.z)>10))
+     if(t2){a.set(t2.x+t2.r+1.1,t2.z);step(2);for(let i=0;i<3&&!t2.felled;i++){faceTo(t2.x,t2.z);swing()}
+      if(!t2.felled)fail('tree not felled');step(120);const fl=E.fallen.find(f=>f.tr===t2);if(!fl?.landed)fail('tree not landed')
+      pl.flame=20;a.set(fl.mid.x+1.6,fl.mid.z);step(2);faceTo(fl.mid.x,fl.mid.z);swing()
+      if(!(fl.burning>0))fail('log not burning');if(!F.warmAt(pl.pos,7))fail('log warmth');pl.flame=0}
+     // 举起陶罐或木箱，朝敌人扔过去
+     const q2=E.props.find(p=>!p.broken&&!p.lifted&&!p.sturdy&&a.raw.foes.every(f=>f.hp<=0||Math.hypot(f.pos.x-p.pos.x,f.pos.z-p.pos.z)>12))
+     if(q2){a.set(q2.pos.x+1.3,q2.pos.z);step(3);if(!/^举起/.test(a.nearest()?.text||''))fail('lift prompt '+a.nearest()?.text);a.interact();step(5);if(!E.carrying)fail('lift')
+      // 朝离敌人最远的方向扔，免得砸到后面要测试的营地敌人
+      const nf=a.raw.foes.filter(f=>f.hp>0).sort((x,y)=>Math.hypot(x.pos.x-pl.pos.x,x.pos.z-pl.pos.z)-Math.hypot(y.pos.x-pl.pos.x,y.pos.z-pl.pos.z))[0];if(nf)pl.face=Math.atan2(pl.pos.x-nf.pos.x,pl.pos.z-nf.pos.z)
+      a.keyOn('j');step(1);a.up('j');for(let i=0;i<90&&E.flying.length;i++)step(1);if(!q2.broken)fail('thrown prop not broken')}
+     // 游泳：找一处深水，确认浮在水面并消耗体力
+     let deep=null;const Wg=a.raw.world.ground
+     for(let x=-560;x<560&&!deep;x+=6)for(let z=-560;z<560&&!deep;z+=6)if(Wg(x,z)<-1.7&&Wg(x+3,z)<-1.5&&Wg(x-3,z)<-1.5&&Wg(x,z+3)<-1.5&&Wg(x,z-3)<-1.5)deep={x,z}
+     if(deep){a.set(deep.x,deep.z);step(20);if(!pl.swim)fail('swim');pl.st=100;a.keyOn('w');step(60);a.up('w');if(!(pl.st<100))fail('swim stamina');pl.st=0;step(3);if(pl.swim)fail('wash ashore');out.swim=true}
+     // 山灵：石下、石圈、流光各找一个，生命上限各加 1
+     {const S=a.raw.spirits;if(S.spots.length!==12)fail('spirits '+S.spots.length);const f0=S.found,c0=pl.cap
+      const rk=S.spots.find(s=>s.kind==='rock'&&!s.done)
+      if(rk){a.set(rk.pos.x+1.2,rk.pos.z);step(3);if(a.nearest()?.text!=='举起石块')fail('rock prompt '+a.nearest()?.text);a.interact();step(5);if(!rk.done)fail('rock spirit');a.keyOn('j');step(1);a.up('j');step(90)}
+      const rg=S.spots.find(s=>s.kind==='ring'&&!s.done)
+      if(rg){a.set(rg.q.pos.x+1.1,rg.q.pos.z);step(3);a.interact();step(3);if(E.carrying!==rg.q)fail('ring lift '+a.nearest()?.text)
+       a.set(rg.gap.x+1.6,rg.gap.z);step(3);if(a.nearest()?.text!=='把石块放进石圈')fail('ring prompt '+a.nearest()?.text);a.interact();step(3);if(!rg.done||E.carrying)fail('ring spirit')}
+      const w=S.spots.find(s=>s.kind==='wisp'&&!s.done)
+      if(w){for(let h=0;h<6&&!w.done;h++){a.set(w.pos.x+1,w.pos.z);step(82)}if(!w.done)fail('wisp hop '+w.hop)}
+      step(200);out.spirits=[S.found-f0,pl.cap-c0,S.spots.filter(s=>s.kind==='rock').length,S.spots.filter(s=>s.kind==='ring').length,S.spots.filter(s=>s.kind==='wisp').length]
+      if(S.found-f0!==3||pl.cap-c0!==3)fail('spirit count '+out.spirits)}
+     // 采集火椒，在火把旁做暖身辣汤并吃下
+     {const bag=R.field.bag,pp=E.items.find(x=>x.stay&&x.kind==='pepper');if(!pp)fail('no pepper');const p0=bag.pepper||0
+      a.set(pp.m.position.x,pp.m.position.z);step(30);if(!((bag.pepper||0)>p0))fail('pepper pickup')
+      bag.fruit=(bag.fruit||0)+1;const tc=F.sites[0].torch.pos;a.set(tc.x+1.6,tc.z);step(2);if(a.nearest()?.text!=='在火边做饭')fail('cook prompt '+a.nearest()?.text)
+      a.interact();const s0=bag.soup||0;const btn=[...document.querySelectorAll('#panel button')].find(b=>b.textContent==='做暖身辣汤');if(!btn)fail('cook menu');btn.click();if(!((bag.soup||0)>s0))fail('cook soup')
+      a.keyOn('escape');a.tick(1/60);pl.warm=0;R.field.useFood('soup');if(!(pl.warm>300))fail('soup warm');pl.warm=0
+      out.cook=[bag.pepper,bag.soup]}
+     out.env=[E.props.length,E.cutCount,E.fallen.length]}
     if(R.bands.bands.length!==3)fail('bands '+R.bands.bands.length)
     if(B.plates.length!==1)fail('plates '+B.plates.length)
     const light=t=>{standBy(t.pos,[1.5,0]);swing();if(!(pl.flame>0))fail('sword not lit')}
@@ -83,8 +117,11 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
     out.sneak=[g0,gr.hp];if(!(g0-gr.hp>=60||gr.hp<=0))fail('sneak damage '+out.sneak)
     if(!th.alert&&th.sus<.5)fail('mates not alerted')
     a.set(sh.pos.x+Math.sin(sh.angle)*2.3,sh.pos.z+Math.cos(sh.angle)*2.3);step(1)
+    const others=a.raw.foes.filter(f=>f!==sh&&!f.dormant&&f.hp>0&&Math.hypot(f.pos.x-sh.pos.x,f.pos.z-sh.pos.z)<14);others.forEach(f=>f.dormant=true)
+    sh.alert=true;sh.stun=0;sh.action=null;sh.shield=3;if(sh.shieldMesh)sh.shieldMesh.visible=true
     const sh0=sh.shield;sh.angle=Math.atan2(pl.pos.x-sh.pos.x,pl.pos.z-sh.pos.z);faceTo(sh.pos.x,sh.pos.z);a.keyOn('j');step(1);a.up('j');step(20)
     if(!(sh.shield<sh0))fail('shield did not block')
+    others.forEach(f=>f.dormant=false)
     // 锁定
     a.keyOn('tab');if(!R.lock&&!lab.raw.lock)fail('lock');a.keyOn('tab')
     for(const f of band.members){let k=0;while(f.hp>0&&k++<40){a.set(f.pos.x-Math.sin(f.angle)*2,f.pos.z-Math.cos(f.angle)*2);step(1);faceTo(f.pos.x,f.pos.z);f.stun=.3;swing()}}
@@ -111,6 +148,13 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
      out.cold=[R.weather.cold,h0,pl.hp];if(!R.weather.cold||!(pl.hp<h0))fail('cold '+out.cold)
      pl.flame=20;step(2);if(R.weather.cold)fail('flame should warm')
     }
+    // 野外头目：偷袭、打到失衡、打倒，打开头目宝箱
+    {const L=R.lair,ch=a.raw.foes.find(f=>f.kind==='chief');if(!ch)fail('no chief');if(!ch.sleep)fail('chief awake')
+     a.set(ch.pos.x+3.2,ch.pos.z);step(2);faceTo(ch.pos.x,ch.pos.z);const h0=ch.hp;swing();if(!(h0-ch.hp>=60)||!ch.alert)fail('chief sneak '+(h0-ch.hp))
+     let n=0,poised=false;while(ch.hp>0&&n++<300){if(ch.stun>2&&!ch.action)poised=true;if(Math.hypot(pl.pos.x-ch.pos.x,pl.pos.z-ch.pos.z)>3.6)a.set(ch.pos.x+3,ch.pos.z);step(1);faceTo(ch.pos.x,ch.pos.z);swing()}
+     if(ch.hp>0)fail('chief alive '+ch.hp);if(!poised)fail('chief poise');step(80);if(L.state!==1)fail('chief state '+L.state)
+     a.set(L.chestPos.x+1.5,L.chestPos.z);step(3);if(a.nearest()?.text!=='打开头目宝箱')fail('chief chest '+a.nearest()?.text);const c0=pl.cap;a.interact();step(3);if(pl.cap-c0!==5||L.state!==2)fail('chief reward');if(D.defeated.includes(ch.index))fail('chief counted as guard')
+     out.chief=[ch.cap,n]}
     // 试炼之间：进门、转镜面、按解法推石块、取得试炼之证、回到门外
     const e=R.trial.entry;a.set(e.x,e.z);step(2);if(a.nearest()?.text!=='进入 · 试炼之间')fail('trial door '+a.nearest()?.text);a.interact();step(2)
     const room=a.raw.room;if(!room?.state)fail('trial room')

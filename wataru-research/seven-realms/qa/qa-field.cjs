@@ -23,7 +23,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
      const button=(i=0)=>document.querySelectorAll('#panel .actions button')[i].click()
      const talk=()=>{check(a.snapshot.view==='talk','chat');e()}
      const interact=(p,...args)=>{go(p,...args);e()}
-     for(let foe of raw.foes.filter(f=>!f.side)){go(foe.pos,0,2.38);a.keyOn('j');step(3.1);a.up('j')}
+     for(let foe of raw.foes.filter(f=>f.town)){go(foe.pos,0,2.38);a.keyOn('j');step(3.1);a.up('j')}
      check(a.snapshot.data.defeated.length===2,'guards')
      const first=F.posts[0]
      for(let s of F.posts){
@@ -56,7 +56,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
      for(let q of F.bushes){interact(q.pos,0,.1);check(r.picked.includes(q.k),'plant'+q.k)}
      check(r.opened.length===12&&r.picked.length===18&&b.seals===4*l,'counters')
      const old=b.meal
-     interact(first.camp,0,.5);button();check(b.meal===old+2,'cook');button(2)
+     interact(first.camp,0,.5);button();button();check(b.meal===old+2,'cook');button(4);button(2)
      step(.05);check(a.snapshot.data.hour>=20,'rest')
      raw.player.hp-=60;a.keyOn('t');check(b.meal===old+1&&raw.player.hp===raw.player.cap-15,'eat')
      F.travel(2);step(.05);check(F.area?.i===2,'travel')

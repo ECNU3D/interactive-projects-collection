@@ -7,6 +7,7 @@ import {villagers} from './villagers.js'
 import {makeDevice,makeParcel,makeChest} from './relics.js'
 import {createAtlas} from './atlas.js'
 import {locals} from './locals.js'
+import {cookMenu,eat} from './cooking.js'
 const ep=__EPISODES__,PI=Math.PI,TAU=2*PI
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z)
 const topics=['风纹盘','回响钟','星灯阵']
@@ -14,7 +15,7 @@ const guideNames=['守林人','旅店老板','驿站厨师','巡山人','采药�
 const compass=['东','东南','南','西南','西','西北','北','东北']
 const bearing=(s,p)=>compass[(Math.round(Math.atan2(p.z-s.z,p.x-s.x)/PI*4)+8)%8]
 export function beginRecords(data,l){
- data.atlas??={};data.pack??={meal:3,fruit:3,herb:1,seals:0,wind:0}
+ data.atlas??={};data.pack??={meal:3,fruit:3,herb:1,seals:0,wind:0};for(const k of ['pepper','shroom','soup','roast','jam'])data.pack[k]??=0
  data.atlas[l]??={visited:[],read:[],opened:[],devices:[],quests:{},picked:[],flags:[],notes:[],track:null,spawn:-1}
  const log=data.atlas[l]
  if(!log.expanded){if(log.track?.pin)log.track=null;log.expanded=true}
@@ -231,10 +232,10 @@ export async function expedition(scene,level,world,data,api){
  }
  function camp(s){
     const buttons=[
-     ['烹煮饭团',()=>{if(bag.fruit>=2&&bag.herb){bag.fruit-=2;bag.herb--;bag.meal+=2;sound.sfx('ok');save();camp(s,'煮好了两份饭团')}else camp(s,'材料不足，还需野果 2 枚、药草 1 株。村边可以采集。')},true],
+     ['做饭',()=>cookMenu(s.place,{bag,modal,sound,save,resume,back:()=>camp(s)}),true],
      ['休息至早晨',()=>rest(8)],['休息至夜晚',()=>rest(20)],['离开',resume]]
     function rest(h){api.rest(h);rec.spawn=s.i;save();resume();say('气力恢复，已在'+s.place+'记下归途')}
-    modal('<small>'+s.place+'　/　野营</small><h2>炉火旁</h2><p>'+(arguments[1]||'两枚野果加一株药草可以煮两份饭团。休息可以回复全部体力与生命。')+'</p><p>野果 '+bag.fruit+'　·　药草 '+bag.herb+'　·　饭团 '+bag.meal+'</p>',buttons,resume)
+    modal('<small>'+s.place+'　/　野营</small><h2>炉火旁</h2><p>'+(arguments[1]||'在炉火边可以做饭团和几种有效果的料理。休息可以回复全部体力与生命。')+'</p><p>野果 '+bag.fruit+'　·　药草 '+bag.herb+'　·　火椒 '+(bag.pepper||0)+'　·　力菇 '+(bag.shroom||0)+'　·　饭团 '+bag.meal+'</p>',buttons,resume)
  }
  function nearbyDevice(){
     return devices.find(d=>!rec.devices.includes(d.n)&&dist(P(),d.center)<9)
@@ -263,11 +264,7 @@ export async function expedition(scene,level,world,data,api){
     api.land(i<0?at(0,18):spawnTravel(posts[i]))
     resume();api.fade();sound.sfx('ok');announce(i<0?'中央广场':posts[i].place,'驿道 · 已抵达',1.55)
  }
- function useFood(){
-   if(!bag.meal)return say('饭团用完了，到村庄的营火旁做饭')
-   if(player.hp>=player.cap)return say('生命已满')
-   player.hp=Math.min(player.cap,player.hp+45);bag.meal--;sound.sfx('ok');save();say('生命 +45　·　余下 '+bag.meal+' 份饭团')
- }
+ function useFood(kind='meal'){return eat(kind,{bag,player,sound,say,save})}
  let region=null
  function update(dt,t){
    const p=P()

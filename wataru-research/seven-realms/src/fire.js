@@ -199,6 +199,7 @@ export function createFire(scene,o){
  function isWet(){return world.sun?.().wet||0}
  function sources(){
   const out=torches.map(t=>({pos:t.pos,r:2.6}))
+  for(const s of logs)out.push({pos:s.pos,r:2.6})
   for(const c of camps)out.push({pos:c,r:3.2})
   for(const s of sites){
    for(const b of s.braziers||[])if(b.lit>0)out.push({pos:b.pos,r:2.2})
@@ -284,6 +285,7 @@ export function createFire(scene,o){
  function draft(p){
   const b=nearBurning(p.x,p.z,3.6);if(b&&p.y<b.y+26)return true
   for(const s of sites)for(const h of s.hay||[])if(h.burn>0&&!h.ash&&dist(h.pos,p)<4.2&&p.y<s.top+5)return true
+  for(const s of logs)if(dist(s.pos,p)<3.4&&p.y<s.pos.y+24)return true
   return false
  }
  function hint(){
@@ -351,6 +353,9 @@ export function createFire(scene,o){
    if(count++%3===0&&Math.random()<dt*3)puffs.push({x:b.x+(Math.random()-.5),y:b.y+1.4,z:b.z+(Math.random()-.5),age:0})
   }
   for(const tch of torches)if(dist(tch.pos,p)<160)flames.put(tch.pos.x,tch.top-.15,tch.pos.z,.7,1.1+.1*Math.sin(t*11+tch.pos.x))
+  for(let i=logs.length-1;i>=0;i--){const s=logs[i];s.t-=dt*(1+wet*2);if(s.t<=0){logs.splice(i,1);continue}
+   const k=Math.min(1,s.t/4);for(let j=0;j<3;j++)flames.put(s.pos.x+Math.sin(j*2.1)*.7,s.pos.y,s.pos.z+Math.cos(j*2.1)*.7,1.3,2.2*k+.3*Math.sin(t*9+j),k)
+   if(Math.random()<dt*3)puffs.push({x:s.pos.x,y:s.pos.y+2.5,z:s.pos.z,age:0});const d=dist(s.pos,p);if(d<10)heatNear=Math.max(heatNear,1-d/10)}
   for(const s of sites){
    if(dist(s.pos,p)>160)continue
    for(const b of s.braziers||[])if(b.lit>0)flames.put(b.pos.x,b.top-.1,b.pos.z,1.1,1.5+.15*Math.sin(t*10+b.pos.z),s.done?1:clamp(b.lit/6))
@@ -379,11 +384,14 @@ export function createFire(scene,o){
   const blank=new T.DataTexture(new Uint8Array([0,0]),1,1,T.RGFormat);blank.needsUpdate=true;scorch.map.value=blank
  }
  function addTorch(pos,h=2.4){torches.push({pos:pos.clone(),top:pos.y+h})}
+ // 临时火堆：被点着的倒树树干，烧一阵就灭，期间能取暖、点剑、形成热气流
+ const logs=[]
+ function burnSpot(pos,secs=45){logs.push({pos:pos.clone(),t:secs});sound.sfx('ignite')}
  function warmAt(p,r){
   for(const s of sources())if(dist(s.pos,p)<r)return true
   return !!nearBurning(p.x,p.z,r)
  }
- return {update,strike,ignite,touch,draft,floor,confine,near,hint,pause,dispose,sites,addTorch,warmAt,burningAt:(x,z,r)=>!!nearBurning(x,z,r),
+ return {burnSpot,get logs(){return logs},update,strike,ignite,touch,draft,floor,confine,near,hint,pause,dispose,sites,addTorch,warmAt,burningAt:(x,z,r)=>!!nearBurning(x,z,r),
   get heat(){return heatNear},get burning(){return burning.size},
   extinguish(){player.flame=0},
   hide(v){root.visible=!v}}

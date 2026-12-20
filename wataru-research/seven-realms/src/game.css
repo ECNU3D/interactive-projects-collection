@@ -46,6 +46,7 @@ kbd{font:600 12px/1.25 Arial,sans-serif;border:1px solid #ffffff9e;border-bottom
 #keys b{font-weight:500}#skill.ready{color:#ffdb6d}
 #radar{position:absolute;top:calc(3% + 57px);right:1.8%;width:clamp(125px,13vw,189px);cursor:pointer;pointer-events:auto;filter:drop-shadow(0 3px 7px #0d1e3650)}
 #boss{position:absolute;top:4%;left:50%;transform:translateX(-50%);width:min(34%,540px);text-align:center;text-shadow:0 2px 6px #190f1b,0 0 4px #301522}
+#boss.field{top:12%}#boss.field #bossname{font-size:20px}
 #bossname{font:700 24px var(--serif);letter-spacing:.14em}#boss .bar{height:14px;border:2px solid #ffecbe;box-shadow:0 2px 8px #190f1b96;margin-top:6px}#boss .bar i{background:linear-gradient(#e55168,#ab163b)}
 #warning{color:#fff5c7;letter-spacing:.14em;font-weight:bold;margin-top:8px;font-size:17px}
 #prompt,#toast,#announce{position:absolute;left:50%;transform:translateX(-50%);text-align:center;max-width:80vw;width:max-content;font-weight:700}
@@ -95,7 +96,7 @@ kbd{font:600 12px/1.25 Arial,sans-serif;border:1px solid #ffffff9e;border-bottom
 }
 @media(orientation:portrait){
  #brand,#opening,.stamp{left:5%;width:90%}#brand{top:10%}h1{font-size:18vw}.sub{font-size:5vw}.em{width:10vw;height:8vw}#opening{top:auto;bottom:11%}.choice{width:55vw;height:6vh;font-size:17px}
- #title{background:linear-gradient(#06264aad,transparent 46%,#0c213791 92%)}#profile{transform:scale(.75);left:1%;top:2%}#quick{top:2%}#quick button{width:32px;height:32px}#radar{top:70px;width:102px}#quest{max-width:62%;font-size:12px}#boss{width:75%;top:19%}
+ #title{background:linear-gradient(#06264aad,transparent 46%,#0c213791 92%)}#profile{transform:scale(.75);left:1%;top:2%}#quick{top:2%}#quick button{width:32px;height:32px}#radar{top:70px;width:102px}#quest{max-width:62%;font-size:12px}#boss{width:75%;top:19%}#boss.field{top:24%}
  #prompt{bottom:28%}#toast{bottom:36%;max-width:85vw}#announce{top:32%;font-size:23px}
  #panel .landlist{grid-template-columns:repeat(2,1fr)}#panel .how{grid-template-columns:1fr}#charpic{width:24%;background-size:contain;margin-top:-12%}#talk p{font-size:14px}#jewels{margin-left:6px}
 }

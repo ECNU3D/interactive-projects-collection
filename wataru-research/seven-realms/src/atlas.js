@@ -131,7 +131,7 @@ export function createAtlas(field,api){
     case 'follow':track({job:n});return leave()
     case 'cancel':track(null);choice=null;return mode==='map'?detail():mode==='bag'?pack():journal(job)
     case 'main':track(null);return leave()
-    case 'eat':field.useFood();return pack()
+    case 'eat':field.useFood(i||'meal');return pack()
     case 'center':return map(n)
     case 'mark':track(choice);return leave()
     case 'story':return story(posts[selected])
@@ -312,10 +312,11 @@ export function createAtlas(field,api){
    const player=api.player
    const food=bag.meal>0&&player.hp<player.cap
    let rows=[
-     ['meal','饭团','恢复最多 45 点生命'],['fruit','野果','两枚野果配一株药草'],['herb','药草','在营火旁煮出两份饭团'],
+     ['meal','饭团','恢复最多 45 点生命'],['soup','暖身辣汤','生命 +25，六分钟内不怕冷'],['roast','力气烤菇','生命 +30，三分钟内出剑伤害提高三成'],['jam','疾风果羹','体力回满，三分钟内体力消耗减少'],
+     ['fruit','野果','做饭团、辣汤和果羹'],['herb','药草','做饭团和烤菇'],['pepper','火椒','长在向阳的草地上，做暖身辣汤'],['shroom','力菇','长在树根旁，做力气烤菇'],
      ['wind','风之羽','降低飞行消耗'],['seals','善心印','完成村镇委托的纪念']
-   ].map(([id,name,h])=>'<div class="at-supply"><i class="at-'+id+'"></i><div><strong>'+name+'</strong><span>'+h+'</span></div><b>× '+bag[id]+'</b></div>').join('')
-   let list=[['入户',rec.entered.filter(id=>world.doors.some(q=>q.id===id)).length,world.doors.length],['屋内密藏',Object.values(rec.homes||{}).filter(l=>l.secret).length,6],['野外秘境',rec.shrines.length,3],['地下宝箱',Object.values(rec.depths||{}).reduce((sum,o)=>sum+(o.opened?.length||0),0),6],['村镇',rec.visited.length,6],['交谈',rec.read.length,6],['委托',done(),4],['机关',rec.devices.length,3],['宝箱',rec.opened.length,field.loot.length],['采集',rec.picked.length,18],['虹晶',[0,1,2].filter(i=>field.data.jewels[level+'-'+i]).length,3]]
+   ].map(([id,name,h])=>'<div class="at-supply"><i class="at-'+id+'"></i><div><strong>'+name+'</strong><span>'+h+'</span></div><b>× '+(bag[id]||0)+'</b>'+(['soup','roast','jam'].includes(id)&&bag[id]>0?btn('eat:'+id,'吃','bright'):'')+'</div>').join('')
+   let list=[['入户',rec.entered.filter(id=>world.doors.some(q=>q.id===id)).length,world.doors.length],['屋内密藏',Object.values(rec.homes||{}).filter(l=>l.secret).length,6],['野外秘境',rec.shrines.length,3],['地下宝箱',Object.values(rec.depths||{}).reduce((sum,o)=>sum+(o.opened?.length||0),0),6],['村镇',rec.visited.length,6],['交谈',rec.read.length,6],['委托',done(),4],['机关',rec.devices.length,3],['宝箱',rec.opened.length,field.loot.length],['采集',rec.picked.length,18],['虹晶',[0,1,2].filter(i=>field.data.jewels[level+'-'+i]).length,3],['山灵',(field.data.spirits?.[level]||[]).length,12]]
    let bars=list.map(([n,v,m])=>'<div class="at-meter">'+n+'<progress max="'+m+'" value="'+v+'"></progress><b>'+v+' / '+m+'</b></div>').join('')
    open('bag','<div class="at-layout"><div class="at-list"><div class="at-bottom"><b>生命　'+Math.ceil(player.hp)+' / '+player.cap+'</b>'+btn('eat',food?'使用饭团':bag.meal?'生命已满':'没有饭团','bright',food?'':'disabled')+'</div>'+rows+'</div><aside class="at-info">'+target()+'<h2>本层足迹</h2>'+bars+'<div class="at-divider"><small>七境行旅</small><p>点亮 '+field.data.won+' / 7 层　·　累计善心印 '+bag.seals+' / 28</p></div></aside></div>')
    if(trial)$('.at-info .at-divider').insertAdjacentHTML('beforebegin','<div class="at-bottom">风翼试炼　·　最佳纪录 <b>'+record()+'</b></div>')

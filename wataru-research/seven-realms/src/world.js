@@ -156,7 +156,11 @@ export function buildWorld(scene,level=1,sites=null){
  }),'Painted sky');sky.frustumCulled=false;sky.renderOrder=-1000;
  sky.onBeforeRender=(_,__,cam)=>{sky.position.copy(cam.position);sky.updateMatrixWorld()};
  const faceCache={},colors={},scratch=new V(),trans=new M(),normals=new T.Matrix3(),sdir=new V(-.52,.82,.31).normalize();
- let a=[],cols=[],frame=new M();
+ let a=[],cols=[],sw=[],tw=[],swayBase=null,swayTop=1,swayX=0,swayZ=0,frame=new M();
+ // 树冠摇摆：画野外树木时记下树根高度和位置，每个顶点按离树根的高度得到摆动权重
+ const swayFrom=(base,top=1,x=0,z=0)=>{if(base==null){swayBase=null;return}const w=new V(x,base,z).applyMatrix4(frame);swayBase=w.y;swayTop=top;swayX=w.x;swayZ=w.z};
+ // 松树和棕榈树也随风摆动；已经在别的树的摆动范围里画的就沿用外层设置。
+ const swaying=(x,z,top,fn)=>{if(swayBase!=null)return fn();swayFrom(0,top,x,z);fn();swayFrom(null)};
  const shadeColor=c=>colors[c]||(colors[c]=new C(c));
  const duskGlow={value:0};
  const flat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide});
@@ -179,7 +183,22 @@ export function buildWorld(scene,level=1,sites=null){
       #include <opaque_fragment>`)
   }
  };
- const append=(p,q,r,k=1)=>{const c=shadeColor(r);a.push(p.x,p.y,p.z);cols.push(c.r*k*(.91+.09*q),c.g*k*(.94+.06*q),c.b*k*(1.08-.08*q))};
+ // 野外树木单独一种材质：树冠随风摆动，被砍倒的树在顶点着色器里收起来
+ const chopList={value:Array.from({length:16},()=>new V(1e5,1e5,0))};let chopNext=0
+ const swayGLSL=`attribute float sway;attribute vec2 treeAt;uniform float breeze;uniform vec3 chopList[16];`
+ const swayVertex=`#include <begin_vertex>
+   for(int i=0;i<16;i++){if(abs(treeAt.x-chopList[i].x)+abs(treeAt.y-chopList[i].y)<.05){transformed=vec3(treeAt.x,-60.,treeAt.y);}}
+   float swW=sway*(.75+.25*sin(breeze*.37+treeAt.x*.05));
+   transformed.x+=swW*(.17*sin(breeze*1.35+treeAt.x*.37+treeAt.y*.21)+.05*sin(breeze*3.9+position.y*1.7+position.x));
+   transformed.z+=swW*(.11*cos(breeze*1.08+treeAt.y*.29)+.04*cos(breeze*4.3+position.y*1.3));`
+ const forestMat=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide})
+ forestMat.onBeforeCompile=sh=>{flat.onBeforeCompile(sh);sh.uniforms.breeze=breeze;sh.uniforms.chopList=chopList;sh.vertexShader=swayGLSL+'\n'+sh.vertexShader.replace('#include <begin_vertex>',swayVertex)}
+ forestMat.customProgramCacheKey=()=>'forest-sway-'+expanded
+ const forestDepth=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking})
+ forestDepth.onBeforeCompile=sh=>{sh.uniforms.breeze=breeze;sh.uniforms.chopList=chopList;sh.vertexShader=swayGLSL+'\n'+sh.vertexShader.replace('#include <begin_vertex>',swayVertex)}
+ function chop(x,z){chopList.value[chopNext].set(x,z,1);chopNext=(chopNext+1)%16}
+ const append=(p,q,r,k=1)=>{const c=shadeColor(r);a.push(p.x,p.y,p.z);cols.push(c.r*k*(.91+.09*q),c.g*k*(.94+.06*q),c.b*k*(1.08-.08*q))
+   const w=swayBase==null?0:Math.pow(Math.max(0,Math.min(1,(p.y-swayBase)/swayTop)),1.5);sw.push(w);tw.push(swayBase==null?1e5:swayX,swayBase==null?1e5:swayZ)};
  function geo(geom,col,matrix,sky=0){
    trans.multiplyMatrices(frame,matrix);normals.getNormalMatrix(trans);
    const ps=geom.attributes.position,ns=geom.attributes.normal,idx=geom.index;
@@ -193,11 +212,14 @@ export function buildWorld(scene,level=1,sites=null){
  }
  function tri(p,q,r,c,k=1){for(let v of [p,q,r])append(scratch.set(...v).applyMatrix4(frame),1,c,k)}
  function batch(label,x=0,y=0,z=0,fn){
-   const A=a,H=cols,W=frame;a=[];cols=[];frame=new M();
-   fn();let m=flush(label);m.position.set(x,y,z);a=A;cols=H;frame=W;return m
+   const A=a,H=cols,S=sw,TW=tw,W=frame;a=[];cols=[];sw=[];tw=[];frame=new M();
+   fn();let m=flush(label);m.position.set(x,y,z);a=A;cols=H;sw=S;tw=TW;frame=W;return m
  }
  function flush(label,material=flat){
-   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeBoundingSphere();a=[];cols=[];return add(g,material,label);
+   const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));g.setAttribute('color',new T.Float32BufferAttribute(cols,3));g.computeBoundingSphere()
+   let forest=sw.some(v=>v>0)
+   if(forest){g.setAttribute('sway',new T.Float32BufferAttribute(sw,1));g.setAttribute('treeAt',new T.Float32BufferAttribute(tw,2));material=forestMat}
+   a=[];cols=[];sw=[];tw=[];const m=add(g,material,label);if(forest)m.customDepthMaterial=forestDepth;return m;
  }
  function at(x,y,z,s,f,rot=0){
   const w=frame;frame=w.clone().multiply(new M().makeTranslation(x,y,z)).multiply(new M().makeRotationY(rot)).scale(new V(s,s,s));f();frame=w;
@@ -369,15 +391,15 @@ export function buildWorld(scene,level=1,sites=null){
     cone(.76,y,0,w*.723,.638,w*.695,L===3?sand:grass,9)
    })
  }
- function pine(x,z,k){
+ function pine(x,z,k){swaying(x,z,k*3.4,()=>{
   cone(x,k*.84,z,k*.146,k*1.7,.08,wood,6);
   for(let j=0;j<3;j++){
    cone(x,(1.238+j*.592)*k,z,k*(1.026-.181*j),k*1.48,.034,teal,7);
    cone(x,(1.419+j*.592)*k,z,k*(.87-.165*j),k*1.21,.041,L===4?white:turf,7)
   }
- }
+ })}
  function tree(x,z,k=1,y=0){
-  at(x,y,z,k,()=>{
+  swayFrom(y,k*4.6,x,z);at(x,y,z,k,()=>{
    cone(0,1.06,0,.265,2.13,.132,wood,7,.056);
    for(let j=0;j<3;j++){
     let f=j*TAU/3+.17,x1=cos(f),z1=sin(f);
@@ -393,7 +415,7 @@ export function buildWorld(scene,level=1,sites=null){
      ball(x1-.257+.786*sin(m),y1+.482+.358*cos(m*3),z1+.813*cos(m),.504,.44,.512,n%2?tone:(L===7?'#ffaccf':j===2?'#82be43':'#a4d94a'),m)
     }
    }
-  })
+  });swayFrom(null)
  }
  function falls(x,y,z,k){
   for(let i=-1;i<4;i++)box(x+i*k*.38,y-13,z+.052*i,.391*k,26,.17,i%2?'#71e9ef':'#d6ffff',.008*sin(i))
@@ -431,7 +453,7 @@ export function buildWorld(scene,level=1,sites=null){
     const gl=[q[0]-.185*k,q[1],q[2]+.333*k]; tri(gl,a,[p[0]-.21*k,p[1],p[2]+.403*k],ice?'#f6ffff':'#a3fcff');
   }
  }
- function palm(x,z,k){
+ function palm(x,z,k){swaying(x,z,k*3.9,()=>
   at(x,0,z,k,()=>{
    beam([0,0,0],[.36,3.6,0],.251,'#b86637',6,.581);
    for(let j=0;j<8;j++)at(.36,3.6,0,1,()=>{
@@ -439,7 +461,7 @@ export function buildWorld(scene,level=1,sites=null){
      tri(a,b,c,'#76bf37');tri(a,c,d,'#44a446');tri(b,c,e,'#8cd843');tri(c,d,e,'#148b58')
    },j*PI/4);
    for(let j of [-1,1])ball(.36+j*.259,3.47,.24,.317,.371,.31,'#bd642e')
-  })
+  }))
  }
  function bloom(x,y,z,s){
   at(x,y,z,s,()=>{
@@ -553,7 +575,7 @@ export function buildWorld(scene,level=1,sites=null){
   })
  }
  if(expanded){
-  range=hinterland({land,L,pal,root,objs,breeze,obstacles,PRNG,batch,tri,box,cone,beam,ball,gem,at,palm,crystals,bloom,balloon});
+  range=hinterland({land,L,pal,root,objs,breeze,obstacles,PRNG,swayFrom,batch,tri,box,cone,beam,ball,gem,at,palm,crystals,bloom,balloon});
   travel=settle({land,L,pal,root,motion,obstacles,add,texture,textures,PRNG,at,tri,box,bulb,ball,gem,cone,beam,hoop,batch,tree,pine,hut,palm,mill,wheel,bloom,pagoda,crystals,skyline,factory,butte,island,falls,balloon,torch});
  }else{
  // Rim silhouettes. The inner grass ring stays open for free movement.
@@ -874,12 +896,12 @@ export function buildWorld(scene,level=1,sites=null){
  }
  update(0,0);
  let disposed=false;
- return {land,sun:()=>({dir:sky.material.uniforms.sunDir.value,day:dayK,wet:wetK}),cloudTime:breeze,doors:travel?.doors||[],townPlans:travel?.townPlans||[],obstacles,ground:land?.ground||(()=>0),roads:land?.roads,peaks:land?.peaks,daylight,update,bridge(open){gate.visible=!open},dispose(){
+ return {chop,land,sun:()=>({dir:sky.material.uniforms.sunDir.value,day:dayK,wet:wetK}),cloudTime:breeze,doors:travel?.doors||[],townPlans:travel?.townPlans||[],obstacles,ground:land?.ground||(()=>0),roads:land?.roads,peaks:land?.peaks,daylight,update,bridge(open){gate.visible=!open},dispose(){
    if(disposed)return;disposed=true;root.removeFromParent();
    if(scene.fog===fog){scene.fog=oldFog;scene.background=oldBG}
    for(let o of objs)if(o.isInstancedMesh)o.dispose();
    for(let g of new Set([...Object.values(faceCache),cube,round,orb,oct,...objs.map(o=>o.geometry)]))g.dispose();
-   for(let m of new Set([...objs.map(o=>o.material),wind]))m.dispose();
+   for(let m of new Set([...objs.map(o=>o.material),wind,forestMat,forestDepth]))m.dispose();
    for(let t of textures)t.dispose();motion.length=0;objs.length=0
  }};
 }

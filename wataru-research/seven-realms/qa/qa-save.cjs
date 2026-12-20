@@ -22,7 +22,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
  await p.waitForSelector('#memory:visible');await snap('memory');await press('e');await press('e');await p.waitForSelector('#memory',{state:'hidden'})
  await press('m');await snap('map');await p.locator('button').filter({hasText:/回忆画卷/}).last().click();await p.waitForFunction('document.querySelector(".album img")?.naturalWidth>0');await p.waitForTimeout(350);await snap('album');await p.locator('button').filter({hasText:/51 话/}).last().click();await p.waitForFunction('document.querySelector(".storybook img")?.naturalWidth>0');await snap('storybook');await press('Escape');await act();await act()
  await press('Escape');await snap('pause');await act()
- await p.evaluate(()=>{let a=lab;for(let f of a.raw.foes.filter(f=>!f.side)){a.set(f.pos.x,f.pos.z+2.2);a.keyOn('j');for(let i=0;i<95;i++)a.tick(.04);a.up('j')}for(let n of [1,2]){let q=a.snapshot.points[n];a.set(q.x,q.z+1.4);a.tick(.03);a.keyOn('e')}
+ await p.evaluate(()=>{let a=lab;for(let f of a.raw.foes.filter(f=>f.town)){a.set(f.pos.x,f.pos.z+2.2);a.keyOn('j');for(let i=0;i<95;i++)a.tick(.04);a.up('j')}for(let n of [1,2]){let q=a.snapshot.points[n];a.set(q.x,q.z+1.4);a.tick(.03);a.keyOn('e')}
  a.set(0,-616);a.keyOn('w');for(let i=0;i<50;i++)a.tick(.04);a.up('w');a.draw()})
  await snap('bridge');console.log('bridge',await info())
  await p.keyboard.down('w');await p.waitForSelector('#panel .gold:visible');await p.keyboard.up('w');await snap('intro')

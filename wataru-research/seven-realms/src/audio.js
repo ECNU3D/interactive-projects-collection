@@ -140,6 +140,10 @@ export function createSound(){
    case 'pot':for(const f of [1400,2100,2900])tone(f,t,{a:.001,d:.18,peak:.05});hiss(t,{type:'highpass',f:2500,a:.001,d:.2,peak:.2});break
    case 'splash':hiss(t,{type:'lowpass',f:1800,to:500,a:.005,d:.22,peak:.09});break
    case 'pickup':pluck(N(84),t,.05);pluck(N(91),t+.06,.04);break
+   case 'creak':tone(160,t,{type:'sawtooth',a:.05,d:.9,to:90,peak:.04});hiss(t+.3,{f:700,q:2,a:.05,d:.6,peak:.05});break
+   case 'thud':tone(70,t,{d:.5,to:35,peak:.45});hiss(t,{type:'lowpass',f:600,a:.002,d:.5,peak:.25,send:.3});for(let i=0;i<5;i++)hiss(t+.05+i*.05,{f:2000+Math.random()*1500,q:.7,a:.02,d:.2,peak:.04});break
+   case 'spirit':[79,84,88,91,96].forEach((n,i)=>pluck(N(n),t+i*.07,.045));tone(N(91),t+.4,{type:'triangle',a:.01,d:.25,to:N(98),peak:.04});bell(N(84),t+.5,.04,1.6);duckFor(1.6);break
+   case 'hop':tone(N(86),t,{type:'triangle',a:.005,d:.14,to:N(93),peak:.04});pluck(N(98),t+.08,.03);break
    default:pluck(540,t,.05)
   }
  }

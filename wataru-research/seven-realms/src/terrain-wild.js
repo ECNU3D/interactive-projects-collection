@@ -4,7 +4,7 @@ const {sin,cos,PI,sqrt,abs,hypot,floor,max,min,atan2}=Math
 // Wilderness links the larger settlements. Tree and landmark footprints are
 // reserved while the route atlas is still writable so casting shadows, the
 // collision grid and the minimap all use the same world-space coordinates.
-export function hinterland({land,L,pal,obstacles,PRNG,batch,tri,box,cone,beam,ball,gem,at,palm,crystals,bloom,balloon,root,objs,breeze}){
+export function hinterland({land,L,pal,obstacles,PRNG,swayFrom=()=>{},batch,tri,box,cone,beam,ball,gem,at,palm,crystals,bloom,balloon,root,objs,breeze}){
  const {ground:g,road,townNear,shadow,roads,peaks,stream,canal}=land
  const [,,,grass,shade,light,sand,soil,rock,teal,red,gold,cream]=pal
  const rng=PRNG(42913+6431*L),pick=a=>a[floor(rng()*a.length)]
@@ -140,7 +140,7 @@ export function hinterland({land,L,pal,obstacles,PRNG,batch,tri,box,cone,beam,ba
    const c=rng(),dry=L===3&&c<.66
    const r=L===4?.63:dry?.42:.38
    const trunk=protect(x,z,r*k,k*(L===5?4.22:L===6?4.2:5.2));trunk.tree=k;shadow(x,z,k*(dry?1.42:2.64))
-   chunk(x,z,()=>at(x,y,z,k,()=>{
+   chunk(x,z,()=>{swayFrom(y,k*5.2,x,z);at(x,y,z,k,()=>{
      if(L===6||L===3&&!dry)palm(0,0,1.21)
      else if(dry){
        box(0,1.364,0,.64,3.34,.656,'#51a673')
@@ -169,7 +169,7 @@ export function hinterland({land,L,pal,obstacles,PRNG,batch,tri,box,cone,beam,ba
           ball(.99*sin(a),3.281+i*.46,.983*cos(a),1.33,1.225,1.617,leaves[1+i],-.138+i*.121)
        }
      }
-   },c*6.28))
+   },c*6.28);swayFrom(null)})
  }
  for(let n=0;n<1200;n++){
    const {x,z}=copses[n%copses.length],k=1.17+1.48*rng()

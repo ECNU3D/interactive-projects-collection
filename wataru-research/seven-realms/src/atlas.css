@@ -133,3 +133,10 @@
 #panel.atlas .at-below .at-list{overflow:auto;touch-action:pan-y;pointer-events:auto}
 #panel.atlas .at-below .at-divider{flex-shrink:0}
 #panel.atlas .at-town.north-label span{top:auto;bottom:143%}
+
+.at-soup{border-radius:0 0 50% 50%;background:radial-gradient(ellipse at 50% 20%,#ff9a5a 0 30%,#d8492c 31% 45%,transparent 46%),linear-gradient(transparent 35%,#b86b3c 36%)}
+.at-roast{background:radial-gradient(ellipse at 50% 35%,#c98a4a 0 34%,transparent 35%),linear-gradient(90deg,transparent 44%,#f1e3c0 45% 55%,transparent 56%) bottom/100% 55% no-repeat}
+.at-jam{border-radius:30% 30% 45% 45%;background:linear-gradient(#bff2e8 0 22%,#7fd0c6 23%,#4aa7c0)}
+.at-pepper{background:linear-gradient(60deg,transparent 30%,#ff4a2a 31% 69%,transparent 70%);border-radius:60% 10% 60% 10%}
+.at-shroom{background:radial-gradient(ellipse at 50% 30%,#e8534a 0 36%,transparent 37%),linear-gradient(90deg,transparent 40%,#f4ead6 41% 59%,transparent 60%) bottom/100% 52% no-repeat}
+.at-supply .at-btn,.at-supply button{margin-left:.5em}

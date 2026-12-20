@@ -21,7 +21,7 @@ const url=pathToFileURL(path.resolve(__dirname,'../验收/旷野测试/index.htm
    const key=k=>{a.keyOn(k);a.up(k)}
    for(let [x,z]of a.raw.chests.map(q=>[q.pos.x,q.pos.z])){a.set(x,z);step(.05);key('e');if(a.snapshot.view==='memory'){key('e');key('e')}step(.07)}
    if(Object.keys(a.snapshot.data.jewels).length!==l*3)throw Error('crystal '+l+' '+JSON.stringify(a.snapshot.data.jewels))
-   for(let f of a.raw.foes.filter(f=>!f.side)){
+   for(let f of a.raw.foes.filter(f=>f.town)){
     a.set(f.pos.x,f.pos.z+2.41);a.keyOn('j');step(4.1);a.up('j')
    }
    log.push(['enemies',a.snapshot.data.defeated,a.snapshot.hp])

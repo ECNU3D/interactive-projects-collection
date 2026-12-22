@@ -21,19 +21,28 @@ T.ShaderChunk.fog_fragment=`#ifdef USE_FOG
  gl_FragColor.rgb=mix(gl_FragColor.rgb,fogColor,fogFactor);
 #endif`
 const Grade={
- uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0},rays:{value:1}},
+ uniforms:{tDiffuse:{value:null},sun:{value:new T.Vector2(.5,.8)},sunVis:{value:0},aspect:{value:1},vignette:{value:.32},sat:{value:1.08},warmth:{value:1},dusk:{value:0},heat:{value:0},time:{value:0},flash:{value:0},rays:{value:1},contrast:{value:.32},calm:{value:1}},
  vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sun;uniform float sunVis,aspect,vignette,sat,warmth,dusk,heat,time,flash,rays;varying vec2 vUv;
+ fragmentShader:`uniform sampler2D tDiffuse;uniform vec2 sun;uniform float sunVis,aspect,vignette,sat,warmth,dusk,heat,time,flash,rays,contrast,calm;varying vec2 vUv;
  void main(){
   vec2 uv=vUv;
   if(heat>.001){float hk=heat*smoothstep(.75,.15,vUv.y)*(1.-smoothstep(.25,.5,abs(vUv.x-.5)));uv.x+=hk*.0022*sin(uv.y*64.+time*9.);uv.y+=hk*.0014*cos(uv.x*51.+time*7.);}
   vec4 src=texture2D(tDiffuse,uv);vec3 c=src.rgb;
   float l=dot(c,vec3(.2126,.7152,.0722));
+  // 压低黄绿色和过于鲜艳的颜色：草地、树冠的荧光绿偏向橄榄绿，整体饱和度降一些
+  float hi=max(c.r,max(c.g,c.b)),lo=min(c.r,min(c.g,c.b)),chroma=(hi-lo)/(hi+1e-4);
+  float lime=smoothstep(0.,.22,c.g-c.b)*smoothstep(-.18,.06,c.g-c.r);
+  c=mix(c,vec3(l),calm*(.26*lime+.2*smoothstep(.5,.95,chroma)));
+  c*=1.-calm*.1*lime;
   c=mix(vec3(l),c,sat);
-  vec3 cool=vec3(.93,.97,1.07),warm=vec3(1.05,1.0,.92);
+  vec3 cool=vec3(.9,.96,1.09),warm=vec3(1.06,1.0,.91);
   c*=mix(vec3(1.),mix(cool,warm,smoothstep(.04,.62,l)),warmth);
   c=mix(c,c*vec3(1.08,.9,.8),dusk*.35);
   c=c*(1.+c*.06)/(1.+c*.13);
+  // 对比曲线：在接近人眼感受的亮度上做 S 形调整，暗部更沉，亮部更通透
+  vec3 pc=pow(max(c,0.),vec3(1./2.2)),qc=clamp(pc,0.,1.);
+  qc=mix(qc,qc*qc*(3.-2.*qc),contrast);
+  c=pow(qc+max(pc-1.,0.),vec3(2.2));
   vec2 d=(vUv-sun)*vec2(aspect,1.);float r=dot(d,d);
   vec3 glare=vec3(1.,.88,.66)*(.18*exp(-r*9.)+.055*exp(-r*1.1));
   vec2 ghost=(vec2(.5)-sun)*vec2(aspect,1.);
@@ -47,6 +56,7 @@ const Grade={
   }
   vec2 v=vUv-.5;c*=1.-vignette*smoothstep(.12,.62,dot(v,v)*1.9);
   c+=vec3(1.,.95,.8)*flash;
+  c+=(fract(sin(dot(vUv*vec2(1733.,947.)+time*7.,vec2(12.9898,78.233)))*43758.5453)-.5)*.006;
   gl_FragColor=vec4(c,src.a);
  }`
 }
@@ -74,7 +84,9 @@ export function postfx(renderer){
   }
   u.dusk.value=mode==='field'?Math.max(0,1-Math.abs(day-.55)*3)*.8:0
   u.warmth.value=mode==='indoor'?1.25:mode==='depths'?.55:1
-  u.sat.value=mode==='depths'?.98:mode==='arena'?1.12:1.08
+  u.sat.value=mode==='depths'?.94:mode==='arena'?1.02:.97
+  u.contrast.value=mode==='indoor'?.2:mode==='depths'?.26:.32
+  u.calm.value=mode==='field'?1:.6
   u.vignette.value=mode==='depths'?.5:mode==='arena'?.38:.3
   bloom.strength=mode==='field'?.28+.22*(1-day):mode==='depths'?.48:.34
   bloom.threshold=mode==='field'?.82+.1*day:.72

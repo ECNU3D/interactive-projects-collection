@@ -205,9 +205,13 @@ export function buildWorld(scene,level=1,sites=null){
    const n=new V();
    for(let i=0,len=idx?idx.count:ps.count;i<len;i++){
     const j=idx?idx.getX(i):i;
-    n.fromBufferAttribute(ns,j).applyMatrix3(normals).normalize();
-    let q=Math.max(0,n.dot(sdir)),v=sky||(.56+q*.64+n.y*.084);
-    append(scratch.fromBufferAttribute(ps,j).applyMatrix4(trans),q,col,v);
+    // 树冠用球面法线，明暗从受光面平滑过渡到背光面，不再一块一块；树冠下半部分再压暗一些
+    const leaf=geom===orb&&swayBase!=null;
+    (leaf?n.fromBufferAttribute(ps,j):n.fromBufferAttribute(ns,j)).applyMatrix3(normals).normalize();
+    let q=Math.max(0,n.dot(sdir)),v=sky||(.47+q*.74+n.y*.09);
+    scratch.fromBufferAttribute(ps,j).applyMatrix4(trans);
+    if(leaf&&!sky){const rel=(scratch.y-swayBase)/Math.max(.1,swayTop);v=(.4+q*.62+n.y*.14)*(.74+.34*Math.min(1,Math.max(0,(rel-.35)/.6)))}
+    append(scratch,q,col,v);
    }
  }
  function tri(p,q,r,c,k=1){for(let v of [p,q,r])append(scratch.set(...v).applyMatrix4(frame),1,c,k)}
@@ -407,12 +411,12 @@ export function buildWorld(scene,level=1,sites=null){
    }
    for(let j=0;j<6;j++){
     let f=j*2.44,x1=cos(f)*(j<4?1:.428),z1=sin(f)*(j<4?1:.421),y1=2.26+j*.294;
-    let tone=L===7?['#af4674','#e2749c','#ff8794','#ffbbc2','#f98e9b','#ffc9c5'][j]:['#257b51','#469345','#74b938','#9acb39','#76c534','#aede43'][j];
+    let tone=L===7?['#af4674','#e2749c','#ff8794','#ffbbc2','#f98e9b','#ffc9c5'][j]:['#2a5e43','#3d7440','#5e8e3c','#7a9c42','#678f3c','#8fae4e'][j];
     ball(x1,y1,z1,1.29,1.094,1.28,tone,f);
     ball(x1-.36,y1+.621,z1+.092,.831,.592,.784,tone,f+.157);
     if(j>1)for(let n=0;n<6;n++){
      let m=f+n*1.291;
-     ball(x1-.257+.786*sin(m),y1+.482+.358*cos(m*3),z1+.813*cos(m),.504,.44,.512,n%2?tone:(L===7?'#ffaccf':j===2?'#82be43':'#a4d94a'),m)
+     ball(x1-.257+.786*sin(m),y1+.482+.358*cos(m*3),z1+.813*cos(m),.504,.44,.512,n%2?tone:(L===7?'#ffaccf':j===2?'#6f9842':'#8aae4c'),m)
     }
    }
   });swayFrom(null)

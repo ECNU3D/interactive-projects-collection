@@ -218,7 +218,8 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
   blob(0,0,b,b,g);ctx.restore()
  }
  // Stone strata pick up sunlight on the exposed faces of broken ridges.
- const stone=new T.Color(rock),chalk=new T.Color(L===4?'#c4eeff':L===5?'#70748a':L===7?'#d47770':'#f8b979');
+ // 岩层颜色往灰褐色靠，条纹不再是糖果一样的橙红色
+ const stone=new T.Color(rock).lerp(new T.Color('#7f776f'),.5),chalk=new T.Color(L===4?'#c4eeff':L===5?'#70748a':L===7?'#c3958f':'#cfb89a');
  for(let p of peaks)p.y=ground(p.x,p.z);
  const [det,detail]=texture(384);textures.add(detail);
  det.fillStyle='#bbb';det.fillRect(0,0,384,384);
@@ -253,8 +254,8 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
     vec3 coord=strata.xyz;
     float bend=sin(dot(coord.xz,vec2(.24,.16)))+sin(dot(coord.xz,vec2(-.48,.21)))*.69;
     float reveal=smoothstep(.42,.79,strata.w+bend*.066+.142*(t-.55))*smoothstep(.72,2.55,measure);
-    float band=coord.y*.84+bend+.92*sin(dot(coord.xz,vec2(.098,.073)));
-    float shelf=.15+.21*smoothstep(-.34,.74,sin(.45*band))+.23*smoothstep(.18,.72,sin(2.4*band))+.12*smoothstep(.2,.78,sin(.32*band));
+    float band=coord.y*.84+bend+.92*sin(dot(coord.xz,vec2(.098,.073)))+.9*t;
+    float shelf=.15+.21*smoothstep(-.34,.74,sin(.45*band))+.11*smoothstep(.18,.72,sin(2.4*band))+.12*smoothstep(.2,.78,sin(.32*band));
     diffuseColor.rgb*=.765+.47*t;
     diffuseColor.rgb=mix(diffuseColor.rgb,diffuse*mix(clay,chalk,shelf)*(.86+.18*t),reveal);
     float roadFactor=1.-smoothstep(-.84,.12,measure);
@@ -269,7 +270,7 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
     // 按太阳方向给地形加明暗：向阳坡亮、背阴坡暗，夜里差别变小
     vec3 fn=normalize(cross(dFdx(coord),dFdy(coord)));if(fn.y<0.)fn=-fn;
     float lam=dot(fn,normalize(scorchSun.xyz));
-    diffuseColor.rgb*=mix(1.,mix(.8,1.12,smoothstep(-.15,.75,lam)),.75*scorchSun.w*(1.-roadFactor*.5));`)
+    diffuseColor.rgb*=mix(1.,mix(.66,1.14,smoothstep(-.15,.75,lam)),.8*scorchSun.w*(1.-roadFactor*.5));`)
  };
  // Terrain tiles are frustum-culled independently; normals share the same
  // neighbouring height samples on either side of a tile boundary.
@@ -291,19 +292,22 @@ export function countryside({L,sites,pal,add,texture,textures,PRNG}){
   for(let [key,buf,n]of [['position',positions,3],['color',tints,3],['laneSdf',roadsdf,1],['grade',slopes,1],['uv',uv,2]])geo.setAttribute(key,new T.Float32BufferAttribute(buf,n));
   geo.setIndex(indices);geo.computeBoundingSphere();add(geo,mat,'Upland • '+cx+'/'+cz);
  }
- const waterY=-.407,seaColor=L===4?'#86ecff':L===5?'#33a9b6':L===6?'#26bdd1':'#39bed0';
+ // 水色压暗、降低饱和度；斜着看时混入天色，正下方能看出水的深色
+ const waterY=-.407,seaColor=L===4?'#7fc6d6':L===5?'#2c7f8b':L===6?'#2b8c9c':'#33909f';
  const waves={value:0};
  const wm=new T.MeshBasicMaterial({color:seaColor});
  wm.onBeforeCompile=sh=>{
-  sh.uniforms.phase=waves;bindScorch(sh);
-  sh.vertexShader='varying vec2 riverPoint;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nriverPoint=position.xy;');
-  sh.fragmentShader=scorchGLSL+'varying vec2 riverPoint; uniform float phase;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
+  sh.uniforms.phase=waves;sh.uniforms.skyTint={value:new T.Color(pal[1])};bindScorch(sh);
+  sh.vertexShader='varying vec2 riverPoint;varying vec3 toEye;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nriverPoint=position.xy;toEye=cameraPosition-(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.fragmentShader=scorchGLSL+'varying vec2 riverPoint;varying vec3 toEye; uniform float phase; uniform vec3 skyTint;\n'+sh.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>
     vec2 p=riverPoint;float t=phase;
     float slow=.56*sin(p.x*.19+p.y*.28+.27*t)+sin(p.y*.4+p.x*.042-.22*t);
     float slope=sin(p.x*.54+p.y*.048+t);
     float w=sin(p.y*2.726+.84*slope+slow+t)+sin(p.y*3.61+.413*p.x+.84*slow-1.42*t)+.53*sin(p.x*1.17+p.y*6.31+.44*t);
     diffuseColor.rgb*=.956+.088*w+.097*slow;
-    diffuseColor.rgb+=vec3(.49,.54,.6)*smoothstep(1.868,2.28,w);
+    diffuseColor.rgb+=vec3(.3,.34,.38)*smoothstep(2.0,2.4,w);
+    float fres=pow(1.-clamp(normalize(toEye).y,0.,1.),3.);
+    diffuseColor.rgb=mix(diffuseColor.rgb*.82,skyTint*.92,fres*.62);
     // 阳光在水面上的闪光，白天才有
     float glint=pow(max(0.,sin(p.x*3.7+t*2.3+slow*2.)*sin(-p.y*3.1+t*1.7)*sin(p.x*.9-p.y*1.3+t*.6)),70.)+pow(max(0.,sin(p.x*5.3-t*2.9)*sin(-p.y*4.9+t*2.1+slope)*sin(p.y*.7+t)),90.);
     diffuseColor.rgb+=vec3(1.,.97,.88)*min(glint,1.)*.75*scorchSun.w;

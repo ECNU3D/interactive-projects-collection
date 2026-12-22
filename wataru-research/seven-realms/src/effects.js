@@ -67,7 +67,57 @@ export function fx(scene,floor=()=>0){
    let o=new T.Mesh(line,new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}))
    o.rotation.x=-Math.PI/2;o.scale.set(2.6*r,1.95*r,1);field.add(o);shadows.push({root,o});return o
  }
+ // 挥砍拖尾：记录最近一小段时间里剑身根部和剑尖的位置，连成一条渐隐的光带。
+ // 两帧之间剑尖转过的角度很大，所以中间按圆弧补点，光带才是弯的。
+ const trails=[]
+ function trail(color=0xfff1c0){
+   const N=48,pos=new Float32Array(N*6),col=new Float32Array(N*6),g=new T.BufferGeometry()
+   g.setAttribute('position',new T.BufferAttribute(pos,3));g.setAttribute('color',new T.BufferAttribute(col,3))
+   const idx=[];for(let i=0;i<N-1;i++){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)};g.setIndex(idx)
+   const m=new T.MeshBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.DoubleSide,toneMapped:false})
+   const o=new T.Mesh(g,m);o.frustumCulled=false;o.renderOrder=6;field.add(o)
+   const tint=new T.Color(color),pts=[],last={b:new T.Vector3(),t:new T.Vector3(),ok:false}
+   const db=new T.Vector3(),dt0=new T.Vector3(),d1=new T.Vector3()
+   function add(b,t,age){pts.push({b:b.clone(),t:t.clone(),age});if(pts.length>N)pts.shift()}
+   const q={life:.13,
+     push(b,t){
+       if(last.ok){
+         db.subVectors(last.t,last.b);d1.subVectors(t,b);const l0=db.length(),l1=d1.length()
+         const steps=Math.min(6,Math.ceil(db.normalize().angleTo(d1.normalize())/.12))
+         for(let i=1;i<steps;i++){const k=i/steps;dt0.lerpVectors(last.b,b,k);const dir=db.clone().lerp(d1,k).normalize();add(dt0,dt0.clone().addScaledVector(dir,l0+(l1-l0)*k),(1-k)*.016)}
+       }
+       add(b,t,0);last.b.copy(b);last.t.copy(t);last.ok=true
+     },
+     cut(){last.ok=false},
+     step(dt){
+       for(const p of pts)p.age+=dt
+       while(pts.length&&pts[0].age>q.life)pts.shift()
+       const n=pts.length;o.visible=n>1
+       for(let i=0;i<N;i++){
+         const p=pts[Math.min(i,n-1)]||{b:dt0,t:dt0,age:1}
+         const f=i<n?Math.pow(1-p.age/q.life,1.6):0
+         pos.set([p.b.x,p.b.y,p.b.z,p.t.x,p.t.y,p.t.z],i*6)
+         col.set([tint.r*f*.25,tint.g*f*.25,tint.b*f*.25,tint.r*f*1.4,tint.g*f*1.4,tint.b*f*1.4],i*6)
+       }
+       g.attributes.position.needsUpdate=g.attributes.color.needsUpdate=true
+       g.setDrawRange(0,Math.max(0,n-1)*6)
+     },
+     color(c){tint.set(c)},
+     dispose(){o.removeFromParent();g.dispose();m.dispose();trails.splice(trails.indexOf(q),1)}}
+   trails.push(q);return q
+ }
+ // 落地、急停、翻滚时脚下扬起的尘土，用柔和的圆形贴图慢慢散开
+ const puffTex=(()=>{let el=document.createElement('canvas');el.width=el.height=64;let ctx=el.getContext('2d'),g=ctx.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,.85)');g.addColorStop(.5,'rgba(255,255,255,.35)');g.addColorStop(1,'rgba(255,255,255,0)');ctx.fillStyle=g;ctx.fillRect(0,0,64,64);return new T.CanvasTexture(el)})()
+ function dust(p,n=6,size=1,color=0xd9c7a2){
+   for(let i=0;i<n;i++){
+     const a=Math.random()*TAU,v=(.6+Math.random()*1.4)*size,s=new T.Sprite(new T.SpriteMaterial({map:puffTex,color,transparent:true,depthWrite:false,opacity:.5}))
+     s.position.set(p.x+Math.sin(a)*.2*size,p.y+.15,p.z+Math.cos(a)*.2*size);field.add(s)
+     const life=.45+Math.random()*.35
+     active.push({o:s,t:life,age:0,upd:(o,t,dt)=>{o.position.x+=Math.sin(a)*v*dt*(1-t);o.position.z+=Math.cos(a)*v*dt*(1-t);o.position.y+=dt*.5*size;o.scale.setScalar((.35+t*1.1)*size);o.material.opacity=.45*(1-t)}})
+   }
+ }
  function update(dt,project){
+   for(const q of trails)q.step(dt)
    for(let {root,o} of shadows){o.visible=root.visible;o.position.copy(root.position);if(o.visible){o.position.y=.052+floor(o.position.x,o.position.z);o.material.opacity=1/(1+Math.max(0,root.position.y-o.position.y))}}
    for(let i=active.length-1;i>=0;i--){let q=active[i];q.age+=dt
      if(q.age>=q.t){field.remove(q.o);q.o.material.dispose();active.splice(i,1)}else q.upd(q.o,q.age/q.t,dt)
@@ -76,6 +126,6 @@ export function fx(scene,floor=()=>0){
     if(q.age>.87){q.el.remove();texts.splice(i,1)}else{q.el.style.opacity=Math.min(1,3-q.age*3.5);project(q.el,q.p,0)}
    }
  }
- function dispose(){field.removeFromParent();field.traverse(o=>o.material?.dispose());shadowTex.dispose();geometries.forEach(g=>g.dispose());texts.forEach(q=>q.el.remove())}
- return {update,beam,burst,wave,slash,shadow,number,decal,dispose}
+ function dispose(){for(const q of [...trails])q.dispose();field.removeFromParent();field.traverse(o=>o.material?.dispose());shadowTex.dispose();puffTex.dispose();geometries.forEach(g=>g.dispose());texts.forEach(q=>q.el.remove())}
+ return {update,beam,burst,wave,slash,shadow,number,decal,dispose,trail,dust}
 }

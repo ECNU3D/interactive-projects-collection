@@ -9,7 +9,7 @@ let shade
 import {sites as towns} from './sites.js'
 import {beginRecords,expedition} from './expedition.js'
 import {outdoors} from './outdoors.js'
-let field,sky,camLift=0
+let field,sky,camLift=0,camRun=0,camLook=null
 import * as T from 'three'
 import {buildWorld} from './world.js'
 import {createPuzzle} from './puzzles.js'
@@ -77,7 +77,8 @@ let scene,world,puzzle,actors=[],effects,level=1,c=chapters[0],view='loading',st
 let yaw=0,tilt=.34,zoom=1,lastDrag=-10,shake=0,slow=0,immune=0,ending=false,protect=0,formCd=0
 let punch=0,slowmo=0,flurry=0,lock=null,buffer=null,lockMark=null,endure=()=>(1+.15*Object.keys(data.trials||{}).length)*(player.swift>0?1.5:1),fireCount=()=>Object.keys(data.fire||{}).filter(k=>/^\d-(\d|p)$/.test(k)).length
 let toastT=0,bannerT=0,flashT=0,hitStop=0,hot=new Set(),pressed=new Set(),stick={x:0,y:0},nextTalk,pending,wonTime=0,serial=0
-const poseOpt={carry:false}
+const poseOpt={carry:false},bladeA=new T.Vector3(),bladeB=new T.Vector3()
+let bladeFx=null
 const player={body:null,pos:V(),hp:100,cap:100,st:100,en:40,face:PI,motion:'idle',duration:0,remaining:0,combo:0,chain:0,guard:0,walk:0}
 const P=()=>player.pos
 const playing=()=>view==='game',isMech=()=>state==='arena'||state==='heart'
@@ -183,7 +184,7 @@ function clearScene(){
  }
  scene=new T.Scene();actors=[];foes=[];boss=null;chests=[];orbs=[];shots=[];traps=[];labels=[];current=null;focus=null
  $('labels').replaceChildren();for(let id of ['toast','announce','prompt','boss'])$(id).hidden=true
- effects=fx(scene,(x,z)=>world?.ground(x,z)||0);world=null;puzzle=null;worldTime=toastT=bannerT=flashT=shake=hitStop=0;$('flash').style.opacity=0
+ effects=fx(scene,(x,z)=>world?.ground(x,z)||0);bladeFx=null;world=null;puzzle=null;worldTime=toastT=bannerT=flashT=shake=hitStop=0;$('flash').style.opacity=0
 }
 async function actor(id,h,x,z,a=0){
  const u=await loadActor(id,h);actors.push(u);scene.add(u.root);u.id=id;u.root.position.set(x,world.ground(x,z),z);u.root.rotation.y=a;effects.shadow(u.root,h*.43);return u
@@ -220,9 +221,9 @@ async function load(l){
  if(req!==serial)return
  for(let a of [baseMech,mech,boss])a.root.visible=false
  boss=entity(boss,366+l*47,0,true)
- Object.assign(player,{flame:0,cap:110+jewels()*4+fireCount()*3+spiritCount(data)+chiefOpened(data)*5,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
+ Object.assign(player,{spd:0,head:PI,lean:0,bank:0,land:0,flame:0,cap:110+jewels()*4+fireCount()*3+spiritCount(data)+chiefOpened(data)*5,st:100,en:45,motion:'idle',remaining:0,chain:0,combo:0,face:PI,guard:0,jump:0,vy:0})
  player.hp=player.cap;puppet(hero);immune=slow=formCd=wonTime=protect=0;ending=false
- yaw=0;tilt=.286;zoom=1;lastDrag=-10
+ yaw=0;tilt=.24;zoom=1;lastDrag=-10;camLook=null
  async function spawn(pos,i,side=false,kind='grunt'){
     const h=kind==='chief'?5.6:kind==='thrower'?2.3:kind==='shield'?2.85:side?2.64:2.48
     // 投石手用本层魔兵加石袋；盾牌兵从第二层起用上一层出现过的魔兵
@@ -379,8 +380,8 @@ function closeRoom(restore=true){
 }
 function land(pos){
  camFit=1;P().copy(pos)
- Object.assign(player,{jump:0,vy:0,glide:false,climb:false,plunge:false,autoWing:false,remaining:0,chain:0,guard:0,face:PI,motion:'idle',st:100})
- yaw=0;tilt=.28;immune=1;camLift=0;player.body.root.rotation.y=PI;cameraStep(1)
+ Object.assign(player,{jump:0,vy:0,glide:false,climb:false,plunge:false,autoWing:false,remaining:0,chain:0,guard:0,face:PI,head:PI,spd:0,motion:'idle',st:100})
+ camLook=null;yaw=0;tilt=.24;immune=1;camLift=0;player.body.root.rotation.y=PI;cameraStep(1)
 }
 function mainTarget(){
  if(state==='bridge')return {pos:V(0,0,-618),text:'虹桥 · 北门'}
@@ -670,7 +671,8 @@ function strike(ult){
     else for(let i=0;i<3;i++)effects.wave(P(),c.color,5.2+i*2,.45+.13*i,.15+.31*i)
    }
  let dmg=ult?(p.body===baseMech?68:[0,96,83,142,94,131,99,122][level]):(b?(p.body===baseMech?24:30):23)+[0,4,15][p.combo]
- effects.slash(P(),p.face,b?4.35:2.36,ult?0xffec7f:b?c.color:0xfff3b2,b,p.combo===1)
+ // 徒步普通斩击用剑尖拖尾表现，只有绝技和龙神丸保留扇形剑光
+ if(b||ult||!p.body.blade)effects.slash(P(),p.face,b?4.35:2.36,ult?0xffec7f:b?c.color:0xfff3b2,b,p.combo===1)
  if(ult){
    effects.wave(P(),b?c.color:0xffd963,reach,.53);effects.burst(P().clone().add(V(0,1.5,0)),0xffde52,34,2);shake=.21
  }
@@ -737,7 +739,7 @@ function updatePlayer(dt){
  pos.y+=p.vy*dt
  p.climb=false
  if(want('space')&&!p.swim&&p.st>=23&&(!p.remaining||(p.motion!=='roll'&&p.motion!=='skill'))&&p.jump===0){
-   take('space');p.roll=go>.1?aim:p.face;p.st-=23;immune=.51;p.rollAt=ticks;p.rollFrom=pos.clone();sound.sfx('roll');setMove('roll',.41)
+   take('space');p.roll=go>.1?aim:p.face;p.st-=23;immune=.51;p.rollAt=ticks;p.rollFrom=pos.clone();sound.sfx('roll');setMove('roll',.41);if(!b&&!p.swim)effects.dust(pos,5,.9)
  }
  const guard=!p.glide&&hot.has('k')&&p.st>0&&!p.remaining
  p.guard=guard?p.guard+dt:0
@@ -750,6 +752,7 @@ function updatePlayer(dt){
    if(ult){p.en=0;immune=1.03;announce(p.body===mech?c.skill:b?'登龙剑 · 破天':'登龙剑 · 旋风斩','',1);sound.sfx('skill')}
    else sound.sfx(p.combo===2?'swingHeavy':'swing',b?.7:1+p.combo*.12)
    if(d<(b?10:5.7))p.face=angle(pos,focus.pos)
+   else if(!b&&go>.1)p.face=p.head=aim
    setMove(ult?'skill':'attack',ult?.92:(b?.59:.453)+(p.combo===2?.11:0))
  }
  let running=false
@@ -762,12 +765,17 @@ function updatePlayer(dt){
     }
  }else if(p.remaining>0){
    let old=p.remaining;p.remaining=reduce(p.remaining,dt)
-   if(p.motion==='roll'){p.face=p.roll;move(pos,p.roll,dt*(b?14.2:10.7))}
+   if(p.motion==='roll'){p.face=p.head=p.roll;p.spd=6;move(pos,p.roll,dt*(b?14.2:10.7))}
    else if(p.motion==='attack'||p.motion==='skill'){
+     p.spd=0;p.head=p.face
      if(d<(b?9:5.5)&&d>(b?4:2.2)&&old>p.duration/2)move(pos,p.face,(b?6.7:5)*dt)
+     // 没有目标时也向前踏半步，第三刀跳劈踏得更远
+     else if(!b&&d>=5.5&&old>p.duration*.38&&old<p.duration*.85)move(pos,p.face,(p.combo===2?2.2:1.2)*dt)
      if(old>p.duration/2&&p.remaining<=p.duration/2)strike(p.motion==='skill')
    }
  }else{
+   // 移动带惯性：起步约 0.25 秒加到全速，松手后滑行一小段才停下；高速时转向变慢，猛地反向会急停
+   let want=0,head=p.head??p.face
    if(go>.08){
      let sprint=!guard&&fast&&p.st>3&&!p.jump
      p.noise=sprint?2:1
@@ -785,16 +793,32 @@ function updatePlayer(dt){
      }
      if(p.swim){speed=(sprint?4.8:3.1)*(slow?.54:1);p.climb=false}
      if(env?.carrying)speed*=.8
-     move(pos,aim,speed*dt*Math.min(1,go));running=true
-     const stride=b?2.8:1.55,before=Math.floor(p.walk/stride);p.walk+=dt*speed
+     want=speed*Math.min(1,go)
+     const back=Math.abs(Math.atan2(Math.sin(aim-head),Math.cos(aim-head)))
+     if(!b&&!room&&!p.swim&&!p.climb&&!p.jump&&back>2.3&&(p.spd||0)>5.2){
+       p.spd*=.25;head=aim;p.skid=.2;effects.dust(pos,7,1.1);sound.sfx('step',level===4?3:1)
+     }else if(back>1.9){head=aim;p.spd=Math.min(p.spd||0,3)}
+     const rate=b||room||p.climb||p.swim?20:mix(26,14,clamp(((p.spd||0)-4)/9))
+     head=turn(head,aim,Math.min(1,dt*rate))
+     if(p.climb)p.spd=want
+     if(p.swim)p.st-=dt*(sprint?16:3)/endure()
+     else if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)/endure()
+   }
+   const gain=want>(p.spd||0)?(b?40:p.jump?13:p.spd<2?34:22):(want>0?30:p.jump?5:40)
+   p.spd=want>(p.spd||0)?Math.min(want,(p.spd||0)+gain*dt):Math.max(want,(p.spd||0)-gain*dt)
+   if(p.spd>.05){
+     move(pos,head,p.spd*dt);running=p.spd>.6
+     const stride=b?2.8:1.55,before=Math.floor(p.walk/stride);p.walk+=dt*p.spd
      if(Math.floor(p.walk/stride)!==before&&!p.jump){
        if(b)sound.sfx('land',.45)
        else sound.sfx('step',room?2:level===4?3:world.land?.road(pos.x,pos.z).d<0?2:1)
      }
-     if(p.swim)p.st-=dt*(sprint?16:3)/endure()
-     else if(sprint&&!p.climb)p.st-=dt*(cruising?1.1:11)/endure()
-     if(!guard&&!b)p.face=turn(p.face,aim,Math.min(1,dt*20))
    }
+   const turned=Math.atan2(Math.sin(head-(p.head??head)),Math.cos(head-(p.head??head))),swerve=Math.abs(turned)>.5?0:turned/Math.max(dt,1e-3)
+   p.bank=mix(p.bank||0,clamp(-swerve*(p.spd||0)*.0065,-.26,.26),1-Math.exp(-dt*9))
+   p.lean=mix(p.lean||0,clamp(((want-(p.spd||0))>.5?.12:0)+(p.spd||0)*.016-(p.skid>0?.25:0),-.25,.3),1-Math.exp(-dt*7))
+   p.skid=reduce(p.skid||0,dt);p.head=head
+   if(go>.08&&!guard&&!b)p.face=turn(p.face,head,Math.min(1,dt*22))
    if((b||guard||lock)&&focus)p.face=turn(p.face,angle(pos,focus.pos),Math.min(1,dt*18))
    p.motion=guard?'guard':p.jump?'jump':running?'run':'idle'
  }
@@ -811,7 +835,7 @@ function updatePlayer(dt){
  if(!b&&!room&&!p.glide&&waterY-floor>1.05){floor=Math.max(floor,swimY);swimming=true}
  if(pos.y<=floor||(!p.jump&&floor>=oldGround-.49)){
     if((p.vy< -10||p.glide)&&!b)effects.wave(V(pos.x,floor,pos.z),0xf5e3a4,1.35,.29)
-    if(p.jump>.4&&!p.plunge)sound.sfx('land',clamp(-p.vy/16,.25,1))
+    if(p.jump>.4&&!p.plunge){sound.sfx('land',clamp(-p.vy/16,.25,1));p.land=Math.max(p.land||0,clamp((-p.vy-4)/12,.18,1));if(p.vy< -9&&!swimming)effects.dust(V(pos.x,floor,pos.z),8,1.2)}
     pos.y=floor;p.jump=p.vy=0;p.glide=p.autoWing=false
     if(p.plunge){
        p.plunge=false;shake=.28;immune=.56
@@ -836,7 +860,17 @@ function updatePlayer(dt){
  const swimPose=p.swim&&!b&&!p.remaining&&!p.jump
  const phase=swimPose?(running?(p.walk/2.6)%1:(worldTime*.42)%1):p.remaining?1-p.remaining/p.duration:p.glide?worldTime%1:p.climb?(p.walk/1.38)%1:p.jump?clamp((7.8-p.vy)/15.6):running?(p.walk/(b?5.6:3.1))%1:1
  poseOpt.carry=!b&&!!env?.carrying
+ p.land=reduce(p.land||0,dt*3.2)
+ poseOpt.combo=!b&&p.motion==='attack'?p.combo:null
+ poseOpt.speed=b?null:running?(p.spd||0):null
+ poseOpt.lean=b?0:p.lean||0;poseOpt.bank=b?0:p.bank||0;poseOpt.land=b?0:p.land
  p.body.update(dt,swimPose?'swim':p.motion==='skill'?'attack':p.motion,phase,worldTime,poseOpt)
+ if(!b&&p.body.blade){
+   bladeFx||=effects.trail()
+   if(p.motion==='attack'&&p.remaining>0&&phase>.26&&phase<.74&&p.body.blade(bladeA,bladeB)){
+     bladeFx.color(player.flame>0?0xff8a3a:flurry>0?0xffd34a:0xdff4ff);bladeFx.push(bladeA,bladeB)
+   }else bladeFx.cut()
+ }
 }
 
 // Attacks share their telegraph geometry with the damage query.
@@ -1071,9 +1105,20 @@ function cameraStep(dt){
      const distance=dist(pos,boss.pos)
      yaw=turn(yaw,angle(boss.pos,pos)+(portrait?.43:.91)*clamp((14-distance)/9),1-Math.exp(-dt*4.1))
    }
-   let dis=(b?11.62:room?6.7:player.glide?8.55:6.25)*zoom*(portrait?1.23:1)
-   let h=b?1.65:1.12
-   let look=pos.clone();look.y+=h-Math.min(1.05,player.jump*(player.glide?.09:.38))
+   // 跑动时镜头慢慢转到人物身后，横向跑得越多转得越快；拖动视角或锁定敌人后先不自动转
+   const run=!b&&!room&&!lock?clamp(((player.spd||0)-1.5)/7):0
+   if(run>0&&ticks-lastDrag>1.4&&!player.remaining){
+     const side=Math.abs(Math.sin(player.face-(yaw+PI)))
+     yaw=turn(yaw,player.face+PI,1-Math.exp(-dt*1.05*side*run))
+   }
+   camRun=mix(camRun,!b&&!room&&(player.spd||0)>7.5?1:0,1-Math.exp(-dt*3))
+   let dis=(b?11.62:room?6.7:player.glide?8.55:5.45+camRun*.8)*zoom*(portrait?1.23:1)
+   let h=b?1.65:room?1.12:1.32
+   let target=pos.clone();target.y+=h-Math.min(1.05,player.jump*(player.glide?.09:.38))
+   // 视点平滑跟随：水平方向跟得紧，上下方向慢一些，跳跃和台阶不会让画面一跳一跳
+   if(!camLook||camLook.distanceTo(target)>6)camLook=target.clone()
+   else if(dt>0){const kx=1-Math.exp(-dt*15),ky=1-Math.exp(-dt*(player.glide?5:8.5));camLook.x=mix(camLook.x,target.x,kx);camLook.z=mix(camLook.z,target.z,kx);camLook.y=mix(camLook.y,target.y,ky)}
+   let look=camLook.clone()
    if(b)move(look,angle(pos,boss.pos),Math.min(3.1,dist(pos,boss.pos)*.46))
    const pitch=b?tilt+.15:room?clamp(tilt,.18,1.12):tilt+(player.glide?.165:0);const dest=move(look.clone(),yaw,dis*Math.cos(pitch));dest.y+=dis*Math.sin(pitch)
    if(room)room.camera?.(look,dest)
@@ -1106,10 +1151,11 @@ function cameraStep(dt){
      camLift=mix(camLift,lift,1-Math.exp(-dt*(lift>camLift?12:6)))
      dest.y=Math.max(world.ground(dest.x,dest.z)+.89,dest.y+camLift)
    }
-   camera.fov=(b?61:room?63:player.glide?65:58)-punch*2.4;camera.position.copy(dest)
+   camera.fov=(b?61:room?63:player.glide?65:54+camRun*6)-punch*2.4;camera.position.copy(dest)
    if(punch>0)camera.position.lerp(look,.045*punch)
    camera.lookAt(look)
-   if(shake>0){const k=shake*.8;camera.position.x+=(Math.random()-.5)*k;camera.position.y+=(Math.random()-.5)*k;camera.position.z+=(Math.random()-.5)*k*.5}
+   // 震屏用几组不同频率的正弦叠加，晃动连贯，不会每帧乱跳
+   if(shake>0){const k=shake*.5,t=ticks*1.0;camera.position.x+=k*(Math.sin(t*47.3)+.6*Math.sin(t*83.1+1.3));camera.position.y+=k*(Math.sin(t*53.7+.7)+.5*Math.sin(t*91.9));camera.position.z+=k*.4*Math.sin(t*61.1+2.1)}
  }
  camera.updateProjectionMatrix();camera.updateMatrixWorld()
 }

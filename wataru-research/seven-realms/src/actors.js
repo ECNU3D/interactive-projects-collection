@@ -215,6 +215,8 @@ function rigControls(scene,clip,id){
     o.quaternion.premultiply(dq);
   }
   function rest(...names){for(const n of names){const o=B(n),p=pivots.get(o);if(p)o.quaternion.copy(p.rot)}}
+  // 改变某块骨骼的静止缩放，之后每一帧回到静止姿势时都会沿用
+  function resize(name,k){const p=pivots.get(B(name));if(p)p.scale.multiplyScalar(k)}
   function blink(time){
     const t=(time+id.charCodeAt(id.length-1)*.052)%4.6;
     const amount=Math.max(0,1-Math.abs(t-.9)/.074,1-Math.abs(t-3.71)/.092);
@@ -223,7 +225,44 @@ function rigControls(scene,clip,id){
       if(j!==undefined)o.morphTargetInfluences[j]=amount;
     }
   }
-  return {skin,B,sample,home,turn,save,mix,blink,rest};
+  return {skin,B,sample,home,turn,save,mix,blink,rest,resize};
+}
+
+// 让骨骼 o 指向子骨骼 k 的方向转到朝着世界坐标点 p
+function aimBone(o,k,p){
+  const from=o.getWorldPosition(new V()),dir=k.getWorldPosition(new V()).sub(from).normalize();
+  const dq=new Q().setFromUnitVectors(dir,p.clone().sub(from).normalize());
+  o.quaternion.copy(o.parent.getWorldQuaternion(new Q()).invert().multiply(dq).multiply(o.getWorldQuaternion(new Q())));
+  o.updateMatrixWorld(true);
+}
+// 两节手臂的反向运动：手腕放到 target，肘部朝 pole 一侧弯
+function reachArm(B,s,target,pole){
+  const upper=B('upper_arm.'+s),elbow=B('forearm.'+s),hand=B('hand.'+s);
+  if(!upper||!elbow||!hand)return;
+  const a=upper.getWorldPosition(new V()),b=elbow.getWorldPosition(new V()),d=hand.getWorldPosition(new V());
+  const l1=b.distanceTo(a),l2=d.distanceTo(b),dir=target.clone().sub(a);
+  const len=clamp(dir.length(),Math.abs(l1-l2)+1e-4,l1+l2-1e-4);
+  dir.normalize();
+  const wrist=a.clone().addScaledVector(dir,len),along=(l1*l1-l2*l2+len*len)/(2*len);
+  const bend=pole.clone().addScaledVector(dir,-dir.dot(pole)).normalize();
+  const joint=a.clone().addScaledVector(dir,along).addScaledVector(bend,Math.sqrt(Math.max(0,l1*l1-along*along)));
+  aimBone(upper,elbow,joint);aimBone(elbow,hand,wrist);
+}
+// 三段连斩：每一段剑身在一个平面里扫过，手腕沿以胸前为圆心的弧线移动。
+// 参数 u 是这一段的进度，0.5 左右剑身扫过正前方，正好是伤害判定的时刻。
+const SWINGS=[
+  // 第一刀：从右后方横斩到左前方
+  {from:-2.35,to:1.55,blade:(a,u)=>[Math.sin(a),.05-.18*u,Math.cos(a)],center:[-.04,.56,.07],edge:[0,1,0],spine:[-.62,.62],hips:[-.3,.3],lean:.22,stance:1},
+  // 第二刀：从左下方反手斜撩到右上方
+  {from:2.0,to:-1.5,blade:(a,u)=>[Math.sin(a),-.5+1.15*u,Math.cos(a)],center:[0,.55,.08],edge:[.45,-.9,0],spine:[.6,-.66],hips:[.28,-.32],lean:.16,stance:-1},
+  // 第三刀：跳起举过头顶，向前下方劈砍
+  {from:2.25,to:-1.05,blade:a=>[.06,Math.sin(a),Math.cos(a)],center:[-.02,.6,.06],edge:[-1,0,0],spine:[-.12,.12],hips:[0,0],lean:.5,stance:1,slam:true}
+];
+function swingCurve(u){
+  // 0~0.3 蓄力后拉，0.3~0.62 快速挥出，之后收势并慢慢回到持剑站姿
+  if(u<.3){const k=smooth(u/.3);return {t:-.08*k,k}}
+  if(u<.62){const x=(u-.3)/.32;return {t:-.08+1.08*x*x*(3-2*x),k:1}}
+  return {t:1+.04*Math.sin((u-.62)/.38*Math.PI),k:1-smooth((u-.78)/.22)}
 }
 
 function bounds(skin){
@@ -268,19 +307,19 @@ function legChain(B,s){
 }
 // Plan ankle tracks in the sagittal plane. A flat stance interval and a shorter,
 // high heel recovery produce a planted stride without resetting the skin or its IK bake.
-function stride(turn,leg,u,sink,mech){
+function stride(turn,leg,u,sink,mech,reach=1){
   const {s,l1,l2,upper0,lower0,z0}=leg;
   const L=l1+l2;
   const support=mech?.49:.41;
   let strideZ,lift=0,toe=0;
-  const ext=L*(mech?.255:.399);
+  const ext=L*(mech?.255:.399)*reach;
   if(u<support){
     strideZ=ext*(1-2*u/support);
     toe=.09*Math.pow(1-u/support,3)-.125*Math.pow(u/support,4);
   }else{
     const t=(u-support)/(1-support),swing=Math.sin(t*Math.PI);
     strideZ=ext*(-1+2*smooth(t)-.24*Math.sin(t*tau));
-    lift=L*(mech?.178:.361)*swing*swing*(1+.365*Math.cos(Math.PI*t));
+    lift=L*(mech?.178:.361)*(.75+.25*reach)*swing*swing*(1+.365*Math.cos(Math.PI*t));
     toe=-.125+.215*smooth(t)-.63*swing*(1-t);
   }
   const down=leg.height+sink-lift,front=z0+strideZ;
@@ -464,7 +503,10 @@ export async function loadActor(id,height){
   const scene=cloneRig(resource.scene);
   const root=new T.Group(),pivot=new T.Group(),base=new T.Group();
   root.name=id;root.add(pivot);pivot.add(base);base.add(scene);
-  const {skin,B,sample,home,turn,save,mix,blink,rest}=rigControls(scene,resource.clip,id);
+  const {skin,B,sample,home,turn,save,mix,blink,rest,resize}=rigControls(scene,resource.clip,id);
+  // 人物模型原本是大头身比例，把头缩小一些，看起来更像少年而不是幼童
+  if(id[0]==='C')resize('head',.82);
+  const sword=id==='C00'?B('Sword'):null;
   const box=resource.box??(resource.box=bounds(skin));
   const natural=box.max.y-box.min.y;
   if(!Number.isFinite(natural)||natural<.00001)throw new Error('Invalid actor bounds '+id);
@@ -486,19 +528,38 @@ export async function loadActor(id,height){
   function update(dt,motion='idle',phase=0,time=0,opt=null){
     if(disposed)return;
     dt=clamp(dt,0,.1);phase=clamp(phase);
-    const transition=last!==motion;
+    const swing=sword&&motion==='attack'&&opt?.combo!=null?SWINGS[opt.combo%3]:null;
+    const state=motion+(swing?opt.combo%3:'');
+    const transition=last!==state;
     if(transition){
       save();oldTilt.copy(pivot.quaternion);
       lastShift.copy(pivot.position);lastShift.y-=mid;
       fade=last&&dt>0?0:1;
-      if(motion==='run')clock=.12;
-      last=motion;
+      if(motion==='run'&&!/^run/.test(last))clock=.12;
+      last=state;
     }
     const pulse=Math.sin(time*(mech?2.14:3.18));
     const impact=Math.sin(Math.PI*phase),power=smooth(phase);
-    let nod=0,twist=0,bank=0,dy=0,dx=0,dz=0;
+    let nod=0,twist=0,bank=0,dy=0,dx=0,dz=0,cut=null;
     home();
-    if(motion==='attack'){
+    if(swing){
+      // 主角的三段连斩用程序动作，身体先拧向反方向蓄力，再带着剑扫过去
+      const {t,k}=swingCurve(phase),u=clamp(t),sw=swing;
+      cut={sw,a:sw.from+(sw.to-sw.from)*t,u,k};
+      const yaw=(sw.spine[0]+(sw.spine[1]-sw.spine[0])*clamp(t,-.1,1.04))*k;
+      const hipYaw=(sw.hips[0]+(sw.hips[1]-sw.hips[0])*u)*k;
+      const pitch=sw.slam?(-.38+.95*smooth(clamp(t,0,.8)/.8))*k:sw.lean*k*(.25+.75*u);
+      turn(hips,0,hipYaw,0);
+      turn('spine',pitch*.6,yaw*.55,0);turn('chest',pitch*.4,yaw*.45,0);
+      turn('head',-pitch*.55,-yaw*.75,0);
+      const front=sw.stance>0?'L':'R',back=sw.stance>0?'R':'L',bend=k*(sw.slam?1.25:1);
+      turn('thigh.'+front,-.58*bend,0,0);turn('shin.'+front,.72*bend);turn('foot.'+front,-.12*bend);
+      turn('thigh.'+back,.36*bend,0,0);turn('shin.'+back,.5*bend);turn('foot.'+back,-.3*bend);
+      turn('upper_arm.L',(sw.slam?-.5:.55*u-.25)*k,0,(.5+.2*u)*k);turn('forearm.L',-.5*k);
+      turn('back.trim',-.25*k-.3*u*k);turn('ponytail',(-.2-.35*u)*k,yaw*.4);
+      dy=-.06*h*k;dz=.075*h*k*smooth(u);
+      if(sw.slam)dy=h*(.09*Math.sin(Math.PI*clamp(phase/.44))-.1*smooth((phase-.4)/.14)*k);
+    }else if(motion==='attack'){
       sample(attackTime(id,phase));
       // C03 carries travelling gear, so her action is a short shoulder-led strike.
       if(id==='C03'){
@@ -511,20 +572,23 @@ export async function loadActor(id,height){
       dz=(wings?.068:0)*h*impact*impact;
       if(wings)nod=.098*impact;
     }else if(motion==='run'){
-      clock=(clock+dt*(mech?1.43:2.18))%1;
+      // 步频跟着实际速度走：慢走步子短、步频低，冲刺时步子拉长，脚掌不在地上打滑
+      const speed=opt?.speed,reach=speed==null||mech?1:clamp(.62+speed*.095,.7,1.5);
+      const rate=speed==null||mech||!legs.length?(mech?1.43:2.18):clamp(speed*.41/(2*(legs[0].l1+legs[0].l2)*.399*reach*scale),.9,3.3);
+      clock=(clock+dt*rate)%1;
       const c=clock*tau;
       const sine=Math.sin(c),strideWave=Math.cos(c+.22);
       const bounce=-Math.cos(2*(c-1.31));
-      const sink=-(mech?.047:.083)*length+(mech?.022:.044)*length*bounce;
-      for(let j=0;j<legs.length;j++)stride(turn,legs[j],(clock+.5*j)%1,sink,mech);
+      const sink=-(mech?.047:.083)*length*(.6+.4*reach)+(mech?.022:.044)*length*bounce*reach;
+      for(let j=0;j<legs.length;j++)stride(turn,legs[j],(clock+.5*j)%1,sink,mech,reach);
       dy=sink*scale;
       dx=.011*h*sine;
       turn(hips,0,.10*strideWave,.036*sine);
       turn('spine',mech?.113:.216,-.255*strideWave,-.071*sine);
       turn('head',mech?-.052:-.122,.105*strideWave,.032*sine);
-      const right=blade?(mech?.142:.285):.513;
+      const right=(blade?(mech?.142:.285):.513)*(.45+.55*reach),arm=.45+.55*reach;
       turn('upper_arm.R',right*strideWave-.062,0,-.041);
-      turn('upper_arm.L',-.493*strideWave-.129,0,.059);
+      turn('upper_arm.L',-.493*arm*strideWave-.129,0,.059);
       turn('forearm.R',blade?-.107:-.46+.083*sine);
       turn('forearm.L',-.49-.083*sine);
       turn('hand.R',blade?.091-.103*strideWave:0);
@@ -643,6 +707,17 @@ export async function loadActor(id,height){
       turn('ponytail',.041*pulse,.063*sineSlow(time));
       turn('back.trim',-.032+.025*pulse);
     }
+    if(opt&&!mech&&!wings&&(motion==='run'||motion==='idle')){
+      // 加速时身体前倾，转弯时向内侧倾，落地时膝盖弯曲缓冲
+      nod+=opt.lean||0;bank+=opt.bank||0;
+      const k=opt.land||0;
+      if(k>0){
+        for(const s of ['L','R']){turn('thigh.'+s,-.55*k);turn('shin.'+s,1.0*k);turn('foot.'+s,-.42*k)}
+        turn('spine',.32*k);turn('head',-.22*k);
+        turn('upper_arm.L',-.25*k,0,.35*k);turn('upper_arm.R',-.2*k,0,-.3*k);
+        dy-=.085*h*k;
+      }
+    }
     if(opt?.carry&&!mech&&!wings&&motion!=='dead'){
       // 举物：人物头大手短，双手够不过头顶，所以把箱罐顶在头上，双手抬到头两侧扶住，走路时手臂轻微晃动。
       const bob=motion==='run'?.05*Math.sin(clock*tau*2):.02*pulse;
@@ -681,8 +756,25 @@ export async function loadActor(id,height){
     blink(motion==='dead'?3.71:time);
     root.updateMatrixWorld(true);
     travel?.update(motion,phase);
-    if(!wings && ['run','hit','guard','roll','dead'].includes(motion)){
-      const soles=motion==='run'||motion==='guard'||motion==='hit';
+    if(cut){
+      // 右手沿弧线移动，剑身沿挥砍平面转动，刃口朝着挥动方向
+      const {sw,a,u,k}=cut,w=k*smooth(fade);
+      const R=root.getWorldQuaternion(new Q()),dir=new V(...sw.blade(a,u)).normalize();
+      const n=new V(...sw.edge).normalize(),tangent=new V().crossVectors(n,dir);
+      if(tangent.lengthSq()<1e-4)tangent.set(0,0,1);
+      tangent.normalize().multiplyScalar(Math.sign(sw.to-sw.from));
+      const c=new V(...sw.center).multiplyScalar(h).add(pivot.position).sub(new V(0,mid,0));
+      const target=root.localToWorld(c.addScaledVector(dir,.17*h).add(new V(0,0,.03*h)));
+      const hand=B('hand.R'),now=hand.getWorldPosition(new V());
+      reachArm(B,'R',now.lerp(target,w),new V(-.7,-.55,-.45).applyQuaternion(R).normalize());
+      const wy=dir.applyQuaternion(R),wz=tangent.applyQuaternion(R),wx=new V().crossVectors(wy,wz).normalize();
+      wz.crossVectors(wx,wy);
+      const want=new Q().setFromRotationMatrix(new T.Matrix4().makeBasis(wx,wy,wz)).multiply(sword.quaternion.clone().invert());
+      const local=hand.parent.getWorldQuaternion(new Q()).invert().multiply(want);
+      hand.quaternion.slerp(local,w);hand.updateMatrixWorld(true);
+    }
+    if(!wings && (cut||['run','hit','guard','roll','dead'].includes(motion))){
+      const soles=cut||motion==='run'||motion==='guard'||motion==='hit';
       let low=Infinity;
       originM.copy(root.matrixWorld).invert();
       for(let j=0;j<skin.length;j++){
@@ -702,6 +794,12 @@ export async function loadActor(id,height){
     }
   }
   update(0,'idle',0,0);
+  // 剑身根部和剑尖的世界坐标，用来画挥砍拖尾
+  const bladeBase=new V(0,.45,0),bladeTip=new V(0,2.1,0);
+  function edge(base,tip){
+    if(!sword)return false;
+    base.copy(bladeBase);sword.localToWorld(base);tip.copy(bladeTip);sword.localToWorld(tip);return true;
+  }
   function dispose(){
     if(disposed)return;
     disposed=true;
@@ -710,7 +808,7 @@ export async function loadActor(id,height){
     for(const s of new Set(skin.map(o=>o.skeleton)))s.dispose();
     root.clear();resource.refs--;evict();
   }
-  return {root,update,dispose};
+  return {root,update,dispose,blade:edge};
 }
 function sineSlow(t){return Math.sin(t*1.57)}
 

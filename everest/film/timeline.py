@@ -1,0 +1,60 @@
+"""The film, shot by shot. Lengths in seconds; `at` is where a clip is entered.
+say: narration lines and when they start inside the shot. voices: keep the game's own lines."""
+def s(clip,len,at=0.,**k):return dict(clip=clip,len=len,at=at,**k)
+SIDE=(.80,.36,1.42);BAG=(.5,.46,1.18)
+SEGMENTS=[
+('open',[
+ # One unbroken take, so nothing jumps when the dialogs open and close. The wind stays well below the voice.
+ s('storm',20.50,.1,fadein=1.4,fadeout=1.0,say=[('n01',1.2),('n02',5.6),('n03',15.85)],fx=.2)]),
+('title',[
+ s('title',11.6,0,fadein=.7,cards=[('title',.5,8.6)],fx=.5)]),
+('land',[
+ s('lhotse',4.9,.8,say=[('n05',.3)],fx=.45),s('north',5.6,1.2,mix=.7,fx=.45),
+ s('khumbu',2.3,3.2,say=[('n06',.4)],fx=.45),s('ice1',2.0,3.4,fx=.6),s('wall1',1.8,3.,fx=.8),s('rongbuk',2.1,3.,fx=.45),s('ridgeN',1.6,2.5,fx=.45),s('second',3.0,2.3,fx=.8),
+ s('crown',4.4,5.2,mix=.6,fx=.5)]),
+('camp',[
+ s('home',2.6,1.2,say=[('n07',1.4)]),s('gear',8.4,.15,speed=1.25,zoom=[(.5,.5,1.),(.5,.45,1.05)]),
+ s('camp1',9.,0,mix=.5,say=[('n08',2.4)]),
+ s('roam',3.4,.3),s('talk',8.5,0.,voices=True),
+ s('ice',3.0,5.0,say=[('n09',.3)]),s('ladder',2.5,1.2),s('meal',4.3,4.8),
+ s('pasang',8.6,0.,voices=True),
+ s('goat',3.7,1.0,say=[('n10',.2)]),s('tins',4.0,.7),s('camp2',4.2,2.2,mix=.6)]),
+('plan',[
+ s('forecast',5.4,.4,zoom=[(.74,.36,1.3),SIDE],say=[('n12',.4)]),s('dusk',3.2,2.,fx=.5),
+ s('rivals',7.5,.1,zoom=[SIDE,(.80,.56,1.55)],say=[('n13',.4)]),s('orders',3.1,1.7,zoom=[SIDE,SIDE]),
+ s('camp3',2.4,1.,say=[('n15',.4)]),s('depart',6.8,.3,zoom=[(.80,.6,1.42),(.80,.78,1.6)])]),
+('danger',[
+ s('drop',7.0,3.2,say=[('n16',.4)],fx=1.2),
+ s('cache',3.6,1.0,say=[('n17',.2)]),s('crevasse',4.4,1.1,fx=1.1),
+ s('bridge',2.9,3.4,say=[('n18',.3)],fx=1.1),s('clip',2.4,2.6,fx=1.1),s('gale',4.8,.3,fx=.5),
+ s('hurt',8.6,1.9,say=[('n19',.4)]),
+ s('walk2',2.8,1.5,fx=.45),s('wall1',2.8,.2),s('bridge',2.8,8.2,fx=1.1),s('walk1',2.8,2.),s('gale',2.9,7.4,fx=.5)]),
+('ends',[
+ s('north',3.6,4.2,mix=.7,say=[('n20',.6)],fx=.5),
+ s('cold',4.0,1.88,zoom=[(.5,.5,1.),(.5,.47,1.3)],say=[('n21',.2)],fx=.45),s('evac',3.9,.2,zoom=[(.42,.47,1.1),(.40,.47,1.24)]),
+ s('season',3.6,.2,zoom=[(.42,.47,1.1),(.40,.47,1.24)],say=[('n22',.2)]),s('starry',3.2,1.,mix=.5,fx=.6),
+ s('back',7.4,.1,zoom=[(.5,.44,1.25),(.5,.5,1.)],say=[('n23',.3)])]),
+('push',[
+ s('night1',6.4,.6,fadein=.5,say=[('n24',.9)]),
+ s('night',9.2,2.0,say=[('n25',.3)]),
+ s('queue',4.2,0.),s('queue',9.0,4.2,zoom=[(.5,.5,1.),(.5,.46,1.08)],say=[('n26',.1)]),
+ s('dawn1',7.4,.8,mix=.7,say=[('n27',1.4)])]),
+('top',[
+ s('summit',7.6,3.9),
+ s('top1',6.6,1.2,mix=.4,say=[('n28',2.2)]),s('crown',9.4,1.6,mix=.8,fx=.5),s('top2',4.6,3.4,mix=.6),
+ s('done',4.3,3.4,zoom=[(.5,.45,1.12),(.5,.45,1.25)],say=[('n29',-3.2)])]),
+('rank',[
+ s('board',4.9,.05,zoom=[(.5,.5,1.05),(.5,.47,1.25)],say=[('n30',.4)]),s('second',2.2,.8),s('night',2.2,.6),
+ s('drop',1.3,4.4+.8,say=[('n31',.3)]),s('gale',1.2,1.2,fx=.5),s('cache',1.2,1.8),s('walk1',1.3,.2),s('queue',1.2,9.8)]),
+('final',[
+ s('dusk',13.6,0.,mix=.8,say=[('n32',1.2)],cards=[('end',.9,13.),('credits',5.2,13.)],fadeout=1.6,fx=.6)]),
+]
+MUSIC=[
+ dict(song='titan',**{'from':3.6},seg='open',until='title',past=-.9,db=5,fo=.9),
+ dict(song='titan',**{'from':107.74},seg='title',until='camp',past=1.2,db=0,fi=.01,fo=2.6),
+ dict(song='freedom',**{'from':33.},seg='camp',off=-.6,until='plan',past=.6,db=6,fi=1.2,fo=1.2),
+ dict(song='freedom',**{'from':146.4},seg='plan',off=-.6,until='danger',past=-.5,db=0,fi=1.2,fo=.6),
+ dict(song='legionnaire',**{'from':17.58},seg='danger',until='ends',past=.9,db=0,fi=.01,fo=2.2),
+ dict(song='ascension',**{'from':196.},seg='ends',until='top',past=5.9,db=2.5,fi=1.5,fo=.35),
+ dict(song='clarion',**{'from':140.5},seg='top',off=7.6,until='end',past=0,db=1,fi=.02,fo=1.2),
+]

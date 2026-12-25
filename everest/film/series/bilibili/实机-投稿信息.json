@@ -1,0 +1,29 @@
+{
+ "video": "preview/everest-live.mp4",
+ "covers": [
+  "film/series/bilibili/实机-16x9.jpg",
+  "film/series/bilibili/实机-4x3.jpg"
+ ],
+ "title": "在浏览器里爬珠峰北坡，从大本营到峰顶，4分钟实机演示",
+ "desc": "北坡路线的实机画面：大本营、北坳冰壁、大风口、第二台阶，一直到峰顶，最后还有手机上的操作。\n\n《珠峰攀登模拟器》是我用 AI 编程做的第一人称网页游戏。你有 6.5 万美元经费，要自己买装备、请夏尔巴向导，在大本营里适应高度、等好天气，登顶以后还要走下来。\n\n点视频下方的 Toy 卡片就能直接玩，不用下载。\nhttps://www.bilibili.com/toy/everest-climb/index.html\n\n00:00 选北坡，准备装备\n00:32 北坡大本营，和队友聊天\n01:00 北坳冰壁\n01:19 大风口\n01:54 半夜出发\n02:17 第二台阶的梯子\n02:47 峰顶\n03:17 手机上的操作\n03:33 自己玩要从大本营走起\n\n北坡和南坡，你会先选哪一条？\n\n画面按固定 30 帧逐帧录制，从准备好的存档开始，不代表各种设备上的实际帧率。手机画面是在电脑上模拟的。片尾的风景镜头使用了自由机位。解说和人物对白为 AI 语音合成。游戏是虚构的远征体验，不能作为登山指南。\n\n地形数据：Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018，由欧盟和 ESA 在哥白尼计划下提供；包含经修改的 Copernicus Sentinel 数据 2025；© OpenStreetMap contributors。\n\n音效和音乐都来自游戏本身。",
+ "tags": [
+  "AI编程",
+  "自制游戏",
+  "珠峰",
+  "登山",
+  "网页游戏",
+  "模拟器",
+  "独立游戏",
+  "游戏开发"
+ ],
+ "collection": "珠峰攀登模拟器",
+ "statement": "含AI生成内容",
+ "toy": "https://www.bilibili.com/toy/everest-climb/index.html",
+ "status": "已过审，定时发布",
+ "account": "量子书架",
+ "bvid": "BV1adStzVEpf",
+ "url": "https://www.bilibili.com/video/BV1adStzVEpf",
+ "submitted": "2026-12-24",
+ "scheduled": "2026-12-26T20:00:00+08:00",
+ "toy_bound": true
+}

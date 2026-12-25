@@ -1,0 +1,13 @@
+{
+  "file": "everest-toy.zip",
+  "bytes": 48759417,
+  "unpacked": 49833935,
+  "files": 282,
+  "entry": 3181,
+  "sha256": "0a3be6469dd75a65d5d967b022062df005b34d2f3174571b141a37d395ec6c1e",
+  "firstLoadMB": {
+    "computer": 28.1,
+    "phone": 17.8
+  },
+  "built": "2026-12-25T07:01:49+0800"
+}

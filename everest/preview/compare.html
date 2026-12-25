@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>珠峰 · 同机位对比</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;background:#0c161f;color:#ecf3f6;font:15px/1.6 system-ui;max-width:1220px;padding:2vh 4vw}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}h1{margin:0 auto 0 0;font-size:clamp(20px,3vw,30px)}a{color:#f4ba75}nav{margin:8px 0}figure{max-width:min(100%,128vh)}nav span{width:64px;color:#adbdc9;font-size:14px}select,button{background:#172c3b;color:white;font:inherit;border:1px solid #304656;padding:6px 12px;border-radius:6px;cursor:pointer}button[aria-pressed=true]{color:#101b24;background:#f5b767}figure{margin:0;position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:9px;--split:40%}img,input{position:absolute;inset:0;width:100%;height:100%;margin:0}#old{clip-path:inset(0 calc(100% - var(--split)) 0 0)}input{opacity:0;cursor:ew-resize;touch-action:pan-y}figure:focus-within{outline:2px solid #f5b767}i{position:absolute;left:var(--split);height:100%;border-left:2px solid white}i:before{content:'‹ ›';font:22px/34px system-ui;text-align:center;position:absolute;top:48%;left:-18px;border-radius:50%;width:34px;background:#0a1520bd}b{position:absolute;top:4%;background:#0a1520bd;padding:3px 12px;border-radius:5px}p{color:#b9cedb}#caption{color:white}
+</style><header><h1>珠峰攀登模拟器 · 同机位对比</h1><a href="footage.html">实拍逐帧对照</a><a href="everest-v08.mp4">观看动作演示</a><a href="../dist/index.html">进入游戏</a></header><nav id="hand"><span>握杖</span></nav><nav id="model"><span>版本</span></nav><nav id="light"><span>反射光</span><select id="route" aria-label="选择全线路段对比回光"><option value="">南北坡 17 段</option></select></nav>
+<figure><img id="new" alt="新版"><img id="old" alt="旧版"><i></i><b style="left:3%">v0.7</b><b style="right:3%">v0.8</b><input type="range" min="0" max="100" value="40" aria-label="左右拖动比较画面"></figure>
+<p id="caption"></p><nav id="modes"><span>查看</span><button data-view="100">左图</button><button data-view="50">拖动比较</button><button data-view="0">右图</button></nav><p>拖动分隔线，或按左右方向键。同一组使用相同路线位置、天气、时间和视角。握杖组固定手腕，只切换手指姿态。反射光组固定在 v0.8，只切换漫反射回光，保留天空光、太阳直射和冰面高光。</p>
+<script src="stations.js"></script><script>
+const scenes=[
+ ['palm','回摆与承重','注意拇指在握把上的位置，以及小指和握把之间的空隙。用下方的左图、右图可全幅切换。','grip'],
+ ['glacier','东绒布握杖','看皮革指尖的圆弧和右侧冰体上的细裂纹。'],
+ ['towers','昆布冰塔','看蓝冰深处的裂纹、表面高光和上方雪沿的细碎断口。'],
+ ['lip','横梯入口','看远端冰塔的雪冠和横梯两端的悬冰。'],
+ ['bridge','横梯上方','看保护带、手套屈指、下方阴影和裂隙的纵深。'],
+ ['wall','北坳冰壁','看袖口、冰镐和冰壁阴影。'],
+ ['storm','大风口','比较近景岩面、旗杆与远处队员在风雪中的可见度。'],
+ ['step','第二台阶','观察竖梯下方与背光岩壁上的回光。'],
+ ['ridge','北脊岩带','留意岩石背光面的亮度与雪面反光。'],
+ ['summit','北坡峰顶','看晴空下近景积雪与远山交界。'],
+ ['kit','手套','看皮革下缘、黑色腕带和握把暗面。',true],
+ ['towers','断面','看冰壁凹槽里的冷色反光。',true],
+ ['lip','雪地','看路面如何受到两侧冰壁反射光的影响。',true],
+ ['rift','裂隙','看梯子两边的明暗变化和裂隙深处保留的阴影。',true]
+]
+const $=s=>document.querySelector(s)
+const route=$('#route')
+for(const [id,title] of stations){
+ const label=(id[0]==='S'?'南坡':'北坡')+' '+(Number(id[1])+1)+' · '+title
+ route.add(new Option(label,id))
+ scenes.push([id,label,label+'　同一机位切换漫反射回光。冰雪的反射比深色岩壁更明显，夜攀保留头灯。',true,true])
+}
+const rows={}
+route.onchange=()=>{if(route.value)rows[route.value]();else $('#light button').click()}
+for(const [id,name,text,light,station] of scenes){
+ const b=document.createElement('button');b.textContent=name;if(!station)$(light==='grip'?'#hand':light?'#light':'#model').append(b)
+ rows[id]=b.onclick=()=>{
+   route.value=station?id:''
+   for(const el of document.querySelectorAll('button:not([data-view])'))el.setAttribute('aria-pressed',String(b===el))
+   const root=(light?'gi/':'ab/')+id
+   $('#old').src=root+(light?'0':'07')+'.jpg';$('#new').src=root+(light?'1':'08')+'.jpg'
+   const [old,now]=document.querySelectorAll('figure b')
+   old.textContent=light==='grip'?'回摆':light?'回光关':'v0.7';now.textContent=light==='grip'?'承重':light?'回光开':'v0.8'
+   $('#old').alt=old.textContent;$('#new').alt=now.textContent
+   split(42)
+   $('#caption').textContent=text
+ }
+}
+function split(value){
+ $('input').value=value
+ $('figure').style.setProperty('--split',value+'%')
+ $('i').hidden=value==0||value==100
+ const [a,b]=document.querySelectorAll('figure b')
+ a.hidden=value<13;b.hidden=value>87
+}
+$('input').oninput=e=>split(e.target.value)
+for(const el of document.querySelectorAll('[data-view]'))el.onclick=()=>split(el.dataset.view)
+$('button').click()
+</script></html>

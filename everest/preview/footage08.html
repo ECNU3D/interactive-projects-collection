@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>珠峰 · 现场影像与游戏逐帧对照</title>
+<style>
+*{box-sizing:border-box}body{color:#f2f6f8;background:#0c151d;font:15px/1.6 system-ui;margin:0 auto;padding:3vh 3vw;max-width:1700px}
+header,nav,figcaption,section{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(21px,2vw,31px);margin:0 auto 0 0}a{color:#f8be76;text-underline-offset:4px}
+nav{margin:22px 0 10px;gap:8px}button{font:inherit;cursor:pointer;border:1px solid #344651;color:inherit;background:#172a38;padding:6px 16px;border-radius:7px}
+button:hover{border-color:#f8be76}button[aria-pressed=true]{background:#f8be76;color:#111a20}button:disabled{opacity:.45}
+main{display:grid;grid-template-columns:1fr 1fr;gap:16px}figure{margin:0;min-width:0;position:relative}
+video{display:block;width:100%;aspect-ratio:16/9;background:#05090d;border-radius:7px}
+figcaption{justify-content:space-between;margin:6px 0 10px}output,small{color:#b6cad6;font-variant-numeric:tabular-nums}
+section{margin:18px 0}input{flex:1;accent-color:#f8be76;min-width:100px}strong{font:16px monospace;min-width:72px}
+p{margin:12px 0 5px;color:#d4e6f1}small{display:block;font-size:14px}aside{position:absolute;top:48%;width:100%;text-align:center;background:#0c151ddd;padding:10px}
+@media(max-width:820px){main{grid-template-columns:1fr;gap:4px}video{max-height:32vh}section{gap:6px;margin:10px 0}input{order:3;flex-basis:100%}button{padding:5px 10px}nav{margin:10px 0}figcaption{font-size:13px;margin:4px 0}}
+</style>
+<header><h1>珠峰攀登 · 逐帧对照</h1><a href="compare08.html">版本对比</a><a href="everest-v08.mp4">20 秒演示</a><a href="../dist/index.html">进入游戏</a></header>
+<nav aria-label="片段"></nav>
+<main>
+<figure><figcaption><a id="source" target="_blank" rel="noopener"></a><output id="realTime"></output></figcaption>
+<video id="real" muted playsinline preload="auto"></video><aside hidden>本地缺少对应素材，可点击上方链接查看原片。</aside></figure>
+<figure><figcaption><b>游戏渲染 · v0.8</b><output id="simTime"></output></figcaption>
+<video id="sim" muted playsinline preload="auto" src="everest-v08.mp4"></video></figure>
+</main>
+<section><button id="prev">← 上一帧</button><input type="range" min="0" step="1" value="0" aria-label="片段帧序号"><strong></strong><button id="next">下一帧 →</button></section>
+<p></p>
+<small>用 ← → 逐帧查看，或拖动进度条。以实拍时间戳为准，右侧匹配经过相同时间后最近的 24 fps 游戏帧，可能重复。两边的机位、天气和地形不同。帧号从 0 开始。<a href="../research/frames-v08.csv">逐帧亮度数据</a></small>
+<script src="windows08.js"></script>
+<script>
+const $=s=>document.querySelector(s),bar=$('input'),real=$('#real'),sim=$('#sim')
+let scene,at
+const label=(frame,sec)=>'#'+frame+'　'+sec.toFixed(3)+' s'
+function seek(el,t){
+ el.onloadedmetadata=null
+ if(el.readyState>=1)el.currentTime=t
+ else el.onloadedmetadata=()=>el.currentTime=t
+}
+function show(k){
+ at=Math.max(0,Math.min(k,scene.frames.length-1))
+ const [f,t,g]=scene.frames[at]
+ bar.value=at
+ $('#prev').disabled=!at
+ $('#next').disabled=at===scene.frames.length-1
+ $('strong').textContent=(at+1)+' / '+scene.frames.length
+ $('#realTime').textContent=label(f,t)
+ $('#simTime').textContent=label(g,g/24)
+ // Seek inside the presentation interval to avoid keyframe rounding.
+ seek(real,t+.01);seek(sim,(g+.25)/24)
+}
+real.onerror=()=>$('aside').hidden=false
+for(const clip of windows08){
+ const b=document.createElement('button')
+ b.textContent=clip.name
+ b.onclick=()=>{
+   scene=clip
+   for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b))
+   $('#source').textContent='实拍 · '+clip.author+' ↗'
+   $('#source').href='https://www.bilibili.com/video/'+clip.bv+'?t='+Math.floor(clip.frames[0][1])
+   $('p').textContent=clip.note
+   $('aside').hidden=true
+   if(real.getAttribute('src')!==clip.path||real.error)real.src=clip.path
+   bar.max=clip.frames.length-1
+   show(0)
+ }
+ $('nav').append(b)
+}
+bar.oninput=()=>show(+bar.value)
+$('#prev').onclick=()=>show(at-1)
+$('#next').onclick=()=>show(at+1)
+document.onkeydown=e=>{
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();show(at+(e.key==='ArrowRight'?1:-1))}
+}
+$('nav button').click()
+</script></html>

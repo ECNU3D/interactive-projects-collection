@@ -1,0 +1,29 @@
+{
+ "video": "preview/everest-real.mp4",
+ "covers": [
+  "film/series/bilibili/还原度-16x9.jpg",
+  "film/series/bilibili/还原度-4x3.jpg"
+ ],
+ "title": "左边是真实照片，右边是网页游戏，这座珠峰有多像？",
+ "desc": "我把游戏镜头放到真实照片的拍摄位置，一张一张对比山脊线，也说一说哪些地方和真实情况不一样。\n\n《珠峰攀登模拟器》是我用 AI 编程做的第一人称网页游戏。你有 6.5 万美元经费，要自己买装备、请夏尔巴向导，在大本营里适应高度、等好天气，登顶以后还要走下来。\n\n点视频下方的 Toy 卡片就能直接玩，不用下载。\nhttps://www.bilibili.com/toy/everest-climb/index.html\n\n00:00 左边是照片，右边是游戏\n00:30 游戏里的山是怎么来的\n00:49 卡拉帕塔看珠峰\n01:23 绒布河谷看北壁\n01:42 西冰斗\n02:00 横梯、营地和山脊\n02:31 和真实情况不一样的地方\n02:51 去里面走一走\n\n去过珠峰大本营或者卡拉帕塔的朋友，欢迎说说游戏里哪里像，哪里不像。\n\n对比画面按照片调整了机位和阳光方向。像素误差只统计了照片里没有被云挡住的山脊。游玩画面从准备好的存档开始录制。解说为 AI 语音合成。游戏是虚构的远征体验，不能作为登山指南。\n\n照片（来自维基共享资源，画面有缩放和叠加）：\n卡拉帕塔看珠峰：Vyacheslav Argenberg，CC BY 4.0\n绒布河谷看珠峰：Ocrambo，公有领域\n西冰斗：Moving Mountains Trust，CC BY 2.0\n昆布冰瀑横梯：Catalina Quesada Castro，CC BY-SA 4.0\n北坡大本营帐篷：Gail Morrison，CC BY 2.0\n希拉里台阶：Debasish biswas kolkata，CC BY-SA 4.0\n\n地形数据：Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018，由欧盟和 ESA 在哥白尼计划下提供；包含经修改的 Copernicus Sentinel 数据 2025；© OpenStreetMap contributors。\n\n音乐（有剪辑）：Ascension / Clarion by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au",
+ "tags": [
+  "AI编程",
+  "自制游戏",
+  "珠峰",
+  "登山",
+  "网页游戏",
+  "模拟器",
+  "独立游戏",
+  "游戏开发"
+ ],
+ "collection": "珠峰攀登模拟器",
+ "statement": "含AI生成内容",
+ "toy": "https://www.bilibili.com/toy/everest-climb/index.html",
+ "status": "已过审，定时发布",
+ "account": "量子书架",
+ "bvid": "BV1z6StzpEFR",
+ "url": "https://www.bilibili.com/video/BV1z6StzpEFR",
+ "submitted": "2026-12-24",
+ "scheduled": "2026-12-25T20:00:00+08:00",
+ "toy_bound": true
+}

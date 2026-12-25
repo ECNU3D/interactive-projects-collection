@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"><title>珠峰 · 北纬 28° | 攀登模拟器</title><link rel="stylesheet" href="./game.css"></head><body>
+<canvas id="view"></canvas><div id="effect"></div>
+<div id="hero">
+<div class="brand"><svg width="42" height="29" viewBox="0 0 48 32"><path fill="none" stroke="#ffac54" stroke-width="3" d="M2 29 17 8l6 8 7-12 16 25H2zm11 0 10-13 8 13"/></svg>北纬 28°</div>
+<div class="intro"><div class="alt"><b>8,848.86</b> 米</div><h1>珠峰攀登模拟器</h1><p>用有限的经费准备装备、物资和夏尔巴向导，在营地里适应高度、等待好天气，然后登顶并安全返回。</p>
+<div class="menu"><button class="go" data-go="prepare">开始准备</button><button id="resume" class="btn" data-go="resume" hidden></button><button class="btn" data-go="board">挑战榜</button></div><small id="best"></small></div>
+<div class="fine"><button data-action="about">资料与制作</button><span>虚构的远征体验，不能作为登山指南</span></div></div>
+<div id="prep" hidden></div>
+<div id="hud" hidden>
+<div class="shade"></div><div id="read"></div><div id="actions"><button data-action="sound">声音</button><button data-action="map">路线</button><button data-action="pause">暂停</button></div>
+<div id="flow"></div><div id="vitals"></div><div id="aim">+</div><div id="say"></div><button id="prompt" data-go="use" hidden></button><div id="power" hidden><i></i></div><div id="notice"></div><div id="task"></div>
+<div id="summit" hidden><b>8,848.86 米</b><span>珠穆朗玛峰峰顶</span><button class="btn" data-go="onward">继续<kbd>E</kbd></button></div>
+<div id="touch"><div id="stick"><i></i></div></div><button id="rush" data-action="rush">加快</button>
+<div id="bottom"><button data-action="auto">自动行进</button><button id="probe" data-action="probe" hidden>试探<kbd>F</kbd></button><button data-action="bag">物资<kbd>B</kbd></button><button data-action="turn">折返</button></div>
+<div id="hint">W、A、S、D 移动　拖动转向　Shift 加快　空格自动行进　E 查看　F 试探裂缝　Q、E 调整氧气流量　Esc 暂停</div><div id="hint2">W、A、S、D 走动　拖动转向　Shift 加快　E 互动　Tab 营地事务　Esc 暂停</div>
+</div>
+<div id="camp" hidden><div id="place"></div><div id="body"></div><div id="ways"><button id="affairs" class="btn" data-go="affairs">营地事务<kbd>Tab</kbd></button><button id="inout" class="btn" data-go="view"></button></div><div id="meal" hidden></div><div id="side"><button id="fold" data-go="affairs">收起</button><nav id="tabs"></nav><div id="sheet"></div><button id="next" class="go" data-go="next"></button></div></div>
+<div id="stage" hidden><div id="table"></div><button id="quit" class="btn">放弃这次活动</button></div>
+<div id="fade"></div>
+<div id="cover" hidden><section id="panel"></section></div>
+<script defer src="./game.js"></script></body></html>

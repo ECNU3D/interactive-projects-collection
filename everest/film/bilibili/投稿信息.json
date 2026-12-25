@@ -1,0 +1,36 @@
+{
+ "video": "preview/everest-promo.mp4",
+ "covers": [
+  "film/bilibili/封面-16x9.jpg",
+  "film/bilibili/封面-4x3.jpg"
+ ],
+ "title": "我用AI做了一款珠峰攀登游戏，给你6.5万美元，你能活着下山吗？【B站AI创造公开赛】",
+ "desc": "我用 AI 编程做了一款第一人称的珠峰攀登网页游戏。你有 6.5 万美元经费，要自己买装备、请夏尔巴向导，在大本营里适应高度、等待好天气，登顶以后还要活着走下来。\n\n点视频下方的 Toy 卡片就能直接玩，不用下载。\n试玩《珠峰攀登模拟器》 https://www.bilibili.com/toy/everest-climb/index.html\n\n00:00 离峰顶不到四十米，暖贴用完了\n00:20 珠峰攀登模拟器\n00:32 南坡和北坡两条路线\n01:00 准备装备，在大本营等天气\n02:02 看天气预报，选冲顶日期\n02:30 落冰、裂缝、横梯和大风\n03:18 没能登顶的几种结局\n03:44 夜里冲顶，希拉里台阶前排队\n04:20 登顶，然后下山\n04:53 挑战榜\n\n如果只能多带一样东西，你会带氧气、暖贴，还是多请一位向导？欢迎在评论区写下你的方案。\n\n画面由游戏本身渲染，风景镜头使用了自由机位，游玩画面从准备好的存档开始录制，部分界面操作有加速和放大。解说和人物对白为 AI 语音合成。游戏是虚构的远征体验，不能作为登山指南。\n\n地形数据：Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018，由欧盟和 ESA 在哥白尼计划下提供；包含经修改的 Copernicus Sentinel 数据 2025；© OpenStreetMap contributors。\n\n音乐（均有剪辑）：Titan / Freedom / Legionnaire (Original) / Ascension / Clarion by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au",
+ "tags": [
+  "B站AI创造公开赛",
+  "AI编程",
+  "自制游戏",
+  "珠峰",
+  "登山",
+  "网页游戏",
+  "模拟器",
+  "独立游戏",
+  "生存游戏",
+  "游戏开发"
+ ],
+ "account": "量子书架",
+ "bvid": "BV1T6UXziEzp",
+ "url": "https://www.bilibili.com/video/BV1T6UXziEzp",
+ "topic": "B站AI创造公开赛",
+ "collection": "珠峰攀登模拟器",
+ "statement": "含AI生成内容",
+ "submitted": "2026-12-23T20:56:13+08:00",
+ "status": "已公开",
+ "toy": {
+  "id": 69267148004352,
+  "url": "https://www.bilibili.com/toy/everest-climb/index.html",
+  "bound": true
+ },
+ "pinned": "《珠峰攀登模拟器》已经上线，点开就能玩，不用下载：https://www.bilibili.com/toy/everest-climb/index.html\n玩过的朋友欢迎在这里说说：你一共花了多少钱，有没有登顶，最后是怎么下山的？遇到问题也可以直接回复这条评论。",
+ "updated": "2026-12-24"
+}

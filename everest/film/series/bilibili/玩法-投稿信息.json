@@ -1,0 +1,28 @@
+{
+ "video": "preview/everest-guide.mp4",
+ "covers": [
+  "film/series/bilibili/玩法-16x9.jpg",
+  "film/series/bilibili/玩法-4x3.jpg"
+ ],
+ "title": "给你6.5万美元爬珠峰，你会先买什么？珠峰攀登模拟器一局怎么玩",
+ "desc": "这条视频按顺序讲一局要做哪几件事：花钱、适应高度、选日子、走上去、走下来。\n\n《珠峰攀登模拟器》是我用 AI 编程做的第一人称网页游戏。你有 6.5 万美元经费，要自己买装备、请夏尔巴向导，在大本营里适应高度、等好天气，登顶以后还要走下来。\n\n点视频下方的 Toy 卡片就能直接玩，不用下载。\nhttps://www.bilibili.com/toy/everest-climb/index.html\n\n00:00 6.5 万美元，先买什么\n00:23 第一件事：花钱买装备、请向导\n00:57 第二件事：适应高度\n01:27 第三件事：选冲顶的日子\n01:51 第四件事：走上去\n02:22 最后一件事：下山\n02:42 第一次玩的建议\n\n如果只能请一位夏尔巴向导，你会选会看天气的、力气大的、教攀冰的，还是会做饭的？\n\n画面由游戏本身渲染，风景镜头使用了自由机位，游玩画面从准备好的存档开始录制，部分界面有放大和减速。解说为 AI 语音合成。游戏是虚构的远征体验，不能作为登山指南。\n\n地形数据：Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018，由欧盟和 ESA 在哥白尼计划下提供；包含经修改的 Copernicus Sentinel 数据 2025；© OpenStreetMap contributors。\n\n音乐（有剪辑）：Freedom / Legionnaire (Original) / Ascension by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au",
+ "tags": [
+  "AI编程",
+  "自制游戏",
+  "珠峰",
+  "登山",
+  "网页游戏",
+  "模拟器",
+  "独立游戏",
+  "游戏开发"
+ ],
+ "collection": "珠峰攀登模拟器",
+ "statement": "含AI生成内容",
+ "toy": "https://www.bilibili.com/toy/everest-climb/index.html",
+ "status": "已公开",
+ "account": "量子书架",
+ "bvid": "BV1BrStzQECc",
+ "url": "https://www.bilibili.com/video/BV1BrStzQECc",
+ "submitted": "2026-12-24",
+ "toy_bound": true
+}

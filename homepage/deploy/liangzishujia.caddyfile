@@ -1,0 +1,6 @@
+# 备案通过并把域名解析到服务器以后，删掉两个地址前面的 http://，Caddy 会自动申请 HTTPS 证书。
+http://liangzishujia.cn, http://www.liangzishujia.cn {
+    root * /var/www/liangzishujia
+    encode gzip
+    file_server
+}

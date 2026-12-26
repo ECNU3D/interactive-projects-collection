@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子书架互动小记</title>
+<meta name="description" content="量子书架在 B 站 Toy 发布的互动作品介绍。">
+<link rel="icon" href="data:,">
+<style>
+  :root { color-scheme: light dark; --bg: #f6f5f2; --card: #fff; --text: #1f2328; --muted: #646a73; --line: #e3e1dc; --link: #0b6bcb; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #14161a; --card: #1d2025; --text: #e8e9eb; --muted: #9aa0a8; --line: #2c3037; --link: #6cb6ff; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.7 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 40px 20px; }
+  h1 { font-size: 28px; margin: 0 0 8px; }
+  header p { color: var(--muted); margin: 0 0 28px; }
+  #toys { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 0; margin: 0; list-style: none; }
+  #toys li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  #toys a { display: block; height: 100%; color: inherit; text-decoration: none; }
+  #toys img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; background: var(--line); }
+  #toys div { padding: 14px 16px 16px; }
+  #toys h2 { font-size: 17px; margin: 0 0 4px; }
+  #toys p { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+  #toys span, footer a { color: var(--link); font-size: 14px; }
+  footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>量子书架互动小记</h1>
+    <p>这里介绍我做的网页互动作品，全部发布在 B 站 Toy，点开卡片就能在 B 站体验。</p>
+  </header>
+  <ul id="toys"></ul>
+  <noscript><p>请打开浏览器的 JavaScript 查看作品列表。</p></noscript>
+  <footer>
+    <p>部分作品是非官方的同人创作，相关角色和原作的版权归原权利人所有。</p>
+    <!-- 备案通过后填上备案号，并删掉 hidden。工信部要求备案号链接到 beian.miit.gov.cn。 -->
+    <p id="icp" hidden><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener">备案号</a></p>
+  </footer>
+</div>
+<script>
+  const list = document.getElementById('toys');
+  const add = (parent, tag, text) => {
+    const element = document.createElement(tag);
+    if (text) element.textContent = text;
+    return parent.appendChild(element);
+  };
+  fetch('toys.json').then((response) => response.json()).then((toys) => {
+    for (const toy of toys) {
+      const link = add(add(list, 'li'), 'a');
+      link.href = toy.url;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      const image = add(link, 'img');
+      image.alt = '';
+      image.loading = 'lazy';
+      image.referrerPolicy = 'no-referrer';
+      image.src = `${toy.poster}@640w.webp`; // 让 B 站图片服务器返回缩小版
+      const body = add(link, 'div');
+      add(body, 'h2', toy.title);
+      add(body, 'p', toy.desc);
+      add(body, 'span', '在 B 站打开');
+    }
+  }).catch(() => add(list, 'li', '作品列表加载失败，请刷新页面。'));
+</script>
+</body>
+</html>

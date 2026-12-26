@@ -2,7 +2,7 @@
   "name": "seven-realms",
   "private": true,
   "type":"module",
-  "scripts": {"build":"node tools/build.cjs","package":"node tools/build.cjs --zip","build:test":"node tools/build.cjs --test","qa":"node qa/qa-all.cjs"},
+  "scripts": {"build":"node tools/build.cjs","package":"node tools/build.cjs --zip","build:test":"node tools/build.cjs --test","qa":"node qa/qa-all.cjs","toy":"node tools/toy.mjs","toy:cover":"node tools/toy.mjs --test && node tools/toy-cover.cjs","qa:toy":"node tools/toy.mjs --test && node qa/qa-toy.cjs"},
   "dependencies": {"three":"0.160.0"},
   "devDependencies":{"esbuild":"0.28.1"}
 }

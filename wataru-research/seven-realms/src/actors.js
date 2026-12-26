@@ -2,10 +2,13 @@
 import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneRig } from 'three/addons/utils/SkeletonUtils.js';
+import { TOY } from './files.js';
+import { openModel } from './toy-model.js';
 
 const loader = new GLTFLoader();
 const cache = new Map();
 const limit = 16;
+const toyModel = TOY && !globalThis.realmRawModels;
 const clamp = (x, a=0, b=1) => Math.max(a,Math.min(x,b));
 const smooth = x => (x=clamp(x), x*x*(3-2*x));
 const tau = Math.PI*2;
@@ -39,7 +42,7 @@ function actorSurface(){
   material.customProgramCacheKey=()=> 'realm-paint-161-rim';
   return material;
 }
-function batch(scene,id){
+export function batch(scene,id){
   const parts=[];
   const stored=[];
   scene.traverse(o=>{
@@ -134,13 +137,14 @@ function request(id){
   cache.set(id,rec);
   rec.promise=(async()=>{
     let gltf;
-    if(typeof globalThis.realmBytes==='function'){
+    if(toyModel)gltf=await openModel(id,actorSurface);
+    else if(typeof globalThis.realmBytes==='function'){
       let bytes=await globalThis.realmBytes(id);
       if(ArrayBuffer.isView(bytes))bytes=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);
       gltf=await loader.parseAsync(bytes,'');
     }else gltf=await loader.loadAsync('assets/'+id+'.glb');
     const scene=gltf.scene;
-    batch(scene,id);
+    if(!toyModel)batch(scene,id);
     rec.scene=scene;
     rec.clip=gltf.animations.find(c=>c.name.includes('IK'))||gltf.animations[0];
     rec.ready=true;

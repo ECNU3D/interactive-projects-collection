@@ -3,6 +3,8 @@
 // 之后再起；村镇、战斗、室内、地下和首领战连续循环。曲目之间淡入淡出。
 // 环境声：风（随海拔和滑翔速度变化）、雨、白天鸟鸣、夜里虫鸣、近处的火声。
 // 音效：全部用 Web Audio 合成，分轻重攻击、格挡、弹反、脚步、跳跃落地、拾取和解谜提示音。
+import {TOY} from './files.js'
+import {track} from './toy-music.js'
 const $=s=>document.getElementById(s)
 const clamp=(n,l=0,h=1)=>Math.max(l,Math.min(h,n))
 export function createSound(){
@@ -11,7 +13,7 @@ export function createSound(){
  // ---------- 配乐 ----------
  const MUSIC=.3
  let base=null,want=null,cur=null,old=[],rest=0,duck=1,duckT=0,ctxMode='title',sparse=false
- function element(id){const a=new Audio('assets/'+id+'.mp3');a.volume=0;a.id_=id;a.level=0;return a}
+ function element(id){const a=TOY?track(id,()=>ac):new Audio('assets/'+id+'.mp3');a.volume=0;a.id_=id;a.level=0;return a}
  function start(id,loop){
   if(cur&&cur.id_===id){cur.loop=loop;return}
   if(cur){cur.v0=cur.volume;old.push(cur)}
@@ -60,6 +62,8 @@ export function createSound(){
  // ---------- Web Audio 基础 ----------
  function init(){
   ac=new AudioContext()
+  // 切到别的应用时停掉全部声音，回来再继续
+  if(TOY)document.addEventListener('visibilitychange',()=>{if(document.hidden)ac.suspend();else if(enabled)ac.resume()})
   master=ac.createGain();const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=4
   master.connect(comp);comp.connect(ac.destination)
   sfxBus=ac.createGain();sfxBus.gain.value=.9;sfxBus.connect(master)
@@ -73,7 +77,7 @@ export function createSound(){
  }
  function unlock(){
   if(!enabled)return
-  try{if(!ac)init();if(ac.state==='suspended')ac.resume();if(cur?.paused&&rest<=0&&!cur.ended)cur.play().catch(()=>{})}catch{}
+  try{if(!ac)init();if(ac.state!=='running')ac.resume();if((cur?.paused||TOY&&cur)&&rest<=0&&!cur.ended)cur.play().catch(()=>{})}catch{}
  }
  const now=()=>ac.currentTime
  function env(g,t,a,peak,d){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}

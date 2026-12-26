@@ -3,6 +3,7 @@ import {readFile,readdir}from 'node:fs/promises';
 const vend=new URL('../../../daguanyuan/node_modules/three/',import.meta.url);
 registerHooks({resolve(id,ctx,next){
   if(id==='three')return {shortCircuit:true,url:new URL('build/three.module.js',vend).href};
+  if(id==='meshopt-reference')return {shortCircuit:true,url:new URL('../meshoptimizer/meshopt_decoder_reference.js',vend).href};
   if(id.startsWith('three/addons/'))return {shortCircuit:true,url:new URL(id.replace('three/addons/','examples/jsm/'),vend).href};
   return next(id,ctx)
 }});

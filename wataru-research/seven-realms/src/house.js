@@ -1,3 +1,4 @@
+import {file,wallArt} from './files.js'
 import * as T from 'three'
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js'
 import {makeChest} from './relics.js'
@@ -303,8 +304,8 @@ export function createHouse(scene,L,entry,rec,api){
  if(gallery||cellar){
     const group=new T.Group()
     const x=-side*(w-1.9)
-    const plate=__WALLART__[s.ep-1]
-    const tex=new T.TextureLoader().load('data:image/jpeg;base64,'+plate)
+    const plate=wallArt(s.ep)
+    const tex=new T.TextureLoader().load(plate)
     tex.colorSpace=T.SRGBColorSpace
     const picture=new T.Mesh(new T.PlaneGeometry(2.43,1.82),new T.MeshBasicMaterial({map:tex}))
     picture.position.set(x,2.099,-d+1.228);group.add(picture)
@@ -315,7 +316,7 @@ export function createHouse(scene,L,entry,rec,api){
     },group)
     root.add(group)
     mark(x,-d+1.93,'note','观看第 '+s.ep+' 话画卷',()=>{
-       modal('<small>'+s.place+'　·　第 '+s.ep+' 话</small><h2>'+s.episode.name+'</h2><img src="assets/story'+s.ep+'.jpg" style="max-height:38vh"><p>'+s.episode.summary+'</p>',[['离开',resume,true]],resume,true)
+       modal('<small>'+s.place+'　·　第 '+s.ep+' 话</small><h2>'+s.episode.name+'</h2><img src="'+file('story'+s.ep+'.jpg')+'" style="max-height:38vh"><p>'+s.episode.summary+'</p>',[['离开',resume,true]],resume,true)
     },3.51,2.21)
  }
  if(work||inn||prayer||kind==='hall'){

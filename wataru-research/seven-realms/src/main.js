@@ -28,6 +28,10 @@ import {createInteract} from './interact.js'
 import {createSpirits,spiritCount,SPIRITS_PER_LEVEL} from './spirits.js'
 import {chiefLair,CHIEF_NAMES,chiefOpened} from './chief.js'
 import {cookMenu,buffText} from './cooking.js'
+import {file,TOY,touch,phone,loading} from './files.js'
+import {watch,turn as turnScreen,container,cloudSave} from './toy.js'
+import {showRanks,autoSubmit,available,journeyScore} from './ranks.js'
+import {tip} from './touch-text.js'
 
 const $=s=>document.getElementById(s), V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),PI=Math.PI,clamp=(n,l=0,h=1)=>Math.max(l,Math.min(h,n))
 const mix=(a,b,k)=>a+(b-a)*k,turn=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k
@@ -39,15 +43,22 @@ const saved=()=>{try{const q=JSON.parse(localStorage.getItem(key));if(q&&q.level
 let writing=true
 const initial=()=>({level:1,unlocked:1,won:0,jewels:{},solved:false,defeated:[],checkpoint:false,story:false,explorer:false})
 let data=saved()||initial()
+// 云端和本机都有存档时：先看是不是玩家主动重新启程，再看探索进度，最后看时间
+const better=(a,b)=>!b||((a.run||0)!==(b.run||0)?(a.run||0)>(b.run||0):journeyScore(a)!==journeyScore(b)?journeyScore(a)>journeyScore(b):(a.at||0)>(b.at||0))
+const cloud=TOY?cloudSave({better,local:saved}):null
+// 投影和画面增强按设备各自保存，不随云存档同步
+const upload=now=>{if(!cloud)return;const {shadows,post,...rest}=saved()||{};if(rest.level)cloud.push(rest,now)}
 const save=()=>{
  if(data.atlas?.[data.level])data.atlas[data.level].main={solved:data.solved,defeated:[...data.defeated],story:data.story}
- try{localStorage.setItem(key,JSON.stringify(data))}catch{writing=false}}
+ if(TOY)data.at=Date.now()
+ try{localStorage.setItem(key,JSON.stringify(data))}catch{writing=false}
+ upload()}
 const canvas=$('scene'),sound=createSound()
 let renderer
 try{renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'})}
 catch{$('loadingText').textContent='无法开启 3D 画面。请使用开启硬件加速的 Chrome 或 Edge。';throw Error('WebGL unavailable')}
 renderer.outputColorSpace=T.SRGBColorSpace
-const post=postfx(renderer)
+const post=postfx(renderer,phone)
 const camera=new T.PerspectiveCamera(58,1,.088,2500),clock=new T.Clock()
 const skills=['','震退敌机，打断蓄力','火焰回旋，回复生命','近身断空，强力破甲','月影封招，迟滞敌人','冰牙突进，贯穿护甲','落雷破防，短暂眩晕','虹光护体，暂免伤害']
 let ratio=Math.min(devicePixelRatio,1.5),frames=0,tally=0
@@ -84,8 +95,8 @@ const P=()=>player.pos
 const playing=()=>view==='game',isMech=()=>state==='arena'||state==='heart'
 const fmt=n=>'第'+nums[n-1]+'界层'
 const jewels=()=>Object.keys(data.jewels).length
-function say(text,sec=3.4){if(!playing())return;$('toast').textContent=text;$('toast').hidden=false;toastT=sec}
-function announce(text,sub='',sec=2.25){$('announce').innerHTML=text+'<small>'+sub+'</small>';$('announce').hidden=false;bannerT=sec}
+function say(text,sec=3.4){if(!playing())return;$('toast').textContent=tip(text);$('toast').hidden=false;toastT=sec}
+function announce(text,sub='',sec=2.25){$('announce').innerHTML=text+'<small>'+tip(sub)+'</small>';$('announce').hidden=false;bannerT=sec}
 function flare(color='#fff1ae',amount=.55){flashT=amount;$('flash').style.background=color;$('flash').style.opacity=amount}
 function resetKeys(){hot.clear();pressed.clear();stick.x=stick.y=0;$('pad').firstElementChild.style.transform=''}
 const reduce=(n,d)=>Math.max(0,n-d)
@@ -97,16 +108,18 @@ function setView(k){
 function modal(body,buttons,back,wide=false){
  setView('panel');pending=back
  const panel=$('panel');panel.className=wide?'wide':''
- panel.innerHTML=body+'<div class="actions"></div>'
+ panel.innerHTML=tip(body)+'<div class="actions"></div>'
  for(let [label,f,gold]of buttons){const b=document.createElement('button');b.textContent=label;b.className=gold?'gold':'';b.onclick=()=>{sound.sfx('switch');f()};panel.lastChild.append(b)}
  panel.scrollTop=0
 }
 const resume=()=>{setView('game');refresh()}
 function talk(name,id,line,action='继续',after=resume){
- setView('talk');$('who').textContent=name;$('line').textContent=line;$('advance').textContent=action+'  ▸'
- $('charpic').style.backgroundImage='url(assets/'+id+'.png)';nextTalk=after
+ setView('talk');$('who').textContent=name;$('line').textContent=tip(line);$('advance').textContent=action+'  ▸'
+ $('charpic').style.backgroundImage='url('+file(id+'.png')+')';nextTalk=after
 }
 function guide(back){
+ if(touch)return modal('<small>旅人手册</small><h2>操作指南</h2><div class="how">'+[
+ ['左侧摇杆','移动 · 推到底奔跑'],['拖动空白处','转动视角'],['剑','斩击 · 长按连招'],['防','格挡 · 及时按下可弹反'],['闪','翻滚 · 短暂无敌'],['跃','跳跃 · 空中再点开合风翼'],['技','消耗满格金条发动绝技'],['锁','锁定最近的敌人'],['变','首领战中切换形态'],['提示按钮','调查、交谈、拾取'],['饭团','恢复生命'],['右上角按钮','背包与委托、地图与传送、声音、暂停']].map(([k,v])=>'<div><b>'+k+'</b>'+v+'</div>').join('')+'</div><p>走上陡坡会自动攀爬。白色气流里跳起就能乘风。在营火或火把旁挥剑能让剑身着火。敌人攻击落下前翻滚会触发极限闪避。滑翔时点剑形按钮使出下劈。解开中央机关，击破两名守卫，再穿过北方虹桥挑战首领。</p>',[['知道了',back,true]],back)
  modal('<small>旅人手册</small><h2>操作指南</h2><div class="how">'+[
  ['W A S D','移动 · Shift 奔跑'],['方向键 / 拖动','转动视角 · 滚轮缩放'],['E','调查、交谈、拾取'],['J / 左键','斩击 · 长按连招'],['空格','翻滚 · 短暂无敌'],['K / 右键','格挡 · 及时按下可弹反'],['Tab / 中键','锁定最近的敌人'],['Q','消耗满格金条发动绝技'],['F','切换龙神丸形态'],['R','跳跃 · 空中再按开合风翼'],['L / T','委托背包 · 吃饭团'],['H','解谜提示'],['M','地图、街区、洞口与传送'],['Esc','暂停与存档']].map(([k,v])=>'<div><b>'+k+'</b>'+v+'</div>').join('')+'</div><p>走上陡坡会自动攀爬。白色气流里跳起就能乘风。在营火或火把旁挥剑能让剑身着火，燃剑可以点燃草地、火盆和荆棘，燃烧的草地会形成热气流。敌人攻击落下前翻滚会触发极限闪避。击碎红色风罐能震退敌人，形成上升气流。滑翔时按 J 使出下劈，方向键或拖动调整视角。靠近房门、洞口按 E 进入。屋内按 M 查看平面图，书信中有秘境线索。地牢里的裂墙可以出剑击破。解开中央机关，击破两名守卫，穿过北方虹桥。触屏可用左侧摇杆，右侧空白处拖动视角。</p>',[['知道了',back,true]],back,true)
 }
@@ -114,7 +127,7 @@ function pause(){
  if(!playing()||ending)return
  save()
  modal('<small>'+fmt(level)+'　/　'+c.land+'</small><h2>旅途小憩</h2><p>'+goal()+'</p><p>虹晶 '+jewels()+' / 21　·　'+(writing?'进度已保存':'浏览器未开放存档')+'</p><p>读档从村镇、所在房间入口或首领战前恢复。未完成的机关会重置。</p>',[
- ['继续冒险',resume,true],['操作指南',()=>guide(()=>{resume();pause()})],...(room?[['回到门外',()=>closeRoom()]]:[['界层地图',showMap]]),['动态投影 · '+(data.shadows?'开':'关'),()=>{shade.toggle(data.shadows=!data.shadows);resume();pause()}],['画面增强 · '+(post.enabled?'开':'关'),()=>{data.post=!post.enabled;post.toggle(data.post);resume();pause()}],['旅途难度 · '+(data.explorer?'轻松':'标准'),()=>{data.explorer=!data.explorer;resume();pause()}],...(isMech()?[['回到村镇',backToField]]:[]),['重试当前区域',()=>load(level)],['返回标题',title]],resume)
+ ['继续冒险',resume,true],['操作指南',()=>guide(()=>{resume();pause()})],...(room?[['回到门外',()=>closeRoom()]]:[['界层地图',showMap]]),['动态投影 · '+(data.shadows?'开':'关'),()=>{shade.toggle(data.shadows=!data.shadows);resume();pause()}],['画面增强 · '+(post.enabled?'开':'关'),()=>{data.post=!post.enabled;post.toggle(data.post);resume();pause()}],['旅途难度 · '+(data.explorer?'轻松':'标准'),()=>{data.explorer=!data.explorer;resume();pause()}],...(isMech()?[['回到村镇',backToField]]:[]),['重试当前区域',()=>load(level)],...(TOY?[['全站排行榜',()=>ranks(data,()=>{resume();pause()})]]:[]),...(container.turns?[[container.wide===false?'切换横屏':'切换竖屏',()=>{turnScreen(container.wide===false,true);resume();pause()}]]:[]),['返回标题',title]],resume)
 }
 function stories(no,from=level){
  const eps=field.episodes,ep=eps[no-1]
@@ -123,12 +136,12 @@ function stories(no,from=level){
  const nav=[1,9,16,26,33,39,45].map((n,i)=>'<button data-book="'+n+'" class="'+(part===i+1?'gold':'')+'">'+nums[i]+'</button>').join('')
  const btns=[['上一话',()=>stories(no===1?51:no-1,from)],['返回画卷',()=>album(from)],['下一话',()=>stories(no===51?1:no+1,from),true]]
  if(post&&part===level&&!ending&&!isMech())btns.push(['追踪 · '+post.name,()=>{field.track({town:post.i});resume()}])
- modal('<small>创界山纪行　/　第 '+no+' 话　·　共 51 话</small><h2>'+ep.name+'</h2><div class="storybook"><img src="assets/story'+no+'.jpg" alt=""><div><small>'+fmt(part)+'</small><h3>'+ep.location+'</h3><p>'+ep.summary+'</p></div></div><div class="booknav">'+nav+'</div>',btns,()=>album(from),true)
+ modal('<small>创界山纪行　/　第 '+no+' 话　·　共 51 话</small><h2>'+ep.name+'</h2><div class="storybook"><img src="'+file('story'+no+'.jpg')+'" alt=""><div><small>'+fmt(part)+'</small><h3>'+ep.location+'</h3><p>'+ep.summary+'</p></div></div><div class="booknav">'+nav+'</div>',btns,()=>album(from),true)
  for(let b of $('panel').querySelectorAll('[data-book]'))b.onclick=()=>stories(+b.dataset.book,from)
 }
 function album(num=level){
  const entries=memories.slice(num*3-3,num*3)
- modal('<small>创界山 · 回忆画卷　 '+jewels()+'/21</small><h2>'+fmt(num)+'　'+chapters[num-1].land+'</h2><div class="album">'+entries.map((ep,i)=>data.jewels[num+'-'+i]?'<article><img src="assets/story'+ep.number+'.jpg"><small>第 '+ep.number+' 话</small><h3>'+ep.name+'</h3><p>'+ep.summary+'</p></article>':'<article><div class="unseen">✦</div><h3>未找到的回忆</h3><p>寻找小地图上的蓝色虹晶，靠近后按 E 拾取。</p></article>').join('')+'</div>',[['上一层',()=>album(num===1?7:num-1)],['返回地图',showMap,true],['下一层',()=>album(num===7?1:num+1)],['51 话纪行 · 含剧透',()=>stories([1,9,16,26,33,39,45][num-1],num)]],showMap,true)
+ modal('<small>创界山 · 回忆画卷　 '+jewels()+'/21</small><h2>'+fmt(num)+'　'+chapters[num-1].land+'</h2><div class="album">'+entries.map((ep,i)=>data.jewels[num+'-'+i]?'<article><img src="'+file('story'+ep.number+'.jpg')+'"><small>第 '+ep.number+' 话</small><h3>'+ep.name+'</h3><p>'+ep.summary+'</p></article>':'<article><div class="unseen">✦</div><h3>未找到的回忆</h3><p>寻找小地图上的蓝色虹晶，靠近后按 E 拾取。</p></article>').join('')+'</div>',[['上一层',()=>album(num===1?7:num-1)],['返回地图',showMap,true],['下一层',()=>album(num===7?1:num+1)],['51 话纪行 · 含剧透',()=>stories([1,9,16,26,33,39,45][num-1],num)]],showMap,true)
 }
 // 旅途记事：七层的主线进度、每层的开场和结局，以及试炼之间壁画的内容
 function journey(){
@@ -141,15 +154,30 @@ function journey(){
  modal('<small>创界山　/　七层的故事</small><h2>旅途记事</h2><div class="journeys">'+rows+'</div>',[['返回地图',showMap,true]],showMap,true)
 }
 function showMap(){
- modal('<small>创界山　/　'+jewels()+' 枚虹晶</small><h2>七境行旅图</h2><div class="landlist">'+chapters.map((s,i)=>'<button data-layer="'+(i+1)+'" class="'+(level===i+1?'here':'')+'" '+(i>=data.unlocked?'disabled':'')+'><img src="assets/land'+(i+1)+'.jpg"><small>'+fmt(i+1)+'　'+(i<data.won?'已点亮':i>=data.unlocked?'未抵达':'旅途中')+'</small>'+s.land+'</button>').join('')+'<button disabled><img src="assets/land0.jpg"><small>神部界</small>创界山</button></div><p>选择已抵达的界层，可从上次到访的村镇继续探索。已击败的守卫、已解开的机关和委托进度都会保留，首领可在虹桥再战。</p>',[[ending?'返回标题':'继续冒险',ending?title:resume,true],['回忆画卷 · '+jewels()+'/21',()=>album()],['旅途记事',()=>journey()]],ending?title:resume,true)
+ modal('<small>创界山　/　'+jewels()+' 枚虹晶</small><h2>七境行旅图</h2><div class="landlist">'+chapters.map((s,i)=>'<button data-layer="'+(i+1)+'" class="'+(level===i+1?'here':'')+'" '+(i>=data.unlocked?'disabled':'')+'><img src="'+file('land'+(i+1)+'.jpg')+'"><small>'+fmt(i+1)+'　'+(i<data.won?'已点亮':i>=data.unlocked?'未抵达':'旅途中')+'</small>'+s.land+'</button>').join('')+'<button disabled><img src="'+file('land0.jpg')+'"><small>神部界</small>创界山</button></div><p>选择已抵达的界层，可从上次到访的村镇继续探索。已击败的守卫、已解开的机关和委托进度都会保留，首领可在虹桥再战。</p>',[[ending?'返回标题':'继续冒险',ending?title:resume,true],['回忆画卷 · '+jewels()+'/21',()=>album()],['旅途记事',()=>journey()]],ending?title:resume,true)
  for(let b of document.querySelectorAll('[data-layer]'))b.onclick=()=>+b.dataset.layer===level&&!ending?resume():prepare(+b.dataset.layer)
 }
 function titleUI(){
- const s=saved();$('start').textContent=s?'继续 · '+fmt(s.level):'启程';$('newGame').hidden=!s;setView('title');sound.music('01')
+ const s=saved();$('start').textContent=s?'继续 · '+fmt(s.level):'启程';$('newGame').hidden=!s;$('ranks').hidden=!TOY;setView('title');sound.music('01')
 }
-function newGame(){data=initial();prepare(1)}
-$('start').onclick=()=>{const q=saved();if(q){data=q;load(q.level)}else newGame()}
-$('newGame').onclick=()=>modal('<h2>重新启程</h2><p>将从第一界层出发，覆盖本机当前存档。</p>',[['保留存档',titleUI,true],['重新启程',newGame]],titleUI)
+// 标题画面出来以后再读云存档；读到更新的进度就换上
+let cloudReady=null
+async function restore(){
+ const got=await cloud.pull(),here=saved()
+ if(got&&got.level>=1&&got.level<=7&&better(got,here)){
+  if(here)for(const k of ['shadows','post'])if(k in here)got[k]=here[k]
+  try{localStorage.setItem(key,JSON.stringify(got))}catch{}
+  if(state==='title')data=got
+  if(view==='title')titleUI()
+ }else if(here)upload()
+}
+const ranks=(d,back)=>showRanks({modal,data:d,back})
+function newGame(again){data=initial();if(TOY&&again)data.run=Date.now();prepare(1)}
+$('start').onclick=async()=>{
+ if(cloudReady){setView('loading');$('loadingText').textContent='正在读取云存档…';await Promise.race([cloudReady,new Promise(ok=>setTimeout(ok,4000))])}
+ const q=saved();if(q){data=q;load(q.level)}else newGame()}
+$('ranks').onclick=()=>ranks(saved(),titleUI)
+$('newGame').onclick=()=>modal('<h2>重新启程</h2><p>将从第一界层出发，覆盖本机当前存档。</p>',[['保留存档',titleUI,true],['重新启程',()=>newGame(true)]],titleUI)
 $('guide').onclick=()=>guide(titleUI)
 $('pause').onclick=pause;$('hint').onclick=hint;$('map').onclick=$('radar').onclick=()=>room?room.hud.open():isMech()?showMap():field.atlas.map()
 $('journal').onclick=()=>room?room.hud.open():field?.atlas.journal()
@@ -165,7 +193,7 @@ function backToField(){
  data.checkpoint=false;save();load(level)
 }
 function crash(err){
- console.error(err);setView('loading');$('loadingText').textContent='加载失败，请确认已完整解压游戏目录。'+err.message
+ console.error(err);setView('loading');$('loadingText').textContent=(TOY?'加载失败，请检查网络后重试。':'加载失败，请确认已完整解压游戏目录。')+err.message
  const b=document.createElement('button');b.textContent='重新加载';b.onclick=()=>location.reload();$('loading').append(b)
 }
 function clearScene(){
@@ -199,6 +227,7 @@ async function title(){
 function label(html,style=''){
  let div=document.createElement('div');div.className='label '+style;div.innerHTML=html;$('labels').append(div);return div
 }
+// 受击发白。野外头目近身时占满画面，发白太强会被泛光和光柱放大成整屏闪白，所以调用时单独减弱
 function flashable(body,tint=0){
  const mats=[],base=new T.Color(tint)
  body.root.traverse(o=>{if(o.isMesh&&o.material&&!Array.isArray(o.material)&&o.material.emissive){
@@ -213,8 +242,9 @@ function entity(body,cap,index,big,kind='grunt',tint=0){
 async function load(l){
  try{
  setView('loading');$('loadingText').textContent=fmt(l)+'　·　'+chapters[l-1].land;const req=++serial
+ loading.all=loading.done=0;if(TOY)loading.show=()=>{if(view==='loading')$('loadingText').textContent=fmt(l)+'　·　'+chapters[l-1].land+'　'+loading.done+' / '+loading.all}
  level=l;c=chapters[l-1];state='field';clearScene();sound.music(c.bgm)
- beginRecords(data,l);globalThis.__realmWideGrass=data.post??true;world=buildWorld(scene,level,towns[l]);world.bridge(false)
+ beginRecords(data,l);globalThis.__realmWideGrass=(data.post??true)&&!phone;world=buildWorld(scene,level,towns[l]);world.bridge(false)
  ;[hero,npc,baseMech,mech,boss]=await Promise.all([
  actor('C00',2,0,18,PI),actor(c.npc,level===1?1.48:2,-4,12,.5),actor('M00',3.9,0,-637,PI),
  actor(c.hero,4,0,-637,PI),actor(c.enemy,5.2,0,-652,0)])
@@ -311,7 +341,7 @@ async function load(l){
 function puppet(a){
  if(player.body)player.body.root.visible=false
  player.body=a;player.pos=a.root.position;a.root.visible=true
- $('face').src='assets/'+(a.id==='M58'?'M08':a.id)+'.png';$('name').textContent=a===mech?(level===6?'雷神白虎':c.form):a===baseMech?'龙神丸':'战部渡'
+ $('face').src=file((a.id==='M58'?'M08':a.id)+'.png');$('name').textContent=a===mech?(level===6?'雷神白虎':c.form):a===baseMech?'龙神丸':'战部渡'
 }
 function crystal(i,x,z){
  const obj=new T.Group(),jewel=new T.Mesh(new T.OctahedronGeometry(.39),new T.MeshStandardMaterial({color:0x5affff,emissive:0x046bc4,flatShading:true}))
@@ -452,7 +482,7 @@ let memo=null
 function recall(ep,after){
  setView('memory');sound.sfx('memory')
  const lines=(ep.summary||'').split(/(?<=。)/).filter(Boolean)
- $('memory').hidden=false;$('memImg').src='assets/story'+ep.number+'.jpg'
+ $('memory').hidden=false;$('memImg').src=file('story'+ep.number+'.jpg')
  $('memEp').textContent='虹晶里的回忆　·　第 '+ep.number+' 话';$('memTitle').textContent=ep.name;$('memLine').replaceChildren()
  $('memImg').style.animation='none';void $('memImg').offsetWidth;$('memImg').style.animation=''
  memo={lines,shown:0,after,timer:setInterval(()=>more(),2300)}
@@ -531,7 +561,7 @@ function arena(){
  foes=[boss];shade.update(P(),data.hour);immune=1;shake=.2;sound.music(level===7?'51':'30')
  resetKeys();cameraStep(1);refresh()
  const img=level===6?'M08':c.hero
- modal('<img class="heroart" src="assets/'+img+'.png"><br><small>'+c.gift+'　·　超力变身</small><h2>'+c.form+'</h2><p>'+c.boss+' 正在守卫这一层。'+c.tip+'</p><p style="color:#ffdc8b">'+c.skill+'　·　'+skills[level]+'</p><p>J 连击　·　K 防御　·　空格闪避　·　Q 绝技<br>F 切换形态，基础龙神丸格挡更省力</p>',[['迎战 '+c.boss,()=>{
+ modal('<img class="heroart" src="'+file(img+'.png')+'"><br><small>'+c.gift+'　·　超力变身</small><h2>'+c.form+'</h2><p>'+c.boss+' 正在守卫这一层。'+c.tip+'</p><p style="color:#ffdc8b">'+c.skill+'　·　'+skills[level]+'</p><p>J 连击　·　K 防御　·　空格闪避　·　Q 绝技<br>F 切换形态，基础龙神丸格挡更省力</p>',[['迎战 '+c.boss,()=>{
  if(!restart)summon();else{resume();flare();sound.sfx('skill');effects.wave(P(),c.color,6);announce(c.form,'对决 · '+c.boss,1.5)}
  },true],['回到村镇',backToField]])
 }
@@ -543,9 +573,10 @@ function dead(){
 function triumph(){
  data.won=Math.max(level,data.won);data.unlocked=Math.max(data.unlocked,Math.min(7,level+1))
  data.checkpoint=false;save();sound.sfx('win');sound.music('39')
+ if(TOY)autoSubmit(data)
  const last=level===7
- modal('<img src="assets/land'+(last?'0':level)+'.jpg"><br><small>'+fmt(level)+'　·　虹光复苏</small><h2>'+(last?'七色重归创界山':c.gift+'的祝福')+'</h2><p>'+c.out+'</p><p>已点亮 '+data.won+' / 7　·　收集虹晶 '+jewels()+' / 21</p>',
- last?[['再访七境',()=>{showMap()},true],['返回标题',title]]:[['前往'+fmt(level+1),()=>prepare(level+1),true],['返回标题',()=>{data.level=level+1;Object.assign(data,{defeated:[],solved:false,story:false},data.atlas?.[data.level]?.main||{});save();title()}]])
+ modal('<img src="'+file('land'+(last?'0':level)+'.jpg')+'"><br><small>'+fmt(level)+'　·　虹光复苏</small><h2>'+(last?'七色重归创界山':c.gift+'的祝福')+'</h2><p>'+c.out+'</p><p>已点亮 '+data.won+' / 7　·　收集虹晶 '+jewels()+' / 21</p>',
+ last?[['再访七境',()=>{showMap()},true],...(TOY?[['全站排行榜',()=>ranks(data,triumph)]]:[]),['返回标题',title]]:[['前往'+fmt(level+1),()=>prepare(level+1),true],...(TOY?[['全站排行榜',()=>ranks(data,triumph)]]:[]),['返回标题',()=>{data.level=level+1;Object.assign(data,{defeated:[],solved:false,story:false},data.atlas?.[data.level]?.main||{});save();title()}]])
 }
 function setMove(m,t){player.motion=m;player.remaining=player.duration=t}
 function clearAttack(){
@@ -973,7 +1004,7 @@ function updateFoes(dt){
  for(let f of foes){
     if(f.dormant)continue
     f.shout=reduce(f.shout||0,dt)
-    if(f.flash>0){f.flash=reduce(f.flash,dt);f.glow?.(f.flash>0?.9*clamp(f.flash/.08):0)}
+    if(f.flash>0){f.flash=reduce(f.flash,dt);f.glow?.(f.flash>0?(f.kind==='chief'?.16:.9)*clamp(f.flash/.08):0)}
     if(f.kb>0){
       const k=f.kb*dt;move(f.pos,f.kbA,k);if(f.hp<=0)confine(f.pos,false);f.kb=Math.max(0,f.kb-dt*(f.big?18:34))
       if(!f.big){f.body.root.rotation.x=-.25*clamp(f.kb/8)}
@@ -1170,7 +1201,7 @@ function refresh(){
  const ch=!b&&!room?foes.find(f=>f.kind==='chief'&&f.hp>0&&f.alert&&dist(f.pos,P())<45):null
  $('boss').hidden=!b&&!ch;$('boss').classList.toggle('field',!b&&!!ch);$('radar').hidden=b;$('formKey').hidden=!b;document.querySelector('[data-key=f]').hidden=!b
  $('where').textContent=room?room.entry.name:fmt(level)+' · '+(!b&&field.area?field.area.place:c.land);$('jewels').textContent='✦ '+jewels()+'/21'
- $('task').textContent=goal()+(player.flame>0&&!room&&!b?'　·　剑火 '+Math.ceil(player.flame)+' 秒':'')+(!room&&!b&&buffText(player)?'　·　'+buffText(player):'');$('task2').textContent=room?'E 调查　·　M 平面图':b?(state==='heart'?'按住 K　'+Math.round(clamp(protect/2)*100)+'%':'F 变身　'+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
+ $('task').textContent=tip(goal())+(player.flame>0&&!room&&!b?'　·　剑火 '+Math.ceil(player.flame)+' 秒':'')+(!room&&!b&&buffText(player)?'　·　'+buffText(player):'');$('task2').textContent=room?(touch?'点右上角地图看平面图':'E 调查　·　M 平面图'):b?(state==='heart'?tip('按住 K')+'　'+Math.round(clamp(protect/2)*100)+'%':(touch?'变身　':'F 变身　')+(formCd?Math.ceil(formCd)+' 秒':'就绪')):'守卫 '+data.defeated.length+'/2　·　'+(data.solved?'机关已解':'解开中央机关')
  $('health').textContent=Math.ceil(player.hp)+' / '+player.cap
  $('hp').style.width=100*player.hp/player.cap+'%';$('stam').style.width=player.st+'%';$('ult').firstChild.style.width=player.en+'%'
  $('skill').textContent=player.en>=100?'绝技就绪':'绝技';$('skill').classList.toggle('ready',player.en>=100)
@@ -1250,6 +1281,7 @@ function mood(){
  const h=data.hour??12
  return {mode:'field',combat,town:!!field?.area,night:h<5.6||h>19.4,glide:player.glide,alt:player.jump||0,speed:player.glide?16:0,wet:sun?.wet||0,fire:fire?.heat||0}
 }
+let struggle=0
 function frame(){
  requestAnimationFrame(frame)
  const d=clock.getDelta()
@@ -1262,6 +1294,7 @@ function frame(){
  tick(Math.min(.058,d)*(slowmo>0?.32:1))
  post.render(scene,camera,look())
  if((view==='title'||playing())&&d<.3){frames++;tally+=d;if(tally>2){
+  if(phone&&frames/tally<26&&ratio<=.75&&post.enabled&&++struggle>1)post.toggle(false)
   if(frames/tally<33&&ratio>.69){ratio=Math.max(.67,ratio*.84);resize()}
   else if(frames/tally>56&&ratio<Math.min(devicePixelRatio,1.4)){ratio=Math.min(ratio+.09,devicePixelRatio);resize()}
   tally=frames=0
@@ -1308,7 +1341,7 @@ addEventListener('keydown',e=>{
 })
 addEventListener('keyup',e=>hot.delete(code(e)))
 addEventListener('blur',()=>{resetKeys();if(playing())pause()})
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing())pause()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(playing())pause();if(view!=='loading'&&state!=='title')upload(true)}})
 document.addEventListener('pointerdown',()=>sound.unlock(),true)
 let drag
 canvas.oncontextmenu=e=>e.preventDefault()
@@ -1336,7 +1369,7 @@ canvas.onpointercancel=()=>{hot.delete('k');drag=null}
 canvas.onwheel=e=>{zoom=clamp(zoom+e.deltaY*.0007,.72,1.6)}
 for(const b of document.querySelectorAll('[data-key]')){
   const k=b.dataset.key
-  b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keyOn(k)}
+  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);keyOn(k)}
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>hot.delete(k)
 }
 let pad=$('pad'),padId=null
@@ -1347,7 +1380,9 @@ pad.onpointermove=e=>{
  stick.x=dx/v;stick.y=dy/v;pad.firstElementChild.style.transform='translate('+stick.x*32+'px,'+stick.y*32+'px)'
 }
 pad.onpointercancel=pad.onpointerup=()=>{padId=null;stick.x=stick.y=0;pad.firstElementChild.style.transform=''}
-if(__TEST__)globalThis.lab={get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {lair,spirits,env,clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
+if(__TEST__)globalThis.lab={ranks,upload,journeyScore,touchText:tip,get snapshot(){return {level,view,state,data,hp:player.hp,foes:foes.map(f=>[f.hp,f.pos.x,f.pos.z]),p:[P().x,P().z],task:goal(),points:puzzle?.points}},tick,prepare,load,interact,nearest,keyOn,view(a,b){yaw=a;tilt=b;lastDrag=ticks},up:k=>hot.delete(k),set(x,z){land(V(x,floorAt(x,z),z))},enter:openRoom,exit:()=>closeRoom(),draw(){cameraStep(.06);refresh();renderer.render(scene,camera)},get raw(){return {lair,spirits,env,clock:()=>worldTime,trial,flurry,bands,boulders,weather,fire,post,sound,lock,room,chests,foes,player,boss,world,puzzle,hero,mech,field,sky,scene,renderer,camera}}}
+if(touch)document.documentElement.classList.add('touch')
+if(TOY){document.documentElement.classList.add('toy');cloudReady=restore().finally(()=>{cloudReady=null});watch(()=>upload(true))}
 title();frame()
 
 

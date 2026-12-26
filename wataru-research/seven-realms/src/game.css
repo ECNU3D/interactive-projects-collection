@@ -156,3 +156,48 @@ kbd{font:600 12px/1.25 Arial,sans-serif;border:1px solid #ffffff9e;border-bottom
 .journeys{max-height:58vh;overflow:auto;text-align:left;padding-right:6px}
 .journey{border-left:3px solid #e8c77d;padding:6px 14px 10px;margin:10px 0;background:#0c1d3066}.journey.dim{opacity:.55;border-color:#5b6b80}
 .journey h3{margin:.2em 0 .4em;color:#ffe3a6}.journey p{margin:.35em 0;line-height:1.75}.journey .out{color:#bff0d8}.journey .mural{color:#d9e7ff}.journey .mural b{display:block;color:#9fe3ff}.journey .dim{opacity:.6}
+
+/* 安全区：B 站 App 里由 toy.js 写入 --toy-*，其他浏览器用系统给的数值 */
+:root{--st:var(--toy-top,env(safe-area-inset-top,0px));--sr:var(--toy-right,env(safe-area-inset-right,0px));--sb:var(--toy-bottom,env(safe-area-inset-bottom,0px));--sl:var(--toy-left,env(safe-area-inset-left,0px))}
+#hud{top:var(--st);right:var(--sr);bottom:var(--sb);left:var(--sl);width:auto;height:auto}
+#labels{position:fixed;inset:0;width:0;height:0}
+#quick{right:calc(2% + var(--sr));top:calc(3% + var(--st))}
+#title{padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#veil,#loading{padding:var(--st) var(--sr) var(--sb) var(--sl)}
+#talk{bottom:calc(7% + var(--sb))}
+.touch kbd{display:none}
+.touch #hint{padding:4px 10px 4px 0}
+/* 排行榜 */
+#panel.ranks{width:min(620px,93vw)}
+.rank-tabs{display:flex;justify-content:center;gap:8px;margin:8px 0}
+#panel .rank-tabs button{padding:7px 18px}
+#panel .rank-tabs.small button{padding:4px 14px;font-size:13px;color:#d6e4ee;border-color:#ffffff2e;background:none}
+#panel .rank-tabs.small button.on{color:var(--gold);border-color:var(--gold)}
+.rank-list{height:min(46vh,430px);overflow:auto;text-align:left;border-block:1px solid #ffffff26;pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain}
+.rank-row{display:grid;grid-template-columns:42px 32px 1fr auto;align-items:center;gap:10px;padding:6px 10px;border-bottom:1px solid #ffffff14;font-size:14px}
+.rank-row.me{background:#ffda8926}
+.rank-row b{color:var(--gold);text-align:center}.rank-row span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rank-row em{font-style:normal;color:#ffe9b8;white-space:nowrap}
+#panel .rank-row img{width:30px;height:30px;max-height:none;border-radius:50%;margin:0;object-fit:cover}
+#panel .rank-note{text-align:center;padding:24px 12px}
+.rank-mine{font-size:13px;color:#d6e4ee;margin-top:10px;line-height:1.7}
+/* 触屏按键围着攻击键排开，互不重叠 */
+@media(pointer:coarse){
+ #touch{--r:max(5%,18px);--b:max(8%,26px)}
+ #touch button[data-key]{width:54px;height:54px;font-size:18px}
+ #touch button[data-key="j"]{right:var(--r);bottom:var(--b);width:74px;height:74px}
+ #touch button[data-key="k"]{right:calc(var(--r) + 86px);bottom:calc(var(--b) - 10px)}
+ #touch button[data-key="space"]{right:calc(var(--r) + 74px);bottom:calc(var(--b) + 56px)}
+ #touch button[data-key="q"]{right:calc(var(--r) + 6px);bottom:calc(var(--b) + 88px)}
+ #touch button[data-key="r"]{right:calc(var(--r) + 146px);bottom:calc(var(--b) + 20px)}
+ #touch button[data-key="tab"]{right:calc(var(--r) + 140px);bottom:calc(var(--b) + 86px);width:44px;height:44px;font-size:15px}
+ #touch button[data-key="f"]{right:calc(var(--r) + 72px);bottom:calc(var(--b) + 122px);width:44px;height:44px;font-size:15px}
+}
+/* 横屏手机高度小，排行榜把标题和两排标签并到一起，名单、名次和按钮一屏放下 */
+@media(max-height:520px) and (orientation:landscape){
+ #panel.ranks{width:min(720px,93vw);padding:12px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+ #panel.ranks>small,#panel.ranks>h2{display:none}
+ #panel.ranks .rank-tabs{margin:2px 0;justify-content:flex-start}#panel.ranks .rank-tabs.small{justify-content:flex-end}
+ #panel.ranks .rank-list{grid-column:1/-1;height:calc(100vh - 205px);min-height:110px}
+ #panel.ranks .rank-mine{grid-column:1;margin:0;text-align:left;font-size:12px}#panel.ranks .actions{grid-column:2;margin:4px 0 0;justify-content:flex-end;flex-wrap:nowrap}
+ #panel.ranks .actions button{white-space:nowrap;padding:8px 14px}
+}

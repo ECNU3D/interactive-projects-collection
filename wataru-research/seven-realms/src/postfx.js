@@ -60,14 +60,15 @@ const Grade={
   gl_FragColor=vec4(c,src.a);
  }`
 }
-export function postfx(renderer){
+export function postfx(renderer,lite=false){
+ // 手机只保留调色和暗角，不做泛光和光柱
  const size=new T.Vector2();renderer.getSize(size)
- const target=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:4})
+ const target=new T.WebGLRenderTarget(size.x,size.y,{type:T.HalfFloatType,samples:lite?2:4})
  const composer=new EffectComposer(renderer,target)
  const pass=new RenderPass(new T.Scene(),new T.PerspectiveCamera())
  const bloom=new UnrealBloomPass(new T.Vector2(size.x/2,size.y/2),.32,.55,.86)
- const grade=new ShaderPass(Grade),out=new OutputPass()
- composer.addPass(pass);composer.addPass(bloom);composer.addPass(grade);composer.addPass(out)
+ const grade=new ShaderPass(lite?{...Grade,fragmentShader:Grade.fragmentShader.replace('if(sunVis>.01){','if(false){')}:Grade),out=new OutputPass()
+ composer.addPass(pass);if(!lite)composer.addPass(bloom);composer.addPass(grade);composer.addPass(out)
  const u=grade.uniforms,sunPos=new T.Vector3(),toSun=new T.Vector3()
  let enabled=true,t=0
  function setSize(w,h,ratio){composer.setPixelRatio(ratio);composer.setSize(w,h);bloom.resolution.set(w*ratio/2,h*ratio/2);u.aspect.value=w/h}

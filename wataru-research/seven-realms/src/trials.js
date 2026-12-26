@@ -1,3 +1,4 @@
+import {file,wallArt} from './files.js'
 import * as T from 'three'
 // 试炼之间：每层野外一座，进门后是一处封闭的解谜场所。
 // 大厅：一幅壁画讲这一层的古代传说。
@@ -181,10 +182,10 @@ export function createTrial(scene,level,entry,rec,api){
  const [title,first,second]=MURALS[level-1]
  // 本地文件打开时，贴图只能用内嵌的剧照，直接读 assets 图片会被浏览器当作跨域
  const ep=[8,15,22,32,38,44,50][level-1]
- const tex=new T.TextureLoader().load('data:image/jpeg;base64,'+__WALLART__[ep-1]);tex.colorSpace=T.SRGBColorSpace
+ const tex=new T.TextureLoader().load(wallArt(ep));tex.colorSpace=T.SRGBColorSpace
  const mural=new T.Mesh(new T.PlaneGeometry(6.4,3.6),new T.MeshStandardMaterial({map:tex,color:0xd8c8a8,emissive:0x2a2418,emissiveIntensity:.3}))
  mural.position.set(-9.85,2.1,6);mural.rotation.y=PI/2;root.add(mural);box(.15,4,7,trimM,-9.95,2.1,6)
- const readMural=(part)=>modal('<small>试炼之间　·　壁画</small><h2>'+title+'</h2><div class="storybook"><img src="assets/story'+ep+'.jpg" alt=""><div><p>'+part+'</p></div></div>',[['继续',()=>resume(),true]],resume,true)
+ const readMural=(part)=>modal('<small>试炼之间　·　壁画</small><h2>'+title+'</h2><div class="storybook"><img src="'+file('story'+ep+'.jpg')+'" alt=""><div><p>'+part+'</p></div></div>',[['继续',()=>resume(),true]],resume,true)
  mark(-8.4,6,'note','查看壁画',()=>{data.murals??={};data.murals[level]=Math.max(data.murals[level]||0,1);save();readMural(first)},2.2)
  mark(0,11.4,'exit','回到门外',()=>api.exit(),1.8,.4)
  // 光之回廊

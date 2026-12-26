@@ -127,6 +127,9 @@ function arch(r,finish){
   }}
 }
 
+import {TOY,touch} from './files.js'
+import {showRanks,autoSubmit,BOARDS} from './ranks.js'
+
 export function windRun(scene,field,api){
   const {start,launch,gates,yaw}=flightPlan(field)
   const {rec,bag,level}=field,{P,player,say,save,sound,resume,modal}=api
@@ -157,10 +160,10 @@ export function windRun(scene,field,api){
     prev.copy(launch)
     api.launch(launch.clone(),yaw)
     resume();sound.sfx('switch')
-    say('自动向前滑翔　·　← → 转向　·　Shift 加速　·　R 中止',2.15)
+    say(touch?'自动向前滑翔　·　拖动画面转向　·　点“跃”中止':'自动向前滑翔　·　← → 转向　·　Shift 加速　·　R 中止',2.15)
   }
   function offer(){
-    modal('<small>逐风试炼　/　第 '+level+' 界层</small><h2>'+name+'</h2><p>从峰顶起飞，在 '+limit+' 秒内依次穿过五座金环。第五环就是终点。</p><p>松开移动键，自动前飞。轻点 ← → 或拖动画面瞄准亮环，按住 Shift 加速。按 R 收翼可中止。</p><p class="golden">'+best()+'</p>',[['迎风起飞',begin,true],['离开',resume]],resume)
+    modal('<small>逐风试炼　/　第 '+level+' 界层</small><h2>'+name+'</h2><p>从峰顶起飞，在 '+limit+' 秒内依次穿过五座金环。第五环就是终点。</p><p>松开移动键，自动前飞。'+(touch?'拖动画面瞄准亮环，把摇杆向前推到底可以加速。点“跃”收翼可中止。':'轻点 ← → 或拖动画面瞄准亮环，按住 Shift 加速。按 R 收翼可中止。')+'</p><p class="golden">'+best()+'</p>',[['迎风起飞',begin,true],['离开',resume]],resume)
   }
   function near(add){
     if(!active&&!dead&&Math.abs(P().y-start.y)<2.7)add(start,'逐风试炼 · '+name,offer,3.66)
@@ -174,10 +177,10 @@ export function windRun(scene,field,api){
     reset()
     const first=!rec.windBest,record=first||elapsed<rec.windBest
     if(first){bag.wind=(bag.wind||0)+1;bag.meal=(bag.meal||0)+2}
-    if(record){rec.windBest=elapsed;save()}
+    if(record){rec.windBest=elapsed;save();if(TOY)autoSubmit(field.data)}
     sound.sfx('win')
     const free=()=>{resume();api.announce(name+' · 完成',first?'风之羽 +1　饭团 +2':best(),1.85)}
-    modal('<small>逐风试炼　/　五环全过</small><h2>'+seconds(elapsed)+(record?'　新纪录':'')+'</h2><p>'+best()+'</p><p class="golden">'+(first?'首次奖励已放入行囊　·　风之羽 ×1　饭团 ×2':'试着在弯道内侧切过金环，缩短路线。')+'</p>',[['继续滑翔',free,true],['再飞一次',begin],['返回峰顶',leave]],free)
+    modal('<small>逐风试炼　/　五环全过</small><h2>'+seconds(elapsed)+(record?'　新纪录':'')+'</h2><p>'+best()+'</p><p class="golden">'+(first?'首次奖励已放入行囊　·　风之羽 ×1　饭团 ×2':'试着在弯道内侧切过金环，缩短路线。')+'</p>',[['继续滑翔',free,true],['再飞一次',begin],...(TOY&&level===1?[['全站排行榜',()=>showRanks({modal,data:field.data,back:free,board:BOARDS[1]})]]:[]),['返回峰顶',leave]],free)
   }
   function update(dt,t){
     if(dead)return

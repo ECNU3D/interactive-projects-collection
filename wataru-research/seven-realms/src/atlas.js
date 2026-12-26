@@ -1,3 +1,4 @@
+import {file} from './files.js'
 import {chapters,nums} from './chapters.js'
 
 // One projection for the height samples, real road geometry, icons and pointer picking.
@@ -140,7 +141,7 @@ export function createAtlas(field,api){
    if(document.getElementById('veil').hidden)detach()
  }
  function story(s){
-   open('story','<article><img src="assets/story'+s.ep+'.jpg" alt="'+s.episode.name+'"><small>第 '+s.ep+' 话　·　'+s.place+'</small><h2>'+s.episode.name+'</h2><p>'+s.episode.summary+'</p>'+btn('return','返回舆图','bright')+'</article>')
+   open('story','<article><img src="'+file('story'+s.ep+'.jpg')+'" alt="'+s.episode.name+'"><small>第 '+s.ep+' 话　·　'+s.place+'</small><h2>'+s.episode.name+'</h2><p>'+s.episode.summary+'</p>'+btn('return','返回舆图','bright')+'</article>')
  }
  function map(n){
    const r=rec.track
@@ -229,7 +230,7 @@ export function createAtlas(field,api){
      html+='<div class="at-title"><small>第 '+s.ep+' 话　·　'+(seen(s)?'已抵达':'未探索')+'</small><h2>'+s.place+'</h2><span>'+distance(P(),s)+' m</span></div>'
      html+='<div class="at-row">'+btn('route','追踪城镇','bright')+btn('warp',seen(s)?'传送至此':'抵达后可传送','','data-warp="'+selected+'" '+(seen(s)?'':'disabled'))+'</div>'
      html+='<div class="at-row">'+btn('streets','街区平面图 · '+world.doors.filter(q=>q.town===s.i).length+' 处')+btn('below','洞穴与地牢')+'</div>'
-     html+=btn('story','<img src="assets/story'+s.ep+'.jpg" alt="'+s.episode.name+'"><strong>'+s.episode.name+'　↗</strong>','at-photo')
+     html+=btn('story','<img src="'+file('story'+s.ep+'.jpg')+'" alt="'+s.episode.name+'"><strong>'+s.episode.name+'　↗</strong>','at-photo')
      html+='<p>'+s.episode.summary+'</p>'
      html+=s.task?btn('task:'+s.i,'<span>'+s.name+' · '+s.task.title+'</span><strong>'+states[status(s.i)]+' ›</strong>','at-link'):'<div class="at-target">旅人闲谈 · '+s.name+'</div>'
      if(Number.isInteger(d)){
@@ -303,7 +304,7 @@ export function createAtlas(field,api){
    const list=todos.map(t=>btn('task:'+t.i,'<small>'+t.place+'　·　'+kinds[t.task.kind]+'</small><strong>'+t.task.title+'</strong><i>'+(rec.track?.job===t.i?'追踪中':states[status(t.i)])+'</i>',t.i===job?'on':'','data-job="'+t.i+'"')).join('')
    let aim=st===3?null:field.goalFor(job)
    const description=st===2?'已经办妥，回到'+s.place+'向'+s.name+'交付委托。':st===3?q.end:q.ask
-   const copy='<div class="at-title"><small>'+kinds[q.kind]+'　/　'+states[st]+'</small><h2>'+q.title+'</h2></div><div class="at-person"><img src="assets/'+s.id+'.png" alt=""><div><small>'+s.place+' · '+s.name+'</small><p>'+description+'</p></div></div>'
+   const copy='<div class="at-title"><small>'+kinds[q.kind]+'　/　'+states[st]+'</small><h2>'+q.title+'</h2></div><div class="at-person"><img src="'+file(s.id+'.png')+'" alt=""><div><small>'+s.place+' · '+s.name+'</small><p>'+description+'</p></div></div>'
    let next=aim?'<div class="at-divider"><small>下一步　/　'+distance(P(),aim.pos)+' m</small><p>'+aim.place+'　·　'+aim.text+'</p></div>':''
    let options=(aim?isTracked?btn('cancel','取消追踪'):btn('follow:'+job,st===0?'追踪委托人':st===2?'追踪交付':'追踪目标','bright','data-track="'+job+'"'):'')+btn('center:'+(st===1?q.dest:job),'查看地点')
    open('journal','<div class="at-layout"><div class="at-list"><div class="at-bottom"><b>本层委托　'+done()+' / 4</b>'+btn('main','追踪主线')+'</div>'+list+'</div><aside class="at-info">'+target()+copy+next+'<div class="at-reward">'+(st===3?'已领取':'报酬')+'　善心印、饭团、药草各一份</div><div class="at-row">'+options+'</div></aside></div>')

@@ -1,0 +1,48 @@
+:root {
+  --ink: #1d2b2a;
+  --muted: #5c6c69;
+  --paper: #f3f6f1;
+  --card: #fff;
+  --line: #cfd9d3;
+  --main: #0f6b5c;
+  --alert: #a63a1e;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  font: 16px/1.6 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+main { width: 100%; max-width: 400px; }
+header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 20px; }
+h1 { margin: 0; font-size: 26px; }
+p { margin: 0; }
+section { display: grid; gap: 16px; }
+.link, .muted { color: var(--muted); font-size: 14px; }
+button, input { font: inherit; color: inherit; min-height: 48px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); }
+button { padding: 0 18px; cursor: pointer; }
+button:disabled { opacity: .45; cursor: default; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--main); outline-offset: 2px; }
+.primary { background: var(--main); border-color: var(--main); color: #fff; font-weight: 600; }
+form { display: grid; gap: 8px; padding-top: 16px; border-top: 1px solid var(--line); }
+.row { display: flex; gap: 8px; }
+.row input { flex: 1; min-width: 0; padding: 0 14px; }
+.code { font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
+.board { display: grid; grid-template-columns: 1fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+.side { display: grid; justify-items: center; padding: 14px 8px; min-width: 0; }
+.side + .side { border-left: 1px solid var(--line); }
+.side b { font-size: 40px; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.hand { min-height: 64px; display: grid; place-items: center; font-size: 44px; line-height: 1; }
+.hand.text { font-size: 14px; color: var(--muted); }
+.status { text-align: center; min-height: 3.2em; display: grid; place-items: center; font-weight: 600; }
+.hands { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hands button { display: grid; justify-items: center; padding: 10px 0; }
+.hands span { font-size: 38px; line-height: 1.2; }
+.hands button[aria-pressed="true"] { border-color: var(--main); box-shadow: inset 0 0 0 2px var(--main); opacity: 1; }
+.notice { margin-top: 16px; color: var(--alert); }

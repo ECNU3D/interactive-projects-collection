@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>联机猜拳</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="//s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>联机猜拳</h1>
+      <p id="link" class="link" hidden></p>
+    </header>
+
+    <section id="start">
+      <p>和朋友各用一台手机，输入同一个房间号，先赢三回合的人获胜。</p>
+      <button id="enter" class="primary">开始联机</button>
+    </section>
+
+    <section id="lobby" hidden>
+      <p>你的名字是<b id="my-name"></b></p>
+      <button id="create" class="primary">创建房间</button>
+      <form id="join">
+        <label for="code">朋友已经创建了房间</label>
+        <div class="row">
+          <input id="code" inputmode="numeric" autocomplete="off" maxlength="4" pattern="[0-9]{4}" placeholder="四位房间号" required>
+          <button>加入</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="waiting" hidden>
+      <p>把房间号告诉朋友</p>
+      <p id="room-code" class="code"></p>
+      <p class="muted">朋友加入后自动开始</p>
+      <button class="leave">离开房间</button>
+    </section>
+
+    <section id="match" hidden>
+      <div class="board">
+        <div class="side">
+          <span id="me-name"></span>
+          <b id="me-score"></b>
+          <span id="me-hand" class="hand"></span>
+        </div>
+        <div class="side">
+          <span id="opp-name"></span>
+          <b id="opp-score"></b>
+          <span id="opp-hand" class="hand"></span>
+        </div>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <div id="hands" class="hands">
+        <button data-choice="rock"><span>✊</span>石头</button>
+        <button data-choice="scissors"><span>✌️</span>剪刀</button>
+        <button data-choice="paper"><span>🖐️</span>布</button>
+      </div>
+      <button id="rematch" class="primary" hidden>再来一局</button>
+      <button class="leave">离开房间</button>
+    </section>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

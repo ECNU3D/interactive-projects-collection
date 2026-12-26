@@ -1,0 +1,25 @@
+[Unit]
+Description=Toy Room Demo
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/toy-room-demo
+ExecStart=/usr/bin/node server/main.js
+Restart=on-failure
+RestartSec=5
+Environment=NODE_ENV=production
+Environment=PORT=8790
+# 允许登录的 Toy ID（纯数字），多个用逗号分开。填 0 时服务可以启动，但会拒绝所有登录。
+Environment=TOY_IDS=0
+Environment=ALLOWED_ORIGINS=https://www.bilibilitoy.com
+# 用没有权限的临时用户运行，程序被攻破时不会影响主机上的其他内容
+DynamicUser=yes
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+# 主机只有 1G 内存，限制上限，避免影响其他网站
+MemoryMax=200M
+
+[Install]
+WantedBy=multi-user.target

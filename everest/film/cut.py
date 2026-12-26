@@ -1,4 +1,4 @@
-"""Cuts a film: python film/cut.py [guide|real|live] [--draft] [--from S --to S] [--audio-only]
+"""Cuts a film: python film/cut.py [guide|real|live|solo] [--draft] [--from S --to S] [--audio-only]
 Pictures from .cache/film/cine and .cache/film/play, narration, game voices, effects and music."""
 import sys,json,os,subprocess,wave,re
 from concurrent.futures import ProcessPoolExecutor
@@ -7,7 +7,7 @@ from PIL import Image,ImageDraw,ImageFont
 sys.path.insert(0,os.path.dirname(__file__))
 import importlib
 # Without a name: the first promo. The later films live in film/series.
-FILM=next((a for a in sys.argv[1:] if a in('guide','real','live')),os.environ.get('FILM_NAME',''));os.environ['FILM_NAME']=FILM
+FILM=next((a for a in sys.argv[1:] if a in('guide','real','live','solo')),os.environ.get('FILM_NAME',''));os.environ['FILM_NAME']=FILM
 sys.path.insert(0,os.path.join(os.path.dirname(__file__),'series'));PLAN=importlib.import_module('t_'+FILM if FILM else 'timeline');SEGMENTS,MUSIC=PLAN.SEGMENTS,PLAN.MUSIC
 R='.cache/film/';FF='C:/Users/shang/zheyu/视频克隆/tools/ffmpeg/bin/ffmpeg.exe';FP=FF.replace('ffmpeg.exe','ffprobe.exe')
 FPS=30;W,H=1920,1080;SR=48000
@@ -18,7 +18,7 @@ NAMES=dict(mingma='明玛',pasang='帕桑',yangjin='达瓦',nima='尼玛',doctor
 def dur(p):
     with wave.open(p) as w:return w.getnframes()/w.getframerate()
 def path(clip):
-    for d in('live','guide','play','cine'):
+    for d in('live','guide','solo','play','cine'):
         if os.path.exists(f'{R}{d}/{clip}.mp4'):return f'{R}{d}/{clip}.mp4'
     raise SystemExit('missing '+clip)
 # ---- Lay everything out on one clock ----
@@ -64,13 +64,15 @@ def spaced(g,xy,s,f,gap,fill):
     w=sum(f.getlength(c) for c in s)+gap*(len(s)-1);x=xy[0]-w/2
     for c in s:g.text((x,xy[1]),c,font=f,fill=fill,anchor='ls');x+=f.getlength(c)+gap
 _c={}
+# Baseline of the subtitles. The solo climb has buttons where the other films keep theirs.
+SUB=getattr(PLAN,'SUB',1000)
 def subtitle(who,l,box):
     if (who,l) not in _c:
         im=layer();g=ImageDraw.Draw(im);f=font(bold,42);n=who+'　' if who else '';w=g.textlength(n+l,font=f);x=W/2-w/2
-        if who:g.text((x,1000),n,font=f,fill=(255,191,103,255),anchor='ls')
-        g.text((x+g.textlength(n,font=f),1000),l,font=f,fill=(255,255,255,255),anchor='ls');a=shade(im)
+        if who:g.text((x,SUB),n,font=f,fill=(255,191,103,255),anchor='ls')
+        g.text((x+g.textlength(n,font=f),SUB),l,font=f,fill=(255,255,255,255),anchor='ls');a=shade(im)
         if box:
-            b=layer();ImageDraw.Draw(b).rounded_rectangle((W/2-w/2-26,948,W/2+w/2+26,1018),14,fill=(9,17,27,205));k=np.array(b)[...,3:]/255.;a[...,:3]+=np.array(b)[...,:3][...,::-1]*k*(1-a[...,3:]);a[...,3:]+=k*(1-a[...,3:])
+            b=layer();ImageDraw.Draw(b).rounded_rectangle((W/2-w/2-26,SUB-52,W/2+w/2+26,SUB+18),14,fill=(9,17,27,205));k=np.array(b)[...,3:]/255.;a[...,:3]+=np.array(b)[...,:3][...,::-1]*k*(1-a[...,3:]);a[...,3:]+=k*(1-a[...,3:])
         _c[who,l]=crop(a)
     return _c[who,l]
 def crop(a):

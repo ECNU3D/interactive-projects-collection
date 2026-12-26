@@ -19,6 +19,7 @@ import {touch,words} from './device.js'
 import {progress} from './files.js'
 import {sections} from './daylight.js'
 import * as toy from './toy.js'
+import {Lone} from './lone.js'
 import south from '../research/images/019.jpeg'
 import north from '../research/images/001.jpeg'
 import relief from '../research/geo/relief.jpg'
@@ -28,7 +29,7 @@ const $=id=>document.getElementById(id),room=openRoom(),storage='everest-v10'
 let plan=fresh('S'),shelf='gear',c=null,s=null,tab='do',sub='',pack=null,plot=null,inside=true,screen='hero',drill=null,busy=false,startAt=5.5,boardSide='S'
 let open=false,near=null,nearAt=0,aim=null,dining=null,throwing=null,walk=0,dragged=0,said={},calledAt=0,sayTime=0,edgeAt=0,lips=0
 let world,modal=false,auto=false,loading=false,look={x:0,y:0},keys={},joy=[0,0],pointer,stickId,toastTime=0,last=performance.now(),saveAt=0,poseAt=0,sound,ctx
-const playing=()=>screen==='climb'||screen==='camp'
+const playing=()=>['climb','camp','solo'].includes(screen)
 const esc=t=>String(t).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 function saved(){try{return JSON.parse(localStorage.getItem(storage))}catch{return null}}
 const record=()=>({c,s:screen==='climb'?s:null}),stamp='everest-at'
@@ -40,7 +41,7 @@ function save(){
 // At camps, on pause and when the page goes away the Toy cloud gets a copy too.
 function keep(now){if(!c)return;save();toy.store(c.over?null:record(),Date.now(),now)}
 function show(name){
- screen=name;$('hero').hidden=name!=='hero';$('prep').hidden=name!=='prep';$('camp').hidden=name!=='camp';$('hud').hidden=!playing()
+ screen=name;$('hero').hidden=name!=='hero';$('prep').hidden=name!=='prep';$('camp').hidden=name!=='camp';$('hud').hidden=!playing();$('lone').hidden=name!=='solo'
  $('hud').classList.toggle('resting',name==='camp');document.body.dataset.screen=name
 }
 let mix=[82,54,90]
@@ -69,7 +70,7 @@ function stop(){keys={};auto=false;joy=[0,0];pointer=null;stickId=null;rest();$(
 function rest(){$('stick').firstElementChild.style.transform='';$('touch').style.transform='';$('touch').classList.remove('held')}
 let callbacks=[]
 function panel(title,message,buttons,html='',label='远征日志',wide=false){
- modal=true;stop();sound?.active(playing()?.33:0)
+ modal=true;stop();document.activeElement?.blur?.();sound?.active(playing()?.33:0)
  $('cover').hidden=false;$('cover').className=''
  callbacks=buttons.map(b=>b[1])
  $('panel').className=wide?'wide':''
@@ -101,9 +102,10 @@ function map(){
 }
 // ---- Menus ----
 function hero(){
- leaveVista();if(playing())keep();voice.stop();dining=throwing=null;room.leave();stop();drill?.stop();drill=null;c=s=null;close();show('hero')
+ leaveVista();if(playing())keep();lone.leave();voice.stop();dining=throwing=null;room.leave();stop();drill?.stop();drill=null;c=s=null;close();$('say').innerHTML='';toast('');show('hero')
  $('hero').style.setProperty('--photo','url('+(plan.side==='S'?south:north)+')')
- const v=saved(),b=board.local()[0]
+ const v=saved(),b=board.local()[0],l=lone.label()
+ $('again').hidden=!l;if(l)$('again').innerHTML='继续单人攀登<small>'+l+'</small>'
  $('resume').hidden=!v
  if(v)$('resume').innerHTML='继续远征<small>'+C.dateOf(v.c.day)+'，'+C.place(v.c)+'</small>'
  $('best').textContent=b?'本机最低花费登顶记录：'+money(b.spent)+'（'+(b.side==='S'?'南坡':'北坡')+'，'+b.days+' 天）':'还没有登顶记录。'
@@ -113,22 +115,22 @@ async function boardView(side=boardSide){
  boardSide=side
  const mine=board.local().filter(e=>e.side===side).map(e=>({...e,mine:true})),ref=board.par(side).map(e=>({...e,ref:true}))
  const draw=list=>[...mine,...ref,...list].sort((a,b)=>a.spent-b.spent).slice(0,30).map((e,i)=>'<div class="rank'+(e.mine?' mine':'')+'"><b>'+(i+1)+'</b><div>'+(e.mine?'本机记录':esc(e.name))+'<small>'+(e.mine?e.at+'，'+e.days+' 天，冲顶 '+e.hours.toFixed(1)+' 小时'+(e.badges.length?'，'+e.badges.join('、'):''):e.ref?'参考成绩，不加购物资时的花费':'在线玩家')+'</small></div><strong>'+money(e.spent)+'</strong></div>').join('')
- panel('挑战榜','登顶并安全返回营地后，按总花费从低到高排名。总花费包括登顶奖金、途中加购和救援费用。',[['返回',close]],'<div class="seg"><button data-go="board:S" class="'+(side==='S'?'on':'')+'">南坡</button><button data-go="board:N" class="'+(side==='N'?'on':'')+'">北坡</button></div><div id="ranks">'+draw([])+'</div>','珠峰攀登模拟器',true)
+ panel('挑战榜','登顶并安全返回营地后，按总花费从低到高排名。总花费包括登顶奖金、途中加购和救援费用。',[['返回',close]],'<div class="seg"><button data-go="board:S" class="'+(side==='S'?'on':'')+'">南坡</button><button data-go="board:N" class="'+(side==='N'?'on':'')+'">北坡</button><button data-go="solo:rank">单人</button></div><div id="ranks">'+draw([])+'</div>','珠峰攀登模拟器',true)
  const list=await board.online(side);if(list&&$('ranks')&&boardSide===side)$('ranks').innerHTML=draw(list)
 }
 // ---- Loading ----
-async function ready(go,at=s?.i??c.camp){
+async function ready(go,at=s?.i??c.camp,key=c.side+at){
  if(loading)return
  const tall=touch&&innerHeight>innerWidth&&!toy.container.turns
- loading=true;audio();panel('正在载入','正在载入山体、营地和队员，第一次需要几秒钟。'+(tall?'把手机横过来玩，视野会更宽。':''),[],'<div class="load" hidden><i></i></div><small id="loaded"></small>')
+ loading=true;audio();panel('正在载入',(c?'正在载入山体、营地和队员':'正在载入山体和天气')+'，第一次需要几秒钟。'+(tall?'把手机横过来玩，视野会更宽。':''),[],'<div class="load" hidden><i></i></div><small id="loaded"></small>')
  if(touch&&!world&&!toy.prefersUpright())toy.turn(true)
  progress(v=>{const bar=$('panel').querySelector('.load');if(!bar||!v)return;bar.hidden=false;bar.firstElementChild.style.width=100*v+'%';$('loaded').textContent=v<1?'已下载 '+Math.floor(100*v)+'%':'下载完成，正在布置场景'})
  await new Promise(r=>setTimeout(r,40))
  try{
-  const first=World.prepare(c.side+at);first.catch(()=>{})
-  if(!world)world=await World($('view'));await first;await room.join({side:c.side,seed:c.seed});go();ahead(at)
+  const first=World.prepare(key);first.catch(()=>{})
+  if(!world)world=await World($('view'));await first;if(c)await room.join({side:c.side,seed:c.seed});go();if(c)ahead(at)
  }
- catch(e){console.error(e);const old=/webgl/i.test(e.message);panel('场景载入失败',old?'需要支持 WebGL 2 的浏览器，请更新系统或者换一个浏览器再试。':esc(e.message),old?[['返回',hero]]:[['重新载入',()=>ready(go,at)],['返回',hero]])}
+ catch(e){console.error(e);const old=/webgl/i.test(e.message);panel('场景载入失败',old?'需要支持 WebGL 2 的浏览器，请更新系统或者换一个浏览器再试。':esc(e.message),old?[['返回',hero]]:[['重新载入',()=>ready(go,at,key)],['返回',hero]])}
  finally{loading=false}
 }
 // Fetch the light of the next sections while the player is busy in this one.
@@ -347,7 +349,7 @@ function gaze(dt){
  }
  s.time+=dt;world.render(s,look,false,s.time);sound?.frame(s,false)
 }
-function onward(){leaveVista();top_()}
+function onward(){leaveVista();screen==='solo'?lone.top():top_()}
 function top_(){
  panel('登顶，8,848.86 米','现在是 '+hm(s.clock)+'，风速 '+s.kmh+' 公里/小时。'+(s.bottles?'剩余氧气约 '+(s.flow?hoursLeft(s).toFixed(1)+' 小时':(litres(s)/1200).toFixed(1)+' 瓶')+'。':'')+'\n返回'+C.place(c)+'才算完成这次攀登。',[['开始下撤',()=>{advance(s);enter()}],['拍摄峰顶照片',()=>photo(top_)],['继续看风景',()=>vista_(true)]],'','出发后 '+((s.clock-s.clock0)/60).toFixed(1)+' 小时');$('cover').className='low top'
 }
@@ -498,6 +500,11 @@ function frame(now){
   if(active)world.keepUp(now);sound?.frame(s,moving);world.render(s,look,moving,s.time);return
  }
  last=now
+ if(screen==='solo'&&!modal&&s){
+  world.keepUp(now);if(toastTime>0&&(toastTime-=dt)<=0)toast('')
+  if(vista)return gaze(dt)
+  ease_(dt);return lone.frame(dt,now)
+ }
  if(screen!=='climb'||modal)return
  world.keepUp(now)
  if(vista){if(sayTime>0&&(sayTime-=dt)<=0)$('say').innerHTML='';if(toastTime>0&&(toastTime-=dt)<=0)toast('');return gaze(dt)}
@@ -537,10 +544,13 @@ function frame(now){
  else if(e)encounter(e)
  else if(s.push&&s.dir>0&&s.clock>=s.turn&&!s.late){s.late=true;panel('已经到了约定的折返时间','现在是 '+hm(s.clock)+'，还没有到达峰顶。下午风力会增大，继续往上，回程可能要在大风和黑夜里走。',[['按约定折返',()=>{s.dir=-1;s.early=true;enter()}],['继续向上',()=>{close();if(c.promise)c.morale-=6}]])}
 }
+// What the solo climb uses of this file.
+const lone=Lone({$,backdrop:north,panel,close,toast,words,stop,show,hero,photo,mixer,input,esc,ready:(go,key)=>ready(go,0,key),prepare:key=>World.prepare(key),cue:id=>sound?.cue(id),vista:vista_,
+ get world(){return world},get sound(){return sound},get modal(){return modal},get look(){return look},set look(v){look=v},get auto(){return auto},set auto(v){auto=v},get s(){return s},set s(v){s=v}})
 const actions={pause,map,turn,bag:bagView,auto:()=>{auto=!auto},rush:()=>{keys.ShiftLeft=!keys.ShiftLeft;$('rush').classList.toggle('active',keys.ShiftLeft)},sound:mixer,probe:feel,
  about:()=>panel('资料与制作','v1.3，单机第一人称游戏。\n远处山体的走向和高度来自 30 米精度的实测高程和卫星影像，更细的沟槽和积雪由程序按坡度补出。实测范围以外的雪山由程序生成，有名字的山峰按真实方位和高度摆放。路段长度和各项数值为游戏做了压缩，不能作为登山依据。费用取自 2025 至 2026 年公开的登山报价。\n游戏中的人物都是虚构的，形象参考图由即梦生成，头部以 Blender 公开的人体基础网格（CC0）为底，再按参考图制成立体模型。人物走路的动作来自卡内基梅隆大学公开的动作捕捉数据，中文语音由本机的 Qwen3-TTS 合成。',[['返回',close]],'<small>首页照片　Sebastian Werner (CC BY 2.0)，Luca Galuzzi (CC BY-SA 2.5)，照片按屏幕裁切并叠加渐变。<br>© OpenStreetMap contributors · ODbL · Contains modified Copernicus Sentinel data 2025.<br><a href="./credits.html">地形数据声明及许可</a></small>')}
 const go={
- home:hero,prepare:prep,board:side=>boardView(side||plan.side),resume,
+ home:hero,prepare:prep,board:side=>boardView(side||plan.side),resume,solo:(...a)=>lone.go(...a),
  begin:()=>saved()?panel('开始新的远征吗','正在进行的远征会被覆盖。',[['开始新的远征',begin],['取消',close]]):begin(),
  route:v=>{plan.side=v;prep()},tab:v=>{shelf=v;prep()},preset:v=>{plan=fresh(plan.side,v);prep()},wear:(k,i)=>{plan.worn[k]=+i;prep()},
  stock:(k,n)=>{plan.stock[k]=clamp(plan.stock[k]+ +n,0,supplies[k].max);prep()},hire:id=>{plan.crew=plan.crew.includes(id)?plan.crew.filter(x=>x!==id):[...plan.crew,id];prep()},kit:k=>{plan.kit[k]=!plan.kit[k];prep()},
@@ -560,22 +570,29 @@ function act_(){
  if(screen==='climb'){const f=near;near=null;prompt_('');return pick_(f)}
  const n=near;near=null;prompt_('');stop();n.kind==='person'?talk(n.id):visit(n.id)
 }
+let pressed='',tapped=0;const a_=b=>b.dataset.cb!==undefined
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled||loading)return
+ // The second half of a double click must not press what has just appeared under it.
+ const id=JSON.stringify(b.dataset)+(a_(b)?b.textContent:''),hasty=e.timeStamp-tapped<350;tapped=e.timeStamp;if(e.detail>1&&hasty&&id!==pressed||modal&&!b.closest('#cover'))return
+ pressed=id
  const a=b.dataset
- if(a.action)actions[a.action]()
+ if(a.action)(screen==='solo'&&{pause:lone.pause,map:lone.map}[a.action]||actions[a.action])()
  if(a.go&&!(busy&&screen==='camp')){const [verb,...rest]=a.go.split(':');go[verb](...rest)}
  if(a.cb!==undefined)callbacks[+a.cb]?.()
  if(a.use){if(use(s,+a.use))save();bagView();update()}
 })
 window.addEventListener('keydown',e=>{
+ // The practice at the camp page is braked with the same key.
+ if(screen==='prep'&&modal&&$('catcher')&&e.code==='Space'){e.preventDefault();if(!e.repeat)callbacks[0]();return}
  if(!playing())return
  if(e.code==='Space')e.preventDefault()
  if(drill){drill.key(e.code,true);return}
  if(e.repeat)return
  if(modal){if(e.code==='Space'&&$('catcher')){callbacks[0]();return}if(e.code==='Escape'&&callbacks.length===1&&callbacks[0]===close)close();return}
- if(e.code==='Escape')return throwing?endTins():pause()
+ if(e.code==='Escape')return throwing?endTins():screen==='solo'?vista||lone.pause():pause()
  if(vista){if(['Space','KeyE','Enter'].includes(e.code)&&vista.t>1.2)onward();return}
+ if(screen==='solo'){keys[e.code]=true;return lone.key(e.code)}
  if(screen==='camp'){
   if(busy)return
   if(e.code==='Tab'){e.preventDefault();return go.affairs()}
@@ -593,24 +610,24 @@ window.addEventListener('keydown',e=>{
  if(e.code==='KeyS'||e.code==='KeyW')auto=false
 })
 window.onkeyup=e=>{keys[e.code]=false;if(throwing&&(e.code==='Space'||e.code==='KeyE'))release();drill?.key(e.code,false)}
-function resetFocus(){sound?.active(0);stop();if(loading)return;if(throwing)throwing.power=-1;if(screen==='climb'&&!modal)pause();else if(playing())save()}
+function resetFocus(){sound?.active(0);stop();if(loading)return;if(throwing)throwing.power=-1;if(screen==='climb'&&!modal)pause();else if(screen==='solo'&&!modal&&!vista)lone.pause();else if(playing())save()}
 const awake=()=>{if(ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})}
 window.onfocus=()=>{awake();sound?.active(playing()&&(!modal||$('panel').querySelector('input'))?1:0)}
 window.onblur=resetFocus
 document.onvisibilitychange=()=>{
- if(document.hidden){resetFocus();voice.stop();if(playing())keep(true);ctx?.suspend().catch(()=>{})}
+ if(document.hidden){resetFocus();lone.save();voice.stop();if(playing())keep(true);ctx?.suspend().catch(()=>{})}
  else{last=performance.now();window.onfocus()}
 }
-window.addEventListener('pagehide',()=>{if(playing())keep(true)})
+window.addEventListener('pagehide',()=>{lone.save();if(playing())keep(true)})
 // iPhones only let sound start again inside a touch.
 document.addEventListener('pointerup',()=>{if(playing())awake()},{passive:true})
 // A phone can take the graphics memory back while the page is in the background.
-$('view').addEventListener('webglcontextlost',e=>{e.preventDefault();save();screen='lost';panel('画面被系统中断','手机把显存收回去了，重新载入以后可以从刚才的位置继续。',[['重新载入',()=>location.reload()]])})
+$('view').addEventListener('webglcontextlost',e=>{e.preventDefault();save();lone.save();screen='lost';panel('画面被系统中断','手机把显存收回去了，重新载入以后可以从刚才的位置继续。',[['重新载入',()=>location.reload()]])})
 document.addEventListener('contextmenu',e=>{if(touch&&e.target.tagName!=='IMG')e.preventDefault()})
 document.addEventListener('gesturestart',e=>e.preventDefault())
 $('hud').onpointerdown=e=>{
  if(throwing&&e.target.closest('#prompt')){e.currentTarget.setPointerCapture(e.pointerId);stickId='throw'+e.pointerId;return hold()}
- if(e.target.closest('button,#side'))return
+ if(e.target.closest('button,#side,#bivy'))return
  // The lower left of the picture belongs to the walking thumb. The stick comes to it.
  const finger=e.pointerType!=='mouse',zone=finger&&e.clientX<innerWidth*.42&&e.clientY>innerHeight*.36
  if((zone||e.target.closest('#stick'))&&stickId==null&&getComputedStyle($('touch')).display!=='none'){
@@ -643,6 +660,7 @@ $('hud').onpointercancel=$('hud').onpointerup=e=>{
 $('hud').ondblclick=e=>{if(!touch&&!e.target.closest('button')&&!modal)look=screen==='climb'&&auto?{x:walk,y:0}:{x:0,y:0}}
 // Read by the tests: where the walker stands.
 window.everest=()=>s&&{x:s.x,d:s.d,yaw:look.x}
+window.everestSolo=()=>lone.look()
 let shares=false
 paint();hero();requestAnimationFrame(frame)
 toy.can('share').then(a=>shares=!!a)

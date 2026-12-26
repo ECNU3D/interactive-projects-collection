@@ -57,3 +57,19 @@
     python film/cut.py guide                                         # 合成，也可以写 real 或 live
     python film/series/covers.py                                     # 封面
     python film/series/publish.py                                    # 投稿信息
+
+## 单人挑战介绍视频（2026 年 12 月 26 日）
+
+- 成片：`preview/everest-solo.mp4`，1920×1080，30 帧，4 分钟，字幕已经压在画面上。单独的字幕是 `film/series/everest-solo.srt`
+- 解说词：`film/series/solo.json`；镜头顺序：`film/series/t_solo.py`；录制的场景：`film/solo-scenes.mjs`
+- 画面都来自第 235 号登山季。程序先把这一局从适应玩到返回，沿途存档，再从存档开始逐帧录制。雪层开裂和全程快走两段是同样天气下的另外两局
+- 发布前要先更新线上的 Toy，因为片尾会让观众在首页点单人挑战
+- 简介里要保留配乐署名：Freedom、Ascension、Legionnaire (Original)、Clarion by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au，曲子经过剪辑和音量调整
+
+重新制作：
+
+    node film/solo-saves.mjs keep 235; node film/solo-saves.mjs keep 235 hasty; node film/solo-saves.mjs keep 235 force
+    FILM=raw WIDE=1024 node film/play.mjs .cache/film/solo 场景名      # WIDE 是网页宽度，数字越小，界面的字越大
+    node film/sound.mjs .cache/film/series/sfx .cache/film/solo/场景名.json
+    python film/series/narr.py 配音文件夹
+    python film/cut.py solo

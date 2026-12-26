@@ -78,7 +78,7 @@ const stories={
   const c=calm(start('S',{camp:5,day:16,acc:7300,stam:85})),s=push(c,{hour:23,flow:2,bottles:4,going:[...c.crew],turn:14});Object.assign(s,{i:7,d:82,hap:[],passed:{},clock:s.clock+560})
   const p=await phone({local:{'everest-v10':{c,s}},state:{ranks:[{rank:1,score:950000,nickname:'山友<b>',avatar:''}]}});await p.resume();await p.act('auto');await p.title('登顶',45000);await p.cb(1);await p.getByText('照片已经保存到相册').waitFor()
   const [,shot]=(await p.calls('saveImageToAlbum'))[0];assert.ok(shot.base64Data.startsWith('data:image/jpeg')&&shot.base64Data.length>40000&&shot.base64Data.length<2e6,'photo '+shot.base64Data.length)
-  await p.cb();await p.act('pause').catch(()=>{});await p.evaluate(()=>0);await p.cb(0)
+  await p.waitForTimeout(450);await p.cb();await p.act('pause').catch(()=>{});await p.evaluate(()=>0);await p.cb(0)
   const v=await p.evaluate(()=>JSON.parse(localStorage.getItem('everest-v10')));assert.equal(v.s.dir,-1)
   await p.act('pause');await p.cb(3);await p.evaluate(v=>{v.s.i=5;v.s.d=5;v.s.hap=[];localStorage.setItem('everest-v10',JSON.stringify(v))},v);await p.go('resume');await p.locator('#cover').waitFor({state:'hidden'});await p.act('auto');await p.title('登顶并安全返回',25000);await p.getByText('成绩已经提交到在线挑战榜').waitFor()
   const sent=await p.calls('submitScore');assert.equal(sent.length,1);assert.equal(sent[0][1].board,1);assert.ok(Number.isInteger(sent[0][1].score)&&sent[0][1].score<=1000000-bill({side:'S',...presets.std}))

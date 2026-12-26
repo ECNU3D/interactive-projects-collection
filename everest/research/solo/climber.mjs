@@ -64,7 +64,9 @@ export function climb(seed,plan={}){
    if(s.heard&&p.scare<20){down('脚下的雪层开裂，折返');continue}
    if(s.stumbles>=p.scare){down('连续打滑，折返');continue}
    if(snow()>p.pit){down('雪层不稳，折返');continue}
-   M.step(s,{move:1,pace:stop>=n?p.summitPace:p.pace,facing:'in'})
+   // Waiting for the legs to stop shaking, as often as the plan allows.
+   if(p.pause&&(s.eased=s.eased||0)<p.pause&&M.margin(s,{move:1,pace:p.pace})<.02){s.eased++;M.step(s,{do:'rest'},15);continue}
+   s.eased=0;M.step(s,{move:1,pace:stop>=n?p.summitPace:p.pace,facing:'in'})
    if(s.peak){log('登顶');till(()=>false,{do:'rest'},2);mode='down'}
   }else{
    if(stash&&s.h<=stash.h+1){

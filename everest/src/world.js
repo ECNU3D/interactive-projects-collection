@@ -167,6 +167,7 @@ export async function World(canvas,extract){
    hand.updateMorphTargets()
  }
  let trail=new T.Group(),cans=[],stones=[];scene.add(trail)
+ let back_=0,solo=false
  let side,t,len,loc,slope,mid,curve,distance,height,ground,origin,heading,sceneSeed,ice,rock,exposed
  const groupMat=braided(new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.62}))
  // The player: the same rigged body as everybody else. It is seen when looking
@@ -181,7 +182,7 @@ export async function World(canvas,extract){
  haloMat.color.setRGB(2.4,2,1.4);haloMat.fog=false
  let windLevel=0,lastTime=0,stride=0,lamps,team,flakes,peak,lane,free,solids=[],eyeY=null,sink=0,places=[],ice2=null,stood=null
  function load(s){
- flags=[];scene.remove(trail)
+ solo=!!s.solo;flags=[];scene.remove(trail)
  trail.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.dispose();if(o.isInstancedMesh)o.dispose();if(o.geometry&&!o.isSprite&&!Object.values(assets).includes(o.geometry))o.geometry.dispose();if(o.isPoints)o.material.dispose()})
  trail=new T.Group();scene.add(trail)
  side=s.side;[, , , , loc,len,t]=seg(s)
@@ -203,11 +204,15 @@ export async function World(canvas,extract){
  let outside=exposed?(x>0?-margin*1.75:margin*(t==='ridge'?-.95:1.22)):margin*(.07+.065*cos(d*.17))
  if(peak)outside=T.MathUtils.lerp(outside,-Math.max(0,a-2)*1.6,clamp((d-len+16)/7,0,1));return height(d)+outside+(trodden?trodden(x,d):0)+ripples*Math.min(1,a*.31+.085)
  }
+ // The own tent stands on a shelf dug into the slope, on its upper side.
+ const dug=solo&&s.tentAt!==undefined&&!s.camp?{x:-2.7,d:s.tentAt}:null
+ if(dug){const raw=ground;dug.y=raw(-1.7,dug.d);ground=(x,d)=>{const r=Math.hypot(x-dug.x,d-dug.d);return r>3?raw(x,d):T.MathUtils.lerp(dug.y,raw(x,d),T.MathUtils.smoothstep(r,1.55,3))}}
  lip.value=t==='bridge'?height(mid): -100
  let track=window.ROUTES[side].paths.flat();origin=track[loc];let next=track[Math.min(track.length-1,loc+18)]
- heading=Math.atan2(next[0]-origin[0],origin[1]-next[1])
+ heading=Math.atan2(next[0]-origin[0],origin[1]-next[1]);let heading_=null,alt_=s.place?.alt
+ if(s.place?.at){origin=s.place.at;heading_=s.place.toward}
  // Center a perspective view at each surveyed section. Keep real east/north and vertical units.
- let y0=peak?8848.86:mountains.height(origin)+70
+ let y0=peak?8848.86:mountains.height(origin)+70;back_=heading_===null?heading:heading_
  mountains.position.set(-origin[0],-y0-30,-origin[1]);mountains.view(origin);mountains.beyond(origin&&seg(s)[3]>7000)
  const start=-42,stop=len+53
  const camps=s.camp&&!s.push
@@ -223,7 +228,7 @@ export async function World(canvas,extract){
    h+=bank*(.101+.126*sin(x*3+d*.92)+.079*cos(4.7*x+d*2.5))
    // Broken crust beside the packed track and staggered depressions underfoot.
    const step=Math.round(d/.5),heel=step%2?.154:-.154
-   h-=.036*Math.exp(-((xt-heel)**2/.012+(d-step*.5)**2/.019))
+   if(!solo)h-=.036*Math.exp(-((xt-heel)**2/.012+(d-step*.5)**2/.019))
    h+=.065*bank*abs(sin(x*13+d*7)*cos(d*1.64+x))
  }
  if(t==='bridge'&&abs(d-mid)<5.94+.54*sin(x*2.3+d)*Math.min(1,abs(x)))h-=14+1.1*cos(x*3)
@@ -234,7 +239,7 @@ export async function World(canvas,extract){
  if(t==='bridge'&&abs(d-mid)<6)mix=.05
  let col=new C(ice?0xeaf6ff:0xffffff).lerp(new C(0x655d53),mix)
  if(t==='bridge'&&h<height(d)-5)col.set(0x041727)
- if(abs(xt)<.44)col.multiplyScalar(rock?.87+.06*sin(d*10):.95+.03*sin(d*10))
+ if(!solo&&abs(xt)<.44)col.multiplyScalar(rock?.87+.06*sin(d*10):.95+.03*sin(d*10))
  cols.push(col.r,col.g,col.b)
  if(j&&i)tris.push(k-width-1,k-width,k,k,k-1,k-width-1)
  }}
@@ -267,6 +272,8 @@ export async function World(canvas,extract){
   const r=.36*((q.max.x-q.min.x)*w+(q.max.z-q.min.z)*b)/2+.05;if(r>.2&&abs(x)-r<15)solids.push([x+curve(d),-d,r])
  }
  function put(name,x,d,y,w,h,b,rot=0,rx=0,rz=0){
+ // Blocks in the way go under the snow: the baked light of the ice counts every one.
+ if(dug&&name!=='Dome'&&Math.hypot(x-dug.x,d-dug.d)<1.7+.8*Math.max(w,b))y-=9
  // Keep the flagged route and the places of the camp clear.
  if(free&&!extract&&d>0&&d<len&&/Calf|Flake|Boulder|Stone|Serac/.test(name)&&!(t==='bridge'&&abs(d-mid)<7.5)){
   const c=lane(d);if(abs(x)<7)x+=c*(1-ease(3,7,abs(x)))
@@ -298,6 +305,7 @@ export async function World(canvas,extract){
  }
  const p=(x,d,y=0)=>new V(curve(d)+x,height(d)+y,-distance(d))
  function flag(x,d,large=false){
+ if(solo)return
  let here=p(x,d,ground(x,d)-height(d)-.21),pole=here.clone().add(new V(0,large?2.49:1.87,0))
  pipe(here,pole,.019,0x383c43)
  flags.push(pennant(pole,trail,flagMat,flags.length))
@@ -352,7 +360,7 @@ export async function World(canvas,extract){
  }
  if(t==='ladder')for(let i=0;i<15;i++)put('Ledge'+i%3,-2.65,mid-5+i*.73,-.3,1.38,1.6,1.6,rng(-.3,.3))
  }
- if(exposed||t==='wall'){
+ if(!solo&&(exposed||t==='wall')){
  // The fixed rope runs from picket to picket. On the ladder it hangs down the wall.
  const {from,to}=roped(t,len,peak),y=t==='wall'?.74:.92,over=o=>{const v=p(o*.56,mid+6,.34);v.z+=.13;return v}
  const knots=[]
@@ -370,14 +378,17 @@ export async function World(canvas,extract){
  }
  for(let [d] of feature(s))if(t!=='ladder')flag((free?lane(d):0)+.86,d)
  function camp(d,count){
+ if(solo)return
  for(let i=0;i<count;i++){
  let x=(i%2?1:-1)*(3.45+floor(i/6)*4),u=d+floor((i%6)/2)*4
  put('Dome',x,u,ground(x,u)-height(u)-.25,1,1,1,x>0?-1.2:1.2);if(!extract)solids.push([x+curve(u),-u,1.28])}
  }
+ // The one tent of a solo climb, left behind on the way to the top.
+ if(dug){put('Dome',dug.x,dug.d,dug.y-height(dug.d)-.14,.8,.8,.8,1.2);if(!extract)solids.push([dug.x+curve(dug.d),-dug.d,1.05])}
  if(t==='camp')camp(2,16)
  if(t==='night')camp(-3,2)
- if(!extract&&s.i&&s.i<5)camp(-2.6,exposed?2:4)
- if(!extract&&s.i<=5){
+ if(!extract&&!solo&&s.i&&s.i<5)camp(-2.6,exposed?2:4)
+ if(!extract&&!solo&&s.i<=5){
   const other=random(sceneSeed+91),range=(a,b)=>a+(b-a)*other(),lay=(x,d)=>p(x,d,ground(x,d)-height(d))
   const level=(x,d)=>{const n=new V(ground(x+.35,d)-ground(x-.35,d),0,-(ground(x,d+.35)-ground(x,d-.35)));return new V(-n.x/.7,1,-n.z/.7).normalize()}
   campGear(kit,range,lay,level,t==='camp',o=>solids.push(o)).forEach((g,i)=>{const o=mesh(trail,g,i?kit.tent:kit.gear);o.castShadow=o.receiveShadow=true})
@@ -413,7 +424,7 @@ export async function World(canvas,extract){
   spot('tent',-2.0,1.6,1.3,'进入自己的帐篷');spot('mess',-3.9,15.6,1.7,'进入餐厅帐篷');spot('store',2.0,9.2,1.4,'查看营地物资');spot('cairn',3.5,12.2,1.5,'在经幡塔前献哈达');spot('ice',6.0,17.0,1.9,'练习攀冰');spot('ladder',3.6,20.4,1.5,'练习走横梯');spot('board',1.6,15.6,1.2,'下虎羊棋');spot('throw',-1.6,19.6,1.6,'扔石子打罐子');spot('medic',6.0,22.8,1.7,'测血氧，练习呼吸');spot('gate',0,31,2.2,'离开大本营')
  }
  if(s.i<=4)camp(len+1,4)
- if(t==='camp'||s.i===routesLast(side)){
+ if(!solo&&(t==='camp'||s.i===routesLast(side))){
  // On the summit the line hangs above the view, not across it.
  let d=t==='camp'?8:len+1.9,lift=t==='camp'?0:.95
  for(let a of [-1,1])pipe(p(3*a,d,-5),p(3*a,d,3.2+lift),.036,0x645444)
@@ -448,14 +459,22 @@ export async function World(canvas,extract){
  batch.forEach((a,i)=>m.setMatrixAt(i,a));m.castShadow=m.receiveShadow=true;trail.add(m)
  }
  const axis=new V(0,1,0)
- const solar=peak?new V(-.3,.088,-.96):new V(-.65,.42,-.61).applyAxisAngle(axis,heading)
- if(!extract)mountains.cast(solar.clone().normalize().applyAxisAngle(axis,-heading))
+ const solar=peak&&!solo?new V(-.3,.088,-.96):new V(-.65,.42,-.61).applyAxisAngle(axis,heading)
+ if(!extract)mountains.cast(solar.clone().normalize().applyAxisAngle(axis,-back_))
  if(extract)return extract(trail,t==='ladder'?(slope*len+(.995-slope)*12)/(len-10.8):slope,solar.normalize(),t,Array.from({length:16},(_,i)=>{
    const z=i*6.5
    const d=t==='ladder'?z+.9*clamp((z-mid+6)*10,0,12):z
    return [curve(d),height(d)+1.63,-distance(d)]
  }))
  gi.load(trail,t==='ladder'?(slope*len+(.995-slope)*12)/(len-10.8):slope,solar.normalize(),rock,side+s.i,tris)
+ // A couloir high on the face has rock walls, not seracs: the same places, other stones.
+ if(solo&&s.place?.rock)for(const m of [...trail.children]){
+  if(!m.isInstancedMesh||m.userData.reflector!==2)continue
+  m.visible=false;const big=new T.Box3().setFromBufferAttribute(m.geometry.attributes.position).getSize(new V()).y
+  const n=new T.InstancedMesh(assets['Ledge'+m.count%3],stone,m.count),q=new T.Matrix4(),pos=new V(),rot=new T.Quaternion(),size=new V(),own=new T.Box3().setFromBufferAttribute(n.geometry.attributes.position).getSize(new V()).y
+  for(let i=0;i<m.count;i++){m.getMatrixAt(i,q);q.decompose(pos,rot,size);const k=big/own,near=Math.abs(pos.x-curve(-pos.z));if(size.y*big<.5)size.setScalar(0);else size.set(size.x*k*1.25,size.y*k*.8,size.z*k*1.25);pos.y-=.25*size.y*own;n.setMatrixAt(i,q.compose(pos,rot,size))}
+  n.castShadow=n.receiveShadow=true;trail.add(n)
+ }
  const floorAt=(X,Z)=>sample(X,Z)
  team=company({figure,trail,kit,t,len,mid,rope,peak,lane:d=>free?lane(clamp(d,0,len)):0,curve,ground:floorAt,s})
  for(const p of team.queue){p.lamp=mesh(trail,new T.SphereGeometry(.026,10,8),sign);const glow=new T.Sprite(haloMat);glow.scale.setScalar(.62);glow.position.z=.11;p.lamp.add(glow)}
@@ -561,24 +580,26 @@ export async function World(canvas,extract){
    cam.fov=distant.fov=wide72;cam.updateProjectionMatrix();distant.updateProjectionMatrix()
  }
  const d=s.d,span=!s.camp&&onSpan(s),vertical=span&&t==='ladder',light=daylightAt(s,t,len),night=light.night
- let storm=gust(s)||(s.dir<0&&s.lamps[s.i]===undefined&&(s.i===5||s.hour===4))
+ let storm=gust(s)||(!solo&&s.dir<0&&s.lamps[s.i]===undefined&&(s.i===5||s.hour===4))
  const day=light.sky
  let dt=clamp(clock-lastTime,0,.15);lastTime=clock
  windLevel+=(weather(s,t,gust(s))-windLevel)*(1-Math.exp(-dt*2.7))
  let cold=.19*windLevel,phase=(s.walked??s.d)*2*Math.PI/.52
  let yaw=Math.atan2(curve(d+1)-curve(d-1),2)
  const inside=s.camp&&s.inside,open=free||s.camp,px=curve(d)+s.x,pz=-distance(d)
- const steepUp=t==='wall'&&!s.camp&&s.dir>0,bodyHeight=inside?.95:span&&t==='bridge'?1.4:steepUp?1.38:1.59,deep=s.camp?0:s.deep||0
+ // Facing in, the climber leans along the slope: `along` it and `off` it are the eyes, measured from the feet.
+ const steepUp=t==='wall'&&!s.camp&&s.dir>0,tilt=Math.atan(slope),near=clamp((slope-.2)/.7,0,1),along=.30+.68*near,off=.88-.27*near
+ const lean=s.back?along*cos(tilt)-off*sin(tilt):solo&&steepUp?.18:0,bodyHeight=inside?.95:s.back?along*sin(tilt)+off*cos(tilt):span&&t==='bridge'?1.4:steepUp?1.38:1.59,deep=s.camp?0:s.deep||0
  sink+=(deep*(t==='camp'?.02:.17)-sink)*(1-Math.exp(-dt*6))
  // Nobody walks through the ladder: the body stops in front of it, and the eyes go up with the first steps.
- const rise=t==='ladder'&&!s.camp?Math.min(T.MathUtils.smoothstep(d,mid-7.5,mid-6),1-T.MathUtils.smoothstep(d,mid+6,mid+7.2)):0,back=.60*rise
+ const rise=t==='ladder'&&!s.camp?Math.min(T.MathUtils.smoothstep(d,mid-7.5,mid-6),1-T.MathUtils.smoothstep(d,mid+6,mid+7.2)):0,back=.60*rise-lean
  const level=(span||t==='ladder'?height(d):sample(px,pz))
  eyeY=eyeY===null?level:eyeY+clamp(level-eyeY,-.5,.5)*(1-Math.exp(-dt*(moving?9:14)))
  const footY=span||t==='ladder'?height(d):eyeY-sink
  cam.position.set(px,footY+bodyHeight+(moving?(span?.011:.023+.02*deep)*sin(phase):.009*sin(clock*2)),pz+back)
  const crossing=span&&t==='bridge'
  if(crossing)phase=(s.d-mid+6)*Math.PI*2/.3
- const plain=Math.atan(slope)*.86*s.dir*(open?cos(look.x):1)-.14,pitch=peak&&d>len-12?-.21:rise?T.MathUtils.lerp(plain,s.dir>0?.70:-.86,s.dir>0?rise*(1-.9*T.MathUtils.smoothstep(d,mid+2.6,mid+5.6)):rise):span?-.74:steepUp?.34:plain
+ const plain=Math.atan(slope)*.86*s.dir*(open?cos(look.x):1)-.14,pitch=s.back?tilt-.76+.13*near:peak&&d>len-12?-.21:rise?T.MathUtils.lerp(plain,s.dir>0?.70:-.86,s.dir>0?rise*(1-.9*T.MathUtils.smoothstep(d,mid+2.6,mid+5.6)):rise):span?-.74:steepUp?.34:plain
  let baseYaw=-(yaw+(s.dir<0&&!vertical?Math.PI:0))
  const bodyYaw=baseYaw+(open&&!span?look.x:0),transfer=stride*sin(phase*.5)
  const shift=(crossing?.024:.021)*transfer
@@ -587,7 +608,7 @@ export async function World(canvas,extract){
  cam.rotation.set(clamp(pitch+look.y+stride*(crossing?.007:.006)*cos(phase),-1.46,1.46),baseYaw+look.x+.007*transfer,
      ((crossing?.006:.011)+.009*windLevel)*transfer+.003*windLevel*sin(3.1*clock)+.006*windLevel**3*sin(clock*5.1+sin(clock*3.7)),'YXZ')
  distant.position.set(0,cam.position.y-height(0),0)
- distant.rotation.set(cam.rotation.x,cam.rotation.y-heading,cam.rotation.z,'YXZ')
+ distant.rotation.set(cam.rotation.x,cam.rotation.y-back_,cam.rotation.z,'YXZ')
  lights(light,clock,s);shadows(night)
  team.render(s,dt,clock,windLevel,cam.position,light,span)
  risk.render(s,dt,clock,light,windLevel)
@@ -609,7 +630,7 @@ export async function World(canvas,extract){
  stride+=(Number(moving)-stride)*(1-Math.exp(-dt*9))
  const base=new V(px,footY,pz+back),contacts=s.camp?[]:grasp({s,dt,clock,base,bodyYaw,bodyHeight,span,vertical,phase,d,raise:clamp(look.y,0,.3)*.7})
  if(s.camp)for(const q of holding){q.hand.visible=false;straps[q.a>0?0:1](false)}
- if(me)body(s,dt,clock,base,bodyYaw,{span,crossing,vertical,inside,moving,phase,d})
+ if(me)body(s,dt,clock,lean?base.clone().setZ(pz):base,bodyYaw,{span,crossing,vertical,inside,moving,phase,d})
  // Optional fixed lens for examining a single motion phase in the render tests.
  if(study&&axe.geometry===assets.Pole){
    cam.fov=distant.fov=study.fov
@@ -630,6 +651,7 @@ export async function World(canvas,extract){
  return contacts
  }
  // Where the two hands are. Everything they hold stands still in the world.
+ const ARM=.82 // metres from the shoulder to the grip at full stretch
  const lateral=new V(),elbow=new V(),spot=new V(),tip=new V()
  function grasp({s,dt,clock,base,bodyYaw,bodyHeight,span,vertical,phase,d,raise}){
   const roof=rope&&!span&&d<rope.to+.1&&(t!=='ladder'||abs(d-mid)>=6),line=s.dir>0?-1:1,turned=Math.abs(Math.atan2(sin(cam.rotation.y-bodyYaw),cos(cam.rotation.y-bodyYaw)))<1.05
@@ -637,7 +659,7 @@ export async function World(canvas,extract){
   const place=(x,y,z,out)=>out.set(base.x+x*cos(bodyYaw)+z*sin(bodyYaw),base.y+y,base.z-x*sin(bodyYaw)+z*cos(bodyYaw))
   const taken=[],bars=[[],[]];let sound=[]
   for(const q of holding){
-   const mode=vertical?'rung':span?'rail':roof&&q.a===line?'rope':peak&&s.dir>0&&q.a<0?'rest':t==='wall'&&s.dir>0?'axe':'pole'
+   const mode=vertical?'rung':span?'rail':roof&&q.a===line?'rope':s.back?'axe':peak&&s.dir>0&&q.a<0?'rest':t==='wall'&&s.dir>0?'axe':'pole'
    if(mode!==q.mode){q.mode=mode;q.rope.drop();q.rung.i=-1;q.pick.on=false}
    equip(q.hand,mode==='pole'?assets.Pole:mode==='axe'?assets.Axe:assets.Mitten)
    q.hand.visible=turned;q.hand.castShadow=q.hand.receiveShadow=true;if(q.hand.parent!==scene)scene.add(q.hand)
@@ -672,10 +694,13 @@ export async function World(canvas,extract){
      if(r.u<1){r.u=Math.min(1,r.u+dt/.42);const k=r.u*r.u*(3-2*r.u);r.p.lerpVectors(r.from,spot.copy(r.p),k);r.p.z+=.085*sin(Math.PI*r.u)}
      hand.position.copy(r.p);wrap(hand,spot.set(-a,0,0),arm(.03,.16,-.06).clone());fingers(hand,sin(Math.PI*r.u),dt)
     }else if(mode==='axe'){
-     const k=q.pick,lead=(-k.p.z-d)*s.dir,site=(x,out)=>{const X=base.x+a*.25+curve(x)-curve(d);return out.set(X,sample(X,-x),-x)}
-     if(!k.on||abs(lead)>1.8){k.on=true;k.u=1;site(d+.95,k.p)}
-     else if(k.u>=1&&lead<.80){k.from.copy(k.p);k.u=0}
-     if(k.u<1){k.u=Math.min(1,k.u+dt/.62);const e=k.u<.8?1.02*ease(0,.8,k.u):1.02-.02*(k.u-.8)/.2;site(d+1.20,spot);k.p.lerpVectors(k.from,spot,e);if(k.u>=1){k.p.copy(spot);sound.push(a)}}
+     // Alone, an arm is as long as an arm: the pick is moved before the body leaves it behind.
+     // from, to: where a pick goes in and where it is taken out, metres ahead of the eyes.
+     const k=q.pick,eyes=-base.z,reach=clamp((slope-.2)/.7,0,1),[from,to]=s.back?[.32+.10*reach,.64+.16*reach]:solo?[.92,.56]:[1.20,.80],lead=solo?-k.p.z-eyes:(-k.p.z-d)*s.dir,site=(x,out)=>{const X=base.x+a*.25+curve(x)-curve(d);return out.set(X,sample(X,-x),-x)}
+     const gone=s.back?lead>to:lead<to,other=holding[a>0?1:0].pick
+     if(!k.on||abs(lead)>1.8){k.on=true;k.u=1;site(solo?eyes+from+(to-from)*(a>0?.1:.6):d+.95,k.p)}
+     else if(k.u>=1&&gone&&(!solo||other.u>=1)){k.from.copy(k.p);k.u=0}
+     if(k.u<1){k.u=Math.min(1,k.u+dt/(solo?.46:.62));const e=k.u<.8?1.02*ease(0,.8,k.u):1.02-.02*(k.u-.8)/.2;site(solo?eyes+from:d+1.20,spot);k.p.lerpVectors(k.from,spot,e);if(k.u>=1){k.p.copy(spot);sound.push(a)}}
      // Pick down into the slope, shaft along it, the fist a hand's breadth above the snow.
      const X=k.p.x,Z=k.p.z,n=new V(-(sample(X+.2,Z)-sample(X-.2,Z))/.4,1,-(sample(X,Z+.3)-sample(X,Z-.3))/.6).normalize();n.x*=.3;n.normalize()
      const air=k.u<1?sin(Math.PI*Math.min(1,k.u/.96)):0,along=new V(0,0,-1).addScaledVector(n,n.z).normalize(),f=.30-.95*air
@@ -687,6 +712,8 @@ export async function World(canvas,extract){
      place(a*.36,.86,-.10,spot);if(!q.pick.on){q.pick.on=true;q.pick.p.copy(hand.position)}q.pick.p.lerp(spot,1-Math.exp(-dt*5));hand.position.copy(q.pick.p);wrap(hand,spot.set(-sin(bodyYaw),.35,-cos(bodyYaw)).normalize(),arm(.02,.10,.02));fingers(hand,.2,dt)
     }
    }
+    // The sleeve would stretch to any length. Longer than this looks like an ape.
+   if(solo){place(a*.232,bodyHeight-.23,.102,spot);const l=hand.position.distanceTo(spot);if(l>ARM)hand.position.sub(spot).multiplyScalar(ARM/l).add(spot)}
    sleeves[a>0?0:1](base,bodyYaw,true,phase,stride,bodyHeight)
    q.clip=clip;if(!clip)strap(false)
   }
@@ -731,12 +758,12 @@ export async function World(canvas,extract){
  light.direct=light.sun*clear
  u.time.value=clock;u.day.value=light.sun;u.stars.value=light.stars;u.veil.value=clamp(light.cloud*1.5,0,1);u.gray.value=light.gray
  // Direction of the visible sun. Its light keeps the baked azimuth and elevation.
- const fixed=peak?new V(-.3,.088,-.96).normalize().applyAxisAngle(new V(0,1,0),-heading):new V(-.65,.42,-.61).normalize()
- fSun.position.copy(fixed)
+ const fixed=peak&&!solo?new V(-.3,.088,-.96).normalize().applyAxisAngle(new V(0,1,0),-heading):new V(-.65,.42,-.61).normalize()
+ const near_=fixed.clone();fixed.applyAxisAngle(new V(0,1,0),heading-back_);fSun.position.copy(fixed)
  const el=Math.min(Math.asin(fixed.y),light.elevation),flat=Math.hypot(fixed.x,fixed.z)
  u.sun.value.set(fixed.x/flat*Math.cos(el),Math.sin(el),fixed.z/flat*Math.cos(el))
  light.thin=altitude(s)<6900?.15*(1-Math.min(1,light.cloud*2)):0
- light.near=u.sun.value.clone().applyAxisAngle(new V(0,1,0),heading)
+ light.near=u.sun.value.clone().applyAxisAngle(new V(0,1,0),back_)
  // Above the weather in clean air, and on the last metres the mountain's own shadow.
  const up_=altitude(s);light.crisp=T.MathUtils.smoothstep(up_,7700,8650)*(1-light.gray)**2*(1-clamp((light.cloud-.25)*2.5,0,1));light.apex=peak?T.MathUtils.smoothstep(up_,8815,8846)*light.crisp*light.sun:0
  u.crisp.value=light.crisp
@@ -756,7 +783,7 @@ export async function World(canvas,extract){
  if(light.moon>light.direct)sun.color.copy(cool)
  fSun.color.copy(sun.color);hSun.intensity=sun.intensity*.62;hLight.intensity+=light.night?.16:0
  sun.target.position.copy(cam.position)
- sun.position.copy(fixed).applyAxisAngle(new V(0,1,0),heading).multiplyScalar(49).add(cam.position)
+ sun.position.copy(near_).applyAxisAngle(new V(0,1,0),heading).multiplyScalar(49).add(cam.position)
  const lightDir=sun.position.clone().sub(cam.position).normalize()
  // Keep fine snow shadows on the same texel until a whole texel is crossed.
  const right=new V(0,1,0).cross(lightDir).normalize(),up=lightDir.clone().cross(right)
@@ -770,7 +797,7 @@ export async function World(canvas,extract){
  torch.position.copy(cam.position);if(cam.aspect<1)torch.position.add(cam.getWorldDirection(new V()).multiplyScalar(.42))
  torch.target.position.copy(cam.position).add(cam.getWorldDirection(new V()))
  torch.castShadow=light.night
- torch.intensity=light.night&&!s.dark?26:0
+ torch.intensity=light.night&&!s.dark?solo?t==='wall'?6.5:12:26:0
  }
  // For the tests: what the hands touch, and how far everybody is from the rope.
  function inspect(s){

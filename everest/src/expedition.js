@@ -37,7 +37,7 @@ export function create(side,bag,hour=2){
 }
 export const seg=s=>routes[s.side][s.i]
 export const field=s=>{const r=seg(s);return terrain(s.seed||0,s.side,s.i,r[6],r[5])}
-export const altitude=s=>seg(s)[2]+(seg(s)[3]-seg(s)[2])*s.d/seg(s)[5]
+export const altitude=s=>s.place?s.place.from+(s.place.to-s.place.from)*s.d/seg(s)[5]:seg(s)[2]+(seg(s)[3]-seg(s)[2])*s.d/seg(s)[5]
 export const high=s=>s.i>=5
 export const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
 // Breathing: litres per minute against pace, effort and cold.
@@ -61,7 +61,7 @@ function route(s){
  if(t==='bowl'||t==='glacier')return [[41,'detour']]
  return []
 }
-export const gust=s=>seg(s)[6]==='wind'&&Math.sin(s.time*.59+s.weather)>.41
+export const gust=s=>seg(s)[6]==='wind'&&(!s.solo||s.air.wind>.25)&&Math.sin(s.time*.59+s.weather)>.41
 export const onSpan=s=>['bridge','ladder'].includes(seg(s)[6])&&Math.abs(s.d-seg(s)[5]/2)<6
 export const key=(s,d)=>s.i+'/'+s.dir+'/'+d
 export function advance(s){
@@ -152,7 +152,7 @@ export function tick(s,dt,forward,lateral,rush=false,yaw=0){
  s.x=0;s.slips++;s.stamina=Math.max(0,s.stamina-9);s.warm-=4;return 'slip'}
  s.x=clamp(s.x,-limit,limit)
  // The rope runs at hip height: nobody walks through it.
- const line=roped(t,len,s.i===routes[s.side].length-1);if(line&&next<line.to+.3)s.x=Math.max(s.x,ROOM-ROPE)
+ const line=s.solo?null:roped(t,len,s.i===routes[s.side].length-1);if(line&&next<line.to+.3)s.x=Math.max(s.x,ROOM-ROPE)
  if(t==='ladder'&&span)s.x=0
  if(s.mod&&g.open&&!span){
   // The wide crevasse can only be crossed on the ladder.

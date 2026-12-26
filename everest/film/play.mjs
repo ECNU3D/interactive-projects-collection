@@ -7,7 +7,9 @@ import {chromium} from 'playwright'
 import http from 'node:http'
 import fs from 'node:fs'
 import {spawn} from 'node:child_process'
-import {scenes} from './scenes.mjs'
+import {scenes as team} from './scenes.mjs'
+import {scenes as lone} from './solo-scenes.mjs'
+const scenes={...team,...lone}
 export const FF='C:/Users/shang/zheyu/视频克隆/tools/ffmpeg/bin/ffmpeg.exe'
 const args=process.argv.slice(2),out=args.shift(),still=args[0]==='--still'&&args.shift();fs.mkdirSync(out,{recursive:true})
 const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'),swap=(t,a,b)=>{if(t.split(a).length!==2)throw Error('hook '+a);return t.replace(a,()=>b)}
@@ -15,7 +17,7 @@ const read=f=>fs.readFileSync(f,'utf8').replace(/\r\n/g,'\n'),swap=(t,a,b)=>{if(
 const STEADY=[['(moving?(span?.011:.023+.02*deep)*sin(phase)','(moving?.33*(span?.011:.023+.02*deep)*sin(phase)'],['stride*(crossing?.007:.006)*cos(phase)','.33*stride*(crossing?.007:.006)*cos(phase)'],['transfer=stride*sin(phase*.5)','transfer=.5*stride*sin(phase*.5)']]
 const hooks={name:'film',setup(b){
  b.onLoad({filter:/src[\\/]main\.js$/},()=>({loader:'js',resolveDir:'src',contents:read('src/main.js')+'\n;window.peek=()=>({s,c,look,world,aim:v=>{aim=v},auto:v=>{auto=v},update,save,call,C});'}))
- b.onLoad({filter:/src[\\/]world\.js$/},()=>({loader:'js',resolveDir:'src',contents:(process.env.FILM==='raw'?[]:STEADY).reduce((t,[a,b])=>swap(t,a,b),swap(read('src/world.js'),'Math.min(1.55,devicePixelRatio,1750/w)','devicePixelRatio'))}))
+ b.onLoad({filter:/src[\\/]world\.js$/},()=>({loader:'js',resolveDir:'src',contents:(process.env.FILM==='raw'?[]:STEADY).reduce((t,[a,b])=>swap(t,a,b),swap(swap(read('src/world.js'),'Math.min(1.55,devicePixelRatio,1750/w)','devicePixelRatio'),'sleeves[a>0?0:1](base,bodyYaw,true,phase,stride,bodyHeight)','sleeves[a>0?0:1](base,bodyYaw,true,phase,stride,bodyHeight);window.arms?.(mode,hand.position.distanceTo(place(a*.232,bodyHeight-.23,.102,spot)),hand.visible,slope)'))}))
  b.onLoad({filter:/src[\\/]sound\.js$/},()=>({loader:'js',contents:`export function Soundscape(){const L=window.heard=[],t=()=>performance.now()/1000,keep=['side','i','d','dir','x','time','stamina','weather','hour','walked','air','camp','inside','wind0','clock']
   return {frame(s,m){const o={};for(const k of keep)o[k]=typeof s[k]==='object'?{...s[k]}:s[k];L.push([t(),'f',o,m,s.lamps[s.i]!==undefined])},cue(id){L.push([t(),'cue',id])},plant(a,g){L.push([t(),'plant',a,g])},mix(){},active(){}}}`}))
  b.onLoad({filter:/src[\\/]voice\.js$/},()=>({loader:'js',contents:`export function Voices(){let end=0;return {level(){},duck(){},stop(){end=0;window.heard?.push([performance.now()/1000,'hush'])},busy:()=>performance.now()<end,say(id){window.heard?.push([performance.now()/1000,'voice',id]);end=performance.now()+(window.lengths[id]||2)*1000}}}`}))
@@ -27,6 +29,8 @@ const server=http.createServer((q,r)=>{const f=files[q.url.split('?')[0]];if(!f)
 const url='http://127.0.0.1:'+server.address().port+'/'
 const lengths=fs.existsSync('.cache/film/lengths.json')?JSON.parse(read('.cache/film/lengths.json')):{}
 const browser=await chromium.launch({channel:'chrome',args:['--use-angle=d3d11','--ignore-gpu-blocklist','--force-device-scale-factor=1.5','--window-size=1280,807']}),errors=[]
+// Width of the page. A smaller page gives larger letters in the same 1080p picture.
+const WIDE=+(process.env.WIDE||1280)
 const names=args.length?args:Object.keys(scenes)
 // The page's own clock: timers, animation frames and CSS animations all follow it.
 const clock=()=>{
@@ -40,7 +44,7 @@ const clock=()=>{
   return vt}
 }
 async function open(phone){
- const x=phone&&await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:2,hasTouch:true,isMobile:true}),p=await (x?x.newPage():browser.newPage({viewport:{width:1280,height:720},deviceScaleFactor:1.5}));p.setDefaultTimeout(6000)
+ const x=phone&&await browser.newContext({viewport:{width:844,height:390},deviceScaleFactor:2,hasTouch:true,isMobile:true}),p=await (x?x.newPage():browser.newPage({viewport:{width:WIDE,height:WIDE*9/16},deviceScaleFactor:1920/WIDE}));p.setDefaultTimeout(6000)
  p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>m.type()==='error'&&!/404/.test(m.text())&&errors.push(m.text().slice(0,400)))
  await p.addInitScript(clock);await p.addInitScript(l=>{window.lengths=l},lengths)
  await p.goto(url);const cdp=await p.context().newCDPSession(p)
@@ -68,8 +72,8 @@ async function record(name){
   go:(x,sec)=>q.click('[data-go="'+x+'"]',sec),cb:(i=0,sec=0)=>q.click('#panel [data-cb="'+i+'"]',sec),
   peek:(f,a)=>p.evaluate(([f,a])=>{const P=window.peek();return new Function('P','s','c','world','a',f)(P,P.s,P.c,P.world,a)},[f,a]),
   // Continue from a prepared save, through the same button a player uses.
-  async put(v){await p.evaluate(v=>{localStorage.setItem('everest-v10',JSON.stringify(v))},v);await p.reload();await p.evaluate(()=>{const e=document.createElement('div');e.id='pointer';e.hidden=true;e.style.cssText='position:fixed;left:0;top:0;z-index:99999;pointer-events:none;width:34px;height:34px;filter:drop-shadow(0 2px 3px #0009)';e.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l15 12.2-6.7.7 3.7 7.3-2.8 1.3-3.6-7.4L4 21z" fill="#fff" stroke="#16202a" stroke-width="1.2"/></svg>';document.body.appendChild(e)})
-   await q.tick();await p.locator('#resume')[p.viewportSize().width<900?'tap':'click']();await q.ready()},
+  async put(v,at='everest-v10',sel='#resume',world=true){await p.evaluate(([at,v])=>{localStorage.setItem(at,JSON.stringify(v))},[at,v]);await p.reload();await p.evaluate(()=>{const e=document.createElement('div');e.id='pointer';e.hidden=true;e.style.cssText='position:fixed;left:0;top:0;z-index:99999;pointer-events:none;width:34px;height:34px;filter:drop-shadow(0 2px 3px #0009)';e.innerHTML='<svg viewBox="0 0 24 24" width="34" height="34"><path d="M4 2l15 12.2-6.7.7 3.7 7.3-2.8 1.3-3.6-7.4L4 21z" fill="#fff" stroke="#16202a" stroke-width="1.2"/></svg>';document.body.appendChild(e)})
+   await q.tick();await p.locator(sel)[p.viewportSize().width<900?'tap':'click']();await (world?q.ready():q.skip(.6))},
   async ready(){for(const a=Date.now();Date.now()-a<60000;){await q.tick();if(await p.evaluate(()=>document.querySelector('#cover').hidden||!/正在载入/.test(document.querySelector('#panel').textContent))&&await p.evaluate(()=>!!window.peek().world))break;await new Promise(r=>setTimeout(r,60))}await q.skip(1.6)},
   // One finger of a phone: puts it down, or drags it to a new place over some seconds. A pale ring marks it.
   async finger(id,x,y,sec=0){

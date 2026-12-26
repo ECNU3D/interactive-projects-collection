@@ -3,10 +3,11 @@ import {chromium} from 'playwright'
 import fs from 'node:fs'
 import path from 'node:path'
 import {execFileSync} from 'node:child_process'
-// Draws the solo sections from a scratch copy of the game with scene.patch applied, and
-// the normal sections from both copies. Run in everest/: node research/solo/shoot.mjs
-const out='.cache/solo-scene';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});fs.cpSync('src',out+'/src',{recursive:true})
-execFileSync('git',['apply','--directory',out,'research/solo/scene.patch'],{stdio:'inherit'})
+// Draws the solo sections, and the normal sections from this source and from an earlier
+// commit: the solo mode must not change a single pixel of them.
+// Run in everest/: node research/solo/shoot.mjs [commit]
+const out='.cache/solo-scene',was=process.argv[2]||'4d2e253';fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out+'/src',{recursive:true})
+for(const f of execFileSync('git',['ls-tree','--name-only',was,'src/'],{encoding:'utf8'}).trim().split('\n'))fs.writeFileSync(out+'/'+f,execFileSync('git',['show',was+':everest/'+f],{maxBuffer:1e8}))
 const root=process.cwd(),real={name:'real',setup(b){b.onResolve({filter:/^\.\.\/(assets|research)\//},a=>({path:path.resolve(root,'src',a.path)}))}}
 const make=async src=>(await build({stdin:{contents:`export * from '${src}/world.js';export {seg} from '${src}/expedition.js'`,resolveDir:root},bundle:true,write:false,globalName:'demo',plugins:[real],loader:{'.glb':'binary','.bin':'binary','.jpg':'dataurl','.jpeg':'dataurl','.webp':'dataurl'}})).outputFiles[0].text
 export const places={
@@ -34,5 +35,5 @@ solo.push(['solo-down',{...legs[3][1],solo:true},.6,{x:0,y:-.1},true],['solo-out
 solo.push(['solo-night',{...legs[3][1],solo:true,clock:240},.25,{x:0,y:0}],['solo-top-down',{side:'N',i:8,solo:true,dir:-1},.7,{x:0,y:0}],['solo-summit-noon',{side:'N',i:8,solo:true,clock:660},.4,{x:0,y:.05}])
 const plain=[2,3,4,5,8].map(i=>['',{side:'N',i},.4,{x:0,y:.05}]).concat([['',{side:'S',i:3},.4,{x:0,y:.05}]])
 const tag=k=>plain.map(j=>[k+'-'+j[1].side+j[1].i,...j.slice(1)])
-await Promise.all([run('./'+out+'/src',[...tag('new'),...solo]),run('./src',tag('old'))]);await browser.close()
+await Promise.all([run('./src',[...tag('new'),...solo]),run('./'+out+'/src',tag('old'))]);await browser.close()
 for(const j of plain){const n=j[1].side+j[1].i,same=fs.readFileSync(out+'/old-'+n+'.jpg').equals(fs.readFileSync(out+'/new-'+n+'.jpg'));console.log('normal',n,same?'identical':'DIFFERENT');if(!same)process.exitCode=1}

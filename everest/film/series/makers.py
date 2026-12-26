@@ -35,7 +35,7 @@ class Clip:
         s.k=max(s.k,k);return s.f
 @functools.lru_cache(8)
 def clip(name):
-    for d in('live','guide','play','cine'):
+    for d in('live','guide','solo','play','cine'):
         if os.path.exists(f'{R}{d}/{name}.mp4'):return Clip(f'{R}{d}/{name}.mp4')
     raise SystemExit('missing '+name)
 def like(f,n):
@@ -115,4 +115,28 @@ def phone(q,k):
 @functools.lru_cache(None)
 def mask(w,h,r):
     a=Image.new('L',(w*2,h*2));ImageDraw.Draw(a).rounded_rectangle((0,0,w*2-1,h*2-1),r*2,fill=255);return np.array(a.resize((w,h),Image.LANCZOS)).astype(np.float32)[...,None]/255
-MAKE=dict(pair=pair,ridge=ridge,ground=ground,phone=phone)
+def versus(q,k):
+    """The same slope twice: the normal game on the left, the solo climb on the right."""
+    t=round(q['at']*FPS)+k;fr=BACK.copy()
+    for i,(n,x) in enumerate(((q['left'],q.get('lx',130)),(q['right'],q.get('rx',480)))):
+        g=clip(n).get(t);g=g if g.shape[1]==W else cv2.resize(g,(W,H));fr[:,i*962:i*962+958]=g[:,x:x+958]
+    tag(fr,'普通模式',40,40,(40,92,140));tag(fr,'单人挑战',1002,40,(176,84,20));return fr
+# What became of those who set out, percent: up and back, turned round, dead. From research/solo.md.
+WAYS=[('全程快走',8,24,68),('太晚出发，不肯折返',48,1,51),('第一次玩，按屏幕提示走',42,36,22),('两次扎营，一直面朝外走',62,17,21),('两次扎营，站不稳时倒着下',68,18,14)]
+ENDS=(('登顶并返回',(10,172,35)),('没有登顶，活着返回',(104,115,126)),('遇难',(220,60,61)))
+def ways(q,k):
+    t=k/FPS;fr=BACK.copy();write(fr,'不同走法的结果',120,84,56);write(fr,'程序模拟，每种走法 400 个登山季，只统计真正出发的人',120,166,30,(190,204,214),bold=False)
+    x=120
+    for name,c in ENDS:cv2.rectangle(fr,(x,252),(x+30,282),c[::-1],-1);write(fr,name,x+44,247,30,(225,233,240),bold=False);x+=90+words(name,30,(225,233,240),False)[1].shape[1]
+    X0,X1=720,1800
+    for i,(name,*v) in enumerate(WAYS):
+        y=340+i*122;grow=soft((t-.3-.18*i)/.9);write(fr,name,690,y+12,36,anchor='r');u=0.
+        focus=q.get('focus',());dim=min([1.]+[1-.62*soft((t-a)/.4)*soft((b-t)/.4) for a,b,row in focus if row!=i])
+        for (label,c),p in zip(ENDS,v):
+            a=X0+(X1-X0)*u/100*grow;b=X0+(X1-X0)*(u+p)/100*grow;u+=p
+            if b-a<4:continue
+            cv2.rectangle(fr,(round(a)+(3 if a>X0 else 0),y),(round(b),y+68),c[::-1],-1)
+            if grow>.98 and p>5:write(fr,f'{p}%',(a+b)/2+4,y+8,38,anchor='m')
+        if dim<1:r=fr[y-6:y+76,100:1820];r[:]=(r*dim+np.array(BACK[0,0])*(1-dim)).astype(np.uint8)
+    return fr
+MAKE=dict(pair=pair,ridge=ridge,ground=ground,phone=phone,versus=versus,ways=ways)

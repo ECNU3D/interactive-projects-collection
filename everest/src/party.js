@@ -13,21 +13,21 @@ const base={mingma:[[-1.95,4.9,.8],[.95,13.6,-.5],[-2.3,14.2,.9]],pasang:[[.15,5
 const upper={mingma:[[-1.35,4.4,.7]],pasang:[[.45,5.3,-.5]],yangjin:[[1.55,4.8,-.9]],nima:[[-.5,6.4,.2]]}
 export function company({figure,trail,kit,t,len,mid,rope,peak,lane,curve,ground,s,lampAt}){
  const at=(d,x)=>[curve(d)+x,-d],go=(n,job)=>{const f=figure(n,trail,job);f.visible=false;return f}
- const team=['red','gold','blue'].map((n,k)=>{const w=walker(go(n),0,0);return {w,k,still:0}})
- const others=['orange','blue','red','gold'].map((n,k)=>({w:walker(go(n),0,0),k}))
- const queue=t==='night'?Array.from({length:7},(_,j)=>({w:walker(go(['blue','gold','orange','red'][j%4]),0,0),j})):[]
- const crew=s.i>5?[]:Object.entries(t==='camp'?base:upper).map(([name,stops],k)=>{
+ const solo=!!s.solo,team=(solo?[]:['red','gold','blue']).map((n,k)=>{const w=walker(go(n),0,0);return {w,k,still:0}})
+ const others=(solo?[]:['orange','blue','red','gold']).map((n,k)=>({w:walker(go(n),0,0),k}))
+ const queue=t==='night'&&!solo?Array.from({length:7},(_,j)=>({w:walker(go(['blue','gold','orange','red'][j%4]),0,0),j})):[]
+ const crew=s.i>5||solo?[]:Object.entries(t==='camp'?base:upper).map(([name,stops],k)=>{
   const f=go(name,jobs[name]),[x,d,a]=stops[0],[X,Z]=at(d,x),w=walker(f,X,Z,a);f.name=name
   const p={name,w,stops,n:0,wait:26+k*13,job:jobs[name],legs:null,k}
   if(name==='hans'&&kit){const box=new T.Mesh(kit.shapes.Case,kit.gear);trail.add(box);box.castShadow=box.receiveShadow=true;box.position.set(X,ground(X,Z)-.012,Z);box.rotation.y=a;p.box=box}
   return p})
  // The people one meets on the way: hurt or worn out ones sit on their bag beside the path.
- const met=s.camp?[]:[...(s.hap||[]).filter(h=>h.i===s.i&&h.dir===s.dir&&(h.id==='ankle'||h.id==='porter')),...(t==='night'&&s.dir<0?[{d:34,id:'rescue'}]:[])].map(({d,id})=>{
+ const met=s.camp||solo?[]:[...(s.hap||[]).filter(h=>h.i===s.i&&h.dir===s.dir&&(h.id==='ankle'||h.id==='porter')),...(t==='night'&&s.dir<0?[{d:34,id:'rescue'}]:[])].map(({d,id})=>{
   const sits=id!=='porter',D=clamp(d+s.dir*3,1,len-1),x=(s.dir>0?1:-1)*(sits?.95:.8),f=go(id==='porter'?'gold':id==='ankle'?'blue':'orange'),[X,Z]=at(D,lane(D)+x),w=walker(f,X,Z,(s.dir>0?0:PI)+(x>0?-1:1)*(s.dir>0?.75:-.75)),p={w,sits,look:0}
   if(sits&&kit){const box=new T.Mesh(kit.shapes.Case,kit.gear);trail.add(box);box.castShadow=box.receiveShadow=true;box.position.set(X,ground(X,Z)-.02,Z);box.rotation.y=w.yaw;p.box=box}
   return p})
  // Members of other teams on their way through base camp.
- const strangers=t==='camp'&&s.camp?['orange','blue'].map((n,k)=>({w:walker(go(n),...at(k?27:-4,k?-.8:.8),k?0:PI),k,dir:k?-1:1})):[]
+ const strangers=t==='camp'&&s.camp&&!solo?['orange','blue'].map((n,k)=>({w:walker(go(n),...at(k?27:-4,k?-.8:.8),k?0:PI),k,dir:k?-1:1})):[]
  // On a fixed rope people go one behind the other with a hand on it, and spread
  // out only where it has ended. Elsewhere they make room at the end of a section.
  const beside=(k,u,dir)=>rope?[-.10,-.16,-.06][k]+(peak&&dir>0?T.MathUtils.smoothstep(u,rope.to+.35,rope.to+2.6)*[1.7,-1.5,1.85][k]:0):[.3,-.3,.2][k]+clamp((9-(dir>0?len-u:u))/6,0,1)*[1.4,-1.4,2.3][k]

@@ -5,14 +5,14 @@ import * as C from '../src/campaign.js'
 import {approach,push,bottlesFor} from '../src/ascent.js'
 import {field} from '../src/expedition.js'
 import {mistAt} from '../src/roam.js'
-const start=(side='S',extra={},seed=77,plan='full')=>{const c=C.begin({side,...presets[plan],crew:['mingma','pasang','yangjin','nima']},seed);c.kit.cards=true;Object.assign(c,extra);if(c.camp)c.pack=C.suggest(c);return c}
+export const start=(side='S',extra={},seed=77,plan='full')=>{const c=C.begin({side,...presets[plan],crew:['mingma','pasang','yangjin','nima']},seed);c.kit.cards=true;Object.assign(c,extra);if(c.camp)c.pack=C.suggest(c);return c}
 const climb=(c,o={},p={})=>{const going=p.going||c.crew.slice(0,3),s=push(c,{hour:23,flow:2,bottles:bottlesFor(c,going),turn:13,...p,going});return {c,s:Object.assign(s,{hap:[]},o)}}
-const leg=(c,to,o={})=>{c.pack=C.suggest(c);const s=Object.assign(approach(c,to),{hap:[],wind0:14,cloud0:.1},o);const g=field(s);if(g.open||g.lane)s.x=g.lane(s.d);return {c,s}}
+export const leg=(c,to,o={})=>{c.pack=C.suggest(c);const s=Object.assign(approach(c,to),{hap:[],wind0:14,cloud0:.1},o);const g=field(s);if(g.open||g.lane)s.x=g.lane(s.d);return {c,s}}
 // Keys are let go when a dialog opens; press again after it.
-const again=async(q,k='KeyW')=>{await q.up(k);await q.down(k)}
+export const again=async(q,k='KeyW')=>{await q.up(k);await q.down(k)}
 const high=(o={},seed=77,plan='full')=>start('S',{camp:5,day:18,acc:7400,stam:88,slot:1,ice:52,bal:55,...o},seed,plan)
 // Turn the head gently: from the present view to [x,y] in sec seconds.
-const turn=(q,x,y=0,sec=2,more)=>q.run(sec,async(t,v)=>{await q.peek('const L=P.look;a.o??=0;window.t0??=null;if(a.v===0)window.t0=[L.x,L.y];const k=a.v*a.v*(3-2*a.v),z=window.t0;L.x=z[0]+(a.x-z[0])*k;L.y=z[1]+(a.y-z[1])*k',{x,y,v});await more?.(t,v)})
+export const turn=(q,x,y=0,sec=2,more)=>q.run(sec,async(t,v)=>{await q.peek('const L=P.look;a.o??=0;window.t0??=null;if(a.v===0)window.t0=[L.x,L.y];const k=a.v*a.v*(3-2*a.v),z=window.t0;L.x=z[0]+(a.x-z[0])*k;L.y=z[1]+(a.y-z[1])*k',{x,y,v});await more?.(t,v)})
 const walkTo=async(q,sec,x,y=-.03)=>{await q.down('KeyW');await turn(q,x,y,sec);await q.up('KeyW')}
 export const scenes={
  // 8,810 m in a storm, nothing left to warm up with.

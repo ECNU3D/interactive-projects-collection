@@ -154,7 +154,7 @@ export function squall(random){
  return points
 }
 export function weather(s,t,gust){
- if(gust||s.dir<0&&s.lamps[s.i]===undefined&&(s.i===5||s.hour===4))return 1
+ if(gust||!s.solo&&s.dir<0&&s.lamps[s.i]===undefined&&(s.i===5||s.hour===4))return 1
  const wave=.5+.5*Math.sin(s.time*.32+s.weather),storm=s.air?.wind??0
  // The good day chosen for the summit is a still one.
  const calm=s.i===(s.side==='N'?8:7)?.3:1

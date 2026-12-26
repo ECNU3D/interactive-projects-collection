@@ -32,6 +32,20 @@ export function daylight(){
  // One texel per vertex per instance. Unpack one section at a time.
  const through=new T.DataTexture(new Uint8Array(1024*704*4),1024,704)
  through.needsUpdate=true
+ // Ice of the section before or after, seen across the join: the same places in the light
+ // computed for that section. guests: which of its pieces each mesh shows.
+ function loadGuests(key,guests){
+   const pack=part(transport,'i',key);if(!pack)return
+   let start=0
+   for(const [j,[n,count]] of pack.layout.entries()){
+     const own=guests[j];if(own){
+       if(n!==own.mesh.geometry.attributes.position.count||count!==own.count)throw Error('Rebake ice for '+key)
+       own.mesh.geometry.setAttribute('iceBase',new T.InstancedBufferAttribute(Float32Array.from(own.at,i=>start+i*n),1))
+     }
+     start+=n*count
+   }
+   through.image.data.set(decode(pack.values));through.needsUpdate=true
+ }
  function loadIce(key,trail){
    const pack=part(transport,'i',key)
    if(!pack)return
@@ -49,9 +63,22 @@ export function daylight(){
    if(bytes.length!==start*4)throw Error('Truncated ice '+key)
    through.image.data.set(bytes);through.needsUpdate=true
  }
+ // On both sides of a join the light of the ground is mixed like the ground itself.
+ function join(data,line){
+   const a=data.slice(),row=line.width*8,rows=a.length/row
+   for(const q of line.all){
+     if(q.own)continue
+     const m=part(maps,'m',q.key),b=m&&decode(m.trail);if(!b)continue
+     for(let j=0;j<rows;j++){
+       const w=line.share(q.q,line.start+j/4),from=j-q.off*4;if(w<=0||from<0||(from+1)*row>b.length)continue
+       for(let i=0;i<row;i++)a[j*row+i]+=Math.round((b[from*row+i]-data[j*row+i])*w)
+     }
+   }
+   return a
+ }
  const uniforms={iceAtlas:{value:through},scatterGain:{value:1},probeY:{value:new T.Vector2()},valley:{value:atlas},skyReturn:{value:sky},sunReturn:{value:solar},useTrace:{value:false},energy:{value:new T.Vector2(1,1)}}
- function load(key,trail,indices){
-   loadIce(key,trail)
+ function load(key,trail,indices,line){
+   loadIce(key,trail);if(line)for(const [k,list] of Object.entries(line.icy))loadGuests(k,list)
    const m=part(maps,'m',key)
    uniforms.probeY.value.set(...(key==='N6'?[1/1.3,7]:[1.5,5.5]))
    uniforms.useTrace.value=!!m
@@ -61,6 +88,7 @@ export function daylight(){
      if(name!=='trail'&&name!=='fall')continue
      const g=mesh.geometry,data=decode(m[name])
      let a=data
+     if(line&&name==='trail')a=join(data,line)
      if(!g.index){
        a=new Uint8Array(indices.length*8)
        const src=new Uint32Array(data.buffer,data.byteOffset,data.length/4),dst=new Uint32Array(a.buffer)

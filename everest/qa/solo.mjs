@@ -61,7 +61,7 @@ async function play(seed){
   if(!q.up&&steep&&q.facing==='out'){await go('solo:face');await p.waitForTimeout(700);await snap('facing');continue}
   if(!q.up&&q.tent&&q.h>6900&&(q.hour>18.5||q.hour<4||q.fat>.75)&&!seen['down'+Math.round(q.h/300)]){seen['down'+Math.round(q.h/300)]=1;await go('solo:tent');continue}
   // Forty seconds of walking at a time, resting whenever the feet are unsure.
-  const r=await p.evaluate(camp=>{let t=0,rests=0;const l=everestSolo();for(;t<40&&!document.querySelector('#fade').classList.contains('on')&&document.querySelector('#cover').hidden&&document.querySelector('#summit').hidden;t+=.05){
+  const r=await p.evaluate(camp=>{let t=0,rests=0;const l=everestSolo();for(;t<40&&!everestSolo().busy&&!document.querySelector('#fade').classList.contains('on')&&document.querySelector('#cover').hidden&&document.querySelector('#summit').hidden;t+=.05){
     if(l.margin()<.01&&rests<12){rests++;document.querySelector('[data-go="solo:rest"]').click();continue}
     window.dispatchEvent(new KeyboardEvent('keydown',{code:'KeyW'}));l.walk(.05);if(l.run.view.up&&l.run.body.h>=camp)break}window.dispatchEvent(new KeyboardEvent('keyup',{code:'KeyW'}));return t},nights<2?camps[nights]:1e9);seconds+=r
   await p.waitForTimeout(40)

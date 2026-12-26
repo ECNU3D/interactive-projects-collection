@@ -544,8 +544,17 @@ function frame(now){
  else if(e)encounter(e)
  else if(s.push&&s.dir>0&&s.clock>=s.turn&&!s.late){s.late=true;panel('已经到了约定的折返时间','现在是 '+hm(s.clock)+'，还没有到达峰顶。下午风力会增大，继续往上，回程可能要在大风和黑夜里走。',[['按约定折返',()=>{s.dir=-1;s.early=true;enter()}],['继续向上',()=>{close();if(c.promise)c.morale-=6}]])}
 }
+// Keeps the picture of this moment on top of the view and lets it fade when asked to.
+let veils=0
+function veil(draw){
+ const c=$('veil'),v=$('view'),id=++veils;draw();c.width=v.width;c.height=v.height;c.getContext('2d').drawImage(v,0,0);c.style.transition='none';c.style.opacity=1;c.hidden=false
+ return seconds=>{
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(id===veils){c.style.transition='opacity '+seconds+'s ease-in-out';c.style.opacity=0}}))
+  setTimeout(()=>{if(id===veils){c.hidden=true;c.width=c.height=0}},seconds*1000+400)
+ }
+}
 // What the solo climb uses of this file.
-const lone=Lone({$,backdrop:north,panel,close,toast,words,stop,show,hero,photo,mixer,input,esc,ready:(go,key)=>ready(go,0,key),prepare:key=>World.prepare(key),cue:id=>sound?.cue(id),vista:vista_,
+const lone=Lone({$,backdrop:north,panel,close,toast,words,stop,show,hero,photo,mixer,input,esc,ready:(go,key)=>ready(go,0,key),prepare:key=>World.prepare(key),cue:id=>sound?.cue(id),vista:vista_,veil,
  get world(){return world},get sound(){return sound},get modal(){return modal},get look(){return look},set look(v){look=v},get auto(){return auto},set auto(v){auto=v},get s(){return s},set s(v){s=v}})
 const actions={pause,map,turn,bag:bagView,auto:()=>{auto=!auto},rush:()=>{keys.ShiftLeft=!keys.ShiftLeft;$('rush').classList.toggle('active',keys.ShiftLeft)},sound:mixer,probe:feel,
  about:()=>panel('资料与制作','v1.3，单机第一人称游戏。\n远处山体的走向和高度来自 30 米精度的实测高程和卫星影像，更细的沟槽和积雪由程序按坡度补出。实测范围以外的雪山由程序生成，有名字的山峰按真实方位和高度摆放。路段长度和各项数值为游戏做了压缩，不能作为登山依据。费用取自 2025 至 2026 年公开的登山报价。\n游戏中的人物都是虚构的，形象参考图由即梦生成，头部以 Blender 公开的人体基础网格（CC0）为底，再按参考图制成立体模型。人物走路的动作来自卡内基梅隆大学公开的动作捕捉数据，中文语音由本机的 Qwen3-TTS 合成。',[['返回',close]],'<small>首页照片　Sebastian Werner (CC BY 2.0)，Luca Galuzzi (CC BY-SA 2.5)，照片按屏幕裁切并叠加渐变。<br>© OpenStreetMap contributors · ODbL · Contains modified Copernicus Sentinel data 2025.<br><a href="./credits.html">地形数据声明及许可</a></small>')}

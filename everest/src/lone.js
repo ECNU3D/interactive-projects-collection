@@ -45,7 +45,11 @@ const signTable=b=>'<div class="table signs">'+signs(b).map(([k,[t,l]])=>'<div c
 export function Lone(ui){
  const {$,panel,close,toast,words}=ui
  let run=null,b=null,v=null,s=null,busy=false,paintAt=0,saveAt=0,shelf='days',falling=0,visit=0,calm=0,preparing=''
- const legs=M.legs,leg=()=>legs[v.leg],row=()=>routes[s.side][s.i],len=()=>row()[5]
+ const legs=M.legs,leg=()=>legs[v.leg],row=()=>routes[s.side][s.i]
+ // crossing: standing at a join while the next section is laid out. halt: stopped until the breath is back.
+ // v.debt: how short of air (solo.js, gasp). effort, heart, bow: breath, heart and back follow it.
+ let crossing=false,halt=false,effort=.2,beat=0,heart=90,thump=0,bow=0
+ const strength=()=>M.force(b)
  const saved=()=>load(KEY)
  function save(){if(!run)return true;try{run.over?localStorage.removeItem(KEY):localStorage.setItem(KEY,JSON.stringify(run));return true}catch{return false}}
  // ---- Base: days, stores, setting out ----
@@ -112,35 +116,55 @@ export function Lone(ui){
  }
  const mark=t=>v.marks.push([Math.round(b.min),Math.round(b.h),t])
  // ---- The lent section ----
- function stage(){
+ // Where a height lies along the track of the section shown, also when it belongs to another one.
+ function along(h){
+  const k=Math.max(0,legs.findIndex(l=>h<l.to-1e-6)),l=legs[k],[a,z]=l.track;let d=a+clamp((h-l.from)/(l.to-l.from),0,1)*(z-a)
+  for(let j=v.leg;j<k;j++)d+=legs[j].track[1]-legs[j+1].track[0];for(let j=v.leg;j>k;j--)d+=legs[j].track[0]-legs[j-1].track[1]
+  return d
+ }
+ function stage(soft){
+  const old=s
   const l=leg(),side=l.scene[0],i=+l.scene[1],n=routes[side][i][5],w=M.sky(b)
-  const place={from:l.from,to:l.to,rock:l.rock};if(l.at){place.at=l.at;place.toward=Math.atan2(l.look[0]-l.at[0],l.at[1]-l.look[1])}
-  s={solo:true,side,i,place,d:clamp((b.h-l.from)/(l.to-l.from),0,1)*n,x:v.x,time:0,leg:0,walked:v.walked,dir:1,seed:run.seed,stamina:80,warm:80,weather:M.noise(run.seed,'sway',M.dayOf(b))*7,lamps:{},passed:{},hour:2,party:0,crew:[],guests:[],clock:b.min,air:{wind:0,cloud:0},tent:{}}
-  if(b.stash&&!run.night&&b.stash.h>=l.from-1&&b.stash.h<l.to&&M.search(b)<=.05)s.tentAt=(b.stash.h-l.from)/(l.to-l.from)*n
+  const place={from:l.from,to:l.to,rock:l.rock,track:l.track,legs,n:v.leg}
+  s={solo:true,side,i,place,d:along(clamp(b.h,l.from,l.to-1e-3)),x:v.x,time:soft&&old?old.time:0,soft:!!(soft&&old),leg:0,walked:v.walked,dir:1,seed:run.seed,stamina:80,warm:80,weather:M.noise(run.seed,'sway',M.dayOf(b))*7,lamps:{},passed:{},hour:2,party:0,crew:[],guests:[],clock:b.min,air:{wind:0,cloud:0},tent:{}}
+  if(b.stash&&!run.night&&M.search(b)<=.05){const d=along(b.stash.h);if(d>-34&&d<n+44)s.tentAt=d}
   pose(w);ui.s=s
  }
  function pose(w=M.sky(b)){
   s.dir=v.up||v.facing==='in'?1:-1;s.back=!v.up&&v.facing==='in';s.clock=b.min;s.air.wind=clamp((w.wind-10)/72,0,1);s.air.cloud=clamp((w.snow?1:.06)+.75*w.fog,0,1);s.kmh=Math.round(w.wind);s.mist=.8*w.fog
-  s.dark=!(b.lamp>0||b.pack.cells>0);s.stamina=clamp(100-75*b.fatigue-(b.h-6500)/90,5,100)
+  s.dark=!(b.lamp>0||b.pack.cells>0);s.stamina=100*strength().now
+ }
+ // A few steps, and the heart races and the breath tears; a stop, and both come down again.
+ function breathe(dt,moving){
+  const a=moving?{move:v.up?1:-1,pace:paces[v.pace][1],facing:v.facing}:{move:0},d=v.debt=M.gasp(b,v.debt||0,dt,a,v.spent=M.weary(b,v.spent||0,dt,a)),up=clamp((b.h-6500)/2350,0,1)
+  const want=clamp(.10+.10*up+.85*d**1.5+(b.lung>.3?.18:0),.10,1),pulse=M.pulse(b,d)
+  effort+=(want-effort)*(1-Math.exp(-dt/(want>effort?.7:.9)));heart+=(pulse-heart)*(1-Math.exp(-dt/(pulse>heart?1.2:1.9)))
+  bow+=((halt?clamp(1.5*d-.35,0,1):0)-bow)*(1-Math.exp(-dt/(halt?.7:.5)))
+  beat+=dt/(3.6-2.35*effort);thump+=dt*heart/60;s.breath={at:beat,effort,bow};s.heart={at:thump,rate:heart,force:clamp((d-.45)/.5,0,1)}
+ }
+ // The picture before melts into the picture after, instead of a cut.
+ function change(f,seconds=.8){
+  const off=s&&world()?.render&&ui.veil?.(()=>world().render(s,ui.look,false,s.time));f();if(off){world().render(s,ui.look,false,s.time);off(seconds)}
  }
  async function enter(then){
   await ui.ready(()=>{draw();then?.()},legs[v.leg].scene)
-  for(const l of legs)try{await ui.prepare(l.scene)}catch{break}
+  for(const l of [...legs].sort((a,z)=>Math.abs(legs.indexOf(a)-v?.leg)-Math.abs(legs.indexOf(z)-v?.leg)))try{await ui.prepare(l.scene)}catch{break}
  }
  function draw(){
-  ui.show('solo');stage();ui.look={x:0,y:0};world().load(s);$('flow').innerHTML='';drawn='';close();paint();save()
+  ui.show('solo');change(()=>{stage();ui.look={x:0,y:0};world().load(s)},1.2);$('flow').innerHTML='';drawn='';close();paint();save()
  }
  const world=()=>ui.world
- // Into the next section, up or down.
+ // Into the next section, up or down. The climber stops for breath, the next section is
+ // laid out in the meantime, and the ground at the join is the same in both.
  async function cross(step){
   // Leaving the climb while the section loads ends all that is still to come of it.
-  if(busy)return;busy=true;const auto=ui.auto,id=visit;ui.auto=false
-  v.leg+=step;b.h=step>0?leg().from:leg().to;$('fade').innerHTML='<b>'+leg().name+'</b><small>'+leg().from.toLocaleString('en-US')+' 到 '+Math.round(leg().to).toLocaleString('en-US')+' 米</small>';$('fade').classList.add('on')
-  await new Promise(r=>setTimeout(r,430))
-  try{await ui.prepare(leg().scene)}catch{if(id!==visit)return;busy=false;v.leg-=step;b.h=step>0?leg().to:leg().from;$('fade').classList.remove('on');return panel('场景载入失败','请检查网络以后再试。',[['重试',()=>{close();cross(step)}],['回到首页',ui.hero]])}
+  if(busy)return;busy=crossing=true;const id=visit,late=setTimeout(()=>{if(id===visit&&crossing)toast('正在载入前面的路段',30)},2500)
+  v.leg+=step;b.h=step>0?leg().from:leg().to
+  const near=[legs[v.leg-1],legs[v.leg+1]].filter(Boolean).map(l=>Promise.resolve(ui.prepare(l.scene)).catch(()=>{})),wait=new Promise(r=>setTimeout(r,900))
+  try{await ui.prepare(leg().scene)}catch{clearTimeout(late);if(id!==visit)return;ui.auto=busy=crossing=false;v.leg-=step;b.h=step>0?leg().to:leg().from;return panel('场景载入失败','请检查网络以后再试。',[['重试',()=>{close();cross(step)}],['回到首页',ui.hero]])}
+  await Promise.all([wait,...near]);clearTimeout(late)
   if(id!==visit)return
-  v.x=0;stage();world().load(s);save();paint();world().render(s,ui.look,false,0)
-  setTimeout(()=>{if(id!==visit)return;$('fade').classList.remove('on');busy=false;if(!ui.modal)ui.auto=auto;tell()},850)
+  change(()=>{stage(true);breathe(0,false);world().load(s)},.9);busy=crossing=false;halt=(v.debt||0)>.3;save();paint();toast('');tell()
  }
  const tips=['冰面很陡。滑块出现时，要在橙色区域按下，用冰镐停住滑坠。','北脊风大。阵风来的时候停下来，风小了再走。','从这里开始都是陡坡，滑下去停不住就会遇难。中午前后太阳晒热雪面，雪层更容易裂开。','最陡的一段。累的时候先停下休息，再走。','岩石上只盖着一层薄雪，冰爪很难站稳。','最后一段雪坡。看一下时间，下撤要在天黑以前完成。']
  const back=['快到营地了。这里仍然很陡，看好脚下。','已经离开北壁。这一段不太陡，累了可以就地扎营。','横切北壁往回走。下午风会变大，雪面晒热以后也容易裂开。','最陡的一段。脚下不稳的时候倒着下。','岩坡上只有一层薄雪，面朝外走很容易打滑。','']
@@ -154,27 +178,39 @@ export function Lone(ui){
  }
  // ---- Walking ----
  // Hours pass with the metres climbed: a slow climber needs more of the day for them.
+ // With the heart in the throat the edges of the view go dark with every beat.
+ function throb(){
+  const q=$('throb'),h=s.heart;if(!q||!h)return;const k=h.at%1,p=Math.exp(-k*7)+.55*Math.exp(-(((k-.3)/.09)**2));q.style.opacity=(h.force*(.26+.42*p)).toFixed(3)
+ }
  function frame(dt,now){
-  if(!run||busy)return
+  if(!run)return
+  if(crossing){s.time+=dt;breathe(dt,false);throb();world().render(s,ui.look,false,s.time);ui.sound?.frame(s,false);return}
+  if(busy)return
   if(now>saveAt){saveAt=now+5000;save()}
   if(run.night){s.time+=dt;world().render(s,ui.look,false,s.time);ui.sound?.frame(s,false);return}
   const here=s,moving=walk(dt)
   if(!run||s!==here||busy)return
-  if(now>paintAt){paintAt=now+160;paint()}
+  throb();if(now>paintAt){paintAt=now+160;paint()}
   ui.sound?.frame(s,moving);for(const side of world().render(s,ui.look,moving,s.time))ui.sound?.plant(side,row()[6])
  }
  // One stretch of time on the slope, and whatever comes of it. The tests run it without the picture.
+ // Nobody hurries up here: a step, a breath, a step, and every few metres a stop to get
+ // the breath back. The more tired, the slower the steps and the more often the stops.
  function walk(dt){
-  const [f0,x]=ui.input(),windy=gust(s),f=ui.auto?(windy?0:1):Math.max(0,f0),l=leg(),n=len(),pace=paces[v.pace][1],before=b.h;let moving=false
-  s.x=clamp(s.x+dt*(.9*x*s.dir-(ui.auto?s.x*.6:0)),-field(s).reach,field(s).reach);v.x=s.x
+  if(crossing)return false
+  const [f0,x]=ui.input(),windy=gust(s),wish=ui.auto?(windy?0:1):Math.max(0,f0),l=leg(),[a,z]=l.track,pace=paces[v.pace][1],before=b.h,fresh=clamp(strength().now/.55,0,1),debt=v.debt||0;let moving=false
+  s.x=clamp(s.x+dt*(.5*x*s.dir-(ui.auto?s.x*.6:0)),-field(s).reach,field(s).reach);v.x=s.x
+  if(debt>=.97){if(!halt&&!v.warned.gasp){v.warned.gasp=1;toast('你喘不上气，停了下来。缓过来以后会接着走，放慢步速可以多走几步。',7)}halt=true}else if(debt<=.24)halt=false
+  const f=halt?0:wish
   if(f>.05){
-   const speed=Math.max(4,M.speed(b,pace,v.up?1:-1,v.facing)),ref=v.up?110:330,brisk=v.up?v.leg===2?1.3:1:v.leg<2?1.7:1,rate=(l.to-l.from)/n,go=1.02*brisk*f*clamp(Math.sqrt(speed/ref),.34,1.3)*(s.back?.72:1)
-   const minutes=Math.min(dt*14,go*dt*rate/speed*60)
+   const speed=Math.max(4,M.speed(b,pace,v.up?1:-1,v.facing)),wall=row()[6]==='wall',usual=v.up?wall?.31:.54:s.back?wall?.30:.42:wall?.42:.62
+   const beat=(1+.7*Math.sin(v.walked*4*Math.PI/1.04-.9))/.714,rate=(l.to-l.from)/(z-a),go=usual*f*clamp(Math.sqrt(speed/(v.up?110:330)),.5,1.25)*(.58+.42*fresh*(2-fresh))*(1.08-.38*debt*debt)
+   const minutes=Math.min(dt*14,go*beat*dt*rate/speed*60)
    M.step(b,{move:v.up?1:-1,pace,facing:v.facing,gust:windy},minutes);moving=true
-  }else M.step(b,{do:'rest'},dt*.5)
+  }else M.step(b,{do:'rest'},dt*(halt?.06:.5))
   if(v.up&&b.h>=l.to-.01)b.h=l.to;if(!v.up&&b.h<l.from)b.h=l.from
-  const gone=Math.abs(b.h-before)/(l.to-l.from)*n;s.d=clamp((b.h-l.from)/(l.to-l.from),0,1)*n
-  s.walked=v.walked+=(s.back?-1:1)*Math.min(gone,.4);s.time+=dt;pose()
+  const gone=Math.abs(b.h-before)/(l.to-l.from)*(z-a);s.d=a+clamp((b.h-l.from)/(l.to-l.from),0,1)*(z-a)
+  s.walked=v.walked+=(s.back?-1:1)*Math.min(gone,.4);s.time+=dt;pose();breathe(dt,moving)
   const event=happen(moving);return event?false:moving
  }
  function happen(moving){
@@ -234,13 +270,13 @@ export function Lone(ui){
   })
  }
  // ---- Decisions on the way ----
- const pass=(minutes,a={do:'rest'})=>{for(let k=0;k<minutes&&!b.over;k+=5)M.step(b,a,Math.min(5,minutes-k))}
+ const pass=(minutes,a={do:'rest'})=>{v.debt=(v.debt||0)*Math.exp(-minutes/2);v.spent=(v.spent||0)*Math.exp(-minutes/5);halt=false;for(let k=0;k<minutes&&!b.over;k+=5)M.step(b,a,Math.min(5,minutes-k))}
  function after(text,sec=5){pose();paint();save();if(b.over)return finish();if(text)toast(text,sec)}
  function rest(){if(ui.modal||busy||run.night)return;ui.stop();const c=b.min;pass(15);after('你靠着冰镐休息了 '+Math.round(b.min-c)+' 分钟，'+(b.legs<.3?'双腿不抖了。':'双腿还有些发抖。')+(b.h>7500?'停得越久越冷。':''))}
- function face(){if(v.up||ui.modal||busy)return;v.facing=v.facing==='in'?'out':'in';ui.stop();ui.look={x:0,y:0};pose();paint();save();toast(v.facing==='in'?'你转过身，面朝雪坡，用两把冰镐往下退。':'你转过身，面朝外往下走。',4)}
+ function face(){if(v.up||ui.modal||busy)return;v.facing=v.facing==='in'?'out':'in';ui.stop();change(()=>{ui.look={x:0,y:0};pose()});paint();save();toast(v.facing==='in'?'你转过身，面朝雪坡，用两把冰镐往下退。':'你转过身，面朝外往下走。',4)}
  function turn(sure){
   if(busy||run.night||ui.modal&&sure!==true)return;ui.stop()
-  const go=()=>{v.up=!v.up;v.facing='out';mark(v.up?'重新向上':'开始下撤');close();ui.look={x:0,y:0};if(s.tentAt===undefined&&b.stash)draw();pose();paint();save();toast(v.up?'重新向上走。':'开始下撤。回到 6,500 米才算结束。',5)}
+  const go=()=>{v.up=!v.up;v.facing='out';mark(v.up?'重新向上':'开始下撤');close();if(s.tentAt===undefined&&b.stash)draw();else change(()=>{ui.look={x:0,y:0};pose()});paint();save();toast(v.up?'重新向上走。':'开始下撤。回到 6,500 米才算结束。',5)}
   if(b.peak)return v.up?go():toast('已经登过顶了，继续下撤')
   if(sure===true)return go()
   panel(v.up?'掉头下撤吗':'重新向上吗',v.up?'现在是 '+hm(b.min)+'，海拔 '+Math.round(b.h).toLocaleString('en-US')+' 米。掉头以后，体力和天气允许时还可以再往上走。':'继续向上会用掉更多的体力和时间。',[[v.up?'掉头下撤':'继续向上',go],['取消',close]])
@@ -259,8 +295,8 @@ export function Lone(ui){
  }
  let nightAuto=false
  function bivouac(){
-  ui.stop();ui.show('solo');stage();s.camp=true;s.inside=run.night.tent;s.dir=1;s.back=false;ui.look=run.night.tent?{x:innerWidth<736&&innerHeight>innerWidth?0:-.24,y:-.04}:{x:0,y:0}
-  world().load(s);close();toast('');save();nights()
+  ui.stop();v.debt=v.spent=0;if($('throb'))$('throb').style.opacity=0;ui.show('solo');change(()=>{stage();s.camp=true;s.inside=run.night.tent;s.dir=1;s.back=false;ui.look=run.night.tent?{x:innerWidth<736&&innerHeight>innerWidth?0:-.24,y:-.04}:{x:0,y:0}
+  world().load(s)},1.2);close();toast('');save();nights()
  }
  const night=(title,f)=>{
   if(busy||!run.night)return;busy=true;const c=b.min,id=visit;$('fade').innerHTML='<b>'+title+'</b>';$('fade').classList.add('on')
@@ -315,6 +351,7 @@ export function Lone(ui){
    if(w.night)return '天太黑，'+sure+(v.pace?'。走慢一点':'')
    return sure+(v.pace?'。走慢一点，或者先休息':'。先休息一会儿')
   }
+  const f=strength();if(f.now<.25)return '体力快见底了，停下来也缓不过来多少。'+(f.cap<.4?(b.pack.tent?'要扎营睡觉才能恢复':'要省着用，尽快往下走'):'先休息一会儿'+(v.pace?'，或者走慢一点':''))
   if(b.hand<.34)return '手指没有知觉，正在冻伤'
   if(s.dark&&w.night)return '头灯没电了，看不清路'
   if(b.water>1.8)return '嘴唇干裂，需要扎营融雪'
@@ -323,9 +360,11 @@ export function Lone(ui){
  }
  let drawn=''
  function paint(){
-  if(run.night)return
-  const w=M.sky(b),l=leg(),pct=Math.round(100*(b.h-l.from)/(l.to-l.from))
-  $('read').innerHTML='<b>'+l.name+'　约 '+(Math.round(b.h/10)*10).toLocaleString('en-US')+' 米</b><small>'+dateOf(M.dayOf(b))+' '+hm(b.min)+'　风速约 '+Math.round(w.wind/5)*5+' 公里/小时</small><small>'+(v.up?'前往'+(/^\d/.test(l.goal)?' ':'')+l.goal+'，已走 '+pct:b.peak?'登顶以后下撤，本段还剩 '+pct:'下撤，本段还剩 '+pct)+'%</small>'
+  if(run.night||crossing)return
+  const w=M.sky(b),l=leg(),pct=Math.round(100*(b.h-l.from)/(l.to-l.from)),f=strength()
+  if(!$('lines'))$('read').innerHTML='<div id="lines"></div><div id="force"><span></span><i><u></u><b></b></i><em></em></div>'
+  const bar=$('force').querySelector('i'),now=Math.round(100*f.now*(1-.22*(v.debt||0))*(1-.38*(v.spent||0))),bpm=Math.round(heart);if(bar){bar.previousSibling.textContent='体力 '+now;bar.firstChild.style.width=100*f.cap+'%';bar.lastChild.style.width=now+'%';$('force').className=now<20?'low':now<42?'mid':'';const h=$('force').querySelector('em');if(h){h.textContent='心率 '+bpm;h.className=bpm>158?'hot':bpm>138?'warm':''}}
+  $('lines').innerHTML='<b>'+l.name+'　约 '+(Math.round(b.h/10)*10).toLocaleString('en-US')+' 米</b><small>'+dateOf(M.dayOf(b))+' '+hm(b.min)+'　风速约 '+Math.round(w.wind/5)*5+' 公里/小时</small><small>'+(v.up?'前往'+(/^\d/.test(l.goal)?' ':'')+l.goal+'，已走 '+pct:b.peak?'登顶以后下撤，本段还剩 '+pct:'下撤，本段还剩 '+pct)+'%</small>'
   $('vitals').innerHTML='';$('task').textContent=warning()
   const cold=clamp(.6-b.hand,0,.6),dim=clamp(b.brain-.3,0,.7);$('effect').style.boxShadow='inset 0 0 '+(70+Math.round(260*cold+240*dim))+'px '+(cold>dim?'#ddf6ffd0':'#02070ed8')
   const fog=s.mist;$('effect').style.background=fog>.02?'linear-gradient(rgba(214,223,231,'+(.9*fog).toFixed(2)+') 40%,rgba(214,223,231,'+(.6*fog).toFixed(2)+') 72%,rgba(214,223,231,'+(.2*fog).toFixed(2)+'))':''
@@ -337,11 +376,11 @@ export function Lone(ui){
  }
  function top(){
   const r=M.reckon(b,paces[v.pace][1])
-  panel('登顶，8,848.86 米','现在是 '+hm(b.min)+'。你一个人站在世界最高处，周围没有别人。\n只走完了一半的路。'+(b.stash?'按现在的情况，回到帐篷大约要到 '+later(r.back,b.min)+near(r.back)+'。':''),[['开始下撤',()=>{v.up=false;v.facing='out';mark('开始下撤');close();ui.look={x:0,y:0};pose();paint();save()}],['拍摄峰顶照片',()=>ui.photo(top)],['继续看风景',()=>ui.vista(true)]],'','出发后 '+Math.round((b.min-b.min0)/60)+' 小时');$('cover').className='low top'
+  panel('登顶，8,848.86 米','现在是 '+hm(b.min)+'。你一个人站在世界最高处，周围没有别人。\n只走完了一半的路。'+(b.stash?'按现在的情况，回到帐篷大约要到 '+later(r.back,b.min)+near(r.back)+'。':''),[['开始下撤',()=>{v.up=false;v.facing='out';mark('开始下撤');close();change(()=>{ui.look={x:0,y:0};pose()});paint();save()}],['拍摄峰顶照片',()=>ui.photo(top)],['继续看风景',()=>ui.vista(true)]],'','出发后 '+Math.round((b.min-b.min0)/60)+' 小时');$('cover').className='low top'
  }
  function map(){panel('单人路线','北坳、北脊、北壁横切、诺顿雪沟、顶峰，原路下撤。',[['返回',close]],legs.map((l,i)=>'<div class="row '+(i===v?.leg?'here':'')+'">'+(i+1)+'　'+l.name+(b?.stash&&b.stash.h>=l.from&&b.stash.h<l.to?'，帐篷在这一段':'')+'<small>'+Math.round(l.from).toLocaleString('en-US')+' 到 '+Math.round(l.to).toLocaleString('en-US')+' 米</small></div>').join(''))}
  function pause(){ui.stop();const ok=save();panel('暂停',ok?'进度已经保存。':'这个浏览器不允许保存数据，关闭页面以后进度会丢失。',[['继续',close],['操作说明',help],['声音设置',ui.mixer],['保存并回到首页',ui.hero]]);ui.sound?.active(0)}
- function help(){panel('操作说明',words('点自动行进一直往前走，再点一次停下。也可以推动左下方的摇杆。在画面其他地方拖动，可以转动视线。','按空格键自动行进，再按一次停下。也可以按住 W 键前进，拖动画面转动视线。')+'\n\n步速：稳步可以一直走。快走一段时间以后双腿会发抖，容易滑倒，休息一刻钟可以恢复。慢走最稳，但是花的时间多。\n\n画面上不显示体力数字。点检查身体'+words('','（C 键）')+'，可以知道呼吸、头脑、手指和力气的情况。\n\n滑倒以后，滑块进入橙色区域时按下制动'+words('','，或者按空格键')+'。人越累、越冷，留给你的时间越短。\n\n水只能在扎营以后融雪得到。每晚至少要喝 4 升。\n\n冲顶前可以把帐篷留在原地，轻装上去。天黑或者起雾以后，回来时要花时间找帐篷。\n\n下撤时可以倒着下，速度慢一半，站得更稳。',[['知道了',close]])}
+ function help(){panel('操作说明',words('点自动行进一直往前走，再点一次停下。也可以推动左下方的摇杆。在画面其他地方拖动，可以转动视线。','按空格键自动行进，再按一次停下。也可以按住 W 键前进，拖动画面转动视线。')+'\n\n步速：稳步可以一直走。快走一段时间以后双腿会发抖，容易滑倒，休息一刻钟可以恢复。慢走最稳，但是花的时间多。\n\n左上角的体力和心率会实时变化。海拔越高，走几步心率就会冲上去，体力掉得很快，人会自己停下来喘气，缓过来以后再接着走。海拔越高，能连续走的步数越少，缓过来需要的时间越长。放慢步速可以多走几步，累了、没有适应好或者没有喝够水，会更快喘不上气。体力条上浅色的部分是现在能恢复到的最高值，要扎营睡觉、喝水、吃东西才能提高。点检查身体'+words('','（C 键）')+'，可以知道呼吸、头脑和手指的情况。\n\n滑倒以后，滑块进入橙色区域时按下制动'+words('','，或者按空格键')+'。人越累、越冷，留给你的时间越短。\n\n水只能在扎营以后融雪得到。每晚至少要喝 4 升。\n\n冲顶前可以把帐篷留在原地，轻装上去。天黑或者起雾以后，回来时要花时间找帐篷。\n\n下撤时可以倒着下，速度慢一半，站得更稳。',[['知道了',close]])}
  // ---- The end ----
  const list=()=>load(BEST)||[]
  const why={'下撤滑坠':'你在下撤时滑倒，没有停住。疲劳、寒冷和天黑都会让脚步变得不稳。下次可以更早出发，在陡坡上倒着下，站不稳时先休息。','上升滑坠':'你在上升时滑倒，没有停住。脚步不稳的时候，停下来休息或者掉头更安全。','雪崩':'脚下的雪层滑了下去。新雪和大风以后，要等雪层稳定再走上陡坡。听到雪层开裂，要马上离开。','失温':'身体热量耗尽。在高处停留太久，又没有帐篷和睡袋，很快就会失温。','脑水肿昏迷':'脑水肿让你失去了意识。走路不稳就是最后的警告，必须马上下撤。出发前需要适应得更高。','肺水肿':'肺里的积水让你无法呼吸。休息时也喘不上气，就必须马上下撤。','严重脱水':'你太久没有喝水，身体再也支撑不住。水只能用气罐融雪得到，气罐快用完时就要下撤。','体力耗尽，无法移动':'你坐下来以后再也没有站起来。在高处走得太快，水和食物又不够，体力会突然耗尽。'}
@@ -385,7 +424,7 @@ export function Lone(ui){
  }
  return {begin,resume,saved,save,frame,key,pause,map,top,help,go:(k,...a)=>{const free={begin,resume,rank}[k];if(free)free();else if(run)at[k](...a)},
   label(){const r=saved();return r?dateOf(r.phase==='climb'?r.body.day0+Math.floor(r.body.min/1440):r.day)+'，'+(r.phase==='climb'?'海拔约 '+Math.round(r.body.h/10)*10+' 米':'前进营地'):''},
-  leave(){save();falling++;visit++;run=b=v=s=null;busy=false;$('bivy').hidden=true;$('fade').classList.remove('on');$('hud').classList.remove('night');$('effect').style.background=$('effect').style.boxShadow=''},
+  leave(){save();falling++;visit++;run=b=v=s=null;busy=crossing=false;halt=false;bow=0;$('bivy').hidden=true;$('fade').classList.remove('on');$('hud').classList.remove('night');$('effect').style.background=$('effect').style.boxShadow='';if($('throb'))$('throb').style.opacity=0},
   // Read by the tests.
-  look:()=>run&&{run,s,busy,walk,margin:()=>M.margin(b,{move:v.up?1:-1,pace:paces[v.pace][1],facing:v.facing,gust:gust(s)}),M}}
+  look:()=>run&&{run,s,busy,walk,crossing,halt,margin:()=>M.margin(b,{move:v.up?1:-1,pace:paces[v.pace][1],facing:v.facing,gust:gust(s)}),M}}
 }

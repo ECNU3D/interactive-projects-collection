@@ -12,14 +12,15 @@ const {exp,max,min,pow,sqrt}=Math
 // rock: the ice towers of the lent section are drawn as rock
 // extra: metres of effort beyond the height gained (the traverse is long and flat)
 // tech: how steady one has to be, spot: metres between hard moves, deadly: a fall is not stopped
+// track: the stretch of the lent section that is walked, metres. One ends where the next begins.
 // slab: how readily fresh snow slides, cap: fastest descent facing out, m/h, bivy: hours to dig in
 export const legs=[
- {name:'北坳冰壁',goal:'北坳',scene:'N2',from:6500,to:7028,extra:0,tech:.50,spot:75,deadly:0,slab:.75,cap:420,bivy:.8},
- {name:'北脊',goal:'7,800 米的雪台',scene:'N3',from:7028,to:7800,extra:60,tech:.30,spot:160,deadly:0,slab:.35,cap:460,bivy:1},
- {name:'北壁横切',goal:'诺顿雪沟口',scene:'S4',at:[11470,17000],look:[11400,17740],from:7800,to:8230,extra:330,tech:.42,spot:85,deadly:1,slab:1,cap:330,bivy:1.6},
- {name:'诺顿雪沟',goal:'雪沟顶部',scene:'S3',at:[11400,17740],look:[11330,18050],rock:true,from:8230,to:8570,extra:0,tech:.60,spot:45,deadly:1,slab:.9,cap:300,bivy:3},
- {name:'顶峰岩坡',goal:'顶峰雪坡',scene:'N5',at:[11330,18050],look:[11160,18330],from:8570,to:8690,extra:30,tech:.58,spot:40,deadly:1,slab:.4,cap:240,bivy:3},
- {name:'顶峰雪坡',goal:'珠峰顶',scene:'N8',from:8690,to:8848.86,extra:10,tech:.46,spot:60,deadly:1,slab:.4,cap:300,bivy:3}
+ {name:'北坳冰壁',goal:'北坳',scene:'N2',track:[8,48],from:6500,to:7028,extra:0,tech:.50,spot:75,deadly:0,slab:.75,cap:420,bivy:.8},
+ {name:'北脊',goal:'7,800 米的雪台',scene:'N3',track:[10,56],from:7028,to:7800,extra:60,tech:.30,spot:160,deadly:0,slab:.35,cap:460,bivy:1},
+ {name:'北壁横切',goal:'诺顿雪沟口',scene:'S4',track:[26,72],at:[11470,17000],look:[11400,17740],from:7800,to:8230,extra:330,tech:.42,spot:85,deadly:1,slab:1,cap:330,bivy:1.6},
+ {name:'诺顿雪沟',goal:'雪沟顶部',scene:'S3',track:[18,54],at:[11400,17740],look:[11330,18050],rock:true,from:8230,to:8570,extra:0,tech:.60,spot:45,deadly:1,slab:.9,cap:300,bivy:3},
+ {name:'顶峰岩坡',goal:'顶峰雪坡',scene:'N5',track:[14,52],at:[11330,18050],look:[11160,18330],from:8570,to:8690,extra:30,tech:.58,spot:40,deadly:1,slab:.4,cap:240,bivy:3},
+ {name:'顶峰雪坡',goal:'珠峰顶',scene:'N8',track:[32,76],at:[11205,18255],end:[11167,18354],from:8690,to:8848.86,extra:10,tech:.46,spot:60,deadly:1,slab:.4,cap:300,bivy:3}
 ]
 // ---- Tuning values, found with fit.mjs against 1980 and the wanted balance ----
 export const K={cost:5.29,base:5.3,able:1.08,gap:0.0666,tire:0.156,dry:0.0329,worn:247,brain:0.013,spiral:4,ease:0.0175,push:0.687,limit:0.675,cold:1.42,steady:1,dark:0.06,gale:0.193,blind:0.0696,back:0.235,grip:3.19,load:0.929,camp:0.0796,shake:.24,haste:.5,rush:1.2,slow:.55,calm:14,tense:38,rest:0.0785,drain:0.884}
@@ -83,6 +84,29 @@ export function speed(s,pace,dir=1,facing='out'){
 }
 // Clear-headedness: drives slips, and in the game how exact the watch and map are.
 export const mind=s=>clamp(1.02-.34*max(0,s.fatigue-.25)-.85*max(0,s.brain-.3)-.010*max(0,s.awake-16)-.05*max(0,s.water-1.5)-(s.gly<.15?.10:0)-(s.core<35.5?.25:0),.1,1)
+// The strength on the screen, 0 to 1. cap: what is left of it today, only sleep, food and
+// water bring it back. now: falls while climbing, comes back within minutes of standing still.
+export function force(s){
+ const cap=clamp(1-.72*s.fatigue-(s.gly<.18?.12:0)-.10*clamp((s.h-HOME)/(TOP-HOME),0,1),.08,1)
+ return {cap,now:cap*(1-.82*clamp(((s.legs??.3)-.1)/.9,0,1))}
+}
+// Short of air, 0 to 1, in seconds of the player's time. Low down a steady pace can be
+// kept up. High up a few steps use up what the blood holds; standing still brings most of
+// it back, the more slowly the higher. The hours of the climb already count these stops.
+// spent: what the muscles have used up. It goes with every step and comes back several
+// times more slowly than the breath, so a longer stop buys more steps afterwards.
+const lasting=(s,a)=>66*exp(-(s.h-HOME)/1000)*clamp(able(s)/.85,.6,1.2)*(.67/a.pace)**2.6*(a.move>0?1:a.facing==='in'?2:3.2)
+export function weary(s,q,dt,a){
+ const up=clamp((s.h-HOME)/(TOP-HOME),0,1);return clamp(a.move?q+dt*(.22/lasting(s,a)-q*(1-up)/60):q*exp(-dt/(13+25*up)),0,1)
+}
+export function gasp(s,d,dt,a,spent=0){
+ const up=clamp((s.h-HOME)/(TOP-HOME),0,1),fit=clamp(able(s)/.85,.6,1.2)
+ if(!a.move)return max(0,d*exp(-dt*fit/(2.6+2.4*up))-dt*.004)
+ const hold=lasting(s,a)*(1-.25*spent)
+ return min(1,d+dt*(1/hold-.011*(1-up)*d))
+}
+// Beats per minute that go with it; the heart itself follows a moment later.
+export const pulse=(s,d)=>84+24*clamp((s.h-HOME)/(TOP-HOME),0,1)+70*d+8*clamp(s.fatigue,0,1)
 // How surely a hard move goes. Nothing is drawn by lot: above 0 it always holds, below
 // it the climber stumbles and has to stop the fall with the axe, in less and less time.
 export function margin(s,a,w=sky(s),l=legAt(a.move<0?s.h-1:s.h)){

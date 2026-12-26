@@ -37,7 +37,7 @@ export function create(side,bag,hour=2){
 }
 export const seg=s=>routes[s.side][s.i]
 export const field=s=>{const r=seg(s);return terrain(s.seed||0,s.side,s.i,r[6],r[5])}
-export const altitude=s=>s.place?s.place.from+(s.place.to-s.place.from)*s.d/seg(s)[5]:seg(s)[2]+(seg(s)[3]-seg(s)[2])*s.d/seg(s)[5]
+export const altitude=s=>s.place?s.place.from+(s.place.to-s.place.from)*(s.place.track?(s.d-s.place.track[0])/(s.place.track[1]-s.place.track[0]):s.d/seg(s)[5]):seg(s)[2]+(seg(s)[3]-seg(s)[2])*s.d/seg(s)[5]
 export const high=s=>s.i>=5
 export const clamp=(x,l,h)=>Math.max(l,Math.min(h,x))
 // Breathing: litres per minute against pace, effort and cold.

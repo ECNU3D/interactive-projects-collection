@@ -56,6 +56,25 @@ export function Soundscape(ctx){
  if(f!==end)o.frequency.exponentialRampToValueAtTime(end,time+dur*.76)
  event(o,dest,time,rise,dur,vol,pan);o.start(time);o.stop(time+dur)
  }
+ // Breathing hard in thin air, on the solo climb: a sharp breath in through the mouth, a
+ // longer one out, with some voice in it when the strength is gone.
+ function draw(freq,to,q,vol,at,rise,dur){
+ const {source,filter}=air(freq,q),g=bus(fx,0);filter.connect(g);filter.frequency.setValueAtTime(freq,at);filter.frequency.linearRampToValueAtTime(to,at+dur)
+ g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(vol,at+rise);g.gain.linearRampToValueAtTime(vol*.55,at+rise+(dur-rise)*.55);g.gain.linearRampToValueAtTime(0,at+dur)
+ source.start(at,Math.random()*4);source.stop(at+dur)
+ }
+ function pant(e,long){
+ const t=now(),v=.045+.46*e**1.7,i=long*(.40-.03*e),o=long*(.50+.02*e),u=t+i*1.03
+ draw(1050+300*e,1700+500*e,1.4,v*.62,t,i*.6,i);draw(2700,3300,1.2,v*.26,t,i*.6,i)
+ draw(760+160*e,430,1.2,v*1.25,u,o*.12,o);draw(1350+150*e,980,2.6,v*.7,u,o*.10,o*.9);draw(2500,1900,1.4,v*.16,u,o*.08,o*.6)
+ if(e>.6){const k=(e-.6)/.4;pitch(fx,162,.050*k,o*.8,u,0,.05,98,'sawtooth');pitch(fx,331,.018*k,o*.6,u,0,.05,205,'triangle')}
+ }
+ // The heart in one's own ears: two dull knocks, with enough in the middle for small speakers.
+ function knock(k,long){
+ const t=now()
+ for(const [u,v,f] of [[0,1,62],[Math.min(.30,long*.36),.68,74]]){pitch(fx,f,.55*k*v,.20,t+u,0,.012,f*.62);pitch(fx,f*2.3,.17*k*v,.11,t+u,0,.008,f*1.3,'triangle');hiss(190,.8,.13*k*v,.09,t+u,0,.008)}
+ }
+ let breaths=-1,beats=-1
  let beat=0,next=0,theme='',lastStep=-1,breath=0,crack=0
  function bar(name,t){
  const [tempo,bass,melody]=scores[name],b=60/tempo,k=beat%8,section=Math.floor(beat/8)
@@ -128,7 +147,9 @@ export function Soundscape(ctx){
  const index=stage==='bridge'&&onSpan(s)?Math.floor((s.d-seg(s)[5]/2+6)/.3):Math.floor((s.walked??s.d)/.52)
  if(moving&&lastStep!==index)step(stage,onSpan(s),index%2?1:-1)
  lastStep=index
- if(t>=breath){
+ if(s.heart){const n=Math.floor(s.heart.at);if(n!==beats){beats=n;if(s.heart.force>.03)knock(s.heart.force,60/s.heart.rate)}}
+ if(s.breath){const n=Math.floor(s.breath.at);if(n!==breaths){breaths=n;pant(s.breath.effort,3.6-2.35*s.breath.effort)}breath=t+1}
+ else if(t>=breath){
  const rate=(moving?2.92:4.46)*(.69+.31*s.stamina/100)
  hiss(935,1.21,.056,rate*.49,t,0,rate*.13)
  hiss(660,.84,.09,rate*.54,t+rate*.43,0,rate*.12)

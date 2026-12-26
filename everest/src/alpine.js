@@ -135,10 +135,11 @@ vec2 tf;
  // Beyond the survey, seen from high on the mountain only.
  const beyond=farRanges([11146,18418],[W*30,H*30],massif.top,noise);massif.add(beyond);massif.beyond=on=>{beyond.visible=on}
  // Triangles as fine as the distance asks for.
- massif.view=([x,z])=>{
+ // to: where the climber will have got to before the next call.
+ massif.view=([x,z],to=[x,z])=>{
   let n=0
   for(const t of tiles){
-   const far=Math.max(0,Math.hypot(t.x-x,t.z-z)-SIDE*CELL*.7),error=(lite?[2,4,8,14]:[1,2,4,8,14]).find(e=>e*(lite?620:820)>far)||(lite?30:22)
+   const far=Math.max(0,Math.min(Math.hypot(t.x-x,t.z-z),Math.hypot(t.x-to[0],t.z-to[1]))-SIDE*CELL*.7),error=(lite?[2,4,8,14]:[1,2,4,8,14]).find(e=>e*(lite?620:820)>far)||(lite?30:22)
    if(error!==t.error){t.error=error;const {points,faces}=t.make(error),g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(points,3));g.setAttribute('normal',new T.BufferAttribute(new Int8Array(points.length).fill(64),3,true));g.setIndex(new T.BufferAttribute(faces,1));g.computeBoundingSphere();t.mesh.geometry.dispose();t.mesh.geometry=g}
    n+=t.mesh.geometry.index.count/3
   }

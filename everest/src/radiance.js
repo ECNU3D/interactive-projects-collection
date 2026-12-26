@@ -162,11 +162,12 @@ export function radiance(density){
    }
  }
  let shown
- return {bind,load(trail,slope,sun,rock,key,indices){
+ return {bind,load(trail,slope,sun,rock,key,indices,line){
    shown=trail
    // Still on its way: start with the plain light and swap when it arrives.
-   if(missing(key))section(key).then(()=>{if(shown===trail)traced.load(key,trail,indices)}).catch(()=>{})
-   const ready=traced.load(key,trail,indices)
+   const keys=[key,...line?line.all.filter(q=>!q.own).map(q=>q.key):[]].filter(missing)
+   if(keys.length)Promise.all(keys.map(section)).then(()=>{if(shown===trail)traced.load(key,trail,indices,line)}).catch(()=>{})
+   const ready=traced.load(key,trail,indices,line)
    uniforms.grade.value=slope
    if(ready)return
    field.image.data=bake(trail,slope,sun,rock);field.needsUpdate=true

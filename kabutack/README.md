@@ -16,6 +16,12 @@
 
 Toy 版读取 B 站容器安全区，暂停菜单提供「回看原视频」。脚本测试在模拟的跨域容器中运行，覆盖手机横竖屏、桌面、双人触控、暂停恢复、音频解码及视频跳转。原视频页的游戏入口需在 B 站后台另行绑定。后续发版从「发布记录」找到本作并选择「更新」，保留作品地址和已有绑定。
 
+### 变身宣传片
+
+[85 秒成片](release/morph/Kabutack-Morph.mp4)　·　[投稿文案](release/morph/publication.json)　·　[封面](release/morph/cover-16.jpg)　·　[B 站视频](https://www.bilibili.com/video/BV1onSLzmEyB/)
+
+画面全部从游戏里录制，脚本在 `game/tools/morph-film`。`shots.cjs` 记录每台机器人的变身进度与镜头，`record.cjs` 和 `play.cjs` 录制画面，`mix.py` 混合旁白、原创配乐与机械音效，`edit.cjs part 0` 至 `part 5` 分段渲染，`edit.cjs join` 合成。片中没有使用原剧画面和原声音乐。
+
 ### 星光杯与同屏对战
 
 在街区按 **B** 或点右下角「2V2 争夺赛」。碰到星就能拾取，红队带星回下方红圈，蓝队带星回上方蓝圈。出拳和冲刺能撞落对手的星。看到机械爪的红圈，及时跳起或冲出去。

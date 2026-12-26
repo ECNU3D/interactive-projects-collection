@@ -130,7 +130,7 @@ async function capture(browser: Browser, base: string, mobile: boolean) {
     assert(state.detail && state.triangles > 0, '高精度人物缺失 ' + shot.name);
     if (!reference) {
       assert.equal(state.textureSize, 1254, '缺少皮肤贴图');
-      if (shot.name === 'smile') assert((state.grin ?? 0) > .9, '未观察到提唇');
+      if (shot.name === 'smile') assert((state.grin ?? 0) > .4, '未观察到提唇');
     }
     assert.equal(state.preset, shot.sun);
     assert.equal(state.tier, mobile ? 'low' : 'high');

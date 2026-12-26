@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 import random
 import sys
-from math import sin, cos, pi, tau, exp
+from math import sin, cos, asin, pi, tau, exp
 from mathutils import Vector as V
 from pathlib import Path
 
@@ -25,6 +25,11 @@ umber, brass, electrum = 0x63341c, 0xb6823e, 0xfad792
 vermilion, silk, ink, wine = 0xd32820, 0xfff1d5, 0x211a22, 0x811727
 skin, cheek, hair, snow = 0xe8b08c, 0xc77960, 0x231b1a, 0xeee2cf
 fur, honey, dark, mail = 0x784027, 0xad642e, 0x3e2622, 0x373948
+# 大圣衣甲：亮金包边、鱼鳞甲片、皮革、暗纹红绸的底色、裤色和猴手毛色。
+polished, scale_gold, leather = 0xffe4a0, 0xd59a43, 0x2c1b16
+crimson, trouser, monkey = 0xf7e6da, 0x4b1220, 0x7a4226
+# 紫金冠的冠体：带紫色的暗金属。
+plum = 0x351a3a
 DYE = 0xffffff
 sides = (-1, 1)
 materials = {}
@@ -46,6 +51,8 @@ def material(name, metal, rough):
 material('Garment', 0, .68)
 material('Brocade', .07, .58)
 material('ChasedGold', .74, .34)
+material('PolishedGold', .9, .2)
+material('ScaleGold', .8, .3)
 material('SimianSkin', 0, .54)
 material('WukongSkin', 0, .56)
 material('GuardDetail', .28, .44)
@@ -95,6 +102,39 @@ def micro_relief(label, engraved):
 
 micro_relief('ChasedGold', True)
 micro_relief('SimianSkin', False)
+
+
+def scale_relief():
+    """鱼鳞甲: domed scales in offset rows, each row overlapping the one below."""
+    n = 256
+    y, x = (np.mgrid[0:n, 0:n]+.5)/n
+    cols, rows = 5, 8
+    cv = y*rows
+    height = np.zeros_like(x)
+    for back in (0, 1):
+        row = np.floor(cv)-back
+        dv = cv-row
+        cu = x*cols-.5*(row % 2)
+        du = cu-np.floor(cu)-.5
+        e = (du/.62)**2+(dv/1.06)**2
+        dome = np.sqrt(np.clip(1-e, 0, 1))*.55+.35*dv
+        height = np.where(e < 1, dome, height)
+    height = height*5+np.random.default_rng(7).standard_normal(x.shape)*.04
+    du, dv = [np.roll(height, 1, axis=a)-np.roll(height, -1, axis=a) for a in (1, 0)]
+    scale = .5/np.sqrt(1+du**2+dv**2)
+    rgba = np.stack([.5+du*scale, .5+dv*scale, .5+scale, np.ones_like(x)], axis=2)
+    image = bpy.data.images.new('ScaleGoldNormal', width=n, height=n, alpha=False, is_data=True)
+    image.pixels.foreach_set(rgba.astype(np.float32).ravel())
+    image.pack()
+    tree = materials['ScaleGold'].node_tree
+    texture = tree.nodes.new('ShaderNodeTexImage')
+    texture.image = image
+    bump = tree.nodes.new('ShaderNodeNormalMap')
+    tree.links.new(texture.outputs['Color'], bump.inputs['Color'])
+    tree.links.new(bump.outputs['Normal'], tree.nodes['Principled BSDF'].inputs['Normal'])
+
+
+scale_relief()
 
 
 def face_material():
@@ -293,7 +333,7 @@ def finish(name, single=False):
     mesh.polygons.foreach_set('use_smooth', [True] * len(faces))
     attr = mesh.color_attributes.new('Pigment', 'BYTE_COLOR', 'POINT')
     attr.data.foreach_set('color', [v for color in colors for v in color])
-    if seams or 'ChasedGold' in palette or 'SimianSkin' in palette:
+    if seams or {'ChasedGold', 'ScaleGold', 'SimianSkin'} & set(palette):
         uv = mesh.uv_layers.new(name='Woven')
         for loop in mesh.loops:
             x,y,z = vertices[loop.vertex_index]
@@ -310,8 +350,9 @@ def finish(name, single=False):
 
 def stitch(rings, c, caps=True):
     n = len(rings[0])
-    label = ('Garment' if c == DYE else 'ChasedGold' if c in
-             (gold, bright, bronze, jade, mail, umber, brass, electrum) else 'Brocade')
+    label = ('Garment' if c == DYE else 'PolishedGold' if c == polished else
+             'ScaleGold' if c == scale_gold else 'ChasedGold' if c in
+             (gold, bright, bronze, jade, mail, umber, brass, electrum, plum) else 'Brocade')
     last = None
     start = len(vertices)
     if c == DYE:
@@ -630,7 +671,7 @@ def portrait():
             cards.append((color,p,control,q,.011,(1,.52*t,-.27*t),1,False))
     bpy.data.objects.remove(obj,do_unlink=True)
     bpy.data.meshes.remove(mesh)
-    band(bronze,.092,.119,.125,.057)
+    band(plum,.092,.119,.125,.057)
     phoenix_crown()
     for s in sides:
         for i in range(4):
@@ -671,9 +712,9 @@ def diadem():
 
 
 def phoenix_crown():
-    band(0x681d26,.122,.109,.110,.061,n=28)
+    band(plum,.122,.109,.110,.061,n=28)
     band(gold,.144,.104,.105,.019,n=28)
-    orb(bronze,(0,.15,0),(.089,.037,.088),20,8)
+    orb(plum,(0,.15,0),(.089,.037,.088),20,8)
     orb(jade,(0,.187,0),(.023,.035,.023))
     for i in range(20):
         a = tau*i/20
@@ -1111,7 +1152,7 @@ def face(kind):
         expression_mesh(kind,*rig)
 
 
-def hand(s, p, open_hand):
+def hand(s, p, open_hand, skin=skin):
     x, y, z = p
     orb(skin, p, (.037, .055, .044))
     for i in range(4):
@@ -1282,10 +1323,10 @@ def armor_leg(s, hero):
         finish('HeroLeg' + ('R' if s > 0 else 'L'))
 
 
-def beast(x, y, back):
-    """Embossed lion-mask shoulder clasp, turquoise pupils, hooked fangs."""
+def beast(x, y, back, depth=.152):
+    """Embossed lion mask with turquoise pupils and hooked fangs."""
     def p(u, v, w):
-        return x+u,y+v,back*(.152+w)
+        return x+u,y+v,back*(depth+w)
     orb(umber,p(0,0,0),(.093,.093,.031),12,6)
     orb(brass,p(0,.005,.017),(.076,.069,.024),10,5)
     loop(bright,p(0,0,.017),.084,.083,.006,24)
@@ -1440,46 +1481,483 @@ def neck_wrap():
         orb(gold,(.033*sin(a),1.411+.033*cos(a),-.196),.007,7,4)
 
 
-def cuirass(hero):
-    for s in sides:
-        armor_leg(s, hero)
-        armor_arm(s, hero)
-    if hero:
-        dress(0x64321b, [(1.34,.101,.089), (1.4,.071,.072), (1.506,.08,.076)], 24)
+def smooth(a, b, x):
+    t = min(1., max(0., (x-a)/(b-a)))
+    return t*t*(3-2*t)
+
+
+def table(x, rows):
+    """Catmull-Rom through (x, value) pairs, held flat beyond both ends."""
+    xs = [r[0] for r in rows]
+    vs = [r[1] for r in rows]
+    if x <= xs[0]:
+        return vs[0]
+    if x >= xs[-1]:
+        return vs[-1]
+    i = max(k for k in range(len(xs)-1) if xs[k] <= x)
+    t = (x-xs[i])/(xs[i+1]-xs[i])
+    p0, p1, p2, p3 = vs[max(i-1, 0)], vs[i], vs[i+1], vs[min(i+2, len(vs)-1)]
+    return .5*(2*p1+(p2-p0)*t+(2*p0-5*p1+4*p2-p3)*t*t+(3*p1-p0-3*p2+p3)*t**3)
+
+
+def orient(first, probe, outward):
+    """Reverse every face made since `first` if the probe face points into the body."""
+    pts = [V(vertices[i]) for i in faces[probe]]
+    n = V((0, 0, 0))
+    for a, b in zip(pts, pts[1:]+pts[:1]):
+        n += a.cross(b)
+    if n.dot(V((outward[0], -outward[2], outward[1]))) < 0:
+        for f in range(first, len(faces)):
+            faces[f] = tuple(reversed(faces[f]))
+            if f in seams:
+                seams[f] = seams[f][::-1]
+
+
+def placed(build, origin, right, up, forward, k=1.):
+    """Build a part around the origin facing +Z, then move it into a right-handed frame."""
+    start = len(vertices)
+    build()
+    O, R, U, F = V(origin), V(right), V(up), V(forward)
+    for i in range(start, len(vertices)):
+        x, nz, y = vertices[i]
+        p = O + (R*x + U*y - F*nz)*k
+        vertices[i] = (p.x, -p.z, p.y)
+
+
+def facing(forward, up=(0, 1, 0)):
+    F = V(forward).normalized()
+    R = V(up).cross(F).normalized()
+    return R, F.cross(R), F
+
+
+def damask(first, count, uv):
+    """Map faces onto the CrimsonDamask swatch. uv(face) gives the four corners."""
+    for k in range(first, first+count):
+        ids[k] = 'CrimsonDamask'
+        seams[k] = uv(k-first)
+
+
+def loft(c, ys, shape, n=40, uv=None):
+    """Closed loft around the body axis. shape(y, a) puts a=0 in front."""
+    rings = [[(shape(y, tau*j/n), 1.) for j in range(n)] for y in ys]
+    first = len(faces)
+    stitch(rings, c)
+    if uv:
+        damask(first, (len(ys)-1)*n, lambda k: [uv(k//n, k % n), uv(k//n, k % n+1),
+                                               uv(k//n+1, k % n+1), uv(k//n+1, k % n)])
+        damask(len(faces)-2, 2, lambda k: [uv(0, 0)]*n)
+
+
+def sheet(c, grid, thick, outward, uv=None, shade=None):
+    """A thin solid from the outer face grid[row][column]. Rows run down the panel."""
+    grid = [[V(p) for p in row] for row in grid]
+    rows, cols = len(grid), len(grid[0])
+    rings = []
+    for i in range(rows):
+        outer, inner = [], []
+        for j in range(cols):
+            p = grid[i][j]
+            du = grid[min(i+1, rows-1)][j]-grid[max(i-1, 0)][j]
+            dv = grid[i][min(j+1, cols-1)]-grid[i][max(j-1, 0)]
+            o = V(outward(p))
+            n = du.cross(dv)
+            n = n.normalized() if n.length > 1e-9 else o.normalized()
+            if n.dot(o) < 0:
+                n = -n
+            tone = shade(i, j) if shade else 1.
+            outer.append((p, tone))
+            inner.append((p-n*thick, .6*tone))
+        rings.append(outer+inner[::-1])
+    first = len(faces)
+    stitch(rings, c)
+    m = 2*cols
+    if uv:
+        def column(j):
+            j %= m
+            return j if j < cols else m-1-j
+        damask(first, (rows-1)*m, lambda k: [uv(k//m, column(k)), uv(k//m, column(k+1)),
+                                            uv(k//m+1, column(k+1)), uv(k//m+1, column(k))])
+        damask(len(faces)-2, 2, lambda k: [uv(rows-1, cols//2)]*m)
+    middle = rows//2
+    orient(first, first+(middle-1)*m+cols//2, outward(grid[middle][cols//2]))
+    return grid
+
+
+def sleeve(path, width, n=14, repeats=2):
+    """A damask stroke, such as a sleeve. The swatch wraps the tube along its length."""
+    first = len(faces)
+    stroke(crimson, path, width, n)
+    count = (len(path)-1)*n
+    damask(first, count, lambda k: [(k % n*repeats/n, k//n/(len(path)-1)),
+                                    ((k % n+1)*repeats/n, k//n/(len(path)-1)),
+                                    ((k % n+1)*repeats/n, (k//n+1)/(len(path)-1)),
+                                    (k % n*repeats/n, (k//n+1)/(len(path)-1))])
+    damask(first+count, 2, lambda k: [(.5, .5)]*n)
+
+
+def rim(c, points, outward, lift, width, closed=False):
+    """Gilt piping laid just proud of a panel edge."""
+    path = [V(p)+V(outward(p)).normalized()*lift for p in points]
+    stroke(c, path, width, 6, closed=closed)
+
+
+def radial(p):
+    return (p[0], 0, p[2])
+
+
+def torso(y, a):
+    """明光铠 breastplate. Narrow waist, two pectoral plates, shoulder blades behind."""
+    W = table(y, [(.86, .158), (.93, .151), (1.0, .155), (1.08, .171), (1.16, .197),
+                  (1.24, .215), (1.31, .211), (1.36, .186), (1.41, .118)])
+    D = table(y, [(.86, .122), (.93, .117), (1.0, .119), (1.08, .124), (1.16, .133),
+                  (1.24, .139), (1.31, .130), (1.36, .111), (1.41, .08)])
+    x, z = W*sin(a), D*cos(a)
+    side = abs(x)
+    if cos(a) > 0:
+        f = cos(a)**1.5
+        z += f*(.024*exp(-((side-.088)/.06)**2)*exp(-((y-1.215)/.09)**2)
+                - .005*exp(-(x/.02)**2)*smooth(1.02, 1.16, y)*(1-smooth(1.3, 1.38, y)))
     else:
-        collar()
+        z -= (-cos(a))**1.5*.013*exp(-((side-.085)/.06)**2)*exp(-((y-1.25)/.09)**2)
+    return V((x, y, z))
+
+
+def on_torso(x, y, front=1, lift=0.):
+    """Point on the breastplate at a given width, with its outward normal."""
+    a = asin(max(-.999, min(.999, x/torso(y, pi/2).x)))
+    if front < 0:
+        a = pi-a
+    e = .004
+    n = (torso(y, a+e)-torso(y, a-e)).cross(torso(y+e, a)-torso(y-e, a)).normalized()
+    p = torso(y, a)
+    if n.dot(V(radial(p))) < 0:
+        n = -n
+    return p+n*lift, n
+
+
+def mirror(r):
+    """护心镜: polished face, gilt rim, rivets and a jade boss."""
+    orb(umber, (0, 0, 0), (r*1.1, r*1.1, .011), 24, 6)
+    orb(polished, (0, 0, .004), (r*.93, r*.93, .011), 28, 7)
+    loop(polished, (0, 0, .008), r, r, .0058, 32)
+    loop(gold, (0, 0, .012), r*.62, r*.62, .0032, 24)
+    for i in range(12):
+        a = tau*i/12
+        orb(bright, (r*.8*sin(a), r*.8*cos(a), .013), .0042, 6, 3)
+    flower((0, 0, .014), r*.4, gold, 8)
+
+
+def pauldron(s):
+    """Three scalloped lames over the shoulder, with a small lion mask on the top plate."""
+    pole = V((s*.62, .785, 0)).normalized()
+    forward = V((0, 0, s))
+    right = pole.cross(forward).normalized()
+    base = (.124, .1, .138)
+
+    def point(k, th, ph, g=1.):
+        g *= 1+.06*k
+        return V((base[0]*g*sin(th)*cos(ph), base[1]*g*cos(th)-.024*k, base[2]*g*sin(th)*sin(ph)))
+
+    def build():
+        n = 44
+        for k in range(3):
+            lo, hi, drop = ((0, .82, .2), (.62, 1.18, .27), (.98, 1.52, .31))[k]
+
+            def bounds(ph):
+                c = cos(ph)
+                return (lo+(drop-.08)*c if k else 0), hi+drop*c+.05*cos(4*ph)
+            outer, inner = [], []
+            for i in range(10):
+                t = i/9
+                ro, ri = [], []
+                for j in range(n):
+                    ph = tau*j/n
+                    a, b = bounds(ph)
+                    th = a+(b-a)*t
+                    flare = 1+.07*smooth(.55, 1, t)-(.035*(1-smooth(0, .35, t)) if k else 0)
+                    ro.append((point(k, th, ph, flare), .9+.14*t))
+                    ri.append((point(k, th, ph, flare-.07), .5))
+                outer.append(ro)
+                inner.append(ri)
+            first = len(faces)
+            stitch(outer+inner[::-1]+[outer[0]], scale_gold, False)
+            probe = outer[5][0][0]
+            orient(first, first+4*n, (probe.x, probe.y+.024*k, probe.z))
+            edge = []
+            for j in range(n):
+                ph = tau*j/n
+                edge.append(point(k, bounds(ph)[1], ph, 1.075))
+            stroke(polished, edge, .0056, 6, closed=True)
+            for j in range(0, n, 4):
+                ph = tau*j/n
+                a, b = bounds(ph)
+                orb(bright, point(k, b-.1, ph, 1.07), .0048, 6, 3)
+        # Lion mask turned toward the front of the shoulder.
+        ph = .62
+        p = point(0, .5, ph, 1.06)
+        normal = V((p.x/base[0]**2, p.y/base[1]**2, p.z/base[2]**2)).normalized()
+        placed(lambda: beast(0, 0, 1, 0), p, *facing(normal), .5)
+    placed(build, (s*.243, 1.322, -.004), right, pole, forward)
+
+
+def hero_arm(s):
+    shoulder, elbow, wrist = V((s*.175, 1.3, -.005)), V((s*.312, 1.0, .006)), V((s*.336, .845, .086))
+    # Silk sleeve beneath the lames, gathered above a gilt scale bracer.
+    sleeve([shoulder, V((s*.255, 1.2, -.016)), V((s*.298, 1.09, -.012)), elbow],
+         [.072, .084, .079, .064], 16)
+
+    def seg(t):
+        return elbow.lerp(wrist, t)
+    sleeve([seg(-.07), seg(-.02), seg(.03)], [.064, .074, .066], 16)
+    stroke(scale_gold, [seg(.03), seg(.2), seg(.6), seg(.97)], [.06, .064, .059, .051], 18)
+    for t, w in ((.045, .067), (.95, .057)):
+        stroke(polished, [seg(t-.022), seg(t+.022)], w, 18)
+    stroke(leather, [seg(.46), seg(.54)], .066, 16)
+    for t in (.44, .56):
+        stroke(polished, [seg(t-.006), seg(t+.006)], .068, 16)
+    # A gilt cloud scroll on the outer face of the bracer.
+    out = V((s, 0, -.25)).normalized()
+    scroll = []
+    for i in range(20):
+        a = tau*i/13
+        r = .021*(1-i/24)
+        scroll.append(seg(.3+.016*i)+out*.06+V((0, r*cos(a), r*sin(a))))
+    stroke(polished, scroll, .0033, 5)
+    pauldron(s)
+    # Fur at the wrist and a furred monkey fist.
+    for i in range(14):
+        a = tau*i/14
+        lock([fur, honey, dark][i % 3], (.337*s+.043*cos(a), .85, .095+.053*sin(a)),
+             (.337*s+.057*cos(a), .8, .103+.056*sin(a)),
+             (.337*s+.054*cos(a), .764+.022*cos(i), .121+.058*sin(a)), .0068)
+    hand(s, (.34*s, .787, .112), False, monkey)
+    finish('HeroArm' + ('R' if s > 0 else 'L'))
+
+
+def kneecap():
+    orb(scale_gold, (0, 0, 0), (.058, .064, .02), 20, 6)
+    loop(polished, (0, 0, .008), .056, .062, .0055, 28)
+    flower((0, 0, .018), .034, gold, 8)
+
+
+def hero_leg(s):
+    x = s*.146
+    # Loose trousers, gathered into the greave below the knee.
+    dress(trouser, [(.335, .064, .07, x, .008), (.37, .082, .088, x, .01), (.44, .093, .099, x, .012),
+                    (.56, .099, .104, x*.94, .008), (.70, .1, .106, x*.8), (.82, .096, .1, x*.68),
+                    (.89, .09, .094, x*.62)], 18, 6, .045)
+
+    def shin(y, a, grow=0.):
+        r = table(y, [(.105, .052), (.16, .055), (.24, .066), (.3, .071), (.35, .074), (.385, .084)])+grow
+        front = min(a % tau, tau-a % tau)
+        ridge = 1+.16*exp(-(front/.38)**2)
+        calf = 1+.12*exp(-((front-pi)/.9)**2)*exp(-((y-.27)/.08)**2)
+        return V((x+r*sin(a)*.93, y, .012+r*cos(a)*ridge*calf))
+    loft(gold, [.105+.28*i/14 for i in range(15)], shin, 36)
+    for y, w in ((.112, .0062), (.378, .0068)):
+        stroke(polished, [shin(y, tau*j/36, .006) for j in range(36)], w, 6, closed=True)
+    loft(leather, [.232, .26], lambda y, a: shin(y, a, .004), 36)
+    stroke(polished, [shin(y, 0, .003) for y in (.12, .2, .3, .37)], .0045, 6)
+    # Cloud scroll on each side of the shin.
+    for k in sides:
+        scroll = []
+        for i in range(18):
+            a = tau*i/12
+            r = .018*(1-i/22)
+            scroll.append(shin(.165+r*cos(a)*.9, k*(.62+r*sin(a)*14), .004))
+        stroke(polished, scroll, .003, 5)
+    placed(kneecap, (x, .43, .112), *facing((0, .22, 1)))
+    # Dark boot with a raised cloud toe and a gilt scroll.
+    dress(leather, [(0, .067, .136, x, .05), (.016, .07, .14, x, .05)], 20)
+    dress(0x2a1a17, [(.012, .065, .132, x, .05), (.03, .068, .137, x, .05), (.055, .066, .127, x, .044),
+                     (.085, .061, .1, x, .028), (.115, .057, .074, x, .012), (.15, .059, .07, x, .01)], 20)
+    band(polished, .146, .061, .072, .008, x, .01, 24)
+    band(polished, .02, .071, .141, .006, x, .05, 24)
+    stroke(gold, [(x, .028, .158), (x, .055, .186), (x, .083, .192), (x, .096, .177), (x, .086, .16)],
+           [.019, .019, .015, .009, .003], 8, .55)
+    finish('HeroLeg' + ('R' if s > 0 else 'L'))
+
+
+def hero_body():
+    for s in sides:
+        hero_leg(s)
+        hero_arm(s)
+    dress(0x64321b, [(1.34, .101, .089), (1.4, .071, .072), (1.506, .08, .076)], 24)
+    loft(scale_gold, [.88+.53*i/26 for i in range(27)], torso, 48)
+
+    # Red silk war skirt, split front and back so the legs can stride.
+    def skirt(y, a):
+        r = table(y, [(.40, .272), (.52, .251), (.66, .223), (.80, .193), (.93, .166)])
+        return V((r*sin(a), y, r*.72*cos(a)))
+    for s in sides:
+        grid = []
+        for i in range(16):
+            t = i/15
+            row = []
+            for j in range(26):
+                a = s*(.27+2.6*j/25)
+                y = .93-(.93-(.43-.03*sin(a)**2))*t
+                p = skirt(y, a)
+                fold = 1+.04*t*sin(15*abs(a)+1.7*t)
+                row.append((p.x*fold, y, p.z*fold))
+            grid.append(row)
+        sheet(crimson, grid, .006, radial, lambda i, j: (j*3/25, 1-i/15))
+
+    # Five scale tassets with rounded hems over the skirt.
+    def tasset(y, a, grow=0.):
+        r = table(y, [(.5, .272), (.62, .25), (.76, .222), (.9, .186), (.925, .174)])+grow
+        return V((r*sin(a), y, r*.74*cos(a)))
+    for a0, a1, hem, grow in ((.19, 1.47, .53, 0), (-.19, -1.47, .53, 0), (1.4, 2.62, .55, -.006),
+                              (-1.4, -2.62, .55, -.006), (2.55, 3.73, .75, -.012)):
+        grid, steps = [], [0]
+        for lame in range(6):
+            steps += [lame+f for f in (.06, .5, .94, 1.)]
+        for step in steps:
+            t, f = step/6, step % 1 if step < 6 else 1.
+            row = []
+            for j in range(18):
+                u = j/17
+                a = a0+(a1-a0)*u
+                y = .925-(.925-(hem-.028*sin(pi*u)))*t
+                row.append(tasset(y, a, grow+.012*t*t+.0075*f))
+            grid.append(row)
+        tones = [.62+.5*(s % 1 if s < 6 else 1.) for s in steps]
+        grid = sheet(scale_gold, grid, .007, radial, shade=lambda i, j: tones[i])
+        rim(polished, grid[-1], radial, .004, .0062)
+        for j in (0, 17):
+            rim(polished, [row[j] for row in grid[3:]], radial, .004, .0052)
+        rim(leather, [row.lerp(grid[-1][j], .9) for j, row in enumerate(grid[-3])], radial, .003, .0045)
+
+    # Front apron with a pointed tip between the two front tassets.
+    grid = []
+    for i in range(13):
+        t = i/12
+        row = []
+        for j in range(7):
+            u = j/3-1
+            half = .054*(1-.22*t)*(1-.85*smooth(.72, 1, t))
+            y = .9-.4*t-.035*smooth(.72, 1, t)*(1-u*u)
+            row.append((half*u, y, tasset(y, 0).z+.013+.004*(1-u*u)))
+        grid.append(row)
+    grid = sheet(crimson, grid, .005, lambda p: (0, 0, 1), lambda i, j: (.3+.4*j/6, 1-i/12))
+    rim(polished, [row[0] for row in grid]+[grid[-1][3]]+[row[6] for row in grid][::-1],
+        lambda p: (0, 0, 1), .003, .0045)
+
+    # Belly wrap in damask, then the leather belt with plaques and a lion buckle.
+    def wrap(y, a):
+        r = table(y, [(.96, .176), (1.0, .184), (1.04, .186), (1.075, .18)])
+        return V((r*sin(a), y, r*.82*cos(a)))
+    loft(crimson, [.96+.115*i/6 for i in range(7)], wrap, 48,
+         lambda i, j: (j*4/48, i/6))
+    band(leather, .93, .186, .155, .085, n=48)
+    for y in (.889, .971):
+        loop(polished, (0, y, 0), .188, .157, .0055, 48, True)
+    for i in range(1, 12):
+        a = tau*i/12
+        normal = V((sin(a)/.186, 0, cos(a)/.155))
+        p = V((.19*sin(a), .93, .159*cos(a)))
+
+        def plaque():
+            orb(gold, (0, 0, 0), (.019, .03, .007), 10, 5)
+            orb(jade, (0, 0, .006), (.008, .011, .005), 8, 4)
+        placed(plaque, p, *facing(normal))
+    placed(lambda: beast(0, 0, 1, 0), (0, .94, .156), (1, 0, 0), (0, 1, 0), (0, 0, 1), .62)
+
+    # Red cord harness: a knot between the mirrors, a belt below them.
+    for s in sides:
+        p, n = on_torso(s*.088, 1.215, 1, .004)
+        placed(lambda: mirror(.062), p, *facing(n))
+        stroke(vermilion, [on_torso(s*x, y, 1, .009)[0] for x, y in
+                           ((.155, 1.405), (.1, 1.345), (.052, 1.29), (.024, 1.215), (.012, 1.15))],
+               .0072, 6)
+        stroke(vermilion, [on_torso(s*x, y, -1, .009)[0] for x, y in
+                           ((.15, 1.405), (.14, 1.3), (.128, 1.2), (.124, 1.12))], .0072, 6)
+        knot = on_torso(0, 1.13, 1, .014)[0]
+        loop(vermilion, knot+V((s*.022, .004, -.002)), .019, .012, .0055, 14)
+        end = V((s*.03, 1.06, .162))
+        stroke(vermilion, [knot+V((s*.006, -.01, 0)), knot+V((s*.022, -.045, .01)), end], .0062, 6)
+        for i in range(5):
+            lock(vermilion if i % 2 else wine, end, end+V((s*.004*i, -.012, .006)),
+                 end+V((s*(.006*i-.008), -.03-.004*cos(i), .01)), .006)
+    orb(vermilion, on_torso(0, 1.13, 1, .014)[0], (.014, .012, .01), 10, 5)
+    belt_cord = []
+    for j in range(64):
+        a = tau*j/64
+        p = torso(1.115, a)
+        belt_cord.append(p+V(radial(p)).normalized()*.009)
+    stroke(vermilion, belt_cord, .0075, 6, closed=True)
+    p, n = on_torso(0, 1.235, -1, .004)
+    placed(lambda: mirror(.078), p, *facing(n))
+
+    # Jade rings and red tassels at the hips.
+    for s in sides:
+        a = s*.86
+        stroke(gold, [tasset(.9, a, .022), tasset(.875, a, .024)], .004, 5)
+        ring = tasset(.85, a, .026)
+        loop(jade, ring, .02, .025, .007, 14)
+        for i in range(6):
+            b = a+s*(.012*i-.03)
+            lock(vermilion if i % 2 else wine, tasset(.822, a, .026),
+                 tasset(.76, b, .03), tasset(.67+.015*cos(i), b, .036), .008)
+
+    neck_wrap()
+    # Curving furred tail and the iron-and-gilt staff across the back.
+    path = [V(p) for p in [(0, .721, -.169), (.103, .615, -.277), (.23, .55, -.303), (.348, .567, -.291),
+                           (.455, .645, -.27), (.488, .765, -.249), (.45, .842, -.281), (.384, .832, -.325),
+                           (.37, .771, -.338)]]
+    widths = [.031, .031, .029, .028, .025, .024, .02, .016, .002]
+    for _ in range(2):
+        path = [path[0]] + [a.lerp(b, t) for a, b in zip(path, path[1:]) for t in (.25, .75)] + [path[-1]]
+        widths = [widths[0]] + [a*(1-t)+b*t for a, b in zip(widths, widths[1:]) for t in (.25, .75)] + [widths[-1]]
+    stroke(fur, path, widths, 8)
+
+    def staff(t):
+        return (.655*t-.045, 1.028+.724*t, -.279)
+    stroke(ink, [staff(-1), staff(1)], .033, 14)
+    for s in sides:
+        stroke(gold, [staff(.72*s), staff(s)], .041, 12)
+        for f in (.719, .76, .84, .93, .98, 1):
+            stroke(bright if f in (.719, .98, 1) else bronze, [staff((f-.012)*s), staff(f*s)], .048, 12)
+        for i in range(2):
+            points = []
+            for j in range(60):
+                a = tau*j/11+i*pi
+                xx, yy, zz = staff((.716+j*.0047)*s)
+                points.append((xx+.031*cos(a), yy-.029*cos(a), zz+.042*sin(a)))
+            stroke(brass if i else bright, points, .0038, 4)
+        for i in range(7):
+            f = .695-i*.018
+            stroke(brass if i % 2 else bronze, [staff(f*s), staff((f+.006)*s)], .034, 10)
+    finish('HeroCuirass')
+
+
+def cuirass(hero):
+    if hero:
+        hero_body()
+        return
+    for s in sides:
+        armor_leg(s, False)
+        armor_arm(s, False)
+    collar()
     dress(mail, [(.79, .184, .132), (1.032, .166, .126), (1.213, .23, .156),
                  (1.316, .25, .14), (1.383, .139, .111)], 20)
-    dress(wine if hero else DYE, [(.476, .322, .242), (.62, .308, .234),
+    dress(DYE, [(.476, .322, .242), (.62, .308, .234),
           (.813, .218, .176), (.95, .171, .134)], 32, 8, .06)
     for y in (.493,.521):
         dress(gold, [(y,.333,.249),(y+.011,.332,.248)],32,8,.06)
     # Overlapping lamellae on the cuirass and the four hanging tassets.
-    for row in range(8 if hero else 6):
+    for row in range(6):
         tasset = row < 4
         y = (.546 if tasset else .733)+row*.067
-        count = 23 if hero else 16
         rx = .322-.028*row if tasset else .196+.013*(row-4)
-        for j in range(count):
-            a = j*tau/count
+        for j in range(16):
+            a = j*tau/16
             if tasset and abs(sin(a*2)) < .21:
                 continue
             xx, zz = rx*sin(a), rx*.777*cos(a)
             al = .952 if tasset else 1.06
-            stroke([gold, brass, gold, bronze][(j+row)%4] if hero else bronze,
-                   [(xx, y-.018, zz), (xx, y+.018, zz), (xx*al, y+.089, zz*al)],
+            stroke(bronze, [(xx, y-.018, zz), (xx, y+.018, zz), (xx*al, y+.089, zz*al)],
                    [.012, .039 if tasset else .031, .027], 6)
-            if hero:
-                d = .039 if tasset else .032
-                px,pz = xx+sin(a)*d,zz+cos(a)*d
-                orb(bright,(px,y+.025,pz),.008,5,3)
-                strike = []
-                for i in range(5):
-                    t = i/2-1
-                    u = d*(.71+.29*(1-t*t))
-                    strike.append((xx+sin(a)*u+cos(a)*t*d*.78,
-                                y+.003+.028*t*t,zz+cos(a)*u-sin(a)*t*d*.78))
-                stroke(bright,strike,.0035,3)
     band(wine, .926, .211, .162, .132)
     for y in (.866, .982):
         band(bright, y, .222, .174, .018)
@@ -1494,61 +1972,7 @@ def cuirass(hero):
         loop(bright, (0, 1.232, .196*s), .109, .108, .012)
         flower((0, 1.232, .214*s), .095, gold, 10)
         orb(jade, (0, .925, .18*s), (.046, .043, .021))
-    if hero:
-        for k in sides:
-            for i in range(12):
-                a = tau*i/12
-                lock(bright,(.033*sin(a),1.232+.033*cos(a),k*.235),
-                     (.086*sin(a-.31),1.232+.086*cos(a-.31),k*.241),
-                     (.101*sin(a+.13),1.232+.101*cos(a+.13),k*.204),.006)
-            for i in range(3):
-                loop([brass,bright,bronze][i],(0,.927,k*(.209-.007*i)),
-                     .046+i*.011,.045+i*.012,.007,16)
-            for s in sides:
-                for i in range(3):
-                    lock(bright,(s*.046,1.128+i*.03,k*.185),
-                         (s*.131,1.121+i*.036,k*.214),
-                         (s*.226,1.321+i*.016,k*.123),.009)
-                # Braids and a pair of jade drops at the hip.
-                for i in range(2):
-                    stroke(gold if i else wine,[(s*.053,.93,k*.181),(s*.101,.826+i*.03,k*.18),
-                          (s*.184,.794+i*.042,k*.164),(s*.233,.812+i*.043,k*.12),
-                          (s*.237,.867+i*.017,k*.049)],.007,5)
-                loop(jade,(s*.19,.768,k*.179),.031,.039,.009,12)
-                for i in range(6):
-                    lock(vermilion if i%2 else wine,(s*.19,.732,k*.184),
-                         (s*(.15+.015*i),.662,k*.244),
-                         (s*(.155+.018*i),.524+.024*cos(i),k*.253),.008)
-        neck_wrap()
-        # Curving furred tail and oblique iron-and-gilt traveller's staff.
-        path = [V(p) for p in [(0,.721,-.169), (.103,.615,-.277), (.23,.55,-.303), (.348,.567,-.291),
-                      (.455,.645,-.27), (.488,.765,-.249), (.45,.842,-.281), (.384,.832,-.325),
-                      (.37,.771,-.338)]]
-        widths = [.031,.031,.029,.028,.025,.024,.02,.016,.002]
-        for _ in range(2):
-            path = [path[0]] + [a.lerp(b,t) for a,b in zip(path,path[1:]) for t in (.25,.75)] + [path[-1]]
-            widths = [widths[0]] + [a*(1-t)+b*t for a,b in zip(widths,widths[1:]) for t in (.25,.75)] + [widths[-1]]
-        stroke(fur,path,widths,8)
-        def staff(t):
-            return (.655*t-.045, 1.028+.724*t, -.279)
-        stroke(ink, [staff(-1), staff(1)], .033, 14)
-        for s in sides:
-            stroke(gold, [staff(.72*s), staff(s)], .041, 12)
-            for f in (.719,.76,.84,.93,.98,1):
-                stroke(bright if f in (.719,.98,1) else bronze, [staff((f-.012)*s), staff(f*s)], .048, 12)
-            for i in range(2):
-                points = []
-                for j in range(60):
-                    a = tau*j/11+i*pi
-                    xx,yy,zz = staff((.716+j*.0047)*s)
-                    points.append((xx+.031*cos(a),yy-.029*cos(a),zz+.042*sin(a)))
-                stroke(brass if i else bright,points,.0038,4)
-            for i in range(7):
-                f = .695-i*.018
-                stroke(brass if i%2 else bronze,[staff(f*s),staff((f+.006)*s)],.034,10)
-        finish('HeroCuirass')
-    else:
-        finish('CostumeGeneral')
+    finish('CostumeGeneral')
 
 
 def trail(s, plume):
@@ -1561,9 +1985,9 @@ def trail(s, plume):
     for i in range(count+1):
         t = i/count
         if plume:
-            mid = V((s*(.081+.606*t+.104*sin(3.7*t)*t), .101+2.03*t-2.33*t*t,
+            mid = V((s*(.081+.56*t+.104*sin(3.7*t)*t), .101+2.5*t-2.7*t*t,
                      -.022-1.008*t*t+.117*sin(6*t)))
-            width = (.002+.037*sin(pi*t)**.72)*(.92+.082*cos(i*tau/4))
+            width = (.003+.05*sin(pi*t)**.72)*(.92+.082*cos(i*tau/4))
             angle = 1.17*sin(pi*t)
             shade = .19+1.3*(.5+.5*cos(i*tau/4))**2
             spine.append(mid)
@@ -1584,7 +2008,7 @@ def trail(s, plume):
             edges[j].append(mid+width*u*(2*j-1))
         rings.append(ring)
     first = len(faces)
-    stitch(rings, 0x904b2b if plume else 0xf8e8d5, caps=plume)
+    stitch(rings, 0xc98c45 if plume else 0xf8e8d5, caps=plume)
     if not plume:
         for i in range(count):
             for j in range(sections):

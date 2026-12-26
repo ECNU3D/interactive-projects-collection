@@ -61,6 +61,44 @@ def arc(u,v):
     return x,fall
 
 
+def crease(u,v,a,b,width):
+    """Distance falloff from the segment a-b, both in plate pixels."""
+    du,dv = b[0]-a[0],b[1]-a[1]
+    t = max(0.,min(1.,((u-a[0])*du+(v-a[1])*dv)/(du*du+dv*dv)))
+    d = sqrt((u-a[0]-t*du)**2+(v-a[1]-t*dv)**2)
+    return exp(-(d/width)**2)*sin(pi*t)**.5
+
+
+def relief(u,v):
+    """Depth of a simian face, in millimetres. The eyeballs stay in place,
+    so a raised brow bar and cheekbones set them deeper. The forehead and
+    temples fall back, the muzzle comes forward. All of it fades out before
+    the ears and the crown band.
+    """
+    z = -10.5*(1-smooth(40,350,v))*(1-.4*smooth(0,300,u))
+    # Continuous brow bar over both eyes, heaviest above the inner canthi.
+    z += 8.2*bump((u-196)/165,(v-366+.27*u)/46)
+    z += 3.4*bump(u/70,(v-405)/42)
+    # High cheekbones, and a hollow beneath them that sets off the muzzle.
+    z += 5.4*bump((u-298)/88,(v-548)/66)
+    z -= 6.8*bump((u-286)/70,(v-750)/92)
+    # The mid face rounds away from the nose below the eyes.
+    z -= 7.5*min(1.,u/300)**2*smooth(610,770,v)
+    # Fill the lid-cheek junction so it does not shade like a bruise.
+    z += 2.2*bump((u-262)/95,(v-505)/42)
+    # Muzzle: upper lip, mouth and a short receding chin.
+    z += 14.5*bump(u/172,(v-885)/118)
+    z += 3.0*bump(u/120,(v-800)/50)
+    z -= 4.5*bump(u/170,(v-1125)/72)
+    # Nasolabial folds from the nose wings to the corners of the mouth.
+    z -= 3.4*crease(u,v,(118,748),(218,948),17)
+    z += 1.6*crease(u,v,(96,770),(188,950),20)
+    # The temples, the side of the cheek and the jaw turn away from the front.
+    z -= 9.0*smooth(285,470,u)*(1-.45*smooth(500,760,v))
+    z -= 5.5*smooth(220,420,u)*smooth(780,1000,v)
+    return z*(1-smooth(430,540,u))*(1-smooth(1150,1240,v))
+
+
 def face_point(u,v,scan=None):
     x,fall = arc(u,v)
     y = level(v)
@@ -95,6 +133,7 @@ def face_point(u,v,scan=None):
             p = scan.ray_cast((u*.001246,-1.4,.126-(v-426)*.001845),(0,1,0))[0]
             if p is not None:
                 z += influence*.24*((.069-p.y)*116-z)
+    z += relief(u,v)
     if abs(x-EYE_X)<RADIUS and abs(y-EYE_Y)<RADIUS:
         z = max(z,eye_cap(x,y)+1.25)
     return x,y,z

@@ -1,6 +1,6 @@
 # 大圣面部底色
 
-原始贴图保存在 [wukong-albedo.png](wukong-albedo.png)，尺寸为 1254 × 1254 像素。使用内置 image_gen 生成，未使用外部图像 API 或 CLI。
+原始贴图保存在 [wukong-albedo-source.png](wukong-albedo-source.png)，尺寸为 1254 × 1254 像素。[albedo_grade.py](albedo_grade.py) 在原图上去掉眼周的红色眼影，把粉色嘴唇调成偏暗的棕色，并把肤色和毛色的饱和度降低约 14%，结果写入模型使用的 [wukong-albedo.png](wukong-albedo.png)。改原图后需要重新运行这个脚本。使用内置 image_gen 生成，未使用外部图像 API 或 CLI。
 
 [simian.py](simian.py) 按眼角、眉骨、鼻尖与唇线排布 UV。眼眶留空，成品中由两颗独立的三维眼球替代原图中的眼睛。上、下眼睑单独建模，使用相邻的皮肤纹理。颧部和鼻梁的部分起伏采自减面的原雕塑，耳廓沿用原雕塑局部，详见[署名](../public/credits.html)。
 

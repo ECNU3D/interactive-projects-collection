@@ -105,7 +105,8 @@ export function updateWukong(root: THREE.Group, dt: number, t: number, speed: nu
   const idle = (1 - stride) * (1 - flight);
   if (actor.smile && full) {
     const smile = Math.sin(.82 * t + .47 * Math.sin(1.39 * t));
-    actor.smile[0] = idle * THREE.MathUtils.smoothstep(smile, .25, 1);
+    // 平时神色沉静，偶尔嘴角微提，幅度不到满值的一半。
+    actor.smile[0] = .45 * idle * THREE.MathUtils.smoothstep(smile, .7, 1);
   }
   const focus = Math.sin(t * 1.66 + .92 * Math.sin(.69 * t));
   const target = idle * (focus > .79 ? .114 : focus < -.85 ? -.088 : 0);

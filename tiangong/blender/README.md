@@ -8,7 +8,7 @@
 
 | Blender 工程 | 导出的 GLB | 网格数 | 文件大小 | 用途 |
 |---|---|---:|---:|---|
-| [figures](figures.blend) | figures | 46 | 5.93 MB | 大圣、群仙衣冠、天马、远景人物 |
+| [figures](figures.blend) | figures | 46 | 6.34 MB | 大圣、群仙衣冠、天马、远景人物 |
 | [palaces](palaces.blend) | palaces | 42 | 1.26 MB | 屋架、瓦垄、门窗、斗拱、柱、栏杆和远景殿宇 |
 | [gardens](gardens.blend) | gardens | 22 | 2.32 MB | 三段蟠桃、松桂、草丛、花卉、荷花与山石 |
 | [court](court.blend) | court | 34 | 2.13 MB | 宫灯、御座、珠帘、礼器、陈设、岩座 |
@@ -16,7 +16,7 @@
 | [celestials](celestials.blend) | emperor | 3 | 2.10 MB | 玉皇大帝近景，按距离加载 |
 | [celestials](celestials.blend) | moon-maiden | 3 | 1.33 MB | 霓裳仙子近景，按距离加载 |
 
-体积按十进制计算。初始五个 GLB 和七张外部材质图合计 13,739,372 字节，包含嵌在 GLB 里的纹理。脚本、页面、字体、语音及音乐另计。网页直接读取 [模型](../public/models)和[纹理](../public/textures)，只运行网站时无需安装 Blender 或访问外部模型站。
+体积按十进制计算。初始五个 GLB 和七张外部材质图合计 14,144,940 字节，包含嵌在 GLB 里的纹理。脚本、页面、字体、语音及音乐另计。网页直接读取 [模型](../public/models)和[纹理](../public/textures)，只运行网站时无需安装 Blender 或访问外部模型站。
 
 ### 人物来源与处理
 
@@ -34,7 +34,29 @@
 
 [侧面](../docs/preview/wukong-three-quarter.jpg) · [微笑](../docs/preview/wukong-smile.jpg) · [闭眼](../docs/preview/wukong-blink.jpg) · [月夜](../docs/preview/wukong-moon.jpg) · [手机竖屏模拟](../docs/preview/wukong-mobile.jpg)
 
-[simian.py](simian.py) 按五官特征点建立 UV 和网格。[面部原图](wukong-albedo.png)为 1254 × 1254 像素，由内置图像生成工具制作，详见[提示词和处理说明](wukong-albedo.md)。导出时 Blender 把底色贴图编码成 JPEG，装入 GLB，体积约 555 KB。眼球使用独立的虹膜纹理和转轴。眼睑的 `Blink` 和面部的 `WrySmile` 是两个 Blender 形态键，浏览器里可以独立驱动。
+[simian.py](simian.py) 按五官特征点建立 UV 和网格。[面部原图](wukong-albedo-source.png)为 1254 × 1254 像素，由内置图像生成工具制作，详见[提示词和处理说明](wukong-albedo.md)。[albedo_grade.py](albedo_grade.py) 去掉原图眼周的红色眼影和粉色唇色，并降低肤色和毛色的饱和度，输出模型实际使用的 [wukong-albedo.png](wukong-albedo.png)。五官位置不变，网格不用重新对齐。导出时 Blender 把底色贴图编码成 JPEG，装入 GLB，体积约 540 KB。眼球使用独立的虹膜纹理和转轴。眼睑的 `Blink` 和面部的 `WrySmile` 是两个 Blender 形态键，浏览器里可以独立驱动。
+
+原来脸部从额头到下巴几乎在同一个深度上，侧面看像贴在头前的一块平板。现在 simian.py 里的 `relief` 在原曲面上加了起伏：额头向后倾，眉骨连成一道横棱，颧骨抬高，颧骨下方凹进去，口鼻部向前突出，鼻翼到嘴角有法令纹，太阳穴和下颌两侧向后收。眼球位置没有动，所以眼睛显得更深，[Avatar.ts](../src/player/Avatar.ts) 里的眼球转轴和景深焦点不用改。起伏在耳前和金冠下沿之前逐渐消失，毛发、耳朵和金冠的位置不受影响。
+
+金冠的冠体和下沿改成暗紫色金属，与原著「凤翅紫金冠」一致，也和橙色的毛发分开。待机时的微笑改得更少更轻，最多到形态键的 45%，平时神色沉静。
+
+![面部加起伏和去妆前后，上为侧面，下为四分之三侧面](../docs/preview/wukong-face-relief.jpg)
+
+### 大圣衣甲
+
+衣甲参照明光铠的样式，由 [figures.py](figures.py) 中的 `hero_body`、`hero_arm` 和 `hero_leg` 生成，面部、金冠、关节位置和动画没有改动。
+
+![衣甲改前改后对比](../docs/preview/wukong-armor-compare.jpg)
+
+- 胸甲收腰，胸前两面护心镜，背后一面。红色勒甲绦从肩头下来，在两镜之间打结，再横绕一圈。
+- 甲身和腿裙使用鱼鳞甲纹理。腿裙分成五片，每片六层甲叶，下缘做成圆弧，前片之间垂一条尖头的红色前裆。
+- 腰间依次是红色暗纹抱肚、皮革腰带、带銙和兽面腹吞，两侧挂玉环和红穗。
+- 红色暗纹战裙前后开衩，走路和驾云时腿可以从开衩处伸出。
+- 披膊由三层带云头边的甲叶叠成，上层有一只小兽面。上臂是暗纹红袖，前臂是金护臂，手改为棕色的猴手。
+- 小腿是带脊线和卷云纹的护胫，下接深色云头靴，靴底不再是白色。
+- 雉鸡翎加长加宽，改成金褐色和深褐色相间的横纹。
+
+镜面和包边使用新增的亮金材质，甲片使用带鱼鳞法线贴图的甲金材质，与原有的錾金材质区分开。
 
 ### 重建模型
 
@@ -43,6 +65,7 @@
 ```sh
 python -m pip install numpy scipy pillow
 python blender/surfaces.py
+python blender/albedo_grade.py
 blender -b --factory-startup -t 4 --python-exit-code 1 -P blender/figures.py -- --blend
 blender -b --factory-startup -t 4 --python-exit-code 1 -P blender/palaces.py -- --blend
 blender -b --factory-startup -t 4 --python-exit-code 1 -P blender/gardens.py -- --blend
@@ -53,7 +76,7 @@ blender -b --factory-startup -t 4 --python-exit-code 1 -P blender/celestials.py 
 
 - gardens.py 调用系统 Python 运行 garden_atlas.py，生成枝叶与草地贴图。court.py 同时使用 regalia.py，并始终保存工程。celestials.py 首次运行从 Mint 获取原件，校验 SHA-256 后缓存在 `.cache`。
 - 生成脚本先在各自的局部原点导出 GLB，再排开展示并保存工程。若手工导出，请恢复局部原点，保留节点名称、顶点色、纹理坐标和朝向，启用 glTF 的 Y 轴向上及 Meshopt 压缩。将整排陈列模型直接导出会导致部件偏移。
-- 角色装配见 [Avatar.ts](../src/player/Avatar.ts) 和 [Figure.ts](../src/npc/Figure.ts)。大圣特写用 133,118 个三角形，流畅档漫游时用 80,651 个，特写仍切回完整模型。内外两层毛发片分别负责体积和发梢。眼睑、嘴角、脸颊和围巾使用形态键，配合视线、步态、呼吸和翎羽联动。极近侧视仍能看见部分发片的边缘。
+- 角色装配见 [Avatar.ts](../src/player/Avatar.ts) 和 [Figure.ts](../src/npc/Figure.ts)。大圣特写用 152,388 个三角形，流畅档漫游时用 91,058 个，特写仍切回完整模型。内外两层毛发片分别负责体积和发梢。眼睑、嘴角、脸颊和围巾使用形态键，配合视线、步态、呼吸和翎羽联动。极近侧视仍能看见部分发片的边缘。
 - 太白金星和七衣仙女等使用两套细化的头面、冠饰和衣纹。眼睑与嘴部使用独立的形态键，嘴形随说话状态变化，尚未逐音素同步。普通仙官共享头面与衣装。
 - [七曜寻踪](../src/adventure/Adventure.ts)在同一时间只绘制最近的未收集星曜。金环、星曜和通关背饰共用星轮几何。打开星图或地图时暂停移动，3D 背景限制在每秒 10 帧，面板仍按浏览器节奏响应。
 

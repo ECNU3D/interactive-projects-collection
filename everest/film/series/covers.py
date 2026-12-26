@@ -23,6 +23,8 @@ def halves(w,h):
 if __name__=='__main__':
     os.makedirs(OUT,exist_ok=True);Y=(255,205,72,255);X='white';shot=lambda n:Image.open(sorted(__import__('glob').glob(f'.cache/film/series/cov2/{n}-*.jpg'))[-1]).convert('RGB')
     for n,w,h in (('16x9',1920,1080),('4x3',1440,1080)):
+        if 'solo' in sys.argv: # node film/play.mjs .cache/film/solo --still s_cover
+            z=.80 if w>1500 else .92;face(crop(Image.open('.cache/film/solo/cover-down.png').convert('RGB'),w,h,.42),[('珠峰攀登模拟器　单人挑战',.42 if w>1500 else .56,X),('一个人爬珠峰',z*.78,X),('没有氧气瓶，没有路绳',z,Y)],OUT+f'单人挑战-{n}.jpg');continue
         z=.80 if w>1500 else .9
         face(crop(shot('cover_down'),w,h,.5),[('珠峰攀登模拟器',.42 if w>1500 else .5,X),('一局怎么玩',z*.72,X),('6.5 万美元，从买装备到走下山',z,Y)],OUT+f'玩法-{n}.jpg')
         face(halves(w,h),[('左边是照片，右边是网页游戏',z*(.86 if h/w<.6 else 1),X),('游戏里的珠峰有多像？',z*(.8 if h/w<.6 else 1),Y)],OUT+f'还原度-{n}.jpg',False)

@@ -72,6 +72,11 @@ export const scenes={
  async s_home2(q){await put(q,save('路上',{n:-1}));await q.down('KeyW');for(let k=0;k<4000&&await q.peek('return window.everestSolo().run.body.h')>6512;k++)await q.tick();await q.cut('s_home2');for(let k=0;k<200&&!await q.visible('#panel [data-cb]');k++)await q.run(.1);await q.up('KeyW');await q.run(6.5)},
  async s_dead(q){await upTo(q,save('脚下不稳',{way:'hasty',n:-1}),8,'s_dead');await brake(q,1,true);await q.run(9)},
  async s_drill(q){await put(q,save('到营地'),false);await q.p.locator('[data-go="solo:brake"]').scrollIntoViewIfNeeded();await q.cut('s_drill');await q.pointer(true);await q.run(.8);await q.click('[data-go="solo:brake"]',.8);await brake(q,3);await q.run(3)},
+ // Pictures for the cover, without the interface.
+ async s_cover(q){
+  const one=async(n,run,x,y,sec)=>{await q.p.reload();await put(q,run);await bare(q);await q.peek('P.look.x=a[0];P.look.y=a[1]',[x,y]);await q.down('KeyW');await q.skip(sec);await q.up('KeyW');await q.peek('P.look.x=a[0];P.look.y=a[1]',[x,y]);await q.tick();fs.writeFileSync('.cache/film/solo/cover-'+n+'.png',await q.shot())}
+  await one('wall',save('路上',{h:6800}),0,.02,3.1);await one('night',save('路上',{h:8375}),0,.02,2.2);await one('ridge',save('路上',{h:8780}),0,.05,2);const r=save('进入 4下');r.view.facing='out';await one('down',r,0,.05,2.4);r.view.facing='in';await one('axes',r,0,-.02,2.6)
+ },
  // Not a shot: how far the hands are from the shoulders, in metres, for every way of moving.
  async s_arms(q){
   const say=async name=>{await q.p.evaluate(()=>{window.log={};window.arms=(m,l,on,k)=>{if(on)(window.log[m+' slope '+k.toFixed(2)]??=[]).push(l)}});await q.down('KeyW');for(let k=0;k<330;k++){await q.tick();if(await q.visible('#panel [data-cb]'))break}await q.up('KeyW')

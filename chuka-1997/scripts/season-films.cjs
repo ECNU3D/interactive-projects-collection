@@ -10,9 +10,9 @@ const items=descriptions.map((description,key)=>{
  const file=base+'.mp4',poster=base+'.jpg';
  if(!fs.existsSync(dir+poster))throw Error(poster);
  const {streams:[{width,height,codec_name,duration}]}=JSON.parse(execFileSync('ffprobe',['-v','error','-show_entries','stream=duration,codec_name,width,height','-select_streams','v:0','-of','json',dir+file]));
- if(!(duration>=6&&duration<=6.1&&width===1536&&codec_name==='h264'))throw Error(file);
- return {id:n,name,kind:ep?'料理特写':n===13?'片尾':'章节',episode:ep||null,description,file,poster,width,height,seconds:Number(duration),sha256:crypto.createHash('sha256').update(fs.readFileSync(dir+file)).digest('hex')}
+ if(!(duration>=6&&duration<=(n===15?11:6.1)&&width===1536&&codec_name==='h264'))throw Error(file);
+ return {id:n,name,kind:ep?'料理特写':n===13?'片尾':'章节',episode:ep||null,description,file,poster,width,height,seconds:Number(duration),sourceResolution:n===15?'1080p':'720p',keyframe:n<=6||n===15?'gpt-image-2':'即梦 Seedream 5.0',sha256:crypto.createHash('sha256').update(fs.readFileSync(dir+file)).digest('hex')}
 });
 if(items.length!==23)throw Error('missing film');
-fs.writeFileSync(dir+'catalog.json',JSON.stringify({model:'Dreamina Seedance 2.0',sourceResolution:'1080p',items},null,2));
+fs.writeFileSync(dir+'catalog.json',JSON.stringify({model:'Dreamina Seedance 2.0 全能参考',style:'1997 年版动画的赛璐璐画风，人物照原作造型',items},null,2));
 console.log(items.length,'films',items.reduce((t,q)=>t+q.seconds,0),'seconds');

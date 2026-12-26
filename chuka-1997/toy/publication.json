@@ -31,7 +31,10 @@
   ],
   "binding": {
     "bvid": "BV1qkCRz5EsE",
-    "bvids": ["BV1qmmSzgE4t", "BV1qkCRz5EsE"],
+    "bvids": [
+      "BV1qmmSzgE4t",
+      "BV1qkCRz5EsE"
+    ],
     "result": "已在视频绑定列表确认两期视频均已绑定",
     "checkedAt": "2026-12-16T21:48+08:00",
     "count": 2
@@ -141,5 +144,22 @@
     "checkedAt": "2026-12-16T20:07:08+08:00"
   },
   "url": "https://www.bilibili.com/toy/ujhIaxMJl7NeMQDI/index.html",
-  "publishedAt": "2026-12-16T21:12+08:00"
+  "publishedAt": "2026-12-16T21:12+08:00",
+  "updates": [
+    {
+      "submittedAt": "2026-12-22T06:05+08:00",
+      "status": "published",
+      "preview": "https://www.bilibili.com/toy/preview/author_HPkWkmhx/index.html",
+      "file": "chuka-toy.zip",
+      "sha256": "1e7621f7d81d508828b939fdff27754958ffe8b6df54c3c43b6cd53d84ebfdb0",
+      "bytes": 46709229,
+      "changes": [
+        "23 段过场短片按 1997 年版动画的画风和人物造型重做，第 15 段升龙饺子 1080p 约 11 秒，其余 720p 6 秒",
+        "第 31 集四味拼盘短片按原作摆法重做，不出现地图",
+        "过场短片的音效时间按新片的动作重新对齐"
+      ],
+      "note": "2026-12-23 用 toy mylist 查询，状态为 published，提交时间与这次更新一致，versionId 135105。",
+      "checkedAt": "2026-12-23"
+    }
+  ]
 }

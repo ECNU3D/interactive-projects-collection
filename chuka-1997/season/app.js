@@ -136,13 +136,15 @@ function filmMeta(id){
 }
 // Each cue belongs to film time, so a pause or slow replay stays in sync.
 const cues={
- 2:[[4.1,'hiss']],3:[[3.1,'sizzle']],4:[[2.7,'ring']],5:[[1.2,'drip']],
- 6:[[3.1,'hiss']],8:[[1.1,'drip'],[3.5,'drip']],9:[[.75,'drip']],11:[[4.4,'hiss']],
- 14:[[.35,'sizzle'],[2,'sizzle'],[3.4,'pour'],[4.7,'sizzle']],
- 15:[[.85,'hiss'],[2.6,'hiss'],[4.7,'ring']],16:[[1.75,'crack'],[3.05,'pour']],
- 17:[[1.3,'drip'],[3.4,'ring']],18:[[1.8,'hiss']],19:[[1.1,'drip'],[4.4,'china']],
- 20:[[1.6,'crack'],[3.8,'hiss']],21:[[1.4,'stretch'],[2.75,'drip'],[3.8,'sizzle']],
- 22:[[.9,'toss'],[2.8,'pour'],[4.8,'china']],23:[[1.35,'ring'],[4.3,'china']]
+ 2:[[.5,'sizzle'],[2.4,'toss'],[4.3,'china']],3:[[1.1,'sizzle'],[4.6,'sizzle']],
+ 4:[[.8,'stretch'],[3.7,'pour']],6:[[1.1,'stretch'],[4.8,'hiss']],
+ 8:[[.6,'crack'],[3,'ring']],9:[[.75,'drip']],10:[[1.5,'crack'],[4.2,'sizzle']],
+ 11:[[.5,'hiss'],[3.6,'ring']],
+ 14:[[.5,'sizzle'],[1.5,'pour'],[3.5,'sizzle']],
+ 15:[[1.2,'hiss'],[4.6,'hiss'],[9.2,'ring']],16:[[3,'crack'],[3.6,'pour']],
+ 17:[[2,'drip'],[3.5,'ring']],18:[[.5,'hiss'],[3,'hiss']],19:[[1.2,'hiss']],
+ 20:[[1.5,'stretch'],[3.2,'hiss']],21:[[1.2,'stretch'],[3.8,'drip'],[4.8,'sizzle']],
+ 22:[[1.6,'pour'],[4,'hiss']],23:[[1,'ring']]
 };
 function film(id,done){
  const [m,t,b]=filmMeta(id);

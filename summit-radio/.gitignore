@@ -1,0 +1,6 @@
+media/tts/
+media/raw/
+qa/runs/
+qa/shots/
+.cache/
+dist/

@@ -1,0 +1,10 @@
+// The false lamp and the bearing, step by step, on a phone screen.
+import { chromium } from 'playwright'
+import { serve } from '../dev/server.mjs'
+const s = await serve(0, '.cache/lamp'), b = await chromium.launch({ channel: 'chrome', args: ['--mute-audio'] }), p = await b.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1.5 }), errs = []; p.on('pageerror', e => errs.push(e.message)); const shot = n => p.screenshot({ path: `qa/shots/lamp-${n}.jpg`, type: 'jpeg', quality: 88 })
+await p.goto(s.url + '?seed=5&speed=2'); await p.evaluate(() => localStorage.setItem('summit-radio', '{"chen":{"n":1}}')); await p.reload(); await p.waitForTimeout(500); await p.click('.case'); await p.waitForSelector('#answer.on'); await p.click('#answer'); await p.waitForTimeout(2500)
+await p.fill('#say', '我是小周，你身边有什么？'); await p.click('#go'); await p.waitForTimeout(4000)
+await p.evaluate(() => { const g = game, m = g.sim; m.nextGale = 999; m.once.ask1 = m.once.other = 1; m.p = { x: 266, y: 242 }; g.duty.mark({ x: 268, y: 240, name: '5 号旗' }, true); m.team.out = true; m.team.p = { x: 250, y: 560 }; m.pin({ x: 212, y: 410 }); g.chart.go({ x: 262, y: 236 }); m.hushed = 9; m.beat = -99 })
+await p.waitForFunction(() => /幻觉/.test(document.getElementById('task-what').textContent), null, { timeout: 15000 }); await p.waitForTimeout(4500); await shot('1'); await p.click('#task-do'); await p.waitForFunction(() => /没有闪/.test(document.getElementById('task-what').textContent), null, { timeout: 25000 }); await p.waitForTimeout(3500); await shot('2'); await p.click('#task-do'); await p.click('#go'); await p.waitForTimeout(6000); await shot('3')
+await p.evaluate(() => { game.duty.how = 'lost' }); await p.waitForTimeout(300); await shot('4'); await p.click('#task-do'); await p.waitForTimeout(1500); await shot('5')
+console.log(await p.evaluate(() => [...document.querySelectorAll('.msg')].map(e => e.innerText.replace(/\n/g, ' ')).join('\n'))); console.log('errors', errs); await b.close(); s.close(); process.exit(0)

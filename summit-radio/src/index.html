@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta name="theme-color" content="#0b0e12">
+<link rel="icon" href="data:,">
+<title>八千米来电</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="title" class="screen show">
+  <picture><source media="(min-aspect-ratio:1/1)" srcset="./img/title-wide.webp"><img class="back" src="./img/title-tall.webp" alt=""></picture>
+  <div class="title-in">
+    <h1>八千米来电</h1>
+    <p class="lead">有人被困在暴风雪的山脊上。<br>你看不见他，手边只有一台电台和一张地图。</p>
+    <p id="ai">电台那头的人由 AI 实时扮演，没有固定台词。<br>你说什么，他就按什么回应，而且会记住。</p>
+    <div id="cases"></div>
+    <p id="mode"></p>
+    <button id="more" hidden></button><button id="credits">配乐和制作说明</button>
+  </div>
+</main>
+<section id="intro" class="screen"><p id="hook"></p><button id="answer" class="big">接听</button></section>
+<section id="desk" class="screen">
+  <header>
+    <button id="pause" aria-label="暂停"><i></i><i></i></button>
+    <div class="clock"><b id="clock">01:47</b><span id="storm"></span></div>
+    <div class="meters"><span>他的电量 <b id="battery"></b></span><canvas id="wave" width="240" height="60"></canvas></div>
+  </header>
+  <div class="work">
+    <div id="chart"><canvas id="map"></canvas>
+      <div id="task"><div><b id="task-what"></b><span id="task-how"></span></div><button id="task-do" hidden></button></div>
+      <div id="menu" hidden><p id="menu-name"></p><p id="menu-note"></p><button data-do="here">他在这儿</button><button data-do="there">让他走到这儿</button><button data-do="pin">救援队去这儿</button></div>
+      <div id="tools"><button id="flash" hidden aria-label="让救援队闪灯">闪灯</button><button id="find">测位置 3</button><button id="file">他的档案</button><button id="book">怎么玩</button><button id="grow" aria-label="放大或缩小地图">放大地图</button></div>
+    </div>
+    <div id="radio">
+      <div id="mind"><span>信任你<i><b id="m-trust"></b></i></span><span>力气<i><b id="m-will"></b></i></span><span>镇定<i><b id="m-calm"></b></i></span></div>
+      <div id="log" aria-live="polite"></div>
+      <div class="line"><p id="state"></p><button id="ideas-open" aria-expanded="false">不知道说什么？</button></div>
+      <div id="quick"></div>
+      <div id="ideas" hidden></div>
+      <form id="send"><textarea id="say" rows="1" maxlength="120" enterkeyhint="send" placeholder="直接打字，说什么都行"></textarea><button id="go">发送</button></form>
+    </div>
+  </div>
+  <div id="flare"></div>
+</section>
+<section id="sheet" hidden><div class="paper"><button id="shut" aria-label="关闭">关闭</button><div id="paper"></div></div></section>
+<section id="end" class="screen"><img class="back" id="end-back" alt=""><div class="end-in"><h2 id="end-title"></h2><p id="end-text"></p><div class="replay"><canvas id="replay"></canvas><p id="replay-note"></p></div><div id="facts"></div><div class="row"><button id="again" class="big">再接一次</button><button id="home">回到首页</button><button id="keep">保存记录图</button></div></div></section>
+<script src="./app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+ "video": "preview/summit-radio.mp4",
+ "covers": [
+  "film/bilibili/封面-16x9.jpg",
+  "film/bilibili/封面-4x3.jpg"
+ ],
+ "title": "电台那头是 AI，你要用说话把他从暴风雪里带下山｜八千米来电",
+ "desc": "有个人被困在暴风雪的山脊上，你看不见他，只能用一台电台和一张地图带他下山。电台那头的人由 AI 实时扮演，没有固定台词，你说什么，他就按什么回应，而且会记住。\n\n《八千米来电》是我用 AI 编程做的网页游戏，手机和电脑都能玩，不用下载。点视频下方的 Toy 卡片就能开始。\n\n00:00 一阵大风\n00:33 AI 是怎么回应的\n01:33 怎么玩：先弄清他在哪儿\n01:59 用风向指路\n02:30 大风、幻觉和迷路\n03:08 下岩壁，和救援队会合\n03:52 救回来和没有救回来\n04:23 三通电话，在哪里玩\n\n每天免费 2 局，关注以后每天多 1 局，给这条视频点赞、投币、收藏以后每天多 2 局。局数用完了，也可以不用 AI 继续玩。\n\n接通以后，你的第一句话会说什么？\n\n画面来自真实的 AI 通话录像，等待的部分有剪短，部分画面从准备好的局面开始录制。解说为 AI 语音合成，游戏里的图片由 AI 生成。人物、山和营地都是虚构的，不能当作登山或救援指南。\n\n音乐（有剪辑）：The Long Dark / Permafrost / Descent / First Snow / Snowfall by Scott Buckley – released under CC-BY 4.0. www.scottbuckley.com.au",
+ "tags": [
+  "AI编程",
+  "自制游戏",
+  "AI游戏",
+  "网页游戏",
+  "独立游戏",
+  "登山",
+  "DeepSeek",
+  "游戏开发"
+ ],
+ "statement": "含AI生成内容",
+ "status": "已公开",
+ "account": "量子书架",
+ "bvid": "BV1E9SVz7Eoj",
+ "url": "https://www.bilibili.com/video/BV1E9SVz7Eoj",
+ "submitted": "2026-12-26 12:08",
+ "toy": "https://www.bilibili.com/toy/summit-radio/index.html"
+}

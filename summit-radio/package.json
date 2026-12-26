@@ -1,0 +1,15 @@
+{
+  "name": "summit-radio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "node dev/server.mjs",
+    "test": "node --test qa/*.test.mjs",
+    "toy": "node build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.4",
+    "playwright": "1.62.1"
+  }
+}
